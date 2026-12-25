@@ -1,0 +1,113 @@
+﻿{
+    "run_id":  "INV-E2E-20260730-ub47vts0",
+    "captured_at":  "2026-07-30T12:28:36.6553606+05:30",
+    "environment":  {
+                        "host":  "DESKTOP-RS4BIDG",
+                        "mysql_version":  "8.0.46",
+                        "databases":  [
+                                          "inventory_db",
+                                          "erp_db"
+                                      ],
+                        "brand_id":  1,
+                        "brand_name":  "Artic Fox",
+                        "user_id":  177,
+                        "user_email":  "prafulsshah@yahoo.com",
+                        "is_production":  false,
+                        "evidence":  "Local AMPPS on DESKTOP-RS4BIDG; app/Config/Boot/development.php present"
+                    },
+    "required_item_code":  "TST-BX-ECO-0001",
+    "required_item_found":  false,
+    "required_item_count":  0,
+    "brand_counts":  {
+                         "erp_requests":  128,
+                         "supply_plans":  3,
+                         "reservations":  8,
+                         "outbound":  1,
+                         "vouchers":  98,
+                         "voucher_items":  105,
+                         "ledger":  111,
+                         "allocations":  0,
+                         "packages":  0
+                     },
+    "closest_seeded_tst_items":  [
+                                     {
+                                         "id":  26,
+                                         "item_code":  "TST-ITM-0001",
+                                         "item_name":  "Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box"
+                                     },
+                                     {
+                                         "id":  27,
+                                         "item_code":  "TST-ITM-0002",
+                                         "item_name":  "Eco-Red Cream Paper + Cream Velvet - SMALL Tops Box"
+                                     },
+                                     {
+                                         "id":  28,
+                                         "item_code":  "TST-ITM-0003",
+                                         "item_name":  "Eco-Red Cream Paper + Cream Velvet - SMALL Bali Box"
+                                     },
+                                     {
+                                         "id":  29,
+                                         "item_code":  "TST-ITM-0004",
+                                         "item_name":  "Eco-Red Cream Paper + Cream Velvet - 3X2.5 Locket Box"
+                                     },
+                                     {
+                                         "id":  30,
+                                         "item_code":  "TST-ITM-0005",
+                                         "item_name":  "Eco-Red Cream Paper + Cream Velvet - 3X2.5 Earring Box"
+                                     },
+                                     {
+                                         "id":  31,
+                                         "item_code":  "TST-ITM-0006",
+                                         "item_name":  "Eco-Red Cream Paper + Cream Velvet - 3X3.5 Jumka Box"
+                                     },
+                                     {
+                                         "id":  32,
+                                         "item_code":  "TST-ITM-0007",
+                                         "item_name":  "Eco-Red Cream Paper + Cream Velvet - 4X4 Bangle Box"
+                                     },
+                                     {
+                                         "id":  33,
+                                         "item_code":  "TST-ITM-0008",
+                                         "item_name":  "Eco-Red Cream Paper + Cream Velvet - 4X4 Universal Box"
+                                     },
+                                     {
+                                         "id":  34,
+                                         "item_code":  "TST-ITM-0009",
+                                         "item_name":  "Eco-Red Cream Paper + Cream Velvet - 5X4 P-Set Box"
+                                     },
+                                     {
+                                         "id":  35,
+                                         "item_code":  "TST-ITM-0010",
+                                         "item_name":  "Eco-Red Cream Paper + Cream Velvet - 6X7 Necklace Box"
+                                     },
+                                     {
+                                         "id":  36,
+                                         "item_code":  "TST-ITM-0011",
+                                         "item_name":  "Eco Blue Satin + Cream Velvet + Side Cream Satin - SMALL Rings Box"
+                                     },
+                                     {
+                                         "id":  37,
+                                         "item_code":  "TST-ITM-0012",
+                                         "item_name":  "Eco Blue Satin + Cream Velvet + Side Cream Satin - SMALL Tops Box"
+                                     },
+                                     {
+                                         "id":  38,
+                                         "item_code":  "TST-ITM-0013",
+                                         "item_name":  "Eco Blue Satin + Cream Velvet + Side Cream Satin - SMALL Bali Box"
+                                     },
+                                     {
+                                         "id":  39,
+                                         "item_code":  "TST-ITM-0014",
+                                         "item_name":  "Eco Blue Satin + Cream Velvet + Side Cream Satin - 3X3.5 Jumka Box"
+                                     },
+                                     {
+                                         "id":  40,
+                                         "item_code":  "TST-ITM-0015",
+                                         "item_name":  "Eco Blue Satin + Cream Velvet + Side Cream Satin - 3X3.5 Earring Box"
+                                     }
+                                 ],
+    "aborted":  true,
+    "abort_reason":  "Required Item Master TST-BX-ECO-0001 does not exist. Per safety rules, stopped without creating a substitute item or mutating data.",
+    "workflow_executed":  false,
+    "records_created":  0
+}

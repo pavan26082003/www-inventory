@@ -1,0 +1,127 @@
+{
+    "run_id": "APP-E2E-20260722-093359",
+    "started_at": "2026-07-22T09:50:29+05:30",
+    "steps": [
+        {
+            "name": "seed.department",
+            "status": "pass",
+            "at": "2026-07-22T09:50:29+05:30",
+            "message": "department_id=38"
+        },
+        {
+            "name": "seed.personas",
+            "status": "pass",
+            "at": "2026-07-22T09:50:29+05:30",
+            "message": "persona users created"
+        },
+        {
+            "name": "seed.workflow_employees",
+            "status": "pass",
+            "at": "2026-07-22T09:50:29+05:30",
+            "message": "workflow employees=6"
+        },
+        {
+            "name": "seed.rating_scale",
+            "status": "pass",
+            "at": "2026-07-22T09:50:29+05:30",
+            "message": "scale_id=4"
+        },
+        {
+            "name": "seed.weight_profile",
+            "status": "pass",
+            "at": "2026-07-22T09:50:29+05:30",
+            "message": "weight_profile_id=4"
+        },
+        {
+            "name": "seed.template",
+            "status": "pass",
+            "at": "2026-07-22T09:50:30+05:30",
+            "message": "template_id=10 questions=28"
+        },
+        {
+            "name": "seed.cycle_publish",
+            "status": "pass",
+            "at": "2026-07-22T09:50:30+05:30",
+            "message": "cycle_id=11 assignments=10"
+        },
+        {
+            "name": "seed.perf_fixture",
+            "status": "pass",
+            "at": "2026-07-22T09:50:32+05:30",
+            "message": "perf_users=50 preview_ms=19.5"
+        },
+        {
+            "name": "TEST1.happy_path",
+            "status": "pass",
+            "at": "2026-07-22T09:50:34+05:30",
+            "message": "A1 result_id=4"
+        },
+        {
+            "name": "TEST2.manager_return",
+            "status": "pass",
+            "at": "2026-07-22T09:50:34+05:30",
+            "message": "manager send-back cycle ok"
+        },
+        {
+            "name": "TEST3.dept_return_employee",
+            "status": "pass",
+            "at": "2026-07-22T09:50:36+05:30",
+            "message": "dept return employee ok"
+        },
+        {
+            "name": "TEST4.dept_return_manager",
+            "status": "pass",
+            "at": "2026-07-22T09:50:37+05:30",
+            "message": "dept return manager ok"
+        },
+        {
+            "name": "TEST5.mgmt_return_hr",
+            "status": "pass",
+            "at": "2026-07-22T09:50:40+05:30",
+            "message": "management return HR ok"
+        },
+        {
+            "name": "TEST6.bulk_publish_partial",
+            "status": "pass",
+            "at": "2026-07-22T09:50:42+05:30",
+            "message": "published=1 failed=3"
+        },
+        {
+            "name": "TEST7.security",
+            "status": "pass",
+            "at": "2026-07-22T09:50:42+05:30",
+            "message": "security checks ok"
+        },
+        {
+            "name": "TEST8.dynamic_question_matrix",
+            "status": "pass",
+            "at": "2026-07-22T09:50:42+05:30",
+            "message": "matrix rows=28"
+        },
+        {
+            "name": "TEST9.custom_rating_scale",
+            "status": "pass",
+            "at": "2026-07-22T09:50:42+05:30",
+            "message": "rating scale max=10 verified"
+        },
+        {
+            "name": "TEST10.evidence_security",
+            "status": "pass",
+            "at": "2026-07-22T09:50:42+05:30",
+            "message": "no raw storage path leaks"
+        },
+        {
+            "name": "validate.cycle_status_published",
+            "status": "pass",
+            "at": "2026-07-22T09:50:42+05:30",
+            "message": "cycle_status=results_published"
+        }
+    ],
+    "summary": {
+        "pass": 19,
+        "fail": 0,
+        "skip": 0
+    },
+    "defects": [],
+    "finished_at": "2026-07-22T09:50:42+05:30"
+}

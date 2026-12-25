@@ -1,0 +1,21 @@
+/* FinCore shell base — extended by fincore-modules.css */
+.finance-main-content {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.finance-main-content > .finance-page,
+.finance-main-content > .fin-reports-page,
+.finance-main-content > .fin-requests-page,
+.finance-main-content > .fincore-dashboard-page {
+    display: block;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+.fincore-dashboard-page {
+    color: var(--erp-text, #202124);
+}

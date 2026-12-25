@@ -1,0 +1,571 @@
+<div class="hrms-page employees-workforce-page" data-api-base="http://localhost/index.php/hrms/admin/employees/positions-workforce">
+  <div class="page-header-row">
+    <div>
+      <h2 class="page-title">Positions &amp; Workforce</h2>
+      <p class="page-subtitle">Positions/Seats V1 candidate authority + legacy headcount plans (Recruitment Workforce unchanged).</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" id="wfBootstrapBtn">Run Bootstrap Review</button>
+      <button type="button" class="btn btn-primary" id="wfAddPositionBtn">Add Position</button>
+      <a class="btn btn-secondary" href="#recruitment-hiring-jobs" data-route="recruitment-hiring-jobs">
+        Open Recruitment Workforce Plan (independent module)      </a>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-item"><span class="kpi-label">Legacy planned</span><span class="kpi-value">5</span></div>
+    <div class="kpi-item"><span class="kpi-label">Approved seats</span><span class="kpi-value">5</span></div>
+    <div class="kpi-item"><span class="kpi-label">Filled</span><span class="kpi-value">0</span></div>
+    <div class="kpi-item"><span class="kpi-label">Vacant</span><span class="kpi-value">5</span></div>
+  </div>
+  <p class="wf-note">Parity is informational. Recruitment Workforce still uses hrms_headcount_plans.</p>
+
+  <div class="wf-tabs" role="tablist">
+    <button type="button" class="wf-tab is-active" data-tab="positions">Positions</button>
+    <button type="button" class="wf-tab" data-tab="seats">Seats &amp; Headcount</button>
+    <button type="button" class="wf-tab" data-tab="vacancies">Vacancies</button>
+    <button type="button" class="wf-tab" data-tab="migration">Migration Review</button>
+  </div>
+
+  <section class="wf-panel is-active" data-panel="positions">
+    <div class="wf-filters">
+      <input type="search" id="wfPosSearch" placeholder="Search positions">
+      <button type="button" class="btn btn-secondary" id="wfPosRefresh">Refresh</button>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="wfPositionsTable">
+        <thead>
+          <tr>
+            <th>Position</th><th>Org Unit</th><th>Designation</th>
+            <th>Approved</th><th>Filled</th><th>Vacant</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="wfPositionsBody">
+                      <tr data-id="5">
+              <td><strong>HR Executive — HR</strong><div class="muted">HR-HR-EXE</div></td>
+              <td>HR</td>
+              <td>HR Executive</td>
+              <td>5</td>
+              <td>0</td>
+              <td>5</td>
+              <td>active</td>
+              <td class="row-actions">
+                <button type="button" data-act="view">View</button>
+                <button type="button" data-act="edit">Edit</button>
+                <button type="button" data-act="seats">Manage Seats</button>
+                                  <button type="button" data-act="freeze">Freeze</button>
+                              </td>
+            </tr>
+                  </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wf-panel" data-panel="seats" hidden>
+    <div class="wf-filters">
+      <select id="wfSeatPosition">
+        <option value="">Select position…</option>
+                  <option value="5">HR-HR-EXE — HR Executive — HR</option>
+              </select>
+      <label>Approved headcount <input type="number" id="wfApprovedInput" min="0" value="0"></label>
+      <button type="button" class="btn btn-secondary" id="wfAdjustHeadcount">Apply Headcount</button>
+    </div>
+    <div id="wfSeatSummary" class="wf-seat-summary"></div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Seat Code</th><th>Employee</th><th>Occupancy</th><th>Control Status</th><th>Actions</th></tr></thead>
+        <tbody id="wfSeatsBody"><tr><td colspan="5" class="empty-state">Select a position.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wf-panel" data-panel="vacancies" hidden>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Seat</th><th>Position</th><th>Control Status</th></tr></thead>
+        <tbody id="wfVacanciesBody">
+                      <tr>
+              <td>HR-HR-EXE-S001</td>
+              <td>HR-HR-EXE — HR Executive — HR</td>
+              <td>active</td>
+            </tr>
+                      <tr>
+              <td>HR-HR-EXE-S003</td>
+              <td>HR-HR-EXE — HR Executive — HR</td>
+              <td>active</td>
+            </tr>
+                      <tr>
+              <td>HR-HR-EXE-S005</td>
+              <td>HR-HR-EXE — HR Executive — HR</td>
+              <td>active</td>
+            </tr>
+                      <tr>
+              <td>HR-HR-EXE-S007</td>
+              <td>HR-HR-EXE — HR Executive — HR</td>
+              <td>active</td>
+            </tr>
+                      <tr>
+              <td>HR-HR-EXE-S009</td>
+              <td>HR-HR-EXE — HR Executive — HR</td>
+              <td>active</td>
+            </tr>
+                  </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wf-panel" data-panel="migration" hidden>
+    <div class="kpi-strip" id="wfMigCounts">
+              <div class="kpi-item"><span class="kpi-label">AUTO MAPPED</span><span class="kpi-value" data-c="AUTO_MAPPED">0</span></div>
+              <div class="kpi-item"><span class="kpi-label">NEEDS REVIEW</span><span class="kpi-value" data-c="NEEDS_REVIEW">0</span></div>
+              <div class="kpi-item"><span class="kpi-label">AMBIGUOUS</span><span class="kpi-value" data-c="AMBIGUOUS">0</span></div>
+              <div class="kpi-item"><span class="kpi-label">OVER CAPACITY</span><span class="kpi-value" data-c="OVER_CAPACITY">0</span></div>
+              <div class="kpi-item"><span class="kpi-label">NO POSITION MATCH</span><span class="kpi-value" data-c="NO_POSITION_MATCH">14</span></div>
+              <div class="kpi-item"><span class="kpi-label">SKIPPED</span><span class="kpi-value" data-c="SKIPPED">2</span></div>
+          </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Class</th><th>Source</th><th>Employee</th><th>Position</th><th>Message</th></tr></thead>
+        <tbody id="wfMigBody">
+                                <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #94</td>
+              <td>94</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #93</td>
+              <td>93</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #92</td>
+              <td>92</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #91</td>
+              <td>91</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #90</td>
+              <td>90</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #55</td>
+              <td>55</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #54</td>
+              <td>54</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #53</td>
+              <td>53</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #51</td>
+              <td>51</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #41</td>
+              <td>41</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>SKIPPED</td>
+              <td>employee #9</td>
+              <td>9</td>
+              <td>—</td>
+              <td>Missing department/designation on employee.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #8</td>
+              <td>8</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #7</td>
+              <td>7</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #5</td>
+              <td>5</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>NO_POSITION_MATCH</td>
+              <td>employee #4</td>
+              <td>4</td>
+              <td>—</td>
+              <td>No position for department+designation.</td>
+            </tr>
+                      <tr>
+              <td>SKIPPED</td>
+              <td>employee #3</td>
+              <td>3</td>
+              <td>1</td>
+              <td>Already has active primary assignment.</td>
+            </tr>
+                  </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="status-line" id="wfStatus" aria-live="polite"></div>
+
+  <div class="wf-drawer-backdrop" id="wfDrawerBackdrop" hidden></div>
+  <aside class="wf-drawer" id="wfDrawer" hidden>
+    <div class="wf-drawer-header">
+      <h3 id="wfDrawerTitle">Position</h3>
+      <button type="button" class="btn btn-secondary" id="wfDrawerClose">Close</button>
+    </div>
+    <form id="wfDrawerForm" class="wf-drawer-form">
+      <input type="hidden" id="wfPosId" value="">
+      <label>Code <input type="text" id="wfPosCode" required maxlength="80"></label>
+      <label>Name <input type="text" id="wfPosName" required maxlength="180"></label>
+      <label>Org Unit
+        <select id="wfPosOrg" required>
+          <option value="">Select…</option>
+                      <option value="12">PROD — Production</option>
+                      <option value="11">HR — HR</option>
+                      <option value="5">ACC — Accounts</option>
+                      <option value="15">WH — Warehouse</option>
+                      <option value="6">ADMIN — Administration</option>
+                      <option value="7">66 — cleanning</option>
+                      <option value="14">TMDEMO-PROD — TM Demo Production</option>
+                      <option value="13">TMDEMO-HR — TM Demo HR</option>
+                      <option value="10">ENG — Engineering</option>
+                      <option value="8">DEPT-APP-E2E-20260722-093359 — E2E Appraisals — APP-E2E-20260722-093359</option>
+                      <option value="9">DEPT-PERF-APP-E2E-20260722-093359 — E2E Perf — APP-E2E-20260722-093359</option>
+                  </select>
+      </label>
+      <label>Designation
+        <select id="wfPosDesig">
+          <option value="">(none)</option>
+                      <option value="7">Admin Executive</option>
+                      <option value="11">Engineer</option>
+                      <option value="12">HR Executive</option>
+                      <option value="4">HR Executive</option>
+                      <option value="3">HR Manager</option>
+                      <option value="1">Production Manager</option>
+                      <option value="10">TM Demo HR Executive</option>
+                      <option value="8">TM Demo Machine Operator</option>
+                      <option value="9">TM Demo Production Supervisor</option>
+                      <option value="6">Warehouse Supervisor</option>
+                  </select>
+      </label>
+      <label>Reports to position ID <input type="number" id="wfPosReports" min="0" placeholder="optional"></label>
+      <label>Approved headcount <input type="number" id="wfPosApproved" min="0" value="1"></label>
+      <label>Status
+        <select id="wfPosStatus">
+          <option value="active">active</option>
+          <option value="frozen">frozen</option>
+          <option value="inactive">inactive</option>
+        </select>
+      </label>
+      <label>Description <textarea id="wfPosDesc" rows="2"></textarea></label>
+      <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+  </aside>
+</div>
+<style>
+.employees-workforce-page{max-width:100%;overflow-x:hidden;box-sizing:border-box}
+.employees-workforce-page *,.employees-workforce-page *::before,.employees-workforce-page *::after{box-sizing:border-box}
+.employees-workforce-page .page-header-row{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;margin-bottom:1rem}
+.employees-workforce-page .page-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.employees-workforce-page .kpi-strip{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:.5rem}
+.employees-workforce-page .kpi-item{display:flex;flex-direction:column;min-width:6rem}
+.employees-workforce-page .kpi-label{font-size:.75rem;opacity:.75}
+.employees-workforce-page .kpi-value{font-size:1.2rem;font-weight:600}
+.employees-workforce-page .wf-note{opacity:.8;margin:0 0 .75rem;font-size:.85rem}
+.employees-workforce-page .wf-tabs{display:flex;flex-wrap:wrap;gap:.35rem;border-bottom:1px solid var(--ems-border,rgba(0,0,0,.12));margin-bottom:1rem}
+.employees-workforce-page .wf-tab{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;padding:.55rem .85rem;cursor:pointer;color:inherit;font:inherit}
+.employees-workforce-page .wf-tab.is-active{border-bottom-color:var(--ems-accent,#2563eb);font-weight:600}
+.employees-workforce-page .wf-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem;align-items:center}
+.employees-workforce-page .wf-filters input,.employees-workforce-page .wf-filters select{padding:.4rem .55rem;border:1px solid var(--ems-border,rgba(0,0,0,.16));border-radius:6px;background:var(--ems-surface,#fff);color:inherit}
+.employees-workforce-page .table-wrap{width:100%;overflow-x:auto}
+.employees-workforce-page .data-table{width:100%;border-collapse:collapse;min-width:720px}
+.employees-workforce-page .data-table th,.employees-workforce-page .data-table td{padding:.5rem .55rem;border-bottom:1px solid var(--ems-border,rgba(0,0,0,.1));text-align:left;vertical-align:top}
+.employees-workforce-page .muted{font-size:.8rem;opacity:.75}
+.employees-workforce-page .row-actions{display:flex;flex-wrap:wrap;gap:.3rem}
+.employees-workforce-page .row-actions button{font-size:.8rem;padding:.2rem .4rem}
+.employees-workforce-page .status-line{margin-top:.75rem;font-size:.85rem;opacity:.8}
+.employees-workforce-page .wf-drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
+.employees-workforce-page .wf-drawer{position:fixed;top:0;right:0;width:min(420px,100%);height:100%;z-index:41;background:var(--ems-surface,#fff);border-left:1px solid var(--ems-border,rgba(0,0,0,.12));padding:1rem;overflow:auto}
+.employees-workforce-page .wf-drawer-form{display:grid;gap:.65rem}
+.employees-workforce-page .wf-drawer-form label{display:grid;gap:.3rem;font-size:.85rem}
+.employees-workforce-page .wf-drawer-form input,.employees-workforce-page .wf-drawer-form select,.employees-workforce-page .wf-drawer-form textarea{width:100%;padding:.45rem .55rem;border:1px solid var(--ems-border,rgba(0,0,0,.16));border-radius:6px;background:var(--ems-input-bg,var(--ems-surface,#fff));color:inherit}
+.employees-workforce-page .wf-drawer-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.employees-workforce-page .wf-seat-summary{margin-bottom:.75rem;font-size:.9rem}
+@media (max-width:720px){.employees-workforce-page .page-header-row{flex-direction:column}.employees-workforce-page .wf-filters{flex-direction:column}}
+</style>
+<script>
+(function () {
+  var root = document.querySelector('.employees-workforce-page');
+  if (!root) return;
+  var apiBase = root.getAttribute('data-api-base') || '';
+  var statusEl = document.getElementById('wfStatus');
+
+  function setStatus(m) { if (statusEl) statusEl.textContent = m || ''; }
+  function authUrl(path) {
+    var url = apiBase.replace(/\/$/, '') + path;
+    try {
+      var out = new URL(url, window.location.origin);
+      var q = new URLSearchParams(window.location.search || '');
+      ['user_id','appuser','brand_id','hrms_brand_id'].forEach(function (k) {
+        if (q.has(k) && !out.searchParams.has(k)) out.searchParams.set(k, q.get(k));
+      });
+      return out.toString();
+    } catch (e) { return url; }
+  }
+  function api(method, path, body) {
+    var opts = { method: method, credentials: 'same-origin', headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' } };
+    if (body != null) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    return fetch(authUrl(path), opts).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, json: j }; }); });
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);
+    });
+  }
+
+  function switchTab(name) {
+    root.querySelectorAll('.wf-tab').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tab') === name); });
+    root.querySelectorAll('.wf-panel').forEach(function (p) {
+      var on = p.getAttribute('data-panel') === name;
+      p.classList.toggle('is-active', on);
+      if (on) p.removeAttribute('hidden'); else p.setAttribute('hidden', 'hidden');
+    });
+    if (name === 'vacancies') loadVacancies();
+    if (name === 'migration') loadMigration();
+  }
+
+  function openDrawer(pos) {
+    document.getElementById('wfDrawerTitle').textContent = pos && pos.id ? 'Edit Position' : 'Add Position';
+    document.getElementById('wfPosId').value = pos && pos.id ? pos.id : '';
+    document.getElementById('wfPosCode').value = pos && pos.position_code ? pos.position_code : '';
+    document.getElementById('wfPosName').value = pos && pos.position_name ? pos.position_name : '';
+    document.getElementById('wfPosOrg').value = pos && pos.org_unit_id ? pos.org_unit_id : '';
+    document.getElementById('wfPosDesig').value = pos && pos.designation_id ? pos.designation_id : '';
+    document.getElementById('wfPosReports').value = pos && pos.reports_to_position_id ? pos.reports_to_position_id : '';
+    document.getElementById('wfPosApproved').value = pos && pos.approved_headcount != null ? pos.approved_headcount : 1;
+    document.getElementById('wfPosStatus').value = pos && pos.status ? pos.status : 'active';
+    document.getElementById('wfPosDesc').value = pos && pos.description ? pos.description : '';
+    document.getElementById('wfDrawer').hidden = false;
+    document.getElementById('wfDrawerBackdrop').hidden = false;
+  }
+  function closeDrawer() {
+    document.getElementById('wfDrawer').hidden = true;
+    document.getElementById('wfDrawerBackdrop').hidden = true;
+  }
+
+  function renderPositions(list) {
+    var body = document.getElementById('wfPositionsBody');
+    if (!list || !list.length) {
+      body.innerHTML = '<tr><td colspan="8" class="empty-state">No positions.</td></tr>';
+      return;
+    }
+    body.innerHTML = list.map(function (p) {
+      return '<tr data-id="' + p.id + '"><td><strong>' + esc(p.position_name) + '</strong><div class="muted">' + esc(p.position_code) + '</div></td>' +
+        '<td>' + esc(p.org_unit_name || '—') + '</td><td>' + esc(p.designation_name || '—') + '</td>' +
+        '<td>' + (p.approved_headcount || 0) + '</td><td>' + (p.filled_count || 0) + '</td><td>' + (p.vacant_count || 0) + '</td>' +
+        '<td>' + esc(p.status || '') + '</td><td class="row-actions">' +
+        '<button type="button" data-act="view">View</button>' +
+        '<button type="button" data-act="edit">Edit</button>' +
+        '<button type="button" data-act="seats">Manage Seats</button>' +
+        (p.status === 'active' ? '<button type="button" data-act="freeze">Freeze</button>' : '<button type="button" data-act="activate">Activate</button>') +
+        '</td></tr>';
+    }).join('');
+    var sel = document.getElementById('wfSeatPosition');
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">Select position…</option>' + list.map(function (p) {
+      return '<option value="' + p.id + '">' + esc(p.position_code + ' — ' + p.position_name) + '</option>';
+    }).join('');
+    if (cur) sel.value = cur;
+  }
+
+  function loadPositions() {
+    var q = (document.getElementById('wfPosSearch').value || '').trim();
+    api('GET', '/positions' + (q ? ('?q=' + encodeURIComponent(q)) : '')).then(function (res) {
+      if (!res.ok) { setStatus((res.json && res.json.message) || 'Load failed'); return; }
+      renderPositions((res.json.data && res.json.data.positions) || []);
+      setStatus('Positions refreshed.');
+    });
+  }
+
+  function loadSeats(positionId) {
+    if (!positionId) {
+      document.getElementById('wfSeatsBody').innerHTML = '<tr><td colspan="5" class="empty-state">Select a position.</td></tr>';
+      return;
+    }
+    api('GET', '/positions/' + positionId).then(function (res) {
+      if (!res.ok) { setStatus((res.json && res.json.message) || 'Seat load failed'); return; }
+      var data = res.json.data || {};
+      var p = data.position || {};
+      var seats = data.seats || [];
+      document.getElementById('wfApprovedInput').value = p.approved_headcount || 0;
+      document.getElementById('wfSeatSummary').textContent =
+        'Approved ' + (p.approved_headcount || 0) + ' · Filled ' + (p.filled_count || 0) + ' · Vacant ' + (p.vacant_count || 0);
+      document.getElementById('wfSeatsBody').innerHTML = seats.length ? seats.map(function (s) {
+        return '<tr data-seat="' + s.id + '"><td>' + esc(s.seat_code) + '</td><td>' + esc(s.occupant_display_name || '—') + '</td>' +
+          '<td>' + esc(s.occupancy || '') + '</td><td>' + esc(s.control_status || '') + '</td>' +
+          '<td class="row-actions">' +
+          (s.control_status === 'frozen'
+            ? '<button type="button" data-seat-act="active">Activate</button>'
+            : '<button type="button" data-seat-act="frozen">Freeze</button>') +
+          '</td></tr>';
+      }).join('') : '<tr><td colspan="5" class="empty-state">No seats.</td></tr>';
+    });
+  }
+
+  function loadVacancies() {
+    api('GET', '/vacancies').then(function (res) {
+      var body = document.getElementById('wfVacanciesBody');
+      var list = (res.json && res.json.data && res.json.data.vacancies) || [];
+      body.innerHTML = list.length ? list.map(function (v) {
+        return '<tr><td>' + esc(v.seat_code) + '</td><td>' + esc((v.position_code || '') + ' — ' + (v.position_name || '')) + '</td><td>' + esc(v.control_status || '') + '</td></tr>';
+      }).join('') : '<tr><td colspan="3" class="empty-state">No vacant seats.</td></tr>';
+    });
+  }
+
+  function loadMigration() {
+    api('GET', '/migration-review').then(function (res) {
+      var data = (res.json && res.json.data) || {};
+      var counts = data.counts || {};
+      root.querySelectorAll('#wfMigCounts [data-c]').forEach(function (el) {
+        el.textContent = String(counts[el.getAttribute('data-c')] || 0);
+      });
+      var rows = data.rows || [];
+      document.getElementById('wfMigBody').innerHTML = rows.length ? rows.slice(0, 100).map(function (r) {
+        return '<tr><td>' + esc(r.classification) + '</td><td>' + esc((r.source_type || '') + ' #' + (r.source_id || '')) + '</td>' +
+          '<td>' + esc(r.employee_id || '—') + '</td><td>' + esc(r.position_id || '—') + '</td><td>' + esc(r.message || '') + '</td></tr>';
+      }).join('') : '<tr><td colspan="5" class="empty-state">No migration review rows.</td></tr>';
+    });
+  }
+
+  root.querySelectorAll('.wf-tab').forEach(function (b) {
+    b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+  });
+  document.getElementById('wfAddPositionBtn').addEventListener('click', function () { openDrawer(null); });
+  document.getElementById('wfDrawerClose').addEventListener('click', closeDrawer);
+  document.getElementById('wfDrawerBackdrop').addEventListener('click', closeDrawer);
+  document.getElementById('wfPosRefresh').addEventListener('click', loadPositions);
+  document.getElementById('wfPosSearch').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); loadPositions(); } });
+
+  document.getElementById('wfPositionsBody').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var tr = btn.closest('tr[data-id]');
+    if (!tr) return;
+    var id = tr.getAttribute('data-id');
+    var act = btn.getAttribute('data-act');
+    if (act === 'seats') {
+      document.getElementById('wfSeatPosition').value = id;
+      switchTab('seats');
+      loadSeats(id);
+      return;
+    }
+    if (act === 'freeze' || act === 'activate') {
+      api('POST', '/positions/' + act + '/' + id, { reason: act }).then(function (res) {
+        setStatus((res.json && res.json.message) || act);
+        loadPositions();
+      });
+      return;
+    }
+    api('GET', '/positions/' + id).then(function (res) {
+      var p = res.json && res.json.data && res.json.data.position;
+      openDrawer(p || { id: id });
+    });
+  });
+
+  document.getElementById('wfDrawerForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = document.getElementById('wfPosId').value;
+    var payload = {
+      position_code: document.getElementById('wfPosCode').value,
+      position_name: document.getElementById('wfPosName').value,
+      org_unit_id: document.getElementById('wfPosOrg').value,
+      designation_id: document.getElementById('wfPosDesig').value || null,
+      reports_to_position_id: document.getElementById('wfPosReports').value || null,
+      approved_headcount: parseInt(document.getElementById('wfPosApproved').value || '0', 10),
+      status: document.getElementById('wfPosStatus').value,
+      description: document.getElementById('wfPosDesc').value
+    };
+    var req = id ? api('POST', '/positions/update/' + id, payload) : api('POST', '/positions/store', payload);
+    req.then(function (res) {
+      setStatus((res.json && res.json.message) || (res.ok ? 'Saved' : 'Failed'));
+      if (res.ok) { closeDrawer(); loadPositions(); }
+    });
+  });
+
+  document.getElementById('wfSeatPosition').addEventListener('change', function () {
+    loadSeats(this.value);
+  });
+  document.getElementById('wfAdjustHeadcount').addEventListener('click', function () {
+    var id = document.getElementById('wfSeatPosition').value;
+    if (!id) return;
+    var approved = parseInt(document.getElementById('wfApprovedInput').value || '0', 10);
+    api('POST', '/positions/headcount/' + id, { approved_headcount: approved, reason: 'UI headcount adjust' }).then(function (res) {
+      setStatus((res.json && res.json.message) || 'Headcount update');
+      loadSeats(id);
+      loadPositions();
+    });
+  });
+  document.getElementById('wfSeatsBody').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-seat-act]');
+    if (!btn) return;
+    var tr = btn.closest('tr[data-seat]');
+    if (!tr) return;
+    api('POST', '/seats/status/' + tr.getAttribute('data-seat'), {
+      control_status: btn.getAttribute('data-seat-act'),
+      reason: 'UI seat status'
+    }).then(function (res) {
+      setStatus((res.json && res.json.message) || 'Seat status');
+      loadSeats(document.getElementById('wfSeatPosition').value);
+    });
+  });
+
+  document.getElementById('wfBootstrapBtn').addEventListener('click', function () {
+    if (!window.confirm('Run idempotent bootstrap/review from legacy plans and employees? Recruitment Workforce source will not change.')) return;
+    api('POST', '/bootstrap', {}).then(function (res) {
+      setStatus((res.json && res.json.message) || 'Bootstrap finished');
+      loadPositions();
+      loadMigration();
+      switchTab('migration');
+    });
+  });
+})();
+</script>

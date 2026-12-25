@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PO PO-REQ-00025</title><style>
+:root{--po-card:#fff;--po-text:#0f172a;--po-muted:#64748b;--po-line:#e2e8f0;--po-soft:#f8fafc;--po-doc-top-bg:#111827;--po-doc-top-text:#f8fafc;--po-doc-top-muted:rgba(248,250,252,.72)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#eef2f7;color:var(--po-text)}
+.po-toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--po-line)}
+.po-toolbar strong{font-size:14px}
+.po-toolbar .po-actions{display:flex;gap:8px}
+.po-btn{border:1px solid var(--po-line);background:#fff;color:var(--po-text);min-height:34px;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.po-btn.primary{background:#25346f;border-color:#25346f;color:#fff}
+.po-wrap{padding:16px;max-width:980px;margin:0 auto}
+.po-document{border:1px solid var(--po-line);border-radius:8px;overflow:hidden;background:var(--po-card)}
+.po-doc-top{display:flex;justify-content:space-between;gap:14px;padding:18px 20px;background:var(--po-doc-top-bg);color:var(--po-doc-top-text)}
+.po-doc-top span{display:block;color:var(--po-doc-top-muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.po-doc-top strong{display:block;margin-top:5px;font-size:22px;font-weight:650;line-height:1.15}
+.po-doc-subtitle{margin-top:6px;font-size:13px;color:var(--po-doc-top-muted)}
+.po-doc-grand{text-align:right}
+.po-doc-section{padding:16px}
+.po-doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.po-doc-party{padding:12px;border:1px solid var(--po-line);border-radius:8px;background:var(--po-soft)}
+.po-doc-party label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--po-muted);font-weight:700;margin-bottom:6px}
+.po-doc-party strong{display:block;font-size:14px;line-height:1.3}
+.po-doc-party p{margin:6px 0 0;font-size:12px;color:var(--po-muted);line-height:1.45}
+.po-doc-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.po-doc-fact{padding:10px;border:1px solid var(--po-line);border-radius:6px;background:var(--po-soft)}
+.po-doc-fact span{display:block;font-size:9px;color:var(--po-muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.po-doc-fact strong{display:block;margin-top:5px;font-size:12px;line-height:1.3}
+.po-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.po-table th{padding:10px 11px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--po-muted);border-bottom:1px solid var(--po-line);background:var(--po-soft);font-weight:700}
+.po-table td{padding:11px;border-bottom:1px solid #eef2f7;vertical-align:middle;font-size:12px;line-height:1.35}
+.po-num{text-align:right}
+.po-doc-totals{display:flex;justify-content:flex-end;margin-top:16px}
+.po-doc-totals-table{width:320px;max-width:100%;border-collapse:collapse;border:1px solid var(--po-line)}
+.po-doc-totals-table td{padding:12px 14px}
+.po-doc-totals-table .muted{color:var(--po-muted)}
+.po-doc-totals-table .total-row td{border-top:1px solid var(--po-line);font-weight:800;background:var(--po-soft)}
+.po-doc-terms{margin-top:12px;padding:12px;border:1px solid var(--po-line);border-radius:8px;background:var(--po-soft)}
+.po-doc-terms h4{margin:0 0 9px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--po-muted)}
+.po-doc-terms dl{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;margin:0}
+.po-doc-terms dt{font-size:12px;color:var(--po-muted);font-weight:600}
+.po-doc-terms dd{margin:0;font-size:12px;font-weight:620}
+.po-doc-notes{margin-top:10px;padding:12px;border:1px dashed var(--po-line);border-radius:8px}
+.po-doc-notes-label{display:block;margin-bottom:6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--po-muted)}
+.po-doc-notes-text{font-size:13px;line-height:1.6}
+@media(max-width:760px){.po-doc-grid,.po-doc-facts{grid-template-columns:1fr 1fr}.po-doc-top{flex-direction:column}.po-doc-grand{text-align:left}}
+@media(max-width:560px){.po-doc-grid,.po-doc-facts{grid-template-columns:1fr}.po-doc-terms dl{grid-template-columns:1fr}}
+@media print{body{background:#fff}.po-toolbar{display:none!important}.po-wrap{padding:0;max-width:none}.po-document{border:0;border-radius:0}}
+</style></head><body><div class="po-toolbar"><strong>PO-REQ-00025</strong><div class="po-actions"><button class="po-btn primary" type="button" onclick="window.print()">Print</button></div></div><div class="po-wrap"><div class="po-document"><div class="po-doc-top"><div><span>Purchase Order</span><strong>PO-REQ-00025</strong><div class="po-doc-subtitle">Production replenishment — warehouse stock (E2E 2026-06-26)</div></div><div class="po-doc-grand"><span>Grand Total</span><strong>₹5,800.00</strong></div></div><div class="po-doc-section"><div class="po-doc-grid"><div class="po-doc-party"><label>Vendor</label><strong>kirantechhero</strong><p>Email: shivasaibunny25@gmail.com<br>Phone: 9000000102<br>GSTIN: -</p></div><div class="po-doc-party"><label>Ship To</label><strong>Delivery Location</strong><p>Delivery location not specified</p></div></div><div class="po-doc-facts"><div class="po-doc-fact"><span>Request No</span><strong>REQ-00025</strong></div><div class="po-doc-fact"><span>Quotation</span><strong>-</strong></div><div class="po-doc-fact"><span>PO Date</span><strong>2026-07-16</strong></div><div class="po-doc-fact"><span>Required Date</span><strong>2026-07-03</strong></div><div class="po-doc-fact"><span>Expected Delivery</span><strong>2026-07-23</strong></div><div class="po-doc-fact"><span>Delivery Lead</span><strong>-</strong></div><div class="po-doc-fact"><span>Warranty</span><strong>-</strong></div><div class="po-doc-fact"><span>Status</span><strong>Sent To Vendor</strong></div></div><div class="po-doc-table-wrap"><table class="po-table"><thead><tr><th>#</th><th>Code</th><th>Description</th><th class="po-num">Qty</th><th>UOM</th><th class="po-num">Rate</th><th class="po-num">Tax %</th><th class="po-num">Tax</th><th class="po-num">Amount</th></tr></thead><tbody><tr><td>1</td><td>ITM-00001</td><td><strong>Smart Plug Body</strong></td><td class="po-num">10</td><td>Nos</td><td class="po-num">₹100.00</td><td class="po-num">-</td><td class="po-num">₹0.00</td><td class="po-num"><strong>₹1,000.00</strong></td></tr><tr><td>2</td><td>ITM-00002</td><td><strong>Relay 16A</strong></td><td class="po-num">25</td><td>Nos</td><td class="po-num">₹100.00</td><td class="po-num">-</td><td class="po-num">₹0.00</td><td class="po-num"><strong>₹2,500.00</strong></td></tr><tr><td>3</td><td>ITM-00003</td><td><strong>Smart Plug PCB</strong></td><td class="po-num">15</td><td>Nos</td><td class="po-num">₹100.00</td><td class="po-num">-</td><td class="po-num">₹0.00</td><td class="po-num"><strong>₹1,500.00</strong></td></tr><tr><td>4</td><td>ITM-00004</td><td><strong>Carton Box</strong></td><td class="po-num">8</td><td>Nos</td><td class="po-num">₹100.00</td><td class="po-num">-</td><td class="po-num">₹0.00</td><td class="po-num"><strong>₹800.00</strong></td></tr></tbody></table></div><div class="po-doc-totals"><table class="po-doc-totals-table"><tr><td class="muted">Subtotal</td><td class="po-num value">₹5,800.00</td></tr><tr><td class="muted">Tax</td><td class="po-num value">₹0.00</td></tr><tr class="total-row"><td>Grand Total</td><td class="po-num">₹5,800.00</td></tr></table></div><div class="po-doc-terms"><h4>Commercial Terms</h4><dl><dt>Payment Terms</dt><dd>-</dd><dt>Delivery Terms</dt><dd>-</dd><dt>Delivery Lead Time</dt><dd>-</dd><dt>Expected Delivery</dt><dd>2026-07-23</dd><dt>Warranty</dt><dd>-</dd></dl></div></div></div></div></body></html>

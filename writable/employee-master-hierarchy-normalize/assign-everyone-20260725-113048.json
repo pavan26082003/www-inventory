@@ -1,0 +1,123 @@
+{
+    "log": [
+        "Activated Facilities AF-CORP-FAC",
+        "Created dept AF-CORP-FAC #72",
+        "Reactivated #5 Neha Reddy",
+        "Created designation AF-CORP-FIN-PAY #91",
+        "Created position AF-CORP-FIN-PAY #19",
+        "ASSIGNED #5 Neha Reddy -> AF-CORP-FIN \/ Payroll Executive seat #135",
+        "Reactivated #7 Meena Iyer",
+        "Created designation AF-CORP-FIN-ACC #92",
+        "Created position AF-CORP-FIN-ACC #20",
+        "ASSIGNED #7 Meena Iyer -> AF-CORP-FIN \/ Accounts Executive seat #136",
+        "Reactivated #8 Arjun Naik",
+        "Created designation AF-OPS-WH-OPR #93",
+        "Created position AF-OPS-WH-OPR #21",
+        "ASSIGNED #8 Arjun Naik -> AF-OPS-WH \/ Warehouse Operator seat #137",
+        "Reactivated #51 Naveen Worker",
+        "Created designation AF-OPS-WH-ASC #94",
+        "Created position AF-OPS-WH-ASC #22",
+        "ASSIGNED #51 Naveen Worker -> AF-OPS-WH \/ Warehouse Associate seat #138",
+        "Reactivated #3 Harish Kumar",
+        "Created designation AF-OPS-PROD-ASC #95",
+        "Created position AF-OPS-PROD-ASC #23",
+        "ASSIGNED #3 Harish Kumar -> AF-OPS-PROD \/ Production Associate seat #139",
+        "Reactivated #4 Rahul Kumar",
+        "Created designation AF-OPS-PROD-SUP #96",
+        "Created position AF-OPS-PROD-SUP #24",
+        "ASSIGNED #4 Rahul Kumar -> AF-OPS-PROD \/ Production Supervisor seat #140",
+        "Reactivated #9 Shiva Sai Thota",
+        "Created designation AF-PE-ENG-ASC #97",
+        "Created position AF-PE-ENG-ASC #25",
+        "ASSIGNED #9 Shiva Sai Thota -> AF-PE-ENG \/ Engineering Associate seat #141",
+        "Reactivated #91 Test EMP",
+        "Created designation AF-PE-ENG-QA #98",
+        "Created position AF-PE-ENG-QA #26",
+        "ASSIGNED #91 Test EMP -> AF-PE-ENG \/ QA Associate seat #142",
+        "Reactivated #53 Anita Joseph",
+        "Created designation AF-CORP-HR-ASC #99",
+        "Created position AF-CORP-HR-ASC #27",
+        "ASSIGNED #53 Anita Joseph -> AF-CORP-HR \/ HR Associate seat #143",
+        "Reactivated #55 Meena Rao",
+        "Created designation AF-CORP-ADM-ASC #100",
+        "Created position AF-CORP-ADM-ASC #28",
+        "ASSIGNED #55 Meena Rao -> AF-CORP-ADM \/ Admin Associate seat #144",
+        "Reactivated #54 Anil Kumar",
+        "Created designation AF-CSOL-FO-ASC #101",
+        "Created position AF-CSOL-FO-ASC #29",
+        "ASSIGNED #54 Anil Kumar -> AF-CSOL-FO \/ Field Associate seat #145",
+        "Reactivated #316 FoundVal Test",
+        "Created designation AF-CORP-FAC-ASC #102",
+        "Created position AF-CORP-FAC-ASC #30",
+        "ASSIGNED #316 FoundVal Test -> AF-CORP-FAC \/ Facilities Associate seat #146",
+        "Reactivated #317 FoundVal Test",
+        "Created designation AF-CORP-FAC-TEC #103",
+        "Created position AF-CORP-FAC-TEC #31",
+        "ASSIGNED #317 FoundVal Test -> AF-CORP-FAC \/ Facilities Technician seat #147",
+        "Reactivated #318 FoundVal Test",
+        "SKIP #318 FoundVal Test: no Factor\/ERP identity \u2014 cannot create authoritative seat"
+    ],
+    "verify": {
+        "active": {
+            "c": 19
+        },
+        "assigned": {
+            "c": 18
+        },
+        "unassigned_active": {
+            "c": 1
+        },
+        "by_dept": [
+            {
+                "code": "AF-CORP-ADM",
+                "name": "Administration",
+                "people": "2"
+            },
+            {
+                "code": "AF-CORP-FAC",
+                "name": "Facilities & Administration",
+                "people": "2"
+            },
+            {
+                "code": "AF-CORP-FIN",
+                "name": "Finance & Accounts",
+                "people": "2"
+            },
+            {
+                "code": "AF-CORP-HR",
+                "name": "Human Resources",
+                "people": "2"
+            },
+            {
+                "code": "AF-CSOL-FO",
+                "name": "Field Operations",
+                "people": "2"
+            },
+            {
+                "code": "AF-OPS-PROD",
+                "name": "Production",
+                "people": "3"
+            },
+            {
+                "code": "AF-OPS-WH",
+                "name": "Warehouse",
+                "people": "2"
+            },
+            {
+                "code": "AF-PE-ENG",
+                "name": "Engineering",
+                "people": "3"
+            }
+        ],
+        "still_unassigned": [
+            {
+                "id": "318",
+                "employee_code": "FV-EDIT-053741-CLEANED",
+                "display_name": "FoundVal Test",
+                "status": "active",
+                "factor_user_id": null,
+                "external_user_id": null
+            }
+        ]
+    }
+}

@@ -1,0 +1,615 @@
+<div class="hrms-page employees-organization-page"
+     data-api-base="http://localhost/index.php/hrms/admin/employees/organization"
+     data-org-data-url="http://localhost/index.php/hrms/admin/employees/organization-data">
+  <div class="page-header-row">
+    <div>
+      <h2 class="page-title">Organization</h2>
+      <p class="page-subtitle">Organization Management V1 owns org-unit hierarchy. Departments/Designations/Branches remain operational masters under Employee Setup.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" id="orgBootstrapBtn">Bootstrap Departments</button>
+      <button type="button" class="btn btn-primary" id="orgAddRootBtn">Add Root Unit</button>
+    </div>
+  </div>
+
+  <div class="kpi-strip" id="orgKpis">
+    <div class="kpi-item"><span class="kpi-label">Org Units</span><span class="kpi-value" data-k="org_units">11</span></div>
+    <div class="kpi-item"><span class="kpi-label">Active</span><span class="kpi-value" data-k="org_units_active">11</span></div>
+    <div class="kpi-item"><span class="kpi-label">Departments (legacy)</span><span class="kpi-value" data-k="departments">15</span></div>
+    <div class="kpi-item"><span class="kpi-label">Branches</span><span class="kpi-value" data-k="branches">5</span></div>
+  </div>
+
+  <div class="org-bootstrap-line" id="orgBootstrapLine">
+    Mapped 11 / 11 departments
+      </div>
+
+  <div class="org-tabs" role="tablist">
+    <button type="button" class="org-tab is-active" data-tab="structure" role="tab" aria-selected="true">Structure</button>
+    <button type="button" class="org-tab" data-tab="chart" role="tab" aria-selected="false">Org Chart</button>
+    <button type="button" class="org-tab" data-tab="reporting" role="tab" aria-selected="false">Reporting</button>
+  </div>
+
+  <section class="org-panel is-active" data-panel="structure" id="orgPanelStructure">
+    <div class="org-filters">
+      <input type="search" id="orgSearch" placeholder="Search name or code" aria-label="Search units">
+      <select id="orgFilterType" aria-label="Type filter">
+        <option value="">All types</option>
+                  <option value="company">company</option>
+                  <option value="business_unit">business unit</option>
+                  <option value="division">division</option>
+                  <option value="department">department</option>
+                  <option value="team">team</option>
+                  <option value="custom">custom</option>
+              </select>
+      <select id="orgFilterStatus" aria-label="Status filter">
+        <option value="">All statuses</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+      <select id="orgFilterBranch" aria-label="Branch filter">
+        <option value="">All branches</option>
+                  <option value="3">Corporate Office</option>
+                  <option value="1">Main Factory</option>
+                  <option value="4">TM Demo Head Office</option>
+                  <option value="2">Warehouse Branch</option>
+              </select>
+      <button type="button" class="btn btn-secondary" id="orgRefreshBtn">Refresh</button>
+    </div>
+    <div class="org-table-wrap">
+      <table class="org-table" id="orgStructureTable">
+        <thead>
+          <tr>
+            <th>Unit</th>
+            <th>Type</th>
+            <th>Head</th>
+            <th>Branch</th>
+            <th>Status</th>
+            <th>People</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="orgStructureBody">
+          <tr><td colspan="7" class="org-empty">Loading organization structure…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="org-panel" data-panel="chart" id="orgPanelChart" hidden>
+    <div class="org-filters">
+      <input type="search" id="orgChartSearch" placeholder="Search chart" aria-label="Search chart">
+      <select id="orgChartBranch" aria-label="Chart branch filter">
+        <option value="">All branches</option>
+                  <option value="3">Corporate Office</option>
+                  <option value="1">Main Factory</option>
+                  <option value="4">TM Demo Head Office</option>
+                  <option value="2">Warehouse Branch</option>
+              </select>
+      <button type="button" class="btn btn-secondary" id="orgChartExpand">Expand all</button>
+      <button type="button" class="btn btn-secondary" id="orgChartCollapse">Collapse all</button>
+    </div>
+    <div class="org-chart" id="orgChartRoot" aria-live="polite"></div>
+  </section>
+
+  <section class="org-panel" data-panel="reporting" id="orgPanelReporting" hidden>
+    <p class="org-note" id="orgReportingNote">Organization-head summary only. Individual manager hierarchy is not authoritative yet.</p>
+    <div class="org-table-wrap">
+      <table class="org-table">
+        <thead>
+          <tr>
+            <th>Unit</th>
+            <th>Type</th>
+            <th>Head employee</th>
+            <th>Employee ID</th>
+          </tr>
+        </thead>
+        <tbody id="orgReportingBody">
+          <tr><td colspan="4" class="org-empty">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="status-line" id="orgStatus" aria-live="polite"></div>
+
+  <div class="org-drawer-backdrop" id="orgDrawerBackdrop" hidden></div>
+  <aside class="org-drawer" id="orgDrawer" hidden aria-hidden="true">
+    <div class="org-drawer-header">
+      <h3 id="orgDrawerTitle">Unit</h3>
+      <button type="button" class="btn btn-secondary" id="orgDrawerClose">Close</button>
+    </div>
+    <form id="orgDrawerForm" class="org-drawer-form">
+      <input type="hidden" name="unit_id" id="orgFieldUnitId" value="">
+      <input type="hidden" name="mode" id="orgFieldMode" value="create">
+      <label>Code <input type="text" name="code" id="orgFieldCode" required maxlength="80"></label>
+      <label>Name <input type="text" name="name" id="orgFieldName" required maxlength="180"></label>
+      <label>Type
+        <select name="unit_type" id="orgFieldType">
+                      <option value="company">company</option>
+                      <option value="business_unit">business unit</option>
+                      <option value="division">division</option>
+                      <option value="department">department</option>
+                      <option value="team">team</option>
+                      <option value="custom">custom</option>
+                  </select>
+      </label>
+      <label>Parent unit ID <input type="number" name="parent_id" id="orgFieldParent" min="0" placeholder="empty = root"></label>
+      <label>Branch
+        <select name="branch_id" id="orgFieldBranch">
+          <option value="">(none)</option>
+                      <option value="3">Corporate Office</option>
+                      <option value="1">Main Factory</option>
+                      <option value="4">TM Demo Head Office</option>
+                      <option value="2">Warehouse Branch</option>
+                  </select>
+      </label>
+      <label>Head employee ID <input type="number" name="head_employee_id" id="orgFieldHead" min="0" placeholder="HRMS employee_id"></label>
+      <label>Status
+        <select name="status" id="orgFieldStatus">
+          <option value="active">active</option>
+          <option value="inactive">inactive</option>
+        </select>
+      </label>
+      <label>Description <textarea name="description" id="orgFieldDesc" rows="3"></textarea></label>
+      <label class="org-move-only" hidden>Move reason <input type="text" name="reason" id="orgFieldReason"></label>
+      <label class="org-move-only" hidden>Effective from <input type="date" name="effective_from" id="orgFieldEffective"></label>
+      <div class="org-drawer-actions">
+        <button type="submit" class="btn btn-primary" id="orgDrawerSubmit">Save</button>
+      </div>
+    </form>
+  </aside>
+</div>
+<style>
+.employees-organization-page{max-width:100%;overflow-x:hidden;box-sizing:border-box}
+.employees-organization-page *,.employees-organization-page *::before,.employees-organization-page *::after{box-sizing:border-box}
+.employees-organization-page .page-header-row{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.employees-organization-page .page-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.employees-organization-page .kpi-strip{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:.75rem}
+.employees-organization-page .kpi-item{display:flex;flex-direction:column;min-width:6.5rem}
+.employees-organization-page .kpi-label{font-size:.75rem;opacity:.75}
+.employees-organization-page .kpi-value{font-size:1.25rem;font-weight:600}
+.employees-organization-page .org-bootstrap-line{font-size:.85rem;opacity:.8;margin-bottom:.75rem}
+.employees-organization-page .org-tabs{display:flex;flex-wrap:wrap;gap:.35rem;border-bottom:1px solid var(--ems-border, rgba(0,0,0,.12));margin-bottom:1rem}
+.employees-organization-page .org-tab{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;padding:.55rem .85rem;cursor:pointer;color:inherit;font:inherit}
+.employees-organization-page .org-tab.is-active{border-bottom-color:var(--ems-accent, #2563eb);font-weight:600}
+.employees-organization-page .org-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+.employees-organization-page .org-filters input,
+.employees-organization-page .org-filters select{min-width:9rem;max-width:100%;padding:.4rem .55rem;border:1px solid var(--ems-border, rgba(0,0,0,.16));border-radius:6px;background:var(--ems-surface, #fff);color:inherit}
+.employees-organization-page .org-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.employees-organization-page .org-table{width:100%;border-collapse:collapse;min-width:640px}
+.employees-organization-page .org-table th,
+.employees-organization-page .org-table td{padding:.55rem .6rem;border-bottom:1px solid var(--ems-border, rgba(0,0,0,.1));text-align:left;vertical-align:top}
+.employees-organization-page .org-table th{font-size:.75rem;text-transform:uppercase;letter-spacing:.02em;opacity:.8}
+.employees-organization-page .org-empty{opacity:.7}
+.employees-organization-page .org-unit-name{font-weight:600}
+.employees-organization-page .org-unit-code{font-size:.8rem;opacity:.75}
+.employees-organization-page .org-indent{display:inline-block}
+.employees-organization-page .org-row-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+.employees-organization-page .org-row-actions button{font-size:.8rem;padding:.25rem .45rem}
+.employees-organization-page .org-chart{padding:.25rem 0 1rem}
+.employees-organization-page .org-node{border-left:2px solid var(--ems-border, rgba(0,0,0,.14));margin-left:.35rem;padding-left:.65rem;margin-bottom:.35rem}
+.employees-organization-page .org-node-card{display:flex;flex-wrap:wrap;gap:.35rem .75rem;align-items:baseline;padding:.45rem .55rem;border:1px solid var(--ems-border, rgba(0,0,0,.12));border-radius:8px;background:var(--ems-surface, transparent)}
+.employees-organization-page .org-node-meta{font-size:.8rem;opacity:.8}
+.employees-organization-page .org-toggle{appearance:none;border:0;background:transparent;cursor:pointer;color:inherit;padding:0 .25rem;font:inherit}
+.employees-organization-page .org-note{margin:0 0 .75rem;opacity:.85}
+.employees-organization-page .status-line{margin-top:.75rem;font-size:.85rem;opacity:.8}
+.employees-organization-page .org-drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
+.employees-organization-page .org-drawer{position:fixed;top:0;right:0;width:min(420px,100%);height:100%;z-index:41;background:var(--ems-surface, #fff);color:inherit;border-left:1px solid var(--ems-border, rgba(0,0,0,.12));padding:1rem;overflow:auto}
+.employees-organization-page .org-drawer-header{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:1rem}
+.employees-organization-page .org-drawer-form{display:grid;gap:.65rem}
+.employees-organization-page .org-drawer-form label{display:grid;gap:.3rem;font-size:.85rem}
+.employees-organization-page .org-drawer-form input,
+.employees-organization-page .org-drawer-form select,
+.employees-organization-page .org-drawer-form textarea{width:100%;padding:.45rem .55rem;border:1px solid var(--ems-border, rgba(0,0,0,.16));border-radius:6px;background:var(--ems-input-bg, var(--ems-surface, #fff));color:inherit}
+.employees-organization-page .org-drawer-actions{display:flex;gap:.5rem;margin-top:.5rem}
+.employees-organization-page .badge-status{display:inline-block;padding:.1rem .4rem;border-radius:4px;font-size:.75rem;border:1px solid var(--ems-border, rgba(0,0,0,.14))}
+@media (max-width:720px){
+  .employees-organization-page .page-header-row{flex-direction:column}
+  .employees-organization-page .org-filters{flex-direction:column}
+  .employees-organization-page .org-filters input,
+  .employees-organization-page .org-filters select{width:100%;min-width:0}
+}
+</style>
+<script>
+(function () {
+  var root = document.querySelector('.employees-organization-page');
+  if (!root) return;
+  var apiBase = root.getAttribute('data-api-base') || '';
+  var statusEl = document.getElementById('orgStatus');
+  var flatUnits = [];
+  var treeData = [];
+
+  function setStatus(msg) {
+    if (statusEl) statusEl.textContent = msg || '';
+  }
+
+  function qs(sel) { return root.querySelector(sel); }
+  function qsa(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+
+  function authUrl(path) {
+    var url = apiBase.replace(/\/$/, '') + path;
+    try {
+      var out = new URL(url, window.location.origin);
+      var q = new URLSearchParams(window.location.search || '');
+      ['user_id','appuser','brand_id','hrms_brand_id'].forEach(function (k) {
+        if (q.has(k) && !out.searchParams.has(k)) out.searchParams.set(k, q.get(k));
+      });
+      return out.toString();
+    } catch (e) {
+      return url;
+    }
+  }
+
+  function api(method, path, body) {
+    var opts = {
+      method: method,
+      credentials: 'same-origin',
+      headers: {
+        'Accept': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
+      }
+    };
+    if (body != null) {
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(body);
+    }
+    return fetch(authUrl(path), opts).then(function (r) {
+      return r.json().then(function (j) {
+        return { ok: r.ok, status: r.status, json: j };
+      });
+    });
+  }
+
+  function filters() {
+    return {
+      q: (document.getElementById('orgSearch').value || '').trim(),
+      unit_type: document.getElementById('orgFilterType').value || '',
+      status: document.getElementById('orgFilterStatus').value || '',
+      branch_id: document.getElementById('orgFilterBranch').value || ''
+    };
+  }
+
+  function filterQuery(f) {
+    var p = new URLSearchParams();
+    Object.keys(f).forEach(function (k) {
+      if (f[k]) p.set(k, f[k]);
+    });
+    var s = p.toString();
+    return s ? ('?' + s) : '';
+  }
+
+  function switchTab(name) {
+    qsa('.org-tab').forEach(function (btn) {
+      var on = btn.getAttribute('data-tab') === name;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    qsa('.org-panel').forEach(function (panel) {
+      var on = panel.getAttribute('data-panel') === name;
+      panel.classList.toggle('is-active', on);
+      if (on) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', 'hidden');
+    });
+    if (name === 'reporting') loadReporting();
+    if (name === 'chart') renderChart();
+  }
+
+  function openDrawer(mode, unit) {
+    var drawer = document.getElementById('orgDrawer');
+    var backdrop = document.getElementById('orgDrawerBackdrop');
+    document.getElementById('orgFieldMode').value = mode;
+    document.getElementById('orgDrawerTitle').textContent =
+      mode === 'create' ? 'Add unit' :
+      mode === 'edit' ? 'Edit unit' :
+      mode === 'move' ? 'Move unit' :
+      mode === 'head' ? 'Assign head' : 'Unit';
+    document.getElementById('orgFieldUnitId').value = unit && unit.id ? unit.id : '';
+    document.getElementById('orgFieldCode').value = unit && unit.code ? unit.code : '';
+    document.getElementById('orgFieldName').value = unit && unit.name ? unit.name : '';
+    document.getElementById('orgFieldType').value = unit && unit.unit_type ? unit.unit_type : 'department';
+    document.getElementById('orgFieldParent').value = unit && unit.parent_id ? unit.parent_id : '';
+    document.getElementById('orgFieldBranch').value = unit && unit.branch_id ? unit.branch_id : '';
+    document.getElementById('orgFieldHead').value = unit && unit.head_employee_id ? unit.head_employee_id : '';
+    document.getElementById('orgFieldStatus').value = unit && unit.status ? unit.status : 'active';
+    document.getElementById('orgFieldDesc').value = unit && unit.description ? unit.description : '';
+    document.getElementById('orgFieldReason').value = '';
+    qsa('.org-move-only').forEach(function (el) {
+      if (mode === 'move') el.removeAttribute('hidden');
+      else el.setAttribute('hidden', 'hidden');
+    });
+    var disableCore = mode === 'move' || mode === 'head';
+    ['orgFieldCode','orgFieldName','orgFieldType','orgFieldBranch','orgFieldStatus','orgFieldDesc'].forEach(function (id) {
+      document.getElementById(id).disabled = disableCore && mode !== 'head';
+    });
+    document.getElementById('orgFieldParent').disabled = mode === 'edit' || mode === 'head';
+    document.getElementById('orgFieldHead').disabled = mode === 'move';
+    drawer.hidden = false;
+    drawer.setAttribute('aria-hidden', 'false');
+    backdrop.hidden = false;
+  }
+
+  function closeDrawer() {
+    document.getElementById('orgDrawer').hidden = true;
+    document.getElementById('orgDrawer').setAttribute('aria-hidden', 'true');
+    document.getElementById('orgDrawerBackdrop').hidden = true;
+  }
+
+  function flattenTree(nodes, depth, out) {
+    nodes = nodes || [];
+    out = out || [];
+    nodes.forEach(function (n) {
+      out.push({ unit: n, depth: depth });
+      if (n.children && n.children.length) flattenTree(n.children, depth + 1, out);
+    });
+    return out;
+  }
+
+  function renderStructure() {
+    var body = document.getElementById('orgStructureBody');
+    var rows = flattenTree(treeData, 0, []);
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="7" class="org-empty">No organization units yet. Bootstrap departments or add a root unit.</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(function (item) {
+      var u = item.unit;
+      var indent = item.depth * 14;
+      var head = u.head_display_name || (u.head_employee_id ? ('#' + u.head_employee_id) : '—');
+      return '<tr data-unit-id="' + u.id + '">' +
+        '<td><span class="org-indent" style="width:' + indent + 'px"></span>' +
+        '<div class="org-unit-name">' + escapeHtml(u.name || '') + '</div>' +
+        '<div class="org-unit-code">' + escapeHtml(u.code || '') + ' · #' + u.id + '</div></td>' +
+        '<td>' + escapeHtml((u.unit_type || '').replace(/_/g, ' ')) + '</td>' +
+        '<td>' + escapeHtml(head) + '</td>' +
+        '<td>' + escapeHtml(u.branch_name || '—') + '</td>' +
+        '<td><span class="badge-status">' + escapeHtml(u.status || '') + '</span></td>' +
+        '<td>' + (u.people_count != null ? u.people_count : '—') + '</td>' +
+        '<td><div class="org-row-actions">' +
+        '<button type="button" data-act="view">View</button>' +
+        '<button type="button" data-act="child">Add Child</button>' +
+        '<button type="button" data-act="edit">Edit</button>' +
+        '<button type="button" data-act="move">Move</button>' +
+        '<button type="button" data-act="head">Assign Head</button>' +
+        (u.status === 'active'
+          ? '<button type="button" data-act="deactivate">Deactivate</button>'
+          : '<button type="button" data-act="activate">Activate</button>') +
+        '</div></td></tr>';
+    }).join('');
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);
+    });
+  }
+
+  function renderChartNode(node, collapsedMap) {
+    var kids = node.children || [];
+    var hasKids = kids.length > 0;
+    var collapsed = !!collapsedMap[node.id];
+    var head = node.head_display_name || 'No head';
+    var html = '<div class="org-node" data-node-id="' + node.id + '">' +
+      '<div class="org-node-card">' +
+      (hasKids ? '<button type="button" class="org-toggle" data-toggle="' + node.id + '">' + (collapsed ? '+' : '−') + '</button>' : '<span class="org-toggle">·</span>') +
+      '<strong>' + escapeHtml(node.name || '') + '</strong>' +
+      '<span class="org-node-meta">' + escapeHtml((node.unit_type || '').replace(/_/g, ' ')) + ' · ' + escapeHtml(node.code || '') + '</span>' +
+      '<span class="org-node-meta">' + escapeHtml(head) + '</span>' +
+      '<span class="org-node-meta">People: ' + (node.people_count != null ? node.people_count : 0) + '</span>' +
+      '</div>';
+    if (hasKids && !collapsed) {
+      html += '<div class="org-node-children">' + kids.map(function (c) { return renderChartNode(c, collapsedMap); }).join('') + '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  var chartCollapsed = {};
+  function renderChart() {
+    var host = document.getElementById('orgChartRoot');
+    var q = (document.getElementById('orgChartSearch').value || '').toLowerCase();
+    var branch = document.getElementById('orgChartBranch').value || '';
+    function match(n) {
+      if (branch && String(n.branch_id || '') !== String(branch)) return false;
+      if (!q) return true;
+      return String(n.name || '').toLowerCase().indexOf(q) >= 0 || String(n.code || '').toLowerCase().indexOf(q) >= 0;
+    }
+    function filterTree(nodes) {
+      var out = [];
+      (nodes || []).forEach(function (n) {
+        var children = filterTree(n.children || []);
+        if (match(n) || children.length) {
+          var copy = Object.assign({}, n);
+          copy.children = children;
+          out.push(copy);
+        }
+      });
+      return out;
+    }
+    var filtered = filterTree(treeData);
+    if (!filtered.length) {
+      host.innerHTML = '<div class="org-empty">No units to chart for current filters.</div>';
+      return;
+    }
+    host.innerHTML = filtered.map(function (n) { return renderChartNode(n, chartCollapsed); }).join('');
+  }
+
+  function loadTree() {
+    var f = filters();
+    setStatus('Loading organization tree…');
+    return api('GET', '/tree' + filterQuery(f)).then(function (res) {
+      if (!res.ok || !res.json || !res.json.success) {
+        setStatus((res.json && res.json.message) || 'Unable to load organization tree.');
+        return;
+      }
+      var data = res.json.data || {};
+      treeData = data.tree || [];
+      flatUnits = data.flat || [];
+      renderStructure();
+      if (!document.getElementById('orgPanelChart').hidden) renderChart();
+      setStatus('Organization loaded (' + flatUnits.length + ' units).');
+    }).catch(function () {
+      setStatus('Organization tree request failed.');
+    });
+  }
+
+  function loadReporting() {
+    api('GET', '/reporting').then(function (res) {
+      var body = document.getElementById('orgReportingBody');
+      var note = document.getElementById('orgReportingNote');
+      if (!res.ok || !res.json || !res.json.success) {
+        body.innerHTML = '<tr><td colspan="4" class="org-empty">Unable to load reporting.</td></tr>';
+        return;
+      }
+      var data = res.json.data || {};
+      if (note && data.note) note.textContent = data.note;
+      var heads = data.heads || [];
+      if (!heads.length) {
+        body.innerHTML = '<tr><td colspan="4" class="org-empty">No organization heads assigned yet.</td></tr>';
+        return;
+      }
+      body.innerHTML = heads.map(function (h) {
+        return '<tr><td>' + escapeHtml(h.unit_name || '') + '<div class="org-unit-code">' + escapeHtml(h.unit_code || '') + '</div></td>' +
+          '<td>' + escapeHtml((h.unit_type || '').replace(/_/g, ' ')) + '</td>' +
+          '<td>' + escapeHtml(h.head_display_name || '') + '</td>' +
+          '<td>' + (h.head_employee_id || '') + '</td></tr>';
+      }).join('');
+    });
+  }
+
+  function findUnit(id) {
+    id = String(id);
+    for (var i = 0; i < flatUnits.length; i++) {
+      if (String(flatUnits[i].id) === id) return flatUnits[i];
+    }
+    return null;
+  }
+
+  document.getElementById('orgStructureBody').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var tr = btn.closest('tr[data-unit-id]');
+    if (!tr) return;
+    var unit = findUnit(tr.getAttribute('data-unit-id'));
+    if (!unit) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'view') {
+      api('GET', '/units/' + unit.id).then(function (res) {
+        var u = res.json && res.json.data && res.json.data.unit ? res.json.data.unit : unit;
+        openDrawer('edit', u);
+        setStatus('Viewing unit #' + unit.id);
+      });
+    } else if (act === 'edit') {
+      openDrawer('edit', unit);
+    } else if (act === 'child') {
+      openDrawer('create', { parent_id: unit.id, unit_type: 'team', status: 'active' });
+    } else if (act === 'move') {
+      openDrawer('move', unit);
+    } else if (act === 'head') {
+      openDrawer('head', unit);
+    } else if (act === 'activate' || act === 'deactivate') {
+      api('POST', '/units/' + act + '/' + unit.id, { reason: act }).then(function (res) {
+        setStatus((res.json && res.json.message) || (act + ' done'));
+        loadTree();
+      });
+    }
+  });
+
+  document.getElementById('orgDrawerForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var mode = document.getElementById('orgFieldMode').value;
+    var unitId = document.getElementById('orgFieldUnitId').value;
+    var payload = {
+      code: document.getElementById('orgFieldCode').value,
+      name: document.getElementById('orgFieldName').value,
+      unit_type: document.getElementById('orgFieldType').value,
+      parent_id: document.getElementById('orgFieldParent').value || null,
+      branch_id: document.getElementById('orgFieldBranch').value || null,
+      head_employee_id: document.getElementById('orgFieldHead').value || null,
+      status: document.getElementById('orgFieldStatus').value,
+      description: document.getElementById('orgFieldDesc').value,
+      reason: document.getElementById('orgFieldReason').value,
+      effective_from: document.getElementById('orgFieldEffective').value || null
+    };
+    var req;
+    if (mode === 'create') {
+      req = api('POST', '/units/store', payload);
+    } else if (mode === 'edit') {
+      req = api('POST', '/units/update/' + unitId, payload);
+    } else if (mode === 'move') {
+      req = api('POST', '/units/move/' + unitId, {
+        parent_id: payload.parent_id,
+        reason: payload.reason,
+        effective_from: payload.effective_from
+      });
+    } else if (mode === 'head') {
+      req = api('POST', '/units/head/' + unitId, {
+        head_employee_id: payload.head_employee_id || 0,
+        reason: payload.reason || ''
+      });
+    } else {
+      return;
+    }
+    req.then(function (res) {
+      setStatus((res.json && res.json.message) || (res.ok ? 'Saved' : 'Failed'));
+      if (res.ok) {
+        closeDrawer();
+        loadTree();
+      }
+    }).catch(function () {
+      setStatus('Save request failed.');
+    });
+  });
+
+  qsa('.org-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      switchTab(btn.getAttribute('data-tab'));
+    });
+  });
+
+  document.getElementById('orgAddRootBtn').addEventListener('click', function () {
+    openDrawer('create', { unit_type: 'company', status: 'active' });
+  });
+  document.getElementById('orgDrawerClose').addEventListener('click', closeDrawer);
+  document.getElementById('orgDrawerBackdrop').addEventListener('click', closeDrawer);
+  document.getElementById('orgRefreshBtn').addEventListener('click', loadTree);
+  ['orgSearch','orgFilterType','orgFilterStatus','orgFilterBranch'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', loadTree);
+  });
+  document.getElementById('orgSearch').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); loadTree(); }
+  });
+
+  document.getElementById('orgBootstrapBtn').addEventListener('click', function () {
+    if (!window.confirm('Bootstrap legacy departments into org units for this brand? Existing mappings are skipped.')) return;
+    api('POST', '/bootstrap-departments', {}).then(function (res) {
+      setStatus((res.json && res.json.message) || 'Bootstrap finished');
+      var line = document.getElementById('orgBootstrapLine');
+      var st = res.json && res.json.data && res.json.data.status ? res.json.data.status : null;
+      if (line && st) {
+        line.textContent = 'Mapped ' + (st.mapped_count || 0) + ' / ' + (st.department_count || 0) + ' departments';
+      }
+      loadTree();
+    });
+  });
+
+  document.getElementById('orgChartRoot').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-toggle]');
+    if (!t) return;
+    var id = t.getAttribute('data-toggle');
+    chartCollapsed[id] = !chartCollapsed[id];
+    renderChart();
+  });
+  document.getElementById('orgChartExpand').addEventListener('click', function () {
+    chartCollapsed = {};
+    renderChart();
+  });
+  document.getElementById('orgChartCollapse').addEventListener('click', function () {
+    flatUnits.forEach(function (u) { chartCollapsed[u.id] = true; });
+    renderChart();
+  });
+  document.getElementById('orgChartSearch').addEventListener('input', renderChart);
+  document.getElementById('orgChartBranch').addEventListener('change', renderChart);
+
+  loadTree();
+})();
+</script>

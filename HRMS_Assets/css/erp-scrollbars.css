@@ -1,0 +1,169 @@
+/* =========================================================
+   ERP Custom Scrollbars — HRMS
+   Visual/controller layer only. The underlying elements remain
+   native scroll containers so wheel, touch, keyboard, Home/End,
+   Page Up/Down and accessibility semantics keep working.
+   ========================================================= */
+:root,
+html[data-theme="light"],
+body[data-theme="light"],
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  /* HRMS owns its scrollbar appearance. Keep it aligned with the
+     HRMS shell/nav theme instead of inheriting Inventory/ERP accent seeds. */
+  --erp-scroll-accent: var(--ems-primary);
+  --erp-scroll-accent-hover: var(--ems-primary-dark);
+  --erp-scroll-rail: var(--ems-border-light);
+  --erp-scroll-thumb-shadow: transparent;
+  --erp-scroll-size: 6px;
+  --erp-scroll-compact-size: 5px;
+  --erp-scroll-sidebar-size: 6px;
+  --erp-scroll-edge-gap: 2px;
+  --erp-scroll-sidebar-edge-gap: 0px;
+  --erp-scroll-sidebar-inset: 6px;
+  --erp-scroll-sidebar-max-thumb: 480px;
+  --erp-scroll-sidebar-max-thumb-ratio: 0.8;
+  --erp-scroll-thumb-min: 28px;
+}
+
+/* Native scrollbar is hidden only after the JS helper has taken
+   ownership of a real scroll container. Scrolling remains native. */
+.erp-custom-scroll {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.erp-custom-scroll::-webkit-scrollbar,
+.erp-custom-scroll::-webkit-scrollbar-track,
+.erp-custom-scroll::-webkit-scrollbar-thumb,
+.erp-custom-scroll::-webkit-scrollbar-button,
+.erp-custom-scroll::-webkit-scrollbar-corner {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+}
+
+/* Rails are viewport overlays positioned by the shared helper.
+   They never consume layout width and never create overflow. */
+.erp-scroll-rail {
+  position: fixed;
+  z-index: 20;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--erp-scroll-rail);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  touch-action: none;
+  transition: opacity 120ms ease, background 120ms ease;
+}
+
+.erp-scroll-rail.is-visible {
+  opacity: .58;
+  pointer-events: auto;
+}
+
+.erp-scroll-rail:hover,
+.erp-scroll-rail.is-dragging {
+  opacity: .86;
+}
+
+.erp-scroll-rail[data-axis="y"] {
+  width: var(--erp-scroll-size);
+  min-width: var(--erp-scroll-size);
+}
+
+.erp-scroll-rail[data-axis="x"] {
+  height: var(--erp-scroll-size);
+  min-height: var(--erp-scroll-size);
+}
+
+.erp-scroll-rail.is-compact[data-axis="y"] {
+  width: var(--erp-scroll-compact-size);
+  min-width: var(--erp-scroll-compact-size);
+}
+
+.erp-scroll-rail.is-compact[data-axis="x"] {
+  height: var(--erp-scroll-compact-size);
+  min-height: var(--erp-scroll-compact-size);
+}
+
+/* Sidebar gets a slightly slimmer controller and a more restrained visual
+   thumb so a short amount of overflow never looks like a full-height stripe. */
+.erp-scroll-rail.is-sidebar[data-axis="y"] {
+  width: var(--erp-scroll-sidebar-size);
+  min-width: var(--erp-scroll-sidebar-size);
+}
+
+/* HRMS navigation: theme-matched pastel/neutral thumb, 6px wide and
+   edge-aligned. The helper still supplies native wheel/keyboard scroll/drag. */
+.erp-scroll-rail.is-sidebar[data-axis="y"] {
+  background: transparent;
+}
+
+.erp-scroll-rail.is-sidebar.is-visible {
+  opacity: .82;
+}
+
+.erp-scroll-rail.is-sidebar .erp-scroll-thumb {
+  background: var(--ems-border-control);
+  background: color-mix(in srgb, var(--ems-primary) 24%, var(--ems-border-control) 76%);
+  box-shadow: none;
+}
+
+.erp-scroll-rail.is-sidebar .erp-scroll-thumb:hover,
+.erp-scroll-rail.is-sidebar.is-dragging .erp-scroll-thumb {
+  background: var(--ems-border-control-hover);
+  background: color-mix(in srgb, var(--ems-primary) 38%, var(--ems-border-control) 62%);
+}
+
+.erp-scroll-thumb {
+  position: absolute;
+  inset: auto;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--erp-scroll-accent);
+  box-shadow: 0 1px 2px var(--erp-scroll-thumb-shadow);
+  cursor: grab;
+  transition: background 120ms ease, opacity 120ms ease;
+}
+
+.erp-scroll-thumb:hover,
+.erp-scroll-rail.is-dragging .erp-scroll-thumb {
+  background: var(--erp-scroll-accent-hover);
+}
+
+.erp-scroll-rail.is-dragging .erp-scroll-thumb {
+  cursor: grabbing;
+}
+
+.erp-scroll-rail[data-axis="y"] .erp-scroll-thumb {
+  left: 0;
+  width: 100%;
+}
+
+.erp-scroll-rail[data-axis="x"] .erp-scroll-thumb {
+  top: 0;
+  height: 100%;
+}
+
+/* Keep the controller layer invisible in print/export contexts. */
+@media print {
+  .erp-scroll-rail {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-scroll-rail,
+  .erp-scroll-thumb {
+    transition: none !important;
+  }
+}

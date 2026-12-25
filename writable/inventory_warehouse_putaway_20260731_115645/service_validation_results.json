@@ -1,0 +1,131 @@
+{
+    "database": "inventory_putaway_test_20260731_115645",
+    "tag": "WMSV1-31F07572",
+    "summary": {
+        "passed": 20,
+        "failed": 0,
+        "total": 20
+    },
+    "results": [
+        {
+            "scenario": "1. Small component stored in a bin",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Bin destination accepted."
+        },
+        {
+            "scenario": "2. Packaging cartons stored in a pallet position",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Pallet destination accepted."
+        },
+        {
+            "scenario": "3. Large equipment stored in a floor position",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Floor destination accepted."
+        },
+        {
+            "scenario": "4. Bulk item stored in a stock-holding zone",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Bulk zone accepted without a bin."
+        },
+        {
+            "scenario": "7. Wrong warehouse destination rejected",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Storage destination belongs to another warehouse or brand."
+        },
+        {
+            "scenario": "8. Wrong branch destination rejected",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Storage destination belongs to another branch."
+        },
+        {
+            "scenario": "9. Structural non-stock-holding zone rejected",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Storage destination is structural and cannot hold stock."
+        },
+        {
+            "scenario": "10. Inactive destination rejected",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Storage destination is inactive or blocked."
+        },
+        {
+            "scenario": "11. Blocked destination rejected",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Storage destination is inactive or blocked."
+        },
+        {
+            "scenario": "12. Item/storage incompatibility rejected",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Storage destination type is not allowed by the item storage profile."
+        },
+        {
+            "scenario": "Accepted stock cannot bypass putaway",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Direct inbound stock posting is disabled. Create, allocate and confirm an Inventory putaway task."
+        },
+        {
+            "scenario": "5. One item split across three destinations",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Created 60 / 30 / 10 allocations."
+        },
+        {
+            "scenario": "14. Quantity above accepted amount rejected",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Planned quantity exceeds the remaining accepted quantity for task line #1."
+        },
+        {
+            "scenario": "6. Partial putaway",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Task remains partially_putaway after first destination confirmation."
+        },
+        {
+            "scenario": "13. Duplicate confirmation is idempotent",
+            "layer": "service+database",
+            "status": "PASS",
+            "evidence": "Duplicate returned already_confirmed and voucher count stayed 1."
+        },
+        {
+            "scenario": "15. Voucher, ledger and balance reconcile",
+            "layer": "database",
+            "status": "PASS",
+            "evidence": "All three destinations reconcile at 100 accepted units."
+        },
+        {
+            "scenario": "16. Damaged and rejected quantities remain unavailable",
+            "layer": "database",
+            "status": "PASS",
+            "evidence": "Only 100 accepted units posted; 3 exception units were not made available."
+        },
+        {
+            "scenario": "Occupied location cannot be deactivated",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Occupied location cannot be deactivated or archived."
+        },
+        {
+            "scenario": "Location barcode record prepared",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "LOC-MAIN-WH-WMSV1-31F07572-BULK"
+        },
+        {
+            "scenario": "Item Locator returns all matching storage locations",
+            "layer": "service",
+            "status": "PASS",
+            "evidence": "Three split destinations found by storage path."
+        }
+    ]
+}

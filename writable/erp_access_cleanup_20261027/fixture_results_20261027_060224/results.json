@@ -1,0 +1,22 @@
+{
+    "PASS": 2,
+    "FAIL": 1,
+    "tag": "FIXCREATE_20261027060224",
+    "results": [
+        {
+            "id": "PREFLIGHT_ORG",
+            "status": "PASS",
+            "detail": "dept=67 desig=50 actor=1"
+        },
+        {
+            "id": "SUITE_EXCEPTION",
+            "status": "FAIL",
+            "detail": "Call to a member function fetch_assoc() on bool"
+        },
+        {
+            "id": "CLEANUP",
+            "status": "PASS",
+            "detail": "left_emps=0 grants=17 removed=emp#3354"
+        }
+    ]
+}

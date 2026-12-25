@@ -1,0 +1,149 @@
+/* Phone and narrow tablet layout for every Performance screen. Loaded last. */
+@media (max-width: 900px) {
+  .performance-v1 {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .performance-v1 .pv-header,
+  .performance-v1 .pv-section-head,
+  .performance-v1 .pv-performance-hero,
+  .performance-v1 .pv-toolbar,
+  .performance-v1 .pv-team-toolbar,
+  .performance-v1 .pv-app-header,
+  .performance-v1 .pv-settings-workspace-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .performance-v1 .pv-performance-hero,
+  .performance-v1 .pv-grid.two,
+  .performance-v1 [data-pv-content] > .pv-grid.two,
+  .performance-v1 .pv-profile-overview-grid,
+  .performance-v1 .pv-ab-layout,
+  .performance-v1 .pv-form,
+  .performance-v1 .pv-rec-form,
+  .performance-v1 .pv-config-grid,
+  .performance-v1 .pv-rule-grid,
+  .performance-v1 .pv-source-row,
+  .performance-v1 .pv2-kpis,
+  .performance-v1 .pv2-split,
+  .performance-v1 .pv2-people {
+    grid-template-columns: 1fr;
+  }
+  .performance-v1 .pv-grid.kpis,
+  .performance-v1 .pv-settings-summary,
+  .performance-v1 .pv-team-summary-grid,
+  .performance-v1 .pv-profile-quarter-grid,
+  .performance-v1 .pv-team2-stats,
+  .performance-v1 .pv-tp3-stats,
+  .performance-v1 .pv-tp3-review-grid,
+  .performance-v1 .pv-ov-stats,
+  .performance-v1 .pv-work-v3-cards,
+  .performance-v1 .pv-outcome-summary,
+  .performance-v1 .pv-set-stats,
+  .performance-v1 .pv-set-cards,
+  .performance-v1 .pv-review-progress,
+  .performance-v1 .pv-app-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .performance-v1 .pv-hero-field,
+  .performance-v1 .pv-team-toolbar .pv-field {
+    min-width: 0;
+    width: 100%;
+  }
+  .performance-v1 .pv-actions,
+  .performance-v1 .pv-performance-hero-actions,
+  .performance-v1 .pv-header .pv-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .performance-v1 .pv-actions > .pv-btn,
+  .performance-v1 .pv-performance-hero-actions > .pv-btn {
+    flex: 1 1 auto;
+  }
+  .performance-v1 .pv-table-wrap,
+  .performance-v1 .pv-app-picker-table,
+  .performance-v1 .pv-app-stepper {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .performance-v1 .pv-dialog {
+    width: min(100%, calc(100vw - 20px));
+    max-height: calc(100dvh - 20px);
+  }
+  .performance-v1.is-settings .pv-shell,
+  .performance-v1.is-settings [data-pv-content],
+  .performance-v1.is-settings .pv-settings-local-layout,
+  .performance-v1.is-settings .pv-settings-workspace,
+  .performance-v1 .pv-settings-local-layout,
+  .performance-v1 .pv-settings-workspace.pv-settings-workspace-full {
+    display: block;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: 1fr;
+  }
+  .performance-v1.is-settings .pv-settings-local-nav,
+  .performance-v1 .pv-settings-local-nav {
+    display: none;
+  }
+  .performance-v1 .pv-settings-mobile {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 10px;
+  }
+  .performance-v1 .pv-ab-side {
+    position: static;
+  }
+  .performance-v1 .pv-pms-question-grid,
+  .performance-v1 .pv-pms-review-rules,
+  .performance-v1 .pv-pms-settings-form,
+  .performance-v1 .pv-app-form-grid,
+  .performance-v1 .pv-app-question-row,
+  .performance-v1 .pv-app-question-edit,
+  .performance-v1 .pv-ab-question,
+  .performance-v1 .pv-ab-system-grid,
+  .performance-v1 .pv-settings-hub {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .performance-v1 .pv-title,
+  .performance-v1 .pv-performance-hero h1,
+  .performance-v1 .pv-app-header h1 {
+    font-size: 20px;
+  }
+  .performance-v1 .pv-card-head,
+  .performance-v1 .pv-list-item,
+  .performance-v1 .pv-team-recommend-item,
+  .performance-v1 .pv-set-row,
+  .performance-v1 .pv-pms-savebar,
+  .performance-v1 .pv-ab-toolbar,
+  .performance-v1 .pv-ab-savebar,
+  .performance-v1 .pv-app-actionbar,
+  .performance-v1 .pv-app-inline-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .performance-v1 .pv-app-actionbar,
+  .performance-v1 .pv-pms-component {
+    grid-template-columns: 1fr;
+  }
+  .performance-v1 .pv-dialog-foot,
+  .performance-v1 .pv-alert-foot {
+    flex-wrap: wrap;
+  }
+  .performance-v1 .pv-dialog-foot .pv-btn,
+  .performance-v1 .pv-pms-savebar .pv-btn,
+  .performance-v1 .pv-ab-savebar .pv-btn {
+    flex: 1 1 auto;
+  }
+  .performance-v1 .pv-kpi {
+    min-height: 0;
+    padding: 12px;
+  }
+  .performance-v1 .pv-btn {
+    min-height: 40px;
+  }
+}

@@ -1,0 +1,206 @@
+{
+    "generated_at": "2026-09-30T05:21:22+00:00",
+    "brand_id": 1,
+    "pass": 33,
+    "fail": 0,
+    "results": [
+        {
+            "id": "SCHEMA",
+            "title": "Settlement + withdrawal additive schema present",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "A",
+            "title": "Active employee no exit \u2192 eligible (rule)",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "B",
+            "title": "Exit draft \u2192 not excluded",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "C",
+            "title": "Exit submitted \u2192 not excluded",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "D1",
+            "title": "Exit offboarding \u2192 excluded",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "N",
+            "title": "Exit completed \u2192 excluded permanently",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "HOLD",
+            "title": "on_hold after approved_at \u2192 excluded",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "HOLD2",
+            "title": "on_hold before approval \u2192 not excluded",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "WP",
+            "title": "withdrawal_pending \u2192 still excluded",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "W",
+            "title": "withdrawn \u2192 not excluded",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "SQL",
+            "title": "notExcludedSql covers excluding statuses",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "L",
+            "title": "Locked payroll status is protected",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "L2",
+            "title": "Paid payroll status is protected",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "L3",
+            "title": "Draft payroll is mutable",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "L4",
+            "title": "Calculated payroll is mutable",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "M",
+            "title": "Bridge assertPayrollMutableForLwd exists",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "LIVE",
+            "title": "Live employee for mutation tests",
+            "ok": true,
+            "detail": "Mohit Kumar Gupta #3268"
+        },
+        {
+            "id": "CREATE",
+            "title": "Create draft Exit V2 case",
+            "ok": true,
+            "detail": "case#19"
+        },
+        {
+            "id": "C_LIVE",
+            "title": "Submit \u2192 still not excluded",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "G0",
+            "title": "Payroll mutable for LWD month",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "D",
+            "title": "Approve/offboarding \u2192 excluded",
+            "ok": true,
+            "detail": "offboarding"
+        },
+        {
+            "id": "D2",
+            "title": "Settlement draft created",
+            "ok": true,
+            "detail": "status=draft"
+        },
+        {
+            "id": "E",
+            "title": "Mid-month LWD salary days",
+            "ok": true,
+            "detail": "days=15"
+        },
+        {
+            "id": "O",
+            "title": "Unique settlement per case",
+            "ok": true,
+            "detail": "uq_exit_v2_settlement_case"
+        },
+        {
+            "id": "F",
+            "title": "Last day of month still settlement",
+            "ok": true,
+            "detail": "days=31"
+        },
+        {
+            "id": "G",
+            "title": "Payroll recalc path after approve",
+            "ok": true,
+            "detail": "no run for month"
+        },
+        {
+            "id": "H",
+            "title": "Withdrawal request \u2192 withdrawal_pending",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "J",
+            "title": "Decline withdrawal \u2192 offboarding + excluded",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "K_SETUP",
+            "title": "Finalize skipped",
+            "ok": true,
+            "detail": "Resolve pending attendance items and missing monthly summaries before payroll finalization."
+        },
+        {
+            "id": "K",
+            "title": "Finalized settlement block rule coded",
+            "ok": true,
+            "detail": "assertNoFinalizedBlock"
+        },
+        {
+            "id": "I",
+            "title": "Withdrawal approved \u2192 eligibility restored",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "id": "I2",
+            "title": "Settlement cancelled on withdrawal",
+            "ok": true,
+            "detail": "settlement=cancelled"
+        },
+        {
+            "id": "P",
+            "title": "Duplicate withdrawal approval idempotent",
+            "ok": true,
+            "detail": ""
+        }
+    ]
+}

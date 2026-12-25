@@ -1,0 +1,10 @@
+Attendance external API tokens. Local only.
+Do not commit this file, paste it into frontend code, or send it in chat logs.
+Copy the primary token into the external application's private backend configuration.
+To rotate, generate a new token, replace token_sha256 in app/Config/AttendanceExternalApi.php, and delete the old hash.
+
+primary (all configured permissions)
+hrms_att_yYQ0vjP-6c4CkwWjYa0S9Ybb20vim1xGHDPLsSJmEDI
+
+read_only (employees.read, attendance.read) — local permission test credential
+hrms_att_TXK-KfKLWz8a1GUO0zCYSIvjmLy6rMdJk-14N3WetVE

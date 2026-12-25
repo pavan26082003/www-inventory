@@ -1,0 +1,24 @@
+module,file,method,route,status
+HRMS,app/Models/HRMS/HRMSBaseModel.php,hrmsErpBranchMatchesCompany,hrms/admin (HRMS login context),fails when it selects erp_branches
+HRMS,app/Models/HRMS/HRMSBaseModel.php,buildHrmsErpContext,hrms/admin,calls hrmsErpBranchMatchesCompany
+HRMS,app/Models/HRMS/HRMSPortalModel.php,getUserBrandAccess,hrms portal context,joins erp_brands and erp_branches
+HRMS,app/Models/HRMS/HRMSPortalModel.php,getBranchesByCode,hrms portal context,selects erp_branches
+HRMS,app/Services/HRMS/Administration/ErpHrStaffGrantService.php,grant,hrms staff grant,selects erp_brands
+HRMS,app/Services/HRMS/Employees/EmployeeAccessReverificationService.php,inspect,GET hrms/admin/employees/{id}/access-check,selects erp_branches
+HRMS,app/Services/HRMS/Employees/EmployeeAccessReverificationService.php,branchKind,GET hrms/admin/employees/{id}/access-check,selects erp_branches
+HRMS,app/Services/HRMS/Employees/EmployeeDigitalAccessService.php,setAccess,POST hrms/admin/employees/{id}/access,selects erp_branches
+HRMS,app/Services/HRMS/Employees/EmployeeDigitalAccessService.php,repairLegacyBranchScope,POST hrms/admin/employees/{id}/access-legacy-repair,selects erp_branches
+HRMS,app/Services/HRMS/Employees/EmployeeDigitalAccessService.php,legacyBranchKind,employee access,selects erp_branches
+HRMS,app/Models/HRMS/HRMSRolesModel.php,requireLinkedErpBrandId,hrms roles and permissions,selects erp_brands
+HRMS,app/Services/HRMS/ExitManagement/ExitAccessService.php,resolveErpBrandId,hrms/admin/exit/cases,joins erp_brands
+HRMS,app/Models/HRMS/HRMSEmployeeModel.php,callers of ERPBaseModel::getBranchesByCode,employee master,now receives an empty branch list
+Inventory,app/Models/Inventory,no remaining query of erp_brands or erp_branches,inventory/*,not retested in this cutover
+Finance,app/Controllers/finance/Finance_BaseController.php,erpFinanceUserFromContext,finance/shell/context,still casts a Factor branch id to an integer
+Finance,app/Controllers/finance,remaining finance workflows,finance/*,not tested
+Procurement,app/Models/Procurement/ProcurementSettingsModel.php,brandDisplayName,procurement settings and mail identity,selects erp_brands
+Tracking,app,no remaining query of erp_brands or erp_branches,tracking/*,not tested
+Project Management,app/Models/ProjectManagement/ProjectManagementModel.php,isProtectedErpAuthorityUser,project-management settings and role saves,selects erp_brands
+Project Management,app/Controllers/ProjectManagement/ProjectManagementBaseController.php,getUserBrandAccess via ERPBaseModel,project-management,uses the new Factor context; page workflows not tested
+DMS,app/Models/DMS/DmsSignatureModel.php,resolveCompanyStampLabel,document signature stamp,selects erp_brands
+Other,app/Views/Hrms/pages/settings.php,branch settings flag,hrms/admin settings,label only; no master query
+Other,app/Views/ProjectManagement/pages/settings.php,renderCompanyProfile,project-management/page/settings,display copy still says shared ERP company master

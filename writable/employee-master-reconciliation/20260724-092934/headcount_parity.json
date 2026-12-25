@@ -1,0 +1,21 @@
+{
+    "authority": "legacy_headcount",
+    "note": "Do not switch workforce authority in this task.",
+    "rows": [
+        {
+            "group_key": "2:12",
+            "label": "HR Executive — HR",
+            "legacy_plan": 5,
+            "new_approved": 5,
+            "countable_seats": 5,
+            "filled": 0,
+            "vacant": 5,
+            "active_employees": 0,
+            "mapped": 0,
+            "unmapped": 0,
+            "difference": 0,
+            "status": "RECONCILED"
+        }
+    ],
+    "seat_issues": []
+}

@@ -1,0 +1,255 @@
+{
+    "departments": [
+        {
+            "id": 7,
+            "name": "TM Demo Production",
+            "class": "DEMO"
+        },
+        {
+            "id": 8,
+            "name": "TM Demo HR",
+            "class": "DEMO"
+        },
+        {
+            "id": 38,
+            "name": "E2E Appraisals — APP-E2E-20260722-093359",
+            "class": "TEST_FIXTURE"
+        },
+        {
+            "id": 39,
+            "name": "E2E Perf — APP-E2E-20260722-093359",
+            "class": "TEST_FIXTURE"
+        }
+    ],
+    "org_units": [
+        {
+            "id": 8,
+            "name": "E2E Appraisals — APP-E2E-20260722-093359",
+            "code": "DEPT-APP-E2E-20260722-093359",
+            "class": "TEST_FIXTURE",
+            "position_refs": 0,
+            "safe_to_archive": true
+        },
+        {
+            "id": 9,
+            "name": "E2E Perf — APP-E2E-20260722-093359",
+            "code": "DEPT-PERF-APP-E2E-20260722-093359",
+            "class": "TEST_FIXTURE",
+            "position_refs": 0,
+            "safe_to_archive": true
+        },
+        {
+            "id": 13,
+            "name": "TM Demo HR",
+            "code": "TMDEMO-HR",
+            "class": "DEMO",
+            "position_refs": 0,
+            "safe_to_archive": true
+        },
+        {
+            "id": 14,
+            "name": "TM Demo Production",
+            "code": "TMDEMO-PROD",
+            "class": "DEMO",
+            "position_refs": 0,
+            "safe_to_archive": true
+        }
+    ],
+    "positions": [],
+    "employees": [
+        {
+            "employee_id": 2,
+            "name": "John Doe",
+            "code": "EMP001",
+            "status": "resigned"
+        },
+        {
+            "employee_id": 3,
+            "name": "Harish Kumar",
+            "code": "EMP002",
+            "status": "active"
+        },
+        {
+            "employee_id": 4,
+            "name": "Rahul Kumar",
+            "code": "EMP003",
+            "status": "active"
+        },
+        {
+            "employee_id": 5,
+            "name": "Neha Reddy",
+            "code": "EMP004",
+            "status": "active"
+        },
+        {
+            "employee_id": 7,
+            "name": "Meena Iyer",
+            "code": "EMP006",
+            "status": "active"
+        },
+        {
+            "employee_id": 8,
+            "name": "Arjun Naik",
+            "code": "EMP007",
+            "status": "active"
+        },
+        {
+            "employee_id": 51,
+            "name": "Naveen Worker",
+            "code": "TM-DEMO-SYNC-001",
+            "status": "active"
+        },
+        {
+            "employee_id": 52,
+            "name": "Karthik Rao",
+            "code": "TM-DEMO-EXITED-001",
+            "status": "resigned"
+        },
+        {
+            "employee_id": 53,
+            "name": "Anita Joseph",
+            "code": "TM-DEMO-EXIT-001",
+            "status": "active"
+        },
+        {
+            "employee_id": 54,
+            "name": "Anil Kumar",
+            "code": "TMDEMO-SYNC-001",
+            "status": "active"
+        },
+        {
+            "employee_id": 55,
+            "name": "Meena Rao",
+            "code": "TMDEMO-EXIT-001",
+            "status": "active"
+        },
+        {
+            "employee_id": 56,
+            "name": "Ravi Kiran",
+            "code": "TMDEMO-OLD-001",
+            "status": "resigned"
+        },
+        {
+            "employee_id": 91,
+            "name": "Test EMP",
+            "code": "EMP-2026-0001",
+            "status": "active"
+        },
+        {
+            "employee_id": 316,
+            "name": "FoundVal Test",
+            "code": "FV-053425-353-CLEANED",
+            "status": "inactive"
+        },
+        {
+            "employee_id": 317,
+            "name": "FoundVal Test",
+            "code": "FV-EDIT-053609-CLEANED",
+            "status": "inactive"
+        },
+        {
+            "employee_id": 318,
+            "name": "FoundVal Test",
+            "code": "FV-EDIT-053741-CLEANED",
+            "status": "inactive"
+        }
+    ],
+    "bootstrap_reviews_stale": [
+        {
+            "id": 85,
+            "classification": "OVER_CAPACITY",
+            "employee_id": 4,
+            "position_id": 7,
+            "why": [
+                "position_missing"
+            ],
+            "safe_auto_clean": true
+        },
+        {
+            "id": 90,
+            "classification": "OVER_CAPACITY",
+            "employee_id": 41,
+            "position_id": 7,
+            "why": [
+                "position_missing"
+            ],
+            "safe_auto_clean": true
+        },
+        {
+            "id": 91,
+            "classification": "NO_POSITION_MATCH",
+            "employee_id": 51,
+            "position_id": null,
+            "why": [
+                "fixture_text"
+            ],
+            "safe_auto_clean": false
+        },
+        {
+            "id": 92,
+            "classification": "NO_POSITION_MATCH",
+            "employee_id": 53,
+            "position_id": null,
+            "why": [
+                "fixture_text"
+            ],
+            "safe_auto_clean": false
+        },
+        {
+            "id": 96,
+            "classification": "NO_POSITION_MATCH",
+            "employee_id": 91,
+            "position_id": null,
+            "why": [
+                "fixture_text"
+            ],
+            "safe_auto_clean": false
+        },
+        {
+            "id": 97,
+            "classification": "OVER_CAPACITY",
+            "employee_id": 92,
+            "position_id": 7,
+            "why": [
+                "position_missing"
+            ],
+            "safe_auto_clean": true
+        },
+        {
+            "id": 100,
+            "classification": "SKIPPED",
+            "employee_id": 319,
+            "position_id": 7,
+            "why": [
+                "employee_missing",
+                "position_missing",
+                "fixture_text"
+            ],
+            "safe_auto_clean": true
+        },
+        {
+            "id": 101,
+            "classification": "SKIPPED",
+            "employee_id": 320,
+            "position_id": 7,
+            "why": [
+                "employee_missing",
+                "position_missing",
+                "fixture_text"
+            ],
+            "safe_auto_clean": true
+        },
+        {
+            "id": 102,
+            "classification": "OVER_CAPACITY",
+            "employee_id": 321,
+            "position_id": 7,
+            "why": [
+                "employee_missing",
+                "position_missing",
+                "fixture_text"
+            ],
+            "safe_auto_clean": true
+        }
+    ]
+}

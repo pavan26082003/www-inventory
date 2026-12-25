@@ -1,0 +1,146 @@
+{
+    "prefix": "EXIT-CLOSURE-READY-UAT-20260811-050550-",
+    "counts": {
+        "PASS": 13,
+        "FAIL": 0,
+        "NOT_RUN": 0
+    },
+    "results": [
+        {
+            "case": "REAL_KT_READY",
+            "status": "PASS",
+            "message": "KT domain satisfied on live case (operator Handover outcome)",
+            "evidence": []
+        },
+        {
+            "case": "REAL_DOC_READY",
+            "status": "PASS",
+            "message": "Documents domain satisfied on live case (standalone obligation path)",
+            "evidence": []
+        },
+        {
+            "case": "REAL_DOC_NO_DMS_MANDATE",
+            "status": "PASS",
+            "message": "Documents messaging does not mandate DMS",
+            "evidence": []
+        },
+        {
+            "case": "REAL_ASSETS_READY",
+            "status": "PASS",
+            "message": "Assets domain satisfied on live case (operator Clearance confirmation)",
+            "evidence": []
+        },
+        {
+            "case": "REAL_ATTENDANCE_READY",
+            "status": "PASS",
+            "message": "Attendance\/Leave domain satisfied on live case (operator Clearance confirmation)",
+            "evidence": []
+        },
+        {
+            "case": "REAL_BLOCKER_SET",
+            "status": "PASS",
+            "message": "Live case blockers= ready_count=10 ready=true",
+            "evidence": []
+        },
+        {
+            "case": "REAL_ASSETS_ALIGNED",
+            "status": "PASS",
+            "message": "Asset checklist and assets domain are both complete on live case",
+            "evidence": []
+        },
+        {
+            "case": "SYNTH_LOCAL_DOC_SATISFIES",
+            "status": "PASS",
+            "message": "Local released metadata satisfies document obligation",
+            "evidence": []
+        },
+        {
+            "case": "SYNTH_DOC_NOT_REQUIRED",
+            "status": "PASS",
+            "message": "not_required status satisfies document obligation",
+            "evidence": []
+        },
+        {
+            "case": "SYNTH_ASSET_CONFIRM",
+            "status": "PASS",
+            "message": "Standalone asset confirmation satisfies assets gate",
+            "evidence": []
+        },
+        {
+            "case": "SYNTH_ATTENDANCE_CONFIRM",
+            "status": "PASS",
+            "message": "Standalone attendance confirmation satisfies attendance gate",
+            "evidence": []
+        },
+        {
+            "case": "SYNTH_KT_WAIVE_STATUS",
+            "status": "PASS",
+            "message": "KT plan status=waived",
+            "evidence": []
+        },
+        {
+            "case": "REAL_CASE_UNCHANGED",
+            "status": "PASS",
+            "message": "EXIT-2026-000650 unchanged",
+            "evidence": []
+        }
+    ],
+    "real_eval": {
+        "ready": true,
+        "gates": [
+            {
+                "key": "decision_approved",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "effective_date",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "mandatory_tasks",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "knowledge_transfer",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "settlement",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "assets",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "attendance_leave",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "documents",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "acknowledgements",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "employee_handoff",
+                "passed": true,
+                "message": "Ready"
+            }
+        ],
+        "blockers": [],
+        "actions": []
+    },
+    "finished_at": "2026-08-13T05:05:51+00:00"
+}

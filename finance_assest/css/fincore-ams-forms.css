@@ -1,0 +1,396 @@
+/**
+ * Finance forms / drawers / buttons — AMS review-dialog parity.
+ * Loaded last. Does not change JS hooks or routes.
+ */
+
+/* ---- Shared AMS button language ---- */
+.finance-page :is(
+  .req-btn,
+  .req-primary-btn,
+  .req-mini-btn,
+  .gl-btn,
+  .gl-primary-btn,
+  .vc-btn,
+  .vc-primary-btn,
+  .ap-btn,
+  .ap-primary-btn,
+  .ar-btn,
+  .ar-primary-btn,
+  .bc-btn,
+  .bc-primary-btn,
+  .inv-btn,
+  .as-btn,
+  .tx-btn,
+  .pay-btn,
+  .fr-btn,
+  .set-btn
+) {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 4px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  background-image: none !important;
+}
+
+.finance-page :is(
+  .req-primary-btn,
+  .gl-primary-btn,
+  .vc-primary-btn,
+  .ap-primary-btn,
+  .ar-primary-btn,
+  .bc-primary-btn,
+  .inv-primary-btn,
+  .as-primary-btn,
+  .tx-primary-btn,
+  .pay-primary-btn,
+  .fr-btn-primary,
+  .set-btn-primary
+) {
+  border: 1px solid var(--erp-primary) !important;
+  background: var(--erp-primary) !important;
+  color: var(--erp-on-primary, #ffffff) !important;
+}
+
+.finance-page :is(
+  .req-btn,
+  .gl-btn,
+  .vc-btn,
+  .ap-btn,
+  .ar-btn,
+  .bc-btn,
+  .fr-btn-secondary,
+  .set-btn
+) {
+  border: 1px solid var(--erp-line) !important;
+  background: var(--erp-surface) !important;
+  color: var(--erp-text) !important;
+}
+
+.finance-page .req-mini-btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  border: 1px solid var(--erp-line) !important;
+  background: var(--erp-surface) !important;
+  color: var(--erp-text) !important;
+  border-radius: 4px !important;
+}
+
+.finance-page .req-mini-btn.success,
+.finance-page .req-mini-btn[data-status="approved"],
+.finance-page button[data-fr-status-action][data-status="approved"] {
+  border-color: var(--erp-success) !important;
+  background: var(--erp-success) !important;
+  color: #ffffff !important;
+}
+
+.finance-page .req-mini-btn.danger,
+.finance-page button[data-fr-status-action][data-status="rejected"] {
+  border-color: transparent !important;
+  background: var(--erp-danger-soft) !important;
+  color: var(--erp-danger) !important;
+}
+
+.finance-page .req-mini-btn.bank {
+  border-color: var(--erp-primary) !important;
+  background: var(--erp-primary-soft) !important;
+  color: var(--erp-primary) !important;
+}
+
+.finance-page .req-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 22px !important;
+  padding: 2px 8px !important;
+  border-radius: 2px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  border: 0 !important;
+}
+
+/* ---- Review / create drawers (AMS dialog) ---- */
+.finance-page .req-drawer {
+  justify-content: center !important;
+  align-items: center !important;
+  background: var(--erp-overlay, rgba(32, 33, 36, 0.56)) !important;
+  backdrop-filter: none !important;
+  padding: 16px !important;
+}
+
+.finance-page .cs-modal-backdrop,
+.finance-page .fc-company-modal,
+.finance-page .gl-modal-backdrop,
+.finance-page .vc-modal-backdrop,
+.finance-page .ap-modal-backdrop,
+.finance-page .ar-modal-backdrop {
+  position: fixed !important;
+  z-index: 1000 !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  inset: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--erp-overlay, rgba(32, 33, 36, 0.56)) !important;
+  box-shadow: none !important;
+  overflow: auto !important;
+  display: none !important;
+  grid-template-rows: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 18px !important;
+}
+
+.finance-page .cs-modal-backdrop.is-open,
+.finance-page .fc-company-modal.is-open,
+.finance-page .gl-modal-backdrop:not([hidden]),
+.finance-page .vc-modal-backdrop:not([hidden]),
+.finance-page .ap-modal-backdrop:not([hidden]),
+.finance-page .ar-modal-backdrop:not([hidden]) {
+  display: flex !important;
+}
+
+.finance-page .req-drawer-panel,
+.finance-page .gl-modal,
+.finance-page .vc-modal,
+.finance-page .ap-modal,
+.finance-page .ar-modal,
+.finance-page .bc-modal {
+  width: min(860px, calc(100vw - 32px)) !important;
+  max-width: 860px !important;
+  max-height: min(760px, calc(100dvh - 32px)) !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--erp-line) !important;
+  background: var(--erp-surface) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+}
+
+.finance-page .cs-modal,
+.finance-page .fc-company-modal-card {
+  width: min(860px, calc(100vw - 32px)) !important;
+  max-width: 860px !important;
+  max-height: min(760px, calc(100dvh - 32px)) !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--erp-line) !important;
+  background: var(--erp-surface) !important;
+  box-shadow: none !important;
+  overflow: auto !important;
+  display: block !important;
+}
+
+.finance-page #fcCompanyModalBody,
+.finance-page .fc-company-form-grid {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.finance-page #fcCompanyModalBody {
+  display: block !important;
+  min-height: 48px;
+}
+
+.finance-page .fc-company-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.finance-page .req-drawer-head,
+.finance-page .gl-modal-head,
+.finance-page .vc-modal-head,
+.finance-page .ap-modal-head,
+.finance-page .ar-modal-head,
+.finance-page [class$="-modal-head"] {
+  padding: 18px 20px !important;
+  border-bottom: 1px solid var(--erp-line) !important;
+  background: var(--erp-surface) !important;
+  align-items: flex-start !important;
+}
+
+.finance-page .req-drawer-head .ams-eyebrow,
+.finance-page .req-eyebrow {
+  display: block !important;
+  color: var(--erp-primary) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  margin-bottom: 4px !important;
+}
+
+.finance-page .req-drawer-head h2,
+.finance-page .gl-modal-head strong,
+.finance-page .vc-modal-head strong,
+.finance-page .ap-modal-head strong {
+  margin: 4px 0 0 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--erp-text) !important;
+}
+
+.finance-page .req-drawer-head p,
+.finance-page .gl-modal-head span,
+.finance-page .vc-modal-head span,
+.finance-page .ap-modal-head span {
+  margin: 4px 0 0 !important;
+  color: var(--erp-muted) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+}
+
+.finance-page [data-fr-review-body],
+.finance-page .req-form-grid,
+.finance-page .gl-modal-body,
+.finance-page .vc-modal-body,
+.finance-page .ap-modal-body,
+.finance-page .ar-modal-body {
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 18px 20px !important;
+  background: var(--erp-page-bg, #f8f9fa) !important;
+}
+
+.finance-page [data-fr-review-body] .req-form-grid,
+.finance-page .ams-review-detail-grid,
+.finance-page .req-review-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 16px 24px !important;
+  padding: 16px !important;
+  margin: 0 !important;
+  border: 1px solid var(--erp-line) !important;
+  border-radius: 4px !important;
+  background: var(--erp-surface) !important;
+}
+
+.finance-page .req-review-grid .req-field,
+.finance-page .ams-meta,
+.finance-page .req-field {
+  display: grid !important;
+  gap: 4px !important;
+}
+
+.finance-page .req-field label,
+.finance-page .ams-meta span,
+.finance-page .gl-form-grid label,
+.finance-page .vc-form-grid label,
+.finance-page .ap-form-grid label {
+  color: var(--erp-muted) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+
+.finance-page .req-field strong,
+.finance-page .ams-meta strong,
+.finance-page .req-field > div {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--erp-text) !important;
+  line-height: 1.4 !important;
+}
+
+.finance-page .req-form-actions,
+.finance-page [data-fr-review-actions],
+.finance-page .gl-form-actions,
+.finance-page .vc-form-actions,
+.finance-page .ap-form-actions {
+  min-height: 64px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  padding: 12px 20px !important;
+  border-top: 1px solid var(--erp-line) !important;
+  background: var(--erp-surface) !important;
+}
+
+.finance-page .req-review-help {
+  flex: 1 !important;
+  min-width: 0 !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  color: var(--erp-muted) !important;
+  margin-right: auto !important;
+}
+
+.finance-page [data-fr-review-actions] {
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
+}
+
+.finance-page [data-fr-review-actions] [data-fr-close-review] {
+  order: -1 !important;
+  margin-right: auto !important;
+}
+
+/* Forms inside modals */
+.finance-page .gl-form-grid,
+.finance-page .vc-form-grid,
+.finance-page .ap-form-grid,
+.finance-page .ar-form-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+}
+
+.finance-page :is(.req-control, .gl-input, .gl-select, .vc-input, .vc-select, .ap-input, .ap-select) {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--erp-line) !important;
+  border-radius: 4px !important;
+  background: var(--erp-surface) !important;
+  font-size: 13px !important;
+}
+
+.finance-page textarea.req-control,
+.finance-page textarea.gl-input,
+.finance-page textarea.vc-input {
+  min-height: 88px !important;
+  height: auto !important;
+  padding: 10px 12px !important;
+}
+
+/* Page headers like AMS */
+.finance-page :is(.req-head, .gl-page-head, .vc-head, .ap-head, .ar-head, .bc-head) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 16px !important;
+  margin: 0 0 16px !important;
+  border-radius: 0 !important;
+}
+
+.finance-page :is(.req-head h1, .gl-page-head h1, .vc-head h1, .ap-head h1) {
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.finance-page .req-card,
+.finance-page .gl-card,
+.finance-page .vc-card,
+.finance-page .ap-card {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 700px) {
+  .finance-page [data-fr-review-body] .req-form-grid,
+  .finance-page .req-review-grid,
+  .finance-page .gl-form-grid,
+  .finance-page .vc-form-grid,
+  .finance-page .ap-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

@@ -1,0 +1,624 @@
+{
+    "started_at": "2026-07-25T14:59:57+00:00",
+    "run_id": "20260725-145957-3fd98307",
+    "out_dir": "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-145957-3fd98307",
+    "state_path": "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-145957-3fd98307/fixture-state.json",
+    "base_url": "http://localhost/index.php",
+    "pass": 47,
+    "fail": 0,
+    "not_tested": 0,
+    "tests": [
+        {
+            "area": "Permissions",
+            "name": "viewer_cannot_verify_identity",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "area": "Permissions",
+            "name": "creator_can_verify_identity",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "area": "Permissions",
+            "name": "updater_can_manage_factor_assets",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "area": "Brand isolation",
+            "name": "verified_draft_bound_to_actor_and_brand",
+            "status": "PASS",
+            "detail": {
+                "same_actor": {
+                    "allowed": true,
+                    "source": "verified_session",
+                    "employee_id": 0
+                },
+                "other_actor": {
+                    "allowed": false,
+                    "source": "unverified",
+                    "employee_id": 0
+                },
+                "other_brand": {
+                    "allowed": false,
+                    "source": "unverified",
+                    "employee_id": 0
+                }
+            }
+        },
+        {
+            "area": "Brand isolation",
+            "name": "verification_grant_clears",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "area": "Brand isolation",
+            "name": "verification_grant_expires",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "area": "Brand isolation",
+            "name": "factor_assets_cross_brand_denied",
+            "status": "PASS",
+            "detail": {
+                "brand1": {
+                    "allowed": false,
+                    "source": "brand_mismatch",
+                    "employee_id": 0
+                },
+                "brand2": {
+                    "allowed": true,
+                    "source": "current_brand_employee",
+                    "employee_id": 342
+                }
+            }
+        },
+        {
+            "area": "Positions and assignments",
+            "name": "assignment_integrity_invariants",
+            "status": "PASS",
+            "detail": {
+                "multiPrimary": 0,
+                "seatDup": 0,
+                "crossAssignment": 0
+            }
+        },
+        {
+            "area": "Organization",
+            "name": "organization_positions_seats_readiness",
+            "status": "PASS",
+            "detail": {
+                "roots": 1,
+                "units": 14,
+                "positions": 18,
+                "seats": 26
+            }
+        },
+        {
+            "area": "Organization",
+            "name": "fixture_hierarchy_create",
+            "status": "PASS",
+            "detail": {
+                "root_id": 41,
+                "team_id": 42
+            }
+        },
+        {
+            "area": "Organization",
+            "name": "parent_and_cycle_guards",
+            "status": "PASS",
+            "detail": {
+                "cycle": "Cannot move a unit under its descendant (cycle prevention).",
+                "self": "A unit cannot be moved under itself."
+            }
+        },
+        {
+            "area": "Organization",
+            "name": "cross_brand_parent_rejected",
+            "status": "PASS",
+            "detail": {
+                "brand_2_root_id": 43
+            }
+        },
+        {
+            "area": "Organization",
+            "name": "unit_lifecycle_and_tree_integrity",
+            "status": "PASS",
+            "detail": {
+                "tree_units": 17
+            }
+        },
+        {
+            "area": "Positions and assignments",
+            "name": "position_and_seat_fixture_lifecycle",
+            "status": "PASS",
+            "detail": {
+                "position_id": 32,
+                "target_position_id": 33
+            }
+        },
+        {
+            "area": "Positions and assignments",
+            "name": "position_update_reporting_cycle_and_vacancy",
+            "status": "PASS",
+            "detail": {
+                "created_seats": 1
+            }
+        },
+        {
+            "area": "Positions and assignments",
+            "name": "single_primary_single_occupant_and_brand_guards",
+            "status": "PASS",
+            "detail": {
+                "assignment_id": 27
+            }
+        },
+        {
+            "area": "Movements",
+            "name": "transfer_preserves_history_and_position_lifecycle",
+            "status": "PASS",
+            "detail": {
+                "history_count": 2,
+                "current_position_id": 33
+            }
+        },
+        {
+            "area": "Authentication",
+            "name": "admin_persona_login",
+            "status": "PASS",
+            "detail": {
+                "login_code": 200,
+                "shell_code": 200
+            }
+        },
+        {
+            "area": "Authentication",
+            "name": "manager_persona_login",
+            "status": "PASS",
+            "detail": {
+                "login_code": 200,
+                "shell_code": 200
+            }
+        },
+        {
+            "area": "Authentication",
+            "name": "employee_persona_login",
+            "status": "PASS",
+            "detail": {
+                "login_code": 200,
+                "shell_code": 200
+            }
+        },
+        {
+            "area": "Employee UI",
+            "name": "admin_page_employee_list",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bytes": 366696
+            }
+        },
+        {
+            "area": "Employee UI",
+            "name": "admin_page_employee_details_employee_id_341",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bytes": 68660
+            }
+        },
+        {
+            "area": "Employee UI",
+            "name": "admin_page_employee_organization",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bytes": 155794
+            }
+        },
+        {
+            "area": "Employee UI",
+            "name": "admin_page_employee_positions_workforce",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bytes": 153175
+            }
+        },
+        {
+            "area": "Employee UI",
+            "name": "admin_page_employee_movements",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bytes": 52726
+            }
+        },
+        {
+            "area": "Brand isolation",
+            "name": "http_cross_brand_factor_bank_denied",
+            "status": "PASS",
+            "detail": {
+                "code": 404,
+                "json": {
+                    "success": false,
+                    "message": "Employee asset record was not found in the current brand.",
+                    "data": []
+                }
+            }
+        },
+        {
+            "area": "Identity",
+            "name": "http_verify_grants_draft_asset_access",
+            "status": "PASS",
+            "detail": {
+                "verify_code": 200,
+                "assets_code": 200
+            }
+        },
+        {
+            "area": "Identity",
+            "name": "exact_factor_triple_required",
+            "status": "PASS",
+            "detail": {
+                "good_code": 200,
+                "email_mismatch_code": 404,
+                "mobile_mismatch_code": 404,
+                "id_mismatch_code": 404
+            }
+        },
+        {
+            "area": "Identity",
+            "name": "inactive_factor_identity_rejected",
+            "status": "PASS",
+            "detail": {
+                "code": 422
+            }
+        },
+        {
+            "area": "Bank details",
+            "name": "bank_number_hashed_encrypted_masked",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bank_account_id": 31,
+                "last4": "31BA",
+                "json": {
+                    "success": true,
+                    "message": "Bank account saved.",
+                    "data": {
+                        "success": true,
+                        "factor_user_id": 9135,
+                        "bank_account_id": 31,
+                        "bank_accounts": [
+                            {
+                                "id": "31",
+                                "account_uuid": "8ad1efa7-ca72-4964-9e34-1349dfbfce38",
+                                "user_id": "9135",
+                                "account_holder_name": "Employee Master Audit",
+                                "bank_name": "Audit Test Bank",
+                                "branch_name": null,
+                                "ifsc_code": "HDFC0001234",
+                                "micr_code": null,
+                                "swift_code": null,
+                                "iban": null,
+                                "account_type": "salary",
+                                "account_number_last4": "31BA",
+                                "account_number_masked": "XXXXXXXXXXX31BA",
+                                "verification_document_id": null,
+                                "verification_status": "pending",
+                                "verified_by_user_id": null,
+                                "verified_at": null,
+                                "rejection_reason": null,
+                                "allow_payroll_credit": 1,
+                                "allow_reimbursement_credit": "0",
+                                "allow_refund_credit": "0",
+                                "status": "active",
+                                "created_at": "2026-07-25 10:00:07",
+                                "updated_at": "2026-07-25 10:00:07",
+                                "is_primary_payroll": 1,
+                                "payroll_purpose_enabled": "1",
+                                "bank_text": {
+                                    "captured_at": "2026-07-25 10:00:07",
+                                    "captured_from": "manual_employee_form",
+                                    "source_module": "hrms",
+                                    "is_primary_payroll": 1,
+                                    "allow_payroll_credit": 1,
+                                    "requested_primary_payroll": 0
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "area": "Bank details",
+            "name": "single_primary_and_duplicate_account_rejected",
+            "status": "PASS",
+            "detail": {
+                "second_code": 200,
+                "duplicate_code": 422,
+                "primary_count": 1
+            }
+        },
+        {
+            "area": "Bank details",
+            "name": "arbitrary_bank_id_denied",
+            "status": "PASS",
+            "detail": {
+                "code": 422,
+                "foreign_bank_available": true
+            }
+        },
+        {
+            "area": "Documents",
+            "name": "custom_document_fixture_saved_with_owner",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "document_id": 7,
+                "json": {
+                    "success": true,
+                    "message": "Personal document saved.",
+                    "data": {
+                        "success": true,
+                        "factor_user_id": 9135,
+                        "document_id": 7,
+                        "document_uuid": "80358a20-5256-416e-83e4-5d1e5e944776",
+                        "files": []
+                    }
+                }
+            }
+        },
+        {
+            "area": "Documents",
+            "name": "unsafe_document_upload_rejected",
+            "status": "PASS",
+            "detail": {
+                "code": 422
+            }
+        },
+        {
+            "area": "Documents",
+            "name": "arbitrary_document_id_denied",
+            "status": "PASS",
+            "detail": {
+                "code": 422,
+                "foreign_document_available": true
+            }
+        },
+        {
+            "area": "Brand isolation",
+            "name": "route_form_factor_id_mismatch_rejected",
+            "status": "PASS",
+            "detail": {
+                "code": 422
+            }
+        },
+        {
+            "area": "Directory and profile",
+            "name": "create_fixture_employee_lifecycle",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "employee_id": 343
+            }
+        },
+        {
+            "area": "Identity",
+            "name": "duplicate_factor_linkage_conflict",
+            "status": "PASS",
+            "detail": {
+                "code": 409
+            }
+        },
+        {
+            "area": "Directory and profile",
+            "name": "update_fixture_employee_stable_factor_mapping",
+            "status": "PASS",
+            "detail": {
+                "code": 200
+            }
+        },
+        {
+            "area": "Directory and profile",
+            "name": "deactivate_fixture_employee_lifecycle",
+            "status": "PASS",
+            "detail": {
+                "code": 200
+            }
+        },
+        {
+            "area": "Permissions",
+            "name": "manager_viewer_cannot_verify_factor_identity",
+            "status": "PASS",
+            "detail": {
+                "code": 403
+            }
+        },
+        {
+            "area": "Permissions",
+            "name": "employee_own_profile_only",
+            "status": "PASS",
+            "detail": {
+                "own": 200,
+                "foreign": 200,
+                "foreign_denied_payload": true
+            }
+        },
+        {
+            "area": "GPS/photo entry point",
+            "name": "field_employee_context_eligible",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "mode": "field"
+            }
+        },
+        {
+            "area": "GPS/photo entry point",
+            "name": "live_photo_required_and_posted_employee_ignored",
+            "status": "PASS",
+            "detail": {
+                "code": 422,
+                "message": "Capture a fresh live photo and try again."
+            }
+        },
+        {
+            "area": "GPS/photo entry point",
+            "name": "check_in_with_gps_photo_fixture",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "json": {
+                    "success": true,
+                    "message": "Checked in with GPS and live photo evidence.",
+                    "data": {
+                        "event_id": 9,
+                        "daily_attendance_id": 487,
+                        "action": "check_in",
+                        "captured_at": "2026-07-25 10:00:12",
+                        "evidence_hash": "3fd399b983a14d9c123aad9955c1751350bff850757c4387fcf68512acf2194f",
+                        "context": {
+                            "available": true,
+                            "eligible": true,
+                            "tables_ready": true,
+                            "message": "Field/mobile attendance is enabled. GPS and a live photo are required.",
+                            "date": "2026-07-25",
+                            "mode": "field",
+                            "mode_label": "Field / Mobile",
+                            "profile": {
+                                "id": 21,
+                                "profile_code": "EM_AUDIT_20260725_145957_4E666277_FIELD",
+                                "profile_name": "Employee Master Audit Field",
+                                "profile_type": "field_work",
+                                "calculation_mode": "location_evidence",
+                                "effective_from": "2026-07-25",
+                                "effective_to": ""
+                            },
+                            "field_assignment": [],
+                            "wfh_request": [],
+                            "policy": {
+                                "location_required": true,
+                                "live_photo_required": true,
+                                "check_in_photo_required": true,
+                                "check_out_photo_required": true,
+                                "maximum_accuracy_meters": 100,
+                                "camera_capture_only": true,
+                                "requires_manager_review": true,
+                                "approval_basis": "field_profile"
+                            },
+                            "today": {
+                                "next_action": "check_out",
+                                "next_action_label": "Check Out",
+                                "checked_in": true,
+                                "checked_out": false,
+                                "check_in_at": "2026-07-25 10:00:12",
+                                "check_out_at": "",
+                                "check_in_evidence_id": 9,
+                                "check_out_evidence_id": 0,
+                                "status": "present",
+                                "approval_status": "draft",
+                                "evidence_status": "pending_review"
+                            },
+                            "employee": {
+                                "id": 341,
+                                "employee_code": "EMPLOYEE-9133",
+                                "display_name": "Employee Master Audit Employee"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "area": "GPS/photo entry point",
+            "name": "check_out_with_gps_photo_fixture",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "json": {
+                    "success": true,
+                    "message": "Checked out with GPS and live photo evidence.",
+                    "data": {
+                        "event_id": 10,
+                        "daily_attendance_id": 487,
+                        "action": "check_out",
+                        "captured_at": "2026-07-25 10:00:12",
+                        "evidence_hash": "c10fb40f65fe9ab20d9faa7cfd7a2d650731b42f710160eeae71092a3d251bb9",
+                        "context": {
+                            "available": true,
+                            "eligible": true,
+                            "tables_ready": true,
+                            "message": "Field/mobile attendance is enabled. GPS and a live photo are required.",
+                            "date": "2026-07-25",
+                            "mode": "field",
+                            "mode_label": "Field / Mobile",
+                            "profile": {
+                                "id": 21,
+                                "profile_code": "EM_AUDIT_20260725_145957_4E666277_FIELD",
+                                "profile_name": "Employee Master Audit Field",
+                                "profile_type": "field_work",
+                                "calculation_mode": "location_evidence",
+                                "effective_from": "2026-07-25",
+                                "effective_to": ""
+                            },
+                            "field_assignment": [],
+                            "wfh_request": [],
+                            "policy": {
+                                "location_required": true,
+                                "live_photo_required": true,
+                                "check_in_photo_required": true,
+                                "check_out_photo_required": true,
+                                "maximum_accuracy_meters": 100,
+                                "camera_capture_only": true,
+                                "requires_manager_review": true,
+                                "approval_basis": "field_profile"
+                            },
+                            "today": {
+                                "next_action": "completed",
+                                "next_action_label": "Attendance Completed",
+                                "checked_in": true,
+                                "checked_out": true,
+                                "check_in_at": "2026-07-25 10:00:12",
+                                "check_out_at": "2026-07-25 10:00:12",
+                                "check_in_evidence_id": 9,
+                                "check_out_evidence_id": 10,
+                                "status": "present",
+                                "approval_status": "draft",
+                                "evidence_status": "pending_review"
+                            },
+                            "employee": {
+                                "id": 341,
+                                "employee_code": "EMPLOYEE-9133",
+                                "display_name": "Employee Master Audit Employee"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "area": "Cleanup",
+            "name": "all_fixture_rows_removed",
+            "status": "PASS",
+            "detail": {
+                "hrms_users": 0,
+                "erp_users": 0,
+                "factor_users": 0
+            }
+        }
+    ],
+    "cleanup": {
+        "hrms_users": 0,
+        "erp_users": 0,
+        "factor_users": 0
+    },
+    "finished_at": "2026-07-25T15:00:13+00:00",
+    "ready": true
+}

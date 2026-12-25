@@ -1,0 +1,704 @@
+[
+    {
+        "key": "177|BR26W3Z5V8AD|BH26NDX76FG5|inventory",
+        "local": {
+            "id": "1",
+            "user_id": "177",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "inventory",
+            "access_status": "active",
+            "access_level": "owner",
+            "email": "prafulsshah@yahoo.com",
+            "display_name": "Praful Shah",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 1,
+            "user_id": "177",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "inventory",
+            "access_status": "active",
+            "access_level": "owner",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "177|BR26W3Z5V8AD|BH26NDX76FG5|procurement",
+        "local": {
+            "id": "2",
+            "user_id": "177",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "procurement",
+            "access_status": "active",
+            "access_level": "owner",
+            "email": "prafulsshah@yahoo.com",
+            "display_name": "Praful Shah",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 2,
+            "user_id": "177",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "procurement",
+            "access_status": "active",
+            "access_level": "owner",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "177|BR26W3Z5V8AD|BH26NDX76FG5|finance",
+        "local": {
+            "id": "3",
+            "user_id": "177",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "finance",
+            "access_status": "active",
+            "access_level": "owner",
+            "email": "prafulsshah@yahoo.com",
+            "display_name": "Praful Shah",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 3,
+            "user_id": "177",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "finance",
+            "access_status": "active",
+            "access_level": "owner",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "177|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "4",
+            "user_id": "177",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "owner",
+            "email": "prafulsshah@yahoo.com",
+            "display_name": "Praful Shah",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 4,
+            "user_id": "177",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "owner",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "6|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "21",
+            "user_id": "6",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "suspended",
+            "access_level": "viewer",
+            "email": "m.rambabu434@gmail.com",
+            "display_name": "M rambabu",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 21,
+            "user_id": "6",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "suspended",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "173|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "22",
+            "user_id": "173",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "dksivvam@gmail.com",
+            "display_name": "D K Sivvam",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 22,
+            "user_id": "173",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "178|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "23",
+            "user_id": "178",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "sateeshh@gmail.com",
+            "display_name": "Sateesh H",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 23,
+            "user_id": "178",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "1002|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "25",
+            "user_id": "1002",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "factor-user-1002@efactor-payroll-demo.local",
+            "display_name": "Harish Kumar",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 25,
+            "user_id": "1002",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "184|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "53",
+            "user_id": "184",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "venisirika@gmail.com",
+            "display_name": "Violet Evergarden",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 53,
+            "user_id": "184",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "219|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "55",
+            "user_id": "219",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "ikjwala@gmail.com",
+            "display_name": "Hari kumar",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 55,
+            "user_id": "219",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "240|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "57",
+            "user_id": "240",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "kittu777.radha@gmail.com",
+            "display_name": "Levi Ackerman",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 57,
+            "user_id": "240",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "9103|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "58",
+            "user_id": "9103",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "hrms-demo-user-4@efactor-payroll-demo.local",
+            "display_name": "Rahul Kumar",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 58,
+            "user_id": "9103",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "9105|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "61",
+            "user_id": "9105",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "hrms-demo-user-8@efactor-payroll-demo.local",
+            "display_name": "Arjun Naik",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 61,
+            "user_id": "9105",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "9107|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "63",
+            "user_id": "9107",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "hrms-demo-user-51@efactor-payroll-demo.local",
+            "display_name": "Naveen Worker",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 63,
+            "user_id": "9107",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "9108|BR26W3Z5V8AD|BH2694RPE5FP|hrms",
+        "local": {
+            "id": "65",
+            "user_id": "9108",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH2694RPE5FP",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "hrms-demo-user-54@efactor-payroll-demo.local",
+            "display_name": "Anil Kumar",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 65,
+            "user_id": "9108",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "4",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH2694RPE5FP",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "9109|BR26W3Z5V8AD|BH2694RPE5FP|hrms",
+        "local": {
+            "id": "66",
+            "user_id": "9109",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH2694RPE5FP",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "hrms-demo-user-55@efactor-payroll-demo.local",
+            "display_name": "Meena Rao",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 66,
+            "user_id": "9109",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "4",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH2694RPE5FP",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "353|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "73",
+            "user_id": "353",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "powercareamroha@gmail.com",
+            "display_name": "FoundVal Test",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 73,
+            "user_id": "353",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "352|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "74",
+            "user_id": "352",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "maxtronelevators@yahoo.co.in",
+            "display_name": "FoundVal",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 74,
+            "user_id": "352",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "351|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "75",
+            "user_id": "351",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "panugatlaadithya@gmail.com",
+            "display_name": "FoundVal",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 75,
+            "user_id": "351",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "177|BR26W3Z5V8AD|BH26NDX76FG5|project_management",
+        "local": {
+            "id": "436",
+            "user_id": "177",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "project_management",
+            "access_status": "active",
+            "access_level": "owner",
+            "email": "prafulsshah@yahoo.com",
+            "display_name": "Praful Shah",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 436,
+            "user_id": "177",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "project_management",
+            "access_status": "active",
+            "access_level": "owner",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "177|BR26W3Z5V8AD|BH26NDX76FG5|dms",
+        "local": {
+            "id": "11000",
+            "user_id": "177",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "dms",
+            "access_status": "active",
+            "access_level": "owner",
+            "email": "prafulsshah@yahoo.com",
+            "display_name": "Praful Shah",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 11000,
+            "user_id": "177",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "dms",
+            "access_status": "active",
+            "access_level": "owner",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "177|BR26W3Z5V8AD|BH26NDX76FG5|asset_management",
+        "local": {
+            "id": "11001",
+            "user_id": "177",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "asset_management",
+            "access_status": "active",
+            "access_level": "owner",
+            "email": "prafulsshah@yahoo.com",
+            "display_name": "Praful Shah",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 11001,
+            "user_id": "177",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "asset_management",
+            "access_status": "active",
+            "access_level": "owner",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "2|BR26W3Z5V8AD|BH26NDX76FG5|asset_management",
+        "local": {
+            "id": "11002",
+            "user_id": "2",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "asset_management",
+            "access_status": "active",
+            "access_level": "operator",
+            "email": "balasai006@gmail.com",
+            "display_name": "kumar Kumar",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 11002,
+            "user_id": "2",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "asset_management",
+            "access_status": "active",
+            "access_level": "operator",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "6|BR26W3Z5V8AD|BH26NDX76FG5|asset_management",
+        "local": {
+            "id": "11003",
+            "user_id": "6",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "asset_management",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "m.rambabu434@gmail.com",
+            "display_name": "M rambabu",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 11003,
+            "user_id": "6",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "asset_management",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "219|BR26W3Z5V8AD|BH26NDX76FG5|inventory",
+        "local": {
+            "id": "11022",
+            "user_id": "219",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "inventory",
+            "access_status": "active",
+            "access_level": "admin",
+            "email": "ikjwala@gmail.com",
+            "display_name": "Hari kumar",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 11022,
+            "user_id": "219",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "inventory",
+            "access_status": "active",
+            "access_level": "admin",
+            "artic_fox": true
+        }
+    },
+    {
+        "key": "9108|BR26W3Z5V8AD|BH26NDX76FG5|inventory",
+        "local": {
+            "id": "11023",
+            "user_id": "9108",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "inventory",
+            "access_status": "active",
+            "access_level": "viewer",
+            "email": "hrms-demo-user-54@efactor-payroll-demo.local",
+            "display_name": "Anil Kumar",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 11023,
+            "user_id": "9108",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "inventory",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    }
+]

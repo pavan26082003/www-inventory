@@ -1,0 +1,488 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-11T05:45:00.000Z",
+  "__export_source": "hrms.attendance.v3.audit",
+  "resources": [
+    {
+      "_id": "wrk_att_v3_complete",
+      "_type": "workspace",
+      "name": "HRMS Attendance V3 Complete",
+      "description": "Actual registered Attendance V3 APIs from local HRMS_Routes.php. No live secrets."
+    },
+    {
+      "_id": "env_att_v3_local",
+      "_type": "environment",
+      "parentId": "wrk_att_v3_complete",
+      "name": "Local Ampps",
+      "data": {
+        "base_url": "http://localhost",
+        "index": "/index.php",
+        "brand_id": "BR26W3Z5V8AD",
+        "branch_id": "BH26NDX76FG5",
+        "employee_id": "3222",
+        "attendance_user_id": "1",
+        "ci_session": "<LOCAL_SESSION_COOKIE>"
+      }
+    },
+
+    {"_id": "fld_01_health", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "01 Database health", "environment": {}},
+    {"_id": "fld_02_directory", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "02 Employee directory and details", "environment": {}},
+    {"_id": "fld_03_register", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "03 Employee Attendance registration [WRITE]", "environment": {}},
+    {"_id": "fld_04_images", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "04 JPEG images and retrieval", "environment": {}},
+    {"_id": "fld_05_enroll", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "05 Face enrollment and templates [BIOMETRIC]", "environment": {}},
+    {"_id": "fld_06_recognize", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "06 Face recognition [LOCAL TEST]", "environment": {}},
+    {"_id": "fld_07_checkin", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "07 Face Check In [WRITE LOCAL TEST]", "environment": {}},
+    {"_id": "fld_08_checkout", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "08 Face Check Out [WRITE LOCAL TEST]", "environment": {}},
+    {"_id": "fld_09_history", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "09 Attendance punch history (closest reads)", "environment": {}},
+    {"_id": "fld_10_daily", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "10 Daily and monthly Attendance", "environment": {}},
+    {"_id": "fld_11_device", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "11 Device registration (no HTTP CRUD)", "environment": {}},
+    {"_id": "fld_12_sync", "_type": "request_group", "parentId": "wrk_att_v3_complete", "name": "12 Attendance synchronization [WRITE]", "environment": {}},
+
+    {
+      "_id": "req_db_health",
+      "_type": "request",
+      "parentId": "fld_01_health",
+      "name": "GET db-health",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/db-health",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_external_health",
+      "_type": "request",
+      "parentId": "fld_01_health",
+      "name": "GET external-health",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/external-health",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+
+    {
+      "_id": "req_dir_missing",
+      "_type": "request",
+      "parentId": "fld_02_directory",
+      "name": "GET employee-directory (MISSING — expect 404)",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employee-directory",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "description": "Not registered. Working URL is /employees/{id}/directory."
+    },
+    {
+      "_id": "req_dir_working",
+      "_type": "request",
+      "parentId": "fld_02_directory",
+      "name": "GET employees/{id}/directory (WORKING)",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/directory",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "description": "Consolidated employee + attendance mapping + photo + face status. No biometric templates."
+    },
+    {
+      "_id": "req_status",
+      "_type": "request",
+      "parentId": "fld_02_directory",
+      "name": "GET employees/{id}/status",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/status",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_face_meta",
+      "_type": "request",
+      "parentId": "fld_02_directory",
+      "name": "GET employees/{id}/face metadata",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/face",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "parentId": "fld_03_register",
+      "name": "POST employees/{id}/register [WRITE]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/register",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {"mimeType": "application/json", "text": "{}"}
+    },
+
+    {
+      "_id": "req_photo_get",
+      "_type": "request",
+      "parentId": "fld_04_images",
+      "name": "GET employees/{id}/photo",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/photo",
+      "headers": [
+        {"name": "Accept", "value": "image/jpeg, application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_face_image",
+      "_type": "request",
+      "parentId": "fld_04_images",
+      "name": "GET employees/{id}/face-image/1",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/face-image/1",
+      "headers": [
+        {"name": "Accept", "value": "image/jpeg, application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_public_deny",
+      "_type": "request",
+      "parentId": "fld_04_images",
+      "name": "GET direct Face_Recognition file (expect 403)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/files/attendance/Face_Recognition/{{ _.brand_id }}/{{ _.branch_id }}/{{ _.employee_id }}/enroll/2/s1.jpg",
+      "headers": [{"name": "Accept", "value": "*/*"}]
+    },
+    {
+      "_id": "req_photo_upload",
+      "_type": "request",
+      "parentId": "fld_04_images",
+      "name": "POST employees/{id}/photo [WRITE multipart]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/photo",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {"mimeType": "multipart/form-data", "params": [{"name": "photo", "type": "file", "fileName": "", "value": ""}]}
+    },
+    {
+      "_id": "req_photo_delete",
+      "_type": "request",
+      "parentId": "fld_04_images",
+      "name": "DELETE employees/{id}/photo [WRITE]",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/photo",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+
+    {
+      "_id": "req_enroll",
+      "_type": "request",
+      "parentId": "fld_05_enroll",
+      "name": "POST employees/{id}/face enroll [BIOMETRIC WRITE]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/face",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_confirmed\": true,\n  \"replace\": false,\n  \"samples\": [\n    {\"descriptor\": [], \"image\": \"data:image/jpeg;base64,\"},\n    {\"descriptor\": [], \"image\": \"data:image/jpeg;base64,\"},\n    {\"descriptor\": [], \"image\": \"data:image/jpeg;base64,\"}\n  ]\n}"
+      },
+      "description": "Fill three 128-float descriptors and JPEG data-URLs from the Employee Details capture UI. Do not commit real biometrics."
+    },
+    {
+      "_id": "req_revoke",
+      "_type": "request",
+      "parentId": "fld_05_enroll",
+      "name": "DELETE employees/{id}/face revoke [BIOMETRIC WRITE]",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/face",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"confirm\": true,\n  \"reason\": \"Audit revoke test reason\"\n}"
+      }
+    },
+    {
+      "_id": "req_tpl_sync",
+      "_type": "request",
+      "parentId": "fld_05_enroll",
+      "name": "GET face-templates/sync (encrypted only)",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/face-templates/sync",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "description": "Returns descriptor_encrypted HRMSFACE1 blobs only. Never plaintext."
+    },
+
+    {
+      "_id": "req_ft_health",
+      "_type": "request",
+      "parentId": "fld_06_recognize",
+      "name": "GET face-test/health [LOCAL TEST]",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/face-test/health",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_ft_verify",
+      "_type": "request",
+      "parentId": "fld_06_recognize",
+      "name": "POST face-test/verify [LOCAL TEST]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/face-test/verify",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_for_test\": true,\n  \"descriptor\": []\n}"
+      },
+      "description": "Requires Face Test enabled and session branch BH26NDX76FG5. Paste a 128-float descriptor; do not store real biometrics in git."
+    },
+
+    {
+      "_id": "req_checkin",
+      "_type": "request",
+      "parentId": "fld_07_checkin",
+      "name": "POST face-test/punch check_in [WRITE]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/face-test/punch",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_for_test\": true,\n  \"punch_type\": \"check_in\",\n  \"descriptor\": []\n}"
+      },
+      "description": "Creates attendance_events + Daily Attendance. Avoid during read-only audits."
+    },
+
+    {
+      "_id": "req_checkout",
+      "_type": "request",
+      "parentId": "fld_08_checkout",
+      "name": "POST face-test/punch check_out [WRITE]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/face-test/punch",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_for_test\": true,\n  \"punch_type\": \"check_out\",\n  \"descriptor\": []\n}"
+      }
+    },
+
+    {
+      "_id": "req_imports",
+      "_type": "request",
+      "parentId": "fld_09_history",
+      "name": "GET face-sync/imports-data",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/face-sync/imports-data",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "description": "Closest registered import/history listing. No dedicated attendance_events history API."
+    },
+
+    {
+      "_id": "req_filters",
+      "_type": "request",
+      "parentId": "fld_10_daily",
+      "name": "GET filters-data",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/filters-data",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_daily",
+      "_type": "request",
+      "parentId": "fld_10_daily",
+      "name": "GET daily-data",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/daily-data",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_monthly",
+      "_type": "request",
+      "parentId": "fld_10_daily",
+      "name": "GET monthly-data",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/monthly-data",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_manual",
+      "_type": "request",
+      "parentId": "fld_10_daily",
+      "name": "GET manual-data",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/manual-data",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_daily_alias",
+      "_type": "request",
+      "parentId": "fld_10_daily",
+      "name": "GET api/v1/hrms/attendance/daily (alias)",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/api/v1/hrms/attendance/daily",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_self_context",
+      "_type": "request",
+      "parentId": "fld_10_daily",
+      "name": "GET self/context",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/self/context",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+
+    {
+      "_id": "req_device_note",
+      "_type": "request",
+      "parentId": "fld_11_device",
+      "name": "NOTE — no device CRUD HTTP API",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/db-health",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "description": "Devices are rows in attendance_db.attendance_devices (seeded hrms-face-attendance). Face punches validate that row in service code. No register/list device HTTP endpoints exist."
+    },
+
+    {
+      "_id": "req_external_preview",
+      "_type": "request",
+      "parentId": "fld_12_sync",
+      "name": "GET external-preview",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/external-preview",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_external_sync",
+      "_type": "request",
+      "parentId": "fld_12_sync",
+      "name": "POST external-sync [WRITE]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/external-sync",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_device_sync",
+      "_type": "request",
+      "parentId": "fld_12_sync",
+      "name": "POST device-db-sync [WRITE]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/device-db-sync",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_face_sync_run",
+      "_type": "request",
+      "parentId": "fld_12_sync",
+      "name": "POST face-sync/run [WRITE alias]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/face-sync/run",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    }
+  ]
+}

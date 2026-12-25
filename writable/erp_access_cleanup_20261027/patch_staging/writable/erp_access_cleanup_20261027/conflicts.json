@@ -1,0 +1,29 @@
+[
+    {
+        "key": "2|BR26W3Z5V8AD|BH26NDX76FG5|hrms",
+        "local": {
+            "id": "20",
+            "user_id": "2",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "manager",
+            "email": "balasai006@gmail.com",
+            "display_name": "kumar Kumar",
+            "user_status": "active"
+        },
+        "server": {
+            "server_id": 20,
+            "user_id": "2",
+            "legacy_brand_id": "1",
+            "legacy_branch_id": "1",
+            "brand_id": "BR26W3Z5V8AD",
+            "branch_id": "BH26NDX76FG5",
+            "module_key": "hrms",
+            "access_status": "active",
+            "access_level": "viewer",
+            "artic_fox": true
+        }
+    }
+]

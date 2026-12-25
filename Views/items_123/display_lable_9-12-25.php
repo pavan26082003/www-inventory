@@ -1,0 +1,439 @@
+<?php 
+$node_ids = ['FFFFFFFFFFFFFFFF7EC2000000005200']; 
+$allowedWidth = 800; 
+$allowedHeight = 600; 
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Label Designer</title>
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #e3f2fd, #ffffff);
+  margin: 0;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 50px); /* Full screen minus navbar */
+}
+
+.left-panel {
+  width: 90px;
+  background: black;
+  padding-top: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h3 { color: #0d47a1; text-align: center; }
+
+button, select {
+  margin-bottom: 15px;
+  display: inline;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+#nodeSelect, #frameType { width: 100px; height: 30px; }
+
+button {
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  height: 30px;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #f9f9f9;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  width: 50%;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.close:hover { color: red; }
+
+.preview-container-outer {
+  width: 60%;
+  max-width: 450px;
+  aspect-ratio: 1 / 1;
+  background-color: rgba(0,0,0,0.5);
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+.preview-container {
+  width: 300px;
+  height: 300px;
+  border-radius: 6px;
+  position: relative;
+
+ 
+}
+
+#imagePreview {
+  max-width: 100%;
+  max-height: 100%;
+  display: none;
+  transition: transform 0.4s ease;
+  margin-top: 0 !important;
+}
+
+.button-group {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  height: 50px;
+  background-color: black;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 20px;
+  box-sizing: border-box; /* corrected */
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+ /* White shadow */
+   box-shadow: 0 4px 20px rgba(0, 123, 255, 0.8);
+}
+
+
+.icon-only-button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-left:-5px;
+  font-size: 10px;
+}
+
+.icon-only-button i {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+
+
+.icon-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left:-35px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 10px;
+  width: 100px;
+  height: 60px;
+  margin-bottom: 15px;
+}
+
+.icon-upload-label i {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+
+.icon-dropdown-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  width: 60px;
+  margin-bottom: 15px;
+  margin-left:-15px;
+}
+
+.icon-dropdown-wrapper select {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.icon-dropdown-wrapper .dropdown-icon {
+  font-size: 24px;
+  color: white;
+}
+
+.icon-dropdown-wrapper .dropdown-text {
+  margin-top: 5px;
+  font-size: 9px;
+  text-align: center;
+  color: white;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar"><span style="font-weight:bold; margin-right:-20px;">Label Designer</span></nav>
+
+<div class="container">
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <button id="openProductModal" class="icon-only-button" 
+        style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+  <i class="bi bi-box"></i>
+  <span style="font-size:8px;">View Product Info</span>
+</button>
+
+
+    <label for="imageUpload" class="icon-upload-label">
+      <i class="bi bi-image"></i>
+      <span style="font-size:8px">Upload Image</span>
+    </label>
+    <input type="file" id="imageUpload" accept="image/*" style="display:none;">
+
+    <div class="icon-dropdown-wrapper">
+      <i class="bi bi-menu-up dropdown-icon"></i>
+      <div class="dropdown-text">Select Frame Type</div>
+      <select id="frameType">
+        <option value="">Select Frame Type</option>
+        <option value="Vertical">Vertical</option>
+        <option value="Horizontal">Horizontal</option>
+        <option value="Rotate">Rotate</option>
+      </select>
+    </div>
+
+    <div class="icon-dropdown-wrapper">
+      <i class="bi bi-menu-up dropdown-icon"></i>
+      <div class="dropdown-text">Select Node</div>
+      <select id="nodeSelect" required>
+        <option value="">Select Node</option>
+        <?php foreach ($node_ids as $id): ?>
+          <option value="<?= htmlspecialchars($id) ?>"><?= htmlspecialchars($id) ?></option>
+        <?php endforeach; ?>
+        <option value="FFFFFFFFFFFFFFFF7EC200000005E800">Default Node</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+      
+        <div class="preview-container-outer">
+             
+            <div class="preview-container">
+          <img id="imagePreview" style="border: 2px solid black; margin-left:-250px;" src="#" alt="Preview">
+         </div>
+        
+           <div style="margin-right:-570px; margin-bottom:350px;" >
+           <div style="font-size:10px; color:white;">Width: <span id="imageWidth">0</span> px</div>
+           <div style="font-size:10px; color:white;">Height: <span id="imageHeight">0</span> px</div>
+           </div>
+        </div>
+ 
+    <div class="button-group">  
+      <button type="button" id="validateBtn"><i class="bi bi-check-circle"></i> Validate</button>
+      <button type="button" id="saveBtn" disabled><i class="bi bi-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h4 style="margin-bottom:10px; font-weight:bold;">Product Information</h4>
+    <p><strong>Model Name:</strong> <?= htmlspecialchars($modelname ?? '') ?></p>
+    <p><strong>Model No:</strong> <?= htmlspecialchars($modelno ?? '') ?></p>
+    <p><strong>Product Name:</strong> <?= htmlspecialchars($category ?? '') ?></p>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+let uploadedImage = null;
+let currentRotation = 0;
+let isImageValid = false;
+
+const imageUpload = document.getElementById('imageUpload');
+const imagePreview = document.getElementById('imagePreview');
+const frameType = document.getElementById('frameType');
+const validateBtn = document.getElementById('validateBtn');
+const saveBtn = document.getElementById('saveBtn');
+const nodeSelect = document.getElementById('nodeSelect');
+
+const allowedWidth = <?= json_encode($allowedWidth) ?>;
+const allowedHeight = <?= json_encode($allowedHeight) ?>;
+
+// Modal
+$("#openProductModal").click(() => $("#productModal").fadeIn());
+$(".close").click(() => $("#productModal").fadeOut());
+$(window).click(e => { if($(e.target).is("#productModal")) $("#productModal").fadeOut(); });
+
+
+
+
+
+
+
+
+
+// Image Upload
+imageUpload.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file || !file.type.startsWith('image/')) return;
+
+  const reader = new FileReader();
+  reader.onload = event => {
+    uploadedImage = new Image();
+    uploadedImage.onload = () => {
+      // Set width & height dynamically
+      document.getElementById('imageWidth').textContent = uploadedImage.width;
+      document.getElementById('imageHeight').textContent = uploadedImage.height;
+
+      // Size validation
+      if (uploadedImage.width !== allowedWidth || uploadedImage.height !== allowedHeight) {
+        alert(`❌ Image size must be exactly ${allowedWidth}x${allowedHeight}px.\nYour image: ${uploadedImage.width}x${uploadedImage.height}px`);
+        imageUpload.value = "";
+        uploadedImage = null;
+        imagePreview.style.display = 'none';
+        document.getElementById('imageWidth').textContent = 0;
+        document.getElementById('imageHeight').textContent = 0;
+        return;
+      }
+
+      imagePreview.src = event.target.result;
+      imagePreview.style.display = 'block';
+      currentRotation = 0;
+      imagePreview.style.transform = 'rotate(0deg)';
+      isImageValid = false;
+      saveBtn.disabled = true;
+      alert("✅ Size is valid! Click Validate to check colors.");
+    };
+    uploadedImage.src = event.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+
+
+
+
+
+
+
+
+
+// Frame Type change
+frameType.addEventListener('change', () => {
+  if (!uploadedImage) return;
+  const selected = frameType.value;
+  if (selected === 'Vertical') currentRotation = 0;
+  else if (selected === 'Horizontal') currentRotation = 90;
+  else if (selected === 'Rotate') currentRotation = (currentRotation + 90) % 360;
+  imagePreview.style.transform = `rotate(${currentRotation}deg)`;
+});
+
+// Color Validation
+function isAllowedColor(r,g,b){
+  const tolerance = 60;
+  const allowedColors = [
+    [255,255,255],[0,0,0],[255,0,0],[255,255,0],[255,200,180],
+    [255,165,0],[175,89,85],[201,159,110],[255,204,0],[51,51,51]
+  ];
+  return allowedColors.some(([ar,ag,ab]) =>
+    Math.abs(r-ar)<=tolerance && Math.abs(g-ag)<=tolerance && Math.abs(b-ab)<=tolerance
+  );
+}
+
+validateBtn.addEventListener('click', () => {
+  if (!uploadedImage) return alert("⚠️ Upload an image first.");
+
+  const canvas = document.createElement('canvas');
+  canvas.width = uploadedImage.width;
+  canvas.height = uploadedImage.height;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(uploadedImage, 0, 0);
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+  for (let i = 0; i < data.length; i += 4) {
+    const [r,g,b] = [data[i], data[i+1], data[i+2]];
+    if (!isAllowedColor(r,g,b)) {
+      alert(`❌ Invalid color found: (${r}, ${g}, ${b})`);
+      saveBtn.disabled = true;
+      return;
+    }
+  }
+  alert("✅ Colors are valid!");
+  isImageValid = true;
+  saveBtn.disabled = !nodeSelect.value;
+});
+
+nodeSelect.addEventListener('change', () => {
+  if (isImageValid && uploadedImage) saveBtn.disabled = false;
+});
+
+saveBtn.addEventListener('click', () => {
+  alert("💾 Save clicked — implement AJAX here.");
+});
+</script>
+</body>
+</html>

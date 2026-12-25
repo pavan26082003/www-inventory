@@ -1,0 +1,22 @@
+# CHANGED_FILES.txt — E2E-INV-20260729 audit package
+
+# Deliverables created (no production workflow refactors):
+writable/inventory_e2e_audit_20260729/COMPLETE_AUDIT_REPORT.md
+writable/inventory_e2e_audit_20260729/WORKFLOW_STATUS_MATRIX.md
+writable/inventory_e2e_audit_20260729/CLEANUP_DRY_RUN.sql
+writable/inventory_e2e_audit_20260729/CLEANUP_CONFIRMED_LEGACY_DATA.sql
+writable/inventory_e2e_audit_20260729/E2E_TEST_DATA_SEED.php
+writable/inventory_e2e_audit_20260729/E2E_TEST_SCENARIOS.md
+writable/inventory_e2e_audit_20260729/E2E_TEST_RESULTS.md
+writable/inventory_e2e_audit_20260729/DATA_RECONCILIATION.sql
+writable/inventory_e2e_audit_20260729/ROLLBACK_AND_CLEANUP_TEST_DATA.sql
+writable/inventory_e2e_audit_20260729/UI_TEST_NOTES.md
+writable/inventory_e2e_audit_20260729/CHANGED_FILES.txt
+writable/inventory_e2e_audit_20260729/E2E_SEED_MANIFEST.json
+writable/inventory_e2e_audit_20260729/REMAINING_GAPS.md
+
+# Schema patches: none applied in this audit.
+# Production app/Views, Models, Controllers: unchanged in this audit pass.
+# Prior inbound receiving validation fixes (separate conversation) remain in:
+#   app/Views/Inventory/Pages/Logistics/inbound-deliveries.php
+#   app/Models/Inventory/InventoryLogisticsModel.php (pending_qty formula)

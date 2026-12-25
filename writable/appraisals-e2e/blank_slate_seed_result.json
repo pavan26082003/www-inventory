@@ -1,0 +1,32 @@
+{
+    "run_id": "BLANK-20260722-085020",
+    "backup": "C:\\Program Files\\Ampps\\www\/writable\/backup\/appraisals-blank-slate-20260722-083843",
+    "scale_id": 8,
+    "weight_profile_id": 8,
+    "template_id": 14,
+    "cycle_id": 17,
+    "assignments": 4,
+    "result_id": 8,
+    "increment": {
+        "action_type": "payroll_increment",
+        "employee_user_id": 41,
+        "old_monthly_gross": 34200,
+        "new_monthly_gross": 37620,
+        "increment_percent": 10,
+        "increment_amount": 0,
+        "salary_structure_id": 48,
+        "effective_from": "2026-07-22"
+    },
+    "promotion": {
+        "action_type": "employee_promotion",
+        "employee_user_id": 41,
+        "old_designation_id": 1,
+        "new_designation_id": 1,
+        "new_designation_name": "Production Manager",
+        "effective_date": "2026-07-22"
+    },
+    "gross_before": 34200,
+    "gross_after": 37620,
+    "designation_before": 1,
+    "designation_after": 1
+}

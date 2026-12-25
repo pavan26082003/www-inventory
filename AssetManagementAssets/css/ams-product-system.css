@@ -1,0 +1,1342 @@
+/**
+ * AMS product redesign — presentation-only compatibility layer.
+ *
+ * This file intentionally changes no functional selector, visibility rule,
+ * permission gate, workflow state, request payload, route, or JavaScript hook.
+ * It is loaded after the existing AMS stylesheets and refines only visual
+ * hierarchy, spacing, typography, density, and responsive presentation.
+ */
+
+:root {
+  --background:#F7F8FA;
+  --surface:#FFFFFF;
+  --text-primary:#111827;
+  --text-secondary:#5F6B7A;
+  --border:#DCE1E7;
+  --ams-bg:var(--background);
+  --ams-surface:var(--surface);
+  --ams-surface-2:#F3F5F7;
+  --ams-text:var(--text-primary);
+  --ams-muted:var(--text-secondary);
+  --ams-border:var(--border);
+  --ams-border-strong:#C8CFD8;
+  --ams-primary:#1A73E8;
+  --ams-primary-hover:#1765CC;
+  --ams-primary-soft:#EAF2FF;
+  --ams-on-primary:#FFFFFF;
+  --ams-success:#16803A;
+  --ams-success-soft:#E7F6EC;
+  --ams-warning:#A15C00;
+  --ams-warning-soft:#FFF3D6;
+  --ams-danger:#C62828;
+  --ams-danger-soft:#FDEAEA;
+  --ams-info:#1769AA;
+  --ams-info-soft:#E9F3FC;
+  --ams-neutral:#64748B;
+  --module-hrms:var(--ams-primary);
+  --module-procurement:var(--ams-primary);
+  --module-dms:var(--ams-primary);
+  --module-physical:var(--ams-primary);
+  --module-finance:var(--ams-primary);
+  --ams-overlay:rgba(15,23,42,.52);
+  --ams-overlay-soft:rgba(15,23,42,.28);
+  --ams-shadow:none;
+  --ams-shadow-2:0 8px 24px rgba(15,23,42,.12);
+  --ams-dialog-shadow:0 16px 40px rgba(15,23,42,.18);
+  --ams-font:'Outfit',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --ams-sidebar:248px;
+  --ams-sidebar-expanded:248px;
+  --ams-sidebar-collapsed:64px;
+  --ams-sidebar-bg:var(--ams-surface);
+  --ams-sidebar-hover:var(--ams-surface-2);
+  --ams-sidebar-active:var(--ams-primary-soft);
+  --ams-radius-chip:5px;
+  --ams-radius-control:6px;
+  --ams-radius-card:8px;
+  --ams-touch:40px;
+  --ams-content-gutter:24px;
+  --ams-transition:160ms ease-out;
+}
+
+[data-ams-theme=dark] {
+  --background:#0F172A;
+  --surface:#121826;
+  --text-primary:#F1F5F9;
+  --text-secondary:#94A3B8;
+  --border:#334155;
+  --ams-bg:var(--background);
+  --ams-surface:var(--surface);
+  --ams-surface-2:#1E293B;
+  --ams-text:var(--text-primary);
+  --ams-muted:var(--text-secondary);
+  --ams-border:var(--border);
+  --ams-border-strong:#475569;
+  --ams-primary:#6EA8FE;
+  --ams-primary-hover:#8FBCFF;
+  --ams-primary-soft:#172A46;
+  --ams-on-primary:#08111F;
+  --ams-success:#4ADE80;
+  --ams-success-soft:#153A26;
+  --ams-warning:#FBBF24;
+  --ams-warning-soft:#473516;
+  --ams-danger:#F87171;
+  --ams-danger-soft:#491F27;
+  --ams-info:#7DD3FC;
+  --ams-info-soft:#173447;
+  --ams-overlay:rgba(2,6,23,.76);
+  --ams-overlay-soft:rgba(2,6,23,.58);
+  --ams-shadow-2:0 10px 28px rgba(2,6,23,.38);
+  --ams-dialog-shadow:0 18px 48px rgba(2,6,23,.58);
+  --ams-sidebar-bg:var(--ams-surface);
+  --ams-sidebar-hover:var(--ams-surface-2);
+  --ams-sidebar-active:var(--ams-primary-soft);
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family:var(--ams-font);
+}
+
+html {
+  background:var(--ams-bg);
+}
+
+body {
+  font-size:14px;
+  line-height:1.5;
+  letter-spacing:-.005em;
+}
+
+/* --------------------------------------------------------------------------
+   Application shell
+   -------------------------------------------------------------------------- */
+
+.ams-app {
+  min-height:100vh;
+  background:var(--ams-bg);
+}
+
+.ams-sidebar {
+  width:var(--ams-sidebar-expanded)!important;
+  min-width:var(--ams-sidebar-expanded)!important;
+  background:var(--ams-sidebar-bg)!important;
+  border-right:1px solid var(--ams-border)!important;
+  box-shadow:none!important;
+}
+
+.ams-sidebar-head {
+  height:64px!important;
+  min-height:64px!important;
+  padding:0 12px!important;
+  border-bottom:1px solid var(--ams-border)!important;
+}
+
+.ams-brand {
+  gap:10px!important;
+  padding:6px!important;
+  border-radius:var(--ams-radius-control)!important;
+}
+
+.ams-logo {
+  width:34px!important;
+  height:34px!important;
+  border-radius:var(--ams-radius-card)!important;
+  box-shadow:none!important;
+}
+
+.ams-logo img {
+  border-radius:var(--ams-radius-control)!important;
+}
+
+.ams-brand-copy strong {
+  font-size:13px!important;
+  font-weight:600!important;
+  letter-spacing:-.01em!important;
+}
+
+.ams-brand-copy small {
+  margin-top:2px!important;
+  font-size:10.5px!important;
+}
+
+.ams-sidebar-collapse,
+.ams-sidebar-close {
+  width:34px!important;
+  height:34px!important;
+  border-radius:var(--ams-radius-control)!important;
+}
+
+.ams-nav {
+  padding:10px 9px 18px!important;
+  scrollbar-width:thin;
+  scrollbar-color:var(--ams-border) transparent;
+}
+
+.ams-nav-section {
+  margin:0 0 8px!important;
+}
+
+.ams-nav-section + .ams-nav-section {
+  padding-top:7px!important;
+  border-top:1px solid color-mix(in srgb,var(--ams-border) 72%,transparent)!important;
+}
+
+.ams-nav-section-label {
+  padding:7px 9px 4px!important;
+  color:var(--ams-muted)!important;
+  font-size:9.5px!important;
+  line-height:1.25!important;
+  font-weight:600!important;
+  letter-spacing:.08em!important;
+}
+
+.ams-nav button {
+  min-height:38px!important;
+  margin:1px 0!important;
+  padding:0 9px!important;
+  gap:10px!important;
+  border-radius:var(--ams-radius-control)!important;
+  color:var(--ams-muted)!important;
+  font-size:12.5px!important;
+  font-weight:500!important;
+  transition:background var(--ams-transition),color var(--ams-transition)!important;
+}
+
+.ams-nav button:active {
+  transform:none!important;
+}
+
+.ams-nav button::before {
+  left:0!important;
+  top:9px!important;
+  bottom:9px!important;
+  width:2px!important;
+  border-radius:0 2px 2px 0!important;
+}
+
+.ams-nav button:hover {
+  background:var(--ams-sidebar-hover)!important;
+  color:var(--ams-text)!important;
+}
+
+.ams-nav button.active {
+  background:var(--ams-sidebar-active)!important;
+  color:var(--ams-primary)!important;
+  font-weight:600!important;
+}
+
+.ams-nav button.active::before {
+  background:var(--ams-primary)!important;
+}
+
+.ams-nav-icon,
+.ams-nav-icon svg {
+  width:17px!important;
+  height:17px!important;
+}
+
+.ams-shell {
+  min-width:0;
+  background:var(--ams-bg);
+}
+
+.ams-topbar {
+  height:56px!important;
+  min-height:56px!important;
+  padding:0 var(--ams-content-gutter)!important;
+  background:var(--ams-surface)!important;
+  border-bottom:1px solid var(--ams-border)!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+
+.ams-breadcrumb span {
+  font-size:9.5px!important;
+  font-weight:600!important;
+  letter-spacing:.075em!important;
+}
+
+.ams-breadcrumb strong {
+  margin-top:2px!important;
+  font-size:14px!important;
+  line-height:1.15!important;
+  font-weight:600!important;
+}
+
+.ams-icon-btn,
+.ams-account-trigger {
+  min-width:36px!important;
+  min-height:36px!important;
+  border-radius:var(--ams-radius-control)!important;
+  transition:background var(--ams-transition),color var(--ams-transition),border-color var(--ams-transition)!important;
+}
+
+.ams-icon-btn:hover,
+.ams-account-trigger:hover,
+.ams-account-trigger[aria-expanded=true] {
+  background:var(--ams-surface-2)!important;
+}
+
+.ams-account-trigger {
+  padding:3px 5px!important;
+  border:1px solid transparent!important;
+  box-shadow:none!important;
+}
+
+.ams-account-brand {
+  display:none!important;
+}
+
+.ams-account-user strong {
+  font-size:12px!important;
+  font-weight:600!important;
+}
+
+.ams-user-avatar {
+  width:32px!important;
+  height:32px!important;
+  font-size:12px!important;
+}
+
+.ams-topbar-popover {
+  border:1px solid var(--ams-border)!important;
+  border-radius:var(--ams-radius-card)!important;
+  background:var(--ams-surface)!important;
+  box-shadow:var(--ams-shadow-2)!important;
+}
+
+#ams-content {
+  width:100%;
+  max-width:1440px!important;
+  margin:0 auto!important;
+  padding:24px var(--ams-content-gutter) 40px!important;
+}
+
+/* --------------------------------------------------------------------------
+   Typography and page hierarchy
+   -------------------------------------------------------------------------- */
+
+.ams-page-head,
+.ams-page-header,
+.ams-ad-head {
+  align-items:flex-start!important;
+  gap:24px!important;
+  margin-bottom:20px!important;
+}
+
+.ams-page-head h1,
+.ams-page-header h1,
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-head h1 {
+  margin:0!important;
+  color:var(--ams-text)!important;
+  font-size:24px!important;
+  line-height:1.25!important;
+  font-weight:600!important;
+  letter-spacing:-.025em!important;
+}
+
+.ams-page-head p,
+.ams-page-header p,
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-head p {
+  max-width:68ch!important;
+  margin:5px 0 0!important;
+  color:var(--ams-muted)!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+
+.ams-eyebrow {
+  margin-bottom:4px!important;
+  color:var(--ams-muted)!important;
+  font-size:10.5px!important;
+  line-height:1.2!important;
+  font-weight:600!important;
+  letter-spacing:.065em!important;
+  text-transform:uppercase!important;
+}
+
+.ams-card h2,
+.ams-section h2,
+.ams-section-head h2,
+.ams-register-head h2,
+.ams-inc-register-head h2,
+.ams-dsp-register-head h2,
+.ams-gov-register-head h2 {
+  color:var(--ams-text)!important;
+  font-size:16px!important;
+  line-height:1.35!important;
+  font-weight:600!important;
+  letter-spacing:-.012em!important;
+}
+
+.ams-card header p,
+.ams-section-head p,
+.ams-register-head p,
+.ams-inc-register-head p,
+.ams-dsp-register-head p,
+.ams-gov-register-head p {
+  color:var(--ams-muted)!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+
+/* --------------------------------------------------------------------------
+   Controls and feedback
+   -------------------------------------------------------------------------- */
+
+.ams-btn {
+  min-height:36px!important;
+  height:36px;
+  padding:0 13px!important;
+  gap:7px!important;
+  border-radius:var(--ams-radius-control)!important;
+  box-shadow:none!important;
+  font-size:12.5px!important;
+  font-weight:600!important;
+  letter-spacing:0!important;
+  transition:background var(--ams-transition),border-color var(--ams-transition),color var(--ams-transition),opacity var(--ams-transition)!important;
+}
+
+.ams-btn-sm {
+  min-height:32px!important;
+  height:32px!important;
+  padding:0 10px!important;
+  font-size:11.5px!important;
+}
+
+.ams-btn-primary {
+  background:var(--ams-primary)!important;
+  color:var(--ams-on-primary)!important;
+  border-color:var(--ams-primary)!important;
+}
+
+.ams-btn-primary:hover:not(:disabled) {
+  background:var(--ams-primary-hover)!important;
+  border-color:var(--ams-primary-hover)!important;
+}
+
+.ams-btn-secondary {
+  background:var(--ams-surface)!important;
+  color:var(--ams-text)!important;
+  border-color:var(--ams-border)!important;
+}
+
+.ams-btn-secondary:hover:not(:disabled),
+.ams-btn-ghost:hover:not(:disabled) {
+  background:var(--ams-surface-2)!important;
+  color:var(--ams-text)!important;
+  border-color:var(--ams-border-strong)!important;
+}
+
+.ams-btn-danger {
+  color:var(--ams-danger)!important;
+  background:var(--ams-danger-soft)!important;
+  border-color:color-mix(in srgb,var(--ams-danger) 28%,var(--ams-border))!important;
+}
+
+input,
+select,
+textarea {
+  border:1px solid var(--ams-border)!important;
+  border-radius:var(--ams-radius-control)!important;
+  background:var(--ams-surface)!important;
+  color:var(--ams-text)!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+  transition:border-color var(--ams-transition),box-shadow var(--ams-transition),background var(--ams-transition)!important;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color:var(--ams-border-strong)!important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color:var(--ams-primary)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ams-primary) 16%,transparent)!important;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline:2px solid var(--ams-primary)!important;
+  outline-offset:2px!important;
+}
+
+.ams-chip,
+.ams-route-chip,
+.ams-dsp-status,
+.ams-inc-status,
+.ams-status-chip {
+  min-height:22px!important;
+  padding:2px 7px!important;
+  border-radius:var(--ams-radius-chip)!important;
+  box-shadow:none!important;
+  font-size:10.5px!important;
+  line-height:1.35!important;
+  font-weight:600!important;
+  letter-spacing:.005em!important;
+}
+
+.ams-toast {
+  border:1px solid color-mix(in srgb,var(--ams-text) 14%,transparent)!important;
+  border-radius:var(--ams-radius-card)!important;
+  box-shadow:var(--ams-shadow-2)!important;
+}
+
+/* Geometry guardrails: prevent legacy page rules from reintroducing oversized
+   radii, floating cards, or ornamental movement. */
+.ams-action-tile,
+.ams-stat-card,
+.ams-kpi,
+.ams-prc-info-card,
+.ams-prc-vendor-card,
+.ams-prc-quote-card,
+.ams-transfer-asset-option,
+.ams-transfer-mode-card,
+.ams-inc-context,
+.ams-inc-asset-context,
+.ams-dsp-context,
+.ams-settings-note,
+.ams-integration-row,
+.ams-availability-banner,
+.ams-route-status-banner,
+.ams-reg-workspace,
+.ams-reg-form-shell,
+.ams-reg-life-block {
+  border-radius:var(--ams-radius-card)!important;
+  box-shadow:none!important;
+}
+
+.ams-segmented,
+.ams-type-switch,
+.ams-mode-switch,
+.ams-transfer-type-switch,
+.ams-transfer-register-tabs,
+.ams-governance-tabs {
+  border-radius:var(--ams-radius-control)!important;
+  box-shadow:none!important;
+}
+
+.ams-dot {
+  width:3px!important;
+  min-width:3px!important;
+  height:30px!important;
+  border-radius:2px!important;
+  background:var(--ams-primary)!important;
+  box-shadow:none!important;
+}
+
+.ams-action-tile,
+.ams-reg-source,
+.ams-prc-vendor-card,
+.ams-prc-quote-card,
+.ams-transfer-mode-card {
+  transform:none!important;
+  transition:background var(--ams-transition),border-color var(--ams-transition),color var(--ams-transition)!important;
+}
+
+/* --------------------------------------------------------------------------
+   Surfaces, registers, filters, tables, and navigation within pages
+   -------------------------------------------------------------------------- */
+
+.ams-card,
+.ams-table-card,
+.ams-lookup-card,
+.ams-lookup-result,
+.ams-detail-sheet,
+.ams-section,
+.ams-panel,
+.ams-register,
+.ams-inc-register,
+.ams-dsp-register,
+.ams-gov-register,
+.ams-tracking-panel,
+.ams-transfer-panel,
+.ams-prc-card,
+.ams-ops-card {
+  border:1px solid var(--ams-border)!important;
+  border-radius:var(--ams-radius-card)!important;
+  background:var(--ams-surface)!important;
+  box-shadow:none!important;
+}
+
+.ams-card,
+.ams-section,
+.ams-panel {
+  padding:18px!important;
+}
+
+.ams-filterbar,
+.ams-filter-bar,
+.ams-tracking-toolbar,
+.ams-transfer-toolbar,
+.ams-inc-filters,
+.ams-dsp-filters,
+.ams-gov-filters {
+  gap:8px!important;
+  padding:12px!important;
+  border-color:var(--ams-border)!important;
+  background:var(--ams-surface)!important;
+}
+
+.ams-filterbar input,
+.ams-filterbar select,
+.ams-filter-bar input,
+.ams-filter-bar select,
+.ams-tracking-toolbar input,
+.ams-tracking-toolbar select,
+.ams-transfer-toolbar input,
+.ams-transfer-toolbar select {
+  min-height:38px!important;
+  height:38px!important;
+}
+
+.ams-table-card,
+.ams-table-wrap,
+.ams-inc-table-wrap,
+.ams-dsp-table-wrap,
+.ams-gov-table-wrap {
+  max-width:100%;
+}
+
+.ams-table-wrap,
+.ams-inc-table-wrap,
+.ams-dsp-table-wrap,
+.ams-gov-table-wrap {
+  scrollbar-width:thin;
+  scrollbar-color:var(--ams-border) transparent;
+}
+
+table {
+  border-collapse:collapse!important;
+  background:var(--ams-surface);
+}
+
+th,
+.ams-inc-table th,
+.ams-dsp-table th,
+.ams-gov-table th {
+  height:42px!important;
+  padding:0 13px!important;
+  background:var(--ams-surface-2)!important;
+  color:var(--ams-muted)!important;
+  border-bottom:1px solid var(--ams-border)!important;
+  font-size:10.5px!important;
+  line-height:1.25!important;
+  font-weight:600!important;
+  letter-spacing:.045em!important;
+  text-transform:uppercase!important;
+}
+
+td,
+.ams-inc-table td,
+.ams-dsp-table td,
+.ams-gov-table td {
+  padding:12px 13px!important;
+  color:var(--ams-text)!important;
+  border-bottom:1px solid color-mix(in srgb,var(--ams-border) 78%,transparent)!important;
+  font-size:12.5px!important;
+  line-height:1.42!important;
+}
+
+tbody tr {
+  transition:background var(--ams-transition)!important;
+}
+
+tbody tr:hover,
+.ams-dsp-record-row:hover,
+.ams-inc-record-row:hover,
+.ams-gov-record-row:hover {
+  background:color-mix(in srgb,var(--ams-primary) 4%,var(--ams-surface))!important;
+}
+
+.ams-tabs,
+.ams-prc-tabs,
+.ams-dsp-tabs,
+.ams-gov-tabs,
+.ams-lookup-tabs {
+  padding:0!important;
+  gap:4px!important;
+  border:0!important;
+  border-bottom:1px solid var(--ams-border)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+.ams-tabs button,
+.ams-prc-tabs button,
+.ams-dsp-tabs button,
+.ams-gov-tabs button,
+.ams-lookup-tabs button {
+  min-height:38px!important;
+  height:38px!important;
+  padding:0 11px!important;
+  border:0!important;
+  border-bottom:2px solid transparent!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:var(--ams-muted)!important;
+  box-shadow:none!important;
+  font-size:12px!important;
+  font-weight:600!important;
+}
+
+.ams-tabs button.active,
+.ams-tabs button.is-active,
+.ams-prc-tabs button.active,
+.ams-prc-tabs button.is-active,
+.ams-dsp-tabs button.active,
+.ams-dsp-tabs button.is-active,
+.ams-gov-tabs button.active,
+.ams-gov-tabs button.is-active,
+.ams-lookup-tabs button.active {
+  border-bottom-color:var(--ams-primary)!important;
+  color:var(--ams-primary)!important;
+  background:transparent!important;
+}
+
+/* --------------------------------------------------------------------------
+   KPI strips and workflow stages
+   -------------------------------------------------------------------------- */
+
+.ams-kpi-grid,
+.ams-stat-row,
+.ams-ent-kpis,
+.ams-kpi-row,
+.ams-tracking-kpis,
+.ams-transfer-kpis,
+.ams-inc-kpis,
+.ams-dsp-kpis,
+.ams-gov-kpis {
+  gap:0!important;
+  overflow:hidden;
+  border:1px solid var(--ams-border)!important;
+  border-radius:var(--ams-radius-card)!important;
+  background:var(--ams-surface)!important;
+  box-shadow:none!important;
+}
+
+.ams-kpi-grid > article,
+.ams-stat-row > article,
+.ams-ent-kpis > article,
+.ams-kpi-row > article,
+.ams-tracking-kpis > article,
+.ams-transfer-kpis > article,
+.ams-inc-kpis > article,
+.ams-dsp-kpis > article,
+.ams-gov-kpis > article {
+  min-height:84px!important;
+  margin:0!important;
+  padding:14px 16px!important;
+  border:0!important;
+  border-right:1px solid var(--ams-border)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+.ams-kpi-grid > article:last-child,
+.ams-stat-row > article:last-child,
+.ams-ent-kpis > article:last-child,
+.ams-kpi-row > article:last-child,
+.ams-tracking-kpis > article:last-child,
+.ams-transfer-kpis > article:last-child,
+.ams-inc-kpis > article:last-child,
+.ams-dsp-kpis > article:last-child,
+.ams-gov-kpis > article:last-child {
+  border-right:0!important;
+}
+
+.ams-kpi-grid strong,
+.ams-stat-card strong,
+.ams-ent-kpis strong,
+.ams-kpi-row strong,
+.ams-tracking-kpis strong,
+.ams-transfer-kpis strong,
+.ams-inc-kpis strong,
+.ams-dsp-kpis strong,
+.ams-gov-kpis strong {
+  color:var(--ams-text)!important;
+  font-size:26px!important;
+  line-height:1.1!important;
+  font-weight:500!important;
+  letter-spacing:-.03em!important;
+}
+
+.ams-kpi-grid span,
+.ams-stat-card small,
+.ams-ent-kpis span,
+.ams-kpi-row span,
+.ams-tracking-kpis span,
+.ams-transfer-kpis span,
+.ams-inc-kpis span,
+.ams-dsp-kpis span,
+.ams-gov-kpis span {
+  color:var(--ams-muted)!important;
+  font-size:10.5px!important;
+  font-weight:600!important;
+  letter-spacing:.04em!important;
+  text-transform:uppercase!important;
+}
+
+.ams-workflow-stepper,
+.ams-inc-flow,
+.ams-dsp-flow,
+.ams-transfer-process,
+.ams-exit-steps {
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid var(--ams-border)!important;
+  border-radius:var(--ams-radius-card)!important;
+  background:var(--ams-surface)!important;
+  box-shadow:none!important;
+}
+
+.ams-workflow-stepper > span,
+.ams-inc-flow > span,
+.ams-dsp-flow > span,
+.ams-exit-steps > * {
+  min-height:42px!important;
+  border-color:var(--ams-border)!important;
+  background:transparent!important;
+  color:var(--ams-muted)!important;
+  font-size:10.5px!important;
+  font-weight:600!important;
+}
+
+/* --------------------------------------------------------------------------
+   Drawers and dialogs
+   -------------------------------------------------------------------------- */
+
+.ams-dialog,
+.ams-review-dialog,
+.ams-inc-dialog,
+.ams-dsp-dialog,
+.ams-gov-dialog {
+  border:1px solid var(--ams-border)!important;
+  border-radius:var(--ams-radius-card)!important;
+  background:var(--ams-surface)!important;
+  box-shadow:var(--ams-dialog-shadow)!important;
+}
+
+.ams-dialog > form > header,
+.ams-dialog > form > footer,
+.ams-review-dialog-header,
+.ams-review-dialog-actions {
+  border-color:var(--ams-border)!important;
+}
+
+.ams-dialog h2,
+.ams-review-dialog h2 {
+  font-size:18px!important;
+  line-height:1.3!important;
+  font-weight:600!important;
+  letter-spacing:-.015em!important;
+}
+
+.ams-detail-drawer,
+.ams-inc-drawer,
+.ams-dsp-drawer,
+.ams-gov-drawer,
+.ams-filter-drawer,
+.ams-wf-drawer {
+  border-left:1px solid var(--ams-border)!important;
+  border-radius:var(--ams-radius-card) 0 0 var(--ams-radius-card)!important;
+  background:var(--ams-surface)!important;
+  box-shadow:var(--ams-dialog-shadow)!important;
+}
+
+/* --------------------------------------------------------------------------
+   Admin command center — purposeful asymmetry
+   -------------------------------------------------------------------------- */
+
+#ams-dashboard-root[data-ams-role=admin] {
+  gap:16px!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi-grid {
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:0!important;
+  overflow:hidden!important;
+  border:1px solid var(--ams-border)!important;
+  border-radius:var(--ams-radius-card)!important;
+  background:var(--ams-surface)!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi {
+  min-height:92px!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:3px!important;
+  padding:14px 16px!important;
+  border:0!important;
+  border-right:1px solid var(--ams-border)!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi:last-child {
+  border-right:0!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi-icon {
+  display:none!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi small {
+  color:var(--ams-muted)!important;
+  font-size:10px!important;
+  font-weight:600!important;
+  letter-spacing:.055em!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi strong {
+  margin:4px 0 1px!important;
+  color:var(--ams-text)!important;
+  font-size:28px!important;
+  line-height:1!important;
+  font-weight:500!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi-meta {
+  color:var(--ams-muted)!important;
+  font-size:10.5px!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-grid {
+  gap:16px!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-grid-primary {
+  grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr)!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-grid-secondary {
+  grid-template-columns:minmax(300px,.82fr) minmax(0,1.58fr)!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-grid-activity {
+  grid-template-columns:minmax(0,1.65fr) minmax(280px,.75fr)!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-panel {
+  border:1px solid var(--ams-border)!important;
+  border-radius:var(--ams-radius-card)!important;
+  background:var(--ams-surface)!important;
+  box-shadow:none!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-panel-head {
+  padding:16px 18px 0!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-panel-head h2 {
+  font-size:15px!important;
+  font-weight:600!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-panel-head p {
+  font-size:11.5px!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-panel-body {
+  padding:14px 18px 18px!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-shortcuts {
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:0!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-shortcut {
+  min-height:40px!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  padding:0 4px!important;
+  border:0!important;
+  border-bottom:1px solid var(--ams-border)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:var(--ams-text)!important;
+  box-shadow:none!important;
+  font-size:12px!important;
+  font-weight:500!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-shortcut:last-child {
+  border-bottom:0!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-shortcut:hover {
+  padding-left:8px!important;
+  background:var(--ams-surface-2)!important;
+  color:var(--ams-primary)!important;
+}
+
+#ams-dashboard-root[data-ams-role=admin] .ams-ad-shortcut svg {
+  width:15px!important;
+  height:15px!important;
+}
+
+/* --------------------------------------------------------------------------
+   Staff workspace
+   -------------------------------------------------------------------------- */
+
+#ams-dashboard-root[data-ams-role=staff] {
+  display:grid;
+  gap:16px;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-stat-row {
+  margin:0!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-stat-icon {
+  display:none!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-dashboard-grid-staff {
+  display:grid!important;
+  grid-template-columns:minmax(0,1.6fr) minmax(280px,.72fr)!important;
+  gap:16px!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-section {
+  padding:18px!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-dot {
+  width:3px!important;
+  height:32px!important;
+  border-radius:2px!important;
+  background:var(--ams-primary)!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-quick-grid {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:0!important;
+  overflow:hidden;
+  border:1px solid var(--ams-border)!important;
+  border-radius:var(--ams-radius-card)!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-action-tile {
+  min-height:96px!important;
+  align-items:flex-start!important;
+  padding:16px!important;
+  border:0!important;
+  border-right:1px solid var(--ams-border)!important;
+  border-bottom:1px solid var(--ams-border)!important;
+  border-radius:0!important;
+  background:var(--ams-surface)!important;
+  color:var(--ams-text)!important;
+  box-shadow:none!important;
+  text-align:left!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-action-tile:nth-child(3n) {
+  border-right:0!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-action-tile:nth-last-child(-n+3) {
+  border-bottom:0!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-action-tile:hover {
+  background:var(--ams-surface-2)!important;
+  color:var(--ams-primary)!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-action-tile svg {
+  width:18px!important;
+  height:18px!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-action-tile strong {
+  margin-top:9px!important;
+  font-size:13px!important;
+  font-weight:600!important;
+}
+
+#ams-dashboard-root[data-ams-role=staff] .ams-action-tile small {
+  margin-top:2px!important;
+  color:var(--ams-muted)!important;
+  font-size:11px!important;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive behavior
+   -------------------------------------------------------------------------- */
+
+@media (min-width:1025px) {
+  .ams-app {
+    grid-template-columns:var(--ams-sidebar-expanded) minmax(0,1fr)!important;
+  }
+
+  .ams-app.ams-sidebar-collapsed {
+    grid-template-columns:var(--ams-sidebar-collapsed) minmax(0,1fr)!important;
+  }
+
+  .ams-app.ams-sidebar-collapsed .ams-sidebar {
+    width:var(--ams-sidebar-collapsed)!important;
+    min-width:var(--ams-sidebar-collapsed)!important;
+  }
+
+  .ams-app.ams-sidebar-collapsed .ams-nav button {
+    width:44px!important;
+  }
+}
+
+@media (max-width:1200px) {
+  :root {
+    --ams-sidebar-expanded:224px;
+    --ams-content-gutter:20px;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi:nth-child(3n) {
+    border-right:0!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi:nth-child(-n+3) {
+    border-bottom:1px solid var(--ams-border)!important;
+  }
+
+  .ams-kpi-grid,
+  .ams-stat-row,
+  .ams-ent-kpis,
+  .ams-kpi-row,
+  .ams-tracking-kpis,
+  .ams-transfer-kpis,
+  .ams-inc-kpis,
+  .ams-dsp-kpis,
+  .ams-gov-kpis {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
+
+@media (max-width:1024px) {
+  :root {
+    --ams-content-gutter:16px;
+  }
+
+  .ams-sidebar {
+    width:min(290px,88vw)!important;
+    min-width:0!important;
+  }
+
+  #ams-content {
+    padding-top:20px!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-grid-primary,
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-grid-secondary,
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-grid-activity,
+  #ams-dashboard-root[data-ams-role=staff] .ams-dashboard-grid-staff {
+    grid-template-columns:1fr!important;
+  }
+
+  .ams-detail-drawer,
+  .ams-inc-drawer,
+  .ams-dsp-drawer,
+  .ams-gov-drawer,
+  .ams-filter-drawer,
+  .ams-wf-drawer {
+    border-radius:0!important;
+  }
+}
+
+@media (max-width:760px) {
+  :root {
+    --ams-content-gutter:12px;
+  }
+
+  .ams-topbar {
+    padding:0 10px!important;
+  }
+
+  #ams-content {
+    padding:16px var(--ams-content-gutter) 88px!important;
+  }
+
+  .ams-page-head,
+  .ams-page-header,
+  .ams-ad-head {
+    gap:14px!important;
+    margin-bottom:16px!important;
+  }
+
+  .ams-page-head h1,
+  .ams-page-header h1,
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-head h1 {
+    font-size:21px!important;
+  }
+
+  .ams-head-actions,
+  .ams-page-actions,
+  .ams-ad-head-actions {
+    width:100%!important;
+  }
+
+  .ams-head-actions .ams-btn,
+  .ams-page-actions .ams-btn,
+  .ams-ad-head-actions .ams-btn {
+    flex:1 1 auto!important;
+    min-height:40px!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi-grid,
+  .ams-kpi-grid,
+  .ams-stat-row,
+  .ams-ent-kpis,
+  .ams-kpi-row,
+  .ams-tracking-kpis,
+  .ams-transfer-kpis,
+  .ams-inc-kpis,
+  .ams-dsp-kpis,
+  .ams-gov-kpis {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi,
+  .ams-kpi-grid > article,
+  .ams-stat-row > article,
+  .ams-ent-kpis > article,
+  .ams-kpi-row > article,
+  .ams-tracking-kpis > article,
+  .ams-transfer-kpis > article,
+  .ams-inc-kpis > article,
+  .ams-dsp-kpis > article,
+  .ams-gov-kpis > article {
+    border-right:1px solid var(--ams-border)!important;
+    border-bottom:1px solid var(--ams-border)!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi:nth-child(2n),
+  .ams-kpi-grid > article:nth-child(2n),
+  .ams-stat-row > article:nth-child(2n),
+  .ams-ent-kpis > article:nth-child(2n),
+  .ams-kpi-row > article:nth-child(2n),
+  .ams-tracking-kpis > article:nth-child(2n),
+  .ams-transfer-kpis > article:nth-child(2n),
+  .ams-inc-kpis > article:nth-child(2n),
+  .ams-dsp-kpis > article:nth-child(2n),
+  .ams-gov-kpis > article:nth-child(2n) {
+    border-right:0!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi:nth-last-child(-n+2),
+  .ams-kpi-grid > article:nth-last-child(-n+2),
+  .ams-stat-row > article:nth-last-child(-n+2),
+  .ams-ent-kpis > article:nth-last-child(-n+2),
+  .ams-kpi-row > article:nth-last-child(-n+2),
+  .ams-tracking-kpis > article:nth-last-child(-n+2),
+  .ams-transfer-kpis > article:nth-last-child(-n+2),
+  .ams-inc-kpis > article:nth-last-child(-n+2),
+  .ams-dsp-kpis > article:nth-last-child(-n+2),
+  .ams-gov-kpis > article:nth-last-child(-n+2) {
+    border-bottom:0!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=staff] .ams-quick-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=staff] .ams-action-tile,
+  #ams-dashboard-root[data-ams-role=staff] .ams-action-tile:nth-child(3n) {
+    border-right:1px solid var(--ams-border)!important;
+    border-bottom:1px solid var(--ams-border)!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=staff] .ams-action-tile:nth-child(2n) {
+    border-right:0!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=staff] .ams-action-tile:nth-last-child(-n+2) {
+    border-bottom:0!important;
+  }
+
+  .ams-dialog {
+    width:calc(100vw - 16px)!important;
+    max-height:calc(100dvh - 16px)!important;
+  }
+}
+
+@media (max-width:480px) {
+  .ams-account-user,
+  .ams-account-chevron {
+    display:none!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi-grid,
+  .ams-kpi-grid,
+  .ams-stat-row,
+  .ams-ent-kpis,
+  .ams-kpi-row,
+  .ams-tracking-kpis,
+  .ams-transfer-kpis,
+  .ams-inc-kpis,
+  .ams-dsp-kpis,
+  .ams-gov-kpis,
+  #ams-dashboard-root[data-ams-role=staff] .ams-quick-grid {
+    grid-template-columns:1fr!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi,
+  .ams-kpi-grid > article,
+  .ams-stat-row > article,
+  .ams-ent-kpis > article,
+  .ams-kpi-row > article,
+  .ams-tracking-kpis > article,
+  .ams-transfer-kpis > article,
+  .ams-inc-kpis > article,
+  .ams-dsp-kpis > article,
+  .ams-gov-kpis > article,
+  #ams-dashboard-root[data-ams-role=staff] .ams-action-tile {
+    min-height:76px!important;
+    border-right:0!important;
+    border-bottom:1px solid var(--ams-border)!important;
+  }
+
+  #ams-dashboard-root[data-ams-role=admin] .ams-ad-kpi:last-child,
+  .ams-kpi-grid > article:last-child,
+  .ams-stat-row > article:last-child,
+  .ams-ent-kpis > article:last-child,
+  .ams-kpi-row > article:last-child,
+  .ams-tracking-kpis > article:last-child,
+  .ams-transfer-kpis > article:last-child,
+  .ams-inc-kpis > article:last-child,
+  .ams-dsp-kpis > article:last-child,
+  .ams-gov-kpis > article:last-child,
+  #ams-dashboard-root[data-ams-role=staff] .ams-action-tile:last-child {
+    border-bottom:0!important;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+  }
+}

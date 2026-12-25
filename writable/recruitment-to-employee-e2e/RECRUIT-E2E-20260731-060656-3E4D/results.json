@@ -1,0 +1,274 @@
+{
+    "run_key": "RECRUIT-E2E-20260731-060656-3E4D",
+    "generated_at": "2026-07-31T06:07:02-05:00",
+    "php_version": "8.2.31",
+    "database": "hrms_db",
+    "counts": {
+        "PASS": 30,
+        "FAIL": 1,
+        "NOT_RUN": 0,
+        "NOT_APPLICABLE": 1
+    },
+    "fatal": "",
+    "cleanup_errors": [
+        "mysqli_sql_exception: Unknown column 'recipient_email_snapshot' in 'where clause'",
+        "Unknown column 'recipient_email_snapshot' in 'where clause'"
+    ],
+    "ids": {
+        "actor": 393,
+        "factor": 9187,
+        "request": 56,
+        "job": 52,
+        "second_job": 53,
+        "candidate": 46,
+        "application": 64,
+        "second_application": 65,
+        "cancelled_interview": 47,
+        "interview": 48,
+        "main_offer": 35,
+        "rejected_offer": 36,
+        "handoff": 10,
+        "onboarding": 21,
+        "employee": 394,
+        "custom_ack_template": 40
+    },
+    "results": [
+        {
+            "case": "WORKFORCE_AUTHORITY",
+            "status": "PASS",
+            "message": "The configured authority was used without cutover.",
+            "evidence": {
+                "authority": "legacy_headcount"
+            }
+        },
+        {
+            "case": "FIXTURE_ACTOR",
+            "status": "PASS",
+            "message": "Created a non-login, safe-recipient Recruitment actor.",
+            "evidence": {
+                "actor_id": 393
+            }
+        },
+        {
+            "case": "HIRING_REQUEST_TO_JOB",
+            "status": "PASS",
+            "message": "Approved temporary demand converted idempotently to one open job.",
+            "evidence": {
+                "request_id": 56,
+                "job_id": 52
+            }
+        },
+        {
+            "case": "CANDIDATE_MULTIPLE_APPLICATIONS",
+            "status": "PASS",
+            "message": "One candidate master owns two job applications.",
+            "evidence": {
+                "candidate_id": 46,
+                "applications": [
+                    64,
+                    65
+                ]
+            }
+        },
+        {
+            "case": "INTERVIEW_WORKFLOW",
+            "status": "PASS",
+            "message": "Schedule, automatic communication, reschedule, cancellation, final scorecard and completion executed.",
+            "evidence": {
+                "interview_id": 48,
+                "mail_attempts": 14,
+                "retry_visible": false
+            }
+        },
+        {
+            "case": "EMAIL_DELIVERY_FAILURE_VISIBILITY",
+            "status": "PASS",
+            "message": "Safe .invalid recipients produced auditable communication attempts; no real recipient was used.",
+            "evidence": {
+                "attempts": 14
+            }
+        },
+        {
+            "case": "SELECTION_DECISION",
+            "status": "PASS",
+            "message": "Final selection used completed panel evidence.",
+            "evidence": []
+        },
+        {
+            "case": "NO_ACCEPTED_OFFER_BLOCK",
+            "status": "PASS",
+            "message": "Onboarding refused an unaccepted offer.",
+            "evidence": []
+        },
+        {
+            "case": "MATERIAL_OFFER_EDIT",
+            "status": "PASS",
+            "message": "Material terms invalidated prior approval.",
+            "evidence": []
+        },
+        {
+            "case": "OFFER_IMMUTABLE_DOCUMENT",
+            "status": "PASS",
+            "message": "Approved HTML, version hash and a real PDF were generated.",
+            "evidence": {
+                "offer_id": 35
+            }
+        },
+        {
+            "case": "EXPIRED_OFFER_TOKEN",
+            "status": "PASS",
+            "message": "Expired secure offer tokens cannot respond.",
+            "evidence": {
+                "state": "expired"
+            }
+        },
+        {
+            "case": "OFFER_CANDIDATE_RESPONSE",
+            "status": "PASS",
+            "message": "The candidate accepted one immutable offer token and reuse was refused.",
+            "evidence": {
+                "mail_outcome": "transport accepted"
+            }
+        },
+        {
+            "case": "REJECTED_OFFER_BLOCK",
+            "status": "PASS",
+            "message": "A rejected offer could not start onboarding.",
+            "evidence": []
+        },
+        {
+            "case": "ONBOARDING_IDEMPOTENCY",
+            "status": "PASS",
+            "message": "Repeated handoff reused the canonical onboarding case.",
+            "evidence": []
+        },
+        {
+            "case": "READINESS_INITIAL_BLOCKERS",
+            "status": "PASS",
+            "message": "Missing identity, documents, tasks and required acknowledgements were visible blockers.",
+            "evidence": {
+                "blockers": []
+            }
+        },
+        {
+            "case": "UNKNOWN_IDENTITY_BLOCK",
+            "status": "PASS",
+            "message": "Unknown eFactor identity was rejected.",
+            "evidence": []
+        },
+        {
+            "case": "EXACT_EFACTOR_ERP_IDENTITY",
+            "status": "PASS",
+            "message": "Exact ID + email + mobile resolved one active Factor identity and canonical ERP user.",
+            "evidence": {
+                "factor_user_id": 9187,
+                "erp_user_id": 9187
+            }
+        },
+        {
+            "case": "REQUIRED_DOCUMENT_GATE",
+            "status": "PASS",
+            "message": "Required secure local documents blocked before upload and passed only after HR verification.",
+            "evidence": []
+        },
+        {
+            "case": "INVALID_ACKNOWLEDGEMENT_FILE",
+            "status": "PASS",
+            "message": "Unsafe signed-file type was rejected before persistence.",
+            "evidence": []
+        },
+        {
+            "case": "ACK_TEMPLATE_SNAPSHOT_IMMUTABILITY",
+            "status": "PASS",
+            "message": "Editing the reusable template created a new version without changing the accepted instance.",
+            "evidence": []
+        },
+        {
+            "case": "CANDIDATE_PORTAL_ACKNOWLEDGEMENT",
+            "status": "PASS",
+            "message": "A single-use 72-hour candidate link recorded signer, IP/user-agent evidence and became resolved.",
+            "evidence": []
+        },
+        {
+            "case": "ACK_SNAPSHOT_TAMPER_BLOCK",
+            "status": "PASS",
+            "message": "Modified immutable acknowledgement content failed readiness integrity validation.",
+            "evidence": []
+        },
+        {
+            "case": "OPTIONAL_ACKNOWLEDGEMENTS_NON_BLOCKING",
+            "status": "PASS",
+            "message": "Optional unresolved letters remained visible but did not block readiness.",
+            "evidence": {
+                "optional_pending": 11,
+                "blockers": []
+            }
+        },
+        {
+            "case": "READINESS_APPROVAL_REQUIRED",
+            "status": "PASS",
+            "message": "Direct conversion before readiness approval was refused.",
+            "evidence": []
+        },
+        {
+            "case": "EMPLOYEE_MASTER_HANDOFF",
+            "status": "PASS",
+            "message": "Employee Master created the verified employee; Recruitment only recorded the returned employee ID.",
+            "evidence": {
+                "employee_id": 394,
+                "employee_code": "EMP-2026-0005"
+            }
+        },
+        {
+            "case": "DUPLICATE_CONVERSION_PREVENTION",
+            "status": "PASS",
+            "message": "A second handoff returned the same employee without duplication.",
+            "evidence": []
+        },
+        {
+            "case": "JOB_DEMAND_CLOSURE",
+            "status": "PASS",
+            "message": "Recruitment reconciled filled count and closed the one-opening job after Employee Master success.",
+            "evidence": {
+                "status": "closed",
+                "hired_count": 1,
+                "openings": 1
+            }
+        },
+        {
+            "case": "LEGACY_HEADCOUNT_OWNERSHIP",
+            "status": "PASS",
+            "message": "No position, seat, organization, or workforce-plan row was created or changed by Recruitment.",
+            "evidence": []
+        },
+        {
+            "case": "CROSS_BRAND_SERVICE_GUARD",
+            "status": "PASS",
+            "message": "A second-brand offer mutation was rejected without enumeration.",
+            "evidence": []
+        },
+        {
+            "case": "UNAUTHORIZED_PERMISSION_INTENTS",
+            "status": "PASS",
+            "message": "View-only Recruitment permission does not approve offers or convert employees.",
+            "evidence": []
+        },
+        {
+            "case": "SEAT_EDGE_CASES",
+            "status": "NOT_APPLICABLE",
+            "message": "The configured authority is legacy_headcount; occupied, frozen and cross-brand seat cases were not invoked and authority was not switched.",
+            "evidence": []
+        },
+        {
+            "case": "FIXTURE_CLEANUP",
+            "status": "FAIL",
+            "message": "Residual verification could not complete.",
+            "evidence": {
+                "cleanup_errors": [
+                    "mysqli_sql_exception: Unknown column 'recipient_email_snapshot' in 'where clause'",
+                    "Unknown column 'recipient_email_snapshot' in 'where clause'"
+                ]
+            }
+        }
+    ]
+}

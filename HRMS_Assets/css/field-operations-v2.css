@@ -1,0 +1,339 @@
+/* Field Operations V2 — same UI language as Exit, Employee Relations, Attendance Settings and Workbench.
+   Loaded last on every Field Operations page. Tokens only (--ems-*), weights <= 600, 6px controls, 5px chips. */
+
+/* ---------- Shared page rhythm ---------- */
+.fieldops-page[data-fieldops-page-mode]{min-width:0;max-width:100%;overflow-x:clip}
+.fieldops-page[data-fieldops-page-mode] :is(h1,h2,h3,h4){font-weight:600}
+
+/* ---------- Hero (all modes) ---------- */
+.fieldops-page[data-fieldops-page-mode] :is(.fo-work-head,.fieldops-head,.fo-live-head,.fo-settings-head){
+  display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;
+  padding:20px;margin:0 0 14px;border:1px solid var(--ems-border-card);border-radius:8px;
+  background:var(--ems-surface);box-shadow:var(--ems-shadow-card);color:var(--ems-text)}
+.fieldops-page[data-fieldops-page-mode] :is(.fo-work-head-main,.fieldops-head-main){display:flex;align-items:center;gap:15px;min-width:0;flex:1}
+.fieldops-page[data-fieldops-page-mode] :is(.fo-work-head-icon,.fwr-icl-hero-icon,.fieldops-hero-icon){
+  display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border-radius:8px;
+  background:var(--ems-primary-soft);color:var(--ems-primary);border:0;box-shadow:none}
+.fieldops-page[data-fieldops-page-mode] :is(.fo-work-head-icon,.fwr-icl-hero-icon,.fieldops-hero-icon) svg{width:27px;height:27px}
+.fieldops-page[data-fieldops-page-mode] :is(.fo-work-crumb,.fwr-icl-kicker,.fieldops-eyebrow,.fo-live-crumb,.fo-settings-eyebrow){
+  display:block;margin:0 0 4px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ems-text-muted)}
+.fieldops-page[data-fieldops-page-mode] :is(.fo-work-head,.fieldops-head,.fo-live-head,.fo-settings-head) h2{
+  margin:0;font-size:25px;font-weight:600;line-height:1.2;color:var(--ems-text-deep)}
+.fieldops-page[data-fieldops-page-mode] :is(.fo-work-head,.fieldops-head,.fo-live-head,.fo-settings-head) p:not([class*="crumb"]):not([class*="kicker"]):not([class*="eyebrow"]){
+  margin:6px 0 0;max-width:680px;font-size:12px;color:var(--ems-text-muted)}
+.fieldops-page[data-fieldops-page-mode] :is(.fo-work-head-actions,.fieldops-actions,.fo-live-head-controls){display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ---------- Buttons ---------- */
+.fieldops-page[data-fieldops-page-mode] .fieldops-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 12px;
+  border:1px solid var(--ems-border-control);border-radius:6px;background:var(--ems-control-bg);color:var(--ems-text);
+  font-size:13px;font-weight:500;text-decoration:none;box-shadow:none}
+.fieldops-page[data-fieldops-page-mode] .fieldops-btn:not(:disabled):hover{background:var(--ems-control-hover-bg)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-btn.primary{background:var(--ems-primary);border-color:var(--ems-primary);color:var(--ems-on-primary)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-btn.primary:not(:disabled):hover{background:var(--ems-primary);filter:brightness(1.06)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-btn svg{width:16px;height:16px;flex-shrink:0}
+.fieldops-page[data-fieldops-page-mode] .fieldops-btn:disabled{opacity:.55;cursor:not-allowed}
+.fieldops-page[data-fieldops-page-mode] :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--ems-primary);outline-offset:2px}
+.fieldops-page[data-fieldops-page-mode] .fwr-reassign-btn{color:var(--ems-primary)}
+
+/* ---------- KPI cards: icon tile + text, no meter bars ---------- */
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metrics,.fieldops-stats){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.fieldops-page[data-fieldops-page-mode] .fieldops-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric,.fieldops-stat){
+  display:flex;align-items:center;gap:12px;padding:14px;min-height:0;border:1px solid var(--ems-border-card);border-radius:8px;
+  background:var(--ems-surface);box-shadow:var(--ems-shadow-card);color:var(--ems-text);text-align:left}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric,.fieldops-stat):hover{border-color:var(--ems-primary)}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric-icon,.fieldops-stat-icon){
+  display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:8px;border:0;font-style:normal;
+  background:var(--ems-primary-soft);color:var(--ems-primary)}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric-icon,.fieldops-stat-icon) svg{width:22px;height:22px}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric-icon,.fieldops-stat-icon):is(.blue,.cyan){background:var(--ems-blue-soft);color:var(--ems-blue)}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric-icon,.fieldops-stat-icon):is(.green){background:var(--ems-green-soft);color:var(--ems-green)}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric-icon,.fieldops-stat-icon):is(.orange,.amber){background:var(--ems-orange-soft);color:var(--ems-orange)}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric-icon,.fieldops-stat-icon):is(.red){background:var(--ems-red-soft);color:var(--ems-red)}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric-icon,.fieldops-stat-icon):is(.purple){background:var(--ems-primary-soft);color:var(--ems-primary)}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric,.fieldops-stat)>div{display:grid;min-width:0;gap:0}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric,.fieldops-stat) span:not([class*="icon"]){font-size:12px;font-weight:400;color:var(--ems-text-muted)}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric,.fieldops-stat) strong{font-size:25px;line-height:1.2;font-weight:600;color:var(--ems-text-deep);font-variant-numeric:tabular-nums}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-metric,.fieldops-stat) small{font-size:11px;color:var(--ems-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-mini-bars,.fieldops-page[data-fieldops-page-mode] .fwr-metric .fwr-meter,.fieldops-page[data-fieldops-page-mode] .fwr-metric [class*="meter"]{display:none!important}
+
+/* ---------- Chip-strip tabs ---------- */
+.fieldops-page[data-fieldops-page-mode] :is(.fieldops-tabs,.fwr-icl-shortcuts){
+  display:flex;flex-wrap:wrap;gap:6px;padding:7px;margin:0 0 14px;border:1px solid var(--ems-border-card);border-radius:8px;
+  background:var(--ems-surface);box-shadow:var(--ems-shadow-card);overflow-x:auto;scrollbar-width:none}
+.fieldops-page[data-fieldops-page-mode] :is(.fieldops-tabs,.fwr-icl-shortcuts)::-webkit-scrollbar{display:none}
+.fieldops-page[data-fieldops-page-mode] :is(.fieldops-tab,.fwr-icl-shortcuts>*){
+  display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 12px;border:1px solid transparent;border-radius:6px;
+  background:transparent;color:var(--ems-text-soft);font-size:13px;font-weight:500;white-space:nowrap;text-decoration:none;box-shadow:none}
+.fieldops-page[data-fieldops-page-mode] :is(.fieldops-tab,.fwr-icl-shortcuts>*):not(.active):hover{background:var(--ems-control-hover-bg)}
+.fieldops-page[data-fieldops-page-mode] :is(.fieldops-tab.active,.fieldops-tab[aria-current],.fieldops-tab[aria-selected="true"]){background:var(--ems-primary);border-color:var(--ems-primary);color:var(--ems-on-primary)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-tab svg{width:16px;height:16px}
+
+/* ---------- Panels, registers and tables ---------- */
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-register-card,.fieldops-panel,.fieldops-card,.fieldops-toolbar){
+  border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);box-shadow:var(--ems-shadow-card)}
+.fieldops-page[data-fieldops-page-mode] .fwr-register-card h2,.fieldops-page[data-fieldops-page-mode] .fieldops-panel>header h2,.fieldops-page[data-fieldops-page-mode] .fieldops-card>header h2{font-size:19px;font-weight:600;color:var(--ems-text-deep)}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-table,.fieldops-table) thead th{
+  font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ems-text-muted);
+  background:var(--ems-surface-soft);border-bottom:1px solid var(--ems-border)}
+.fieldops-page[data-fieldops-page-mode] :is(.fwr-table,.fieldops-table) tbody td{border-bottom:1px solid var(--ems-border-light);color:var(--ems-text)}
+.fieldops-page[data-fieldops-page-mode] .fwr-table tbody tr.fwr-row:hover{background:var(--ems-control-hover-bg)}
+.fieldops-page[data-fieldops-page-mode] :is(.fieldops-input,.fieldops-field input,.fieldops-field select,.fieldops-field textarea,.fwr-filters input,.fwr-filters select){
+  border:1px solid var(--ems-border-control);border-radius:6px;background:var(--ems-control-bg);color:var(--ems-text);min-height:38px;font-size:13px}
+.fieldops-page[data-fieldops-page-mode] :is(.fieldops-badge,.fwr-badge,.fieldops-status){border-radius:5px;font-size:11px;font-weight:500}
+.fieldops-page[data-fieldops-page-mode] .fwr-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- Field Work: status shortcuts become chip tabs ---------- */
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-shortcuts{display:flex!important;flex-wrap:wrap;gap:6px;grid-template-columns:none!important}
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-shortcuts>button{
+  display:inline-flex;align-items:center;gap:7px;width:auto;min-height:36px;padding:7px 12px;border:1px solid transparent;border-radius:6px;
+  background:transparent;color:var(--ems-text-soft);box-shadow:none;text-align:left;flex:0 0 auto}
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-shortcuts>button:hover{background:var(--ems-control-hover-bg);border-color:transparent;box-shadow:none}
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-shortcuts>button.is-active,
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-shortcuts>button.active{background:var(--ems-primary);color:var(--ems-on-primary)}
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-shortcut-icon{width:auto;height:auto;background:transparent!important;border-radius:0;color:currentColor!important}
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-shortcut-icon svg{width:16px;height:16px}
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-shortcuts strong{display:inline;font-size:13px;font-weight:500;color:inherit}
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-shortcuts small,
+.fieldops-page[data-fieldops-page-mode] .fwr-icl-shortcuts>button>svg{display:none!important}
+
+/* ---------- Legacy workspace cards / stat order ---------- */
+.fieldops-page[data-fieldops-page-mode] .fieldops-stat .fieldops-stat-icon{order:-1}
+.fieldops-page[data-fieldops-page-mode] .fieldops-stat>div span{text-transform:none;letter-spacing:0}
+.fieldops-page[data-fieldops-page-mode] .fieldops-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:15px;border-bottom:1px solid var(--ems-border)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-card-head h3{margin:0;font-size:19px;font-weight:600;line-height:1.3;color:var(--ems-text-deep)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-card-head p{margin:3px 0 0;font-size:12px;color:var(--ems-text-muted)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-card-body{padding:15px}
+.fieldops-page[data-fieldops-page-mode] .fieldops-toolbar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:12px 14px;margin:0 0 14px}
+.fieldops-page[data-fieldops-page-mode] .fieldops-toolbar>.fieldops-field{flex:1 1 170px;min-width:0}
+.fieldops-page[data-fieldops-page-mode] .fieldops-toolbar>.fieldops-field:first-child{flex:2 1 260px}
+.fieldops-page[data-fieldops-page-mode] .fieldops-toolbar .fieldops-field :is(input,select){width:100%}
+.fieldops-page[data-fieldops-page-mode] .fieldops-field label{font-size:11px;font-weight:500;color:var(--ems-text-muted)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-icon-btn{display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid var(--ems-border-control);border-radius:6px;background:var(--ems-control-bg);color:var(--ems-text-soft)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-icon-btn:hover{background:var(--ems-control-hover-bg)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-row-actions{display:flex;gap:6px;align-items:center}
+.fieldops-page[data-fieldops-page-mode] .fieldops-tab{cursor:pointer;font-family:inherit}
+.fieldops-page[data-fieldops-page-mode] .fieldops-tab.is-active,
+.fieldops-page[data-fieldops-page-mode] .fieldops-tab.active{background:var(--ems-primary);border-color:var(--ems-primary);color:var(--ems-on-primary)}
+.fieldops-page[data-fieldops-page-mode] .fieldops-table-wrap{border:1px solid var(--ems-border);border-radius:8px;overflow-x:auto}
+.fieldops-page[data-fieldops-page-mode] .fieldops-empty{padding:28px 16px;text-align:center;border:1px dashed var(--ems-border-control);border-radius:8px;background:var(--ems-surface-soft);color:var(--ems-text-muted);font-size:13px}
+/* ---------- Mobile register cards ---------- */
+.fieldops-page[data-fieldops-page-mode] .fwr-mobile-card{width:100%;text-align:left;cursor:pointer;color:var(--ems-text);font:inherit;
+  border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);box-shadow:var(--ems-shadow-card)}
+.fieldops-page[data-fieldops-page-mode] .fwr-mobile-card:hover{border-color:var(--ems-primary)}
+.fieldops-page[data-fieldops-page-mode] .fwr-mobile-card .fwr-cell-main strong{color:var(--ems-text-deep);font-weight:600}
+.fieldops-page[data-fieldops-page-mode] .fwr-mobile-card .fwr-actions .fwr-reassign-btn{margin-left:auto;min-height:36px;padding:6px 10px}
+/* ---------- Reassign dialog ---------- */
+.fo2-modal{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:16px}
+.fo2-modal-backdrop{position:absolute;inset:0;background:var(--ems-overlay,rgba(15,23,42,.45))}
+.fo2-modal-card{position:relative;display:flex;flex-direction:column;width:min(520px,100%);max-height:min(680px,calc(100dvh - 32px));
+  border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);color:var(--ems-text);box-shadow:var(--ems-shadow-popover,0 18px 48px rgba(0,0,0,.25))}
+.fo2-modal-card>header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:15px;border-bottom:1px solid var(--ems-border)}
+.fo2-modal-card>header h3{margin:0;font-size:19px;font-weight:600;line-height:1.3;color:var(--ems-text-deep)}
+.fo2-kicker{display:block;margin-bottom:3px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ems-text-muted)}
+.fo2-icon-btn{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--ems-border-control);border-radius:6px;background:var(--ems-control-bg);color:var(--ems-text-muted);cursor:pointer}
+.fo2-icon-btn:hover{background:var(--ems-control-hover-bg)}
+.fo2-modal-body{display:grid;gap:12px;align-content:start;padding:15px;overflow-y:auto;overscroll-behavior:contain;min-height:120px}
+.fo2-modal-card>footer{display:flex;justify-content:flex-end;gap:6px;padding:12px 15px;border-top:1px solid var(--ems-border)}
+.fo2-modal-summary{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--ems-border);border-radius:6px;background:var(--ems-surface-soft)}
+.fo2-modal-summary strong{font-size:14px;font-weight:600;color:var(--ems-text-deep);overflow-wrap:anywhere}
+.fo2-modal-summary span{font-size:12px;color:var(--ems-text-muted)}
+.fo2-field{display:grid;gap:6px;min-width:0}
+.fo2-label{font-size:12px;font-weight:500;color:var(--ems-text-soft)}
+.fo2-label em{font-style:normal;color:var(--ems-text-muted);font-weight:400}
+.fo2-input{width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--ems-border-control);border-radius:6px;background:var(--ems-control-bg);color:var(--ems-text);font:inherit;font-size:13px;resize:vertical}
+.fo2-input:focus{outline:0;border-color:var(--ems-border-focus);box-shadow:var(--ems-shadow-focus)}
+.fo2-picklist{display:grid;gap:6px;max-height:260px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;scrollbar-width:thin}
+.fo2-pick{display:grid;grid-template-columns:auto 36px minmax(0,1fr);align-items:center;gap:10px;min-height:52px;padding:8px 10px;border:1px solid var(--ems-border);border-radius:6px;background:var(--ems-surface);cursor:pointer}
+.fo2-pick[hidden]{display:none}
+.fo2-pick:hover{background:var(--ems-control-hover-bg)}
+.fo2-pick.is-selected{border-color:var(--ems-primary);background:var(--ems-primary-soft)}
+.fo2-pick input{width:16px;height:16px;margin:0;accent-color:var(--ems-primary)}
+.fo2-pick-avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--ems-surface-soft);color:var(--ems-text-deep);font-size:12px;font-weight:600}
+.fo2-pick-copy{display:grid;min-width:0}
+.fo2-pick-copy strong{font-size:13px;font-weight:600;color:var(--ems-text-deep);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fo2-pick-copy small{font-size:12px;color:var(--ems-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fo2-note{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid var(--ems-border);border-radius:6px;background:var(--ems-surface-soft);font-size:12px;color:var(--ems-text-muted)}
+.fo2-note svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.fo2-note.is-warning{border-color:var(--ems-orange);background:var(--ems-orange-soft);color:var(--ems-orange)}
+
+/* ---------- Mobile ---------- */
+@media (max-width:1100px){
+  .fieldops-page[data-fieldops-page-mode] :is(.fwr-metrics,.fieldops-stats){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .fieldops-page[data-fieldops-page-mode] :is(.fo-work-head,.fieldops-head,.fo-live-head,.fo-settings-head){padding:14px;gap:12px;align-items:stretch}
+  .fieldops-page[data-fieldops-page-mode] :is(.fo-work-head-icon,.fwr-icl-hero-icon,.fieldops-hero-icon){flex-basis:44px;width:44px;height:44px}
+  .fieldops-page[data-fieldops-page-mode] :is(.fo-work-head,.fieldops-head,.fo-live-head,.fo-settings-head) h2{font-size:21px}
+  .fieldops-page[data-fieldops-page-mode] :is(.fo-work-head-actions,.fieldops-actions,.fo-live-head-controls){width:100%}
+  .fieldops-page[data-fieldops-page-mode] :is(.fo-work-head-actions,.fieldops-actions)>.fieldops-btn{flex:1 1 140px;min-height:44px}
+  .fieldops-page[data-fieldops-page-mode] :is(.fwr-metric,.fieldops-stat){padding:11px;gap:9px}
+  .fieldops-page[data-fieldops-page-mode] :is(.fwr-metric-icon,.fieldops-stat-icon){flex-basis:34px;width:34px;height:34px}
+  .fieldops-page[data-fieldops-page-mode] :is(.fwr-metric-icon,.fieldops-stat-icon) svg{width:18px;height:18px}
+  .fieldops-page[data-fieldops-page-mode] :is(.fwr-metric,.fieldops-stat) strong{font-size:21px}
+  .fieldops-page[data-fieldops-page-mode] .fieldops-btn{min-height:44px}
+  .fo2-modal{align-items:end;padding:0}
+  .fo2-modal-card{width:100%;max-height:92dvh;border-radius:8px 8px 0 0}
+  .fo2-pick{min-height:56px}
+  .fo2-modal-card>footer .fieldops-btn{flex:1;min-height:44px}
+}
+
+/* Settings: assignment KPIs and filters do not apply here */
+.fieldops-page[data-fieldops-page-mode="configs"] :is(.fieldops-stats,.fieldops-toolbar){display:none}
+
+/* Settings cards */
+.fieldops-page[data-fieldops-page-mode] [hidden]{display:none!important}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-eyebrow{display:block}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-eyebrow svg{display:none}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-search{min-height:38px;border:1px solid var(--ems-border-control);border-radius:6px;background:var(--ems-control-bg);color:var(--ems-text-muted)}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-search:focus-within{border-color:var(--ems-border-focus);box-shadow:var(--ems-shadow-focus)}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-search input{color:var(--ems-text);font-size:13px}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-card{min-height:0;align-items:center;padding:14px;gap:12px;border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);box-shadow:var(--ems-shadow-card);color:var(--ems-text);text-align:left;transform:none}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-card:hover{border-color:var(--ems-primary);box-shadow:var(--ems-shadow-card);transform:none}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-icon{width:42px;height:42px;border-radius:8px;background:var(--ems-primary-soft);color:var(--ems-primary)}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-icon svg{width:22px;height:22px}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-copy h3{margin:0 0 3px;font-size:15px;font-weight:600;color:var(--ems-text-deep)}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-copy p{font-size:12px;color:var(--ems-text-muted)}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-meta{margin-top:6px;font-size:11px;font-weight:600;color:var(--ems-text-soft)}
+.fieldops-page[data-fieldops-page-mode] .fo-settings-chevron{margin-top:0;color:var(--ems-text-muted)}
+/* Assignment detail: the register filters do not apply */
+.fieldops-page[data-fieldops-page-mode="workdetail"] .fieldops-toolbar,
+.fieldops-page[data-fieldops-page-mode="newassignment"] :is(.fieldops-toolbar,.fieldops-stats){display:none}
+
+/* ---------- My Field Work (employee workspace) ---------- */
+.fo-self-page .fo-self-erp-hero{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:20px;margin:0 0 14px;
+  border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);box-shadow:var(--ems-shadow-card)}
+.fo-self-page .fo2-hero-copy{display:flex;align-items:center;gap:15px;min-width:0;flex:1}
+.fo-self-page .fo2-hero-icon{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border-radius:8px;background:var(--ems-primary-soft);color:var(--ems-primary)}
+.fo-self-page .fo2-hero-icon svg{width:27px;height:27px}
+.fo-self-page .erp-page-eyebrow{display:block;margin:0 0 4px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ems-text-muted)}
+.fo-self-page .erp-page-title{margin:0;font-size:25px;font-weight:600;line-height:1.2;color:var(--ems-text-deep)}
+.fo-self-page .erp-page-desc{margin:6px 0 0;max-width:680px;font-size:12px;color:var(--ems-text-muted)}
+.fo-self-page .erp-page-actions{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}
+.fo-self-page :is(.erp-btn,.fo-self-btn){min-height:38px;border:1px solid var(--ems-border-control);border-radius:6px;background:var(--ems-control-bg);color:var(--ems-text);font-size:13px;font-weight:500;box-shadow:none}
+.fo-self-page :is(.erp-btn,.fo-self-btn):hover{background:var(--ems-control-hover-bg)}
+.fo-self-page .erp-btn.primary{background:var(--ems-primary);border-color:var(--ems-primary);color:var(--ems-on-primary)}
+.fo-self-page .fo-self-erp-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.fo-self-page .fo-self-erp-kpis .erp-kpi{padding:14px;border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);box-shadow:var(--ems-shadow-card)}
+.fo-self-page .fo-self-kpi-row{display:flex;align-items:center;gap:12px}
+.fo-self-page .fo-self-kpi-icon{order:-1;display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:8px;background:var(--ems-primary-soft);color:var(--ems-primary)}
+.fo-self-page .fo-self-kpi-icon svg{width:22px;height:22px}
+.fo-self-page .fo-self-kpi-icon.blue{background:var(--ems-blue-soft);color:var(--ems-blue)}
+.fo-self-page .fo-self-kpi-icon.amber,.fo-self-page .fo-self-kpi-icon.orange{background:var(--ems-orange-soft);color:var(--ems-orange)}
+.fo-self-page .fo-self-kpi-icon.green{background:var(--ems-green-soft);color:var(--ems-green)}
+.fo-self-page .erp-kpi-label{font-size:12px;font-weight:400;color:var(--ems-text-muted);text-transform:none;letter-spacing:0}
+.fo-self-page .erp-kpi-value{font-size:25px;line-height:1.2;font-weight:600;color:var(--ems-text-deep);font-variant-numeric:tabular-nums}
+.fo-self-page .erp-kpi-note{font-size:11px;color:var(--ems-text-muted)}
+.fo-self-page .fo-self-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:7px;border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);box-shadow:var(--ems-shadow-card);overflow-x:auto;scrollbar-width:none}
+.fo-self-page .fo-self-tab{min-height:36px;padding:7px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ems-text-soft);font-size:13px;font-weight:500;white-space:nowrap}
+.fo-self-page .fo-self-tab:not(.active):hover{background:var(--ems-control-hover-bg)}
+.fo-self-page .fo-self-tab.active{background:var(--ems-primary);border-color:var(--ems-primary);color:var(--ems-on-primary)}
+.fo-self-page .fo-self-panel{border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);box-shadow:var(--ems-shadow-card)}
+.fo-self-page .fo-self-panel-head h3{font-size:19px;font-weight:600;color:var(--ems-text-deep)}
+.fo-self-page .fo-self-panel-head p{font-size:12px;color:var(--ems-text-muted)}
+@media (max-width:1100px){.fo-self-page .fo-self-erp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){
+  .fo-self-page .fo-self-erp-hero{padding:14px;gap:12px;align-items:stretch}
+  .fo-self-page .fo2-hero-icon{flex-basis:44px;width:44px;height:44px}
+  .fo-self-page .erp-page-title{font-size:21px}
+  .fo-self-page .erp-page-actions{width:100%}
+  .fo-self-page .erp-page-actions .erp-btn{flex:1 1 120px;min-height:44px}
+  .fo-self-page .fo-self-erp-kpis .erp-kpi{padding:11px}
+  .fo-self-page .fo-self-kpi-icon{flex-basis:34px;width:34px;height:34px}
+  .fo-self-page .erp-kpi-value{font-size:21px}
+}.fo-self-page .fo-self-erp-toolbar{padding:7px;margin:0 0 14px;border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);box-shadow:var(--ems-shadow-card)}
+.fo-self-page .fo-self-erp-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0;border:0;background:transparent;overflow-x:auto;scrollbar-width:none}
+.fo-self-page .fo-self-erp-tabs .erp-tab{min-height:36px;padding:7px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ems-text-soft);font-size:13px;font-weight:500;white-space:nowrap;box-shadow:none}
+.fo-self-page .fo-self-erp-tabs .erp-tab:not(.active):hover{background:var(--ems-control-hover-bg)}
+.fo-self-page .fo-self-erp-tabs .erp-tab.active{background:var(--ems-primary);border-color:var(--ems-primary);color:var(--ems-on-primary)}
+/* Primary buttons keep readable text in light and dark themes */
+.fieldops-page[data-fieldops-page-mode] :is(.fieldops-btn,.fwr-icl-btn,.foaw-icl-btn).primary,
+.fieldops-page[data-fieldops-page-mode] a.fieldops-btn.primary{background:var(--ems-primary)!important;border-color:var(--ems-primary)!important;color:var(--ems-on-primary)!important}
+.fieldops-page[data-fieldops-page-mode] :is(.fieldops-btn,.fwr-icl-btn,.foaw-icl-btn).primary svg{color:inherit}
+
+/* 2026-12-14: register/settings refinement. Only named modes, never overview or newassignment. */
+.fieldops-page:is([data-fieldops-page-mode="fieldwork"],[data-fieldops-page-mode="configs"],[data-fieldops-page-mode="workdetail"]){
+  width:100%;max-width:100%;min-width:0;gap:12px;align-content:start;background:transparent;border:0;box-shadow:none;overflow-x:clip;
+}
+/* V2's blanket panel surface created a white canvas beneath already-surfaced children.
+   The tab strip also overrode the earlier mode-specific display:none declarations. */
+.fieldops-page:is([data-fieldops-page-mode="fieldwork"],[data-fieldops-page-mode="configs"],[data-fieldops-page-mode="workdetail"]) > :is(.fieldops-primary-nav,.fieldops-stats,[data-fieldops-filter-form],.fieldops-tabs:not(.fieldops-primary-nav)){display:none!important}
+.fieldops-page:is([data-fieldops-page-mode="fieldwork"],[data-fieldops-page-mode="workdetail"]) > .fieldops-panel.active{
+  background:transparent;border:0;box-shadow:none;padding:0;margin:0;gap:12px;min-width:0;
+}
+.fieldops-page[data-fieldops-page-mode="workdetail"] .fo-work-detail-panel{background:transparent;border:0;box-shadow:none;padding:0;min-height:0}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] :is(.fwr-metrics,.fwr-icl-shortcuts){margin:0;min-width:0}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fo-work-head.fwr-icl-hero{min-height:0;padding:14px 16px!important;gap:12px!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fo-work-head h2{font-size:24px!important;font-weight:600!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-icl-kicker{font-weight:500!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-metric{height:auto;min-height:76px;padding:12px;gap:10px}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-icl-shortcuts{flex-wrap:wrap;padding:5px;gap:4px}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-icl-shortcuts button[aria-pressed="true"]{background:var(--ems-primary);border-color:var(--ems-primary);color:var(--ems-on-primary)}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-register-card{min-width:0;border-radius:8px}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-icl-panel-head{min-height:0;padding:14px 16px}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-icl-panel-head h2{font-size:19px;font-weight:600}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] :is(.fwr-icl-chip,.fwr-icl-count,.fwr-chip){border-radius:5px;font-weight:500}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] :is(.fwr-search-wrap input,.fwr-filter input,.fwr-filter select,.fwr-filter-reset,.fwr-page-btn,.fo-work-head-actions .fieldops-btn){border-radius:6px;font-weight:500}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fo-work-head-actions .fieldops-btn.primary{color:var(--ems-on-primary)}
+/* Real labels, no manual offsets on select controls. */
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-filter-select{padding-top:0!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-filter-select .fwr-sr-only{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-filter>span{font-weight:500}
+/* The page handles vertical scrolling; horizontal scrolling stays inside the register only. */
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table-frame{max-height:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--ems-scrollbar-thumb) transparent}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table{width:100%;min-width:1000px;table-layout:fixed}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table th:nth-child(1){width:21%!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table th:nth-child(2){width:15%!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table th:nth-child(3){width:19%!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table th:nth-child(4){width:12%!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table th:nth-child(5){width:12%!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table th:nth-child(6){width:8%!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table th:nth-child(7){width:7%!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table th:nth-child(8){width:6%!important;text-align:center;padding-inline:4px}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table td{height:60px;padding:9px 10px;vertical-align:middle}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table td:last-child{padding:6px 4px;text-align:center}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table td:last-child .fwr-actions{justify-content:center;flex-wrap:nowrap}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-cell-main strong{font-weight:600;line-height:1.35}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-avatar{font-weight:600}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table :is(.fwr-cell-sub,.fwr-proof-indicator){white-space:normal;overflow-wrap:anywhere}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-table .fwr-chip{white-space:normal;line-height:1.3;padding:3px 6px;overflow-wrap:anywhere}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-actions .fwr-action-trigger{width:34px;height:34px;min-height:34px;flex:0 0 34px;padding:0;border-radius:6px;color:var(--ems-text-muted);background:var(--ems-control-bg);border:1px solid var(--ems-border-control)}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-trigger:hover,.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-trigger[aria-expanded="true"]{color:var(--ems-primary);border-color:var(--ems-primary);background:var(--ems-primary-soft)}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-mobile-card .fwr-action-trigger{margin-left:auto;min-height:40px;width:40px;flex-basis:40px}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-menu{position:fixed;inset:auto;margin:0;width:218px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);padding:5px;border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);color:var(--ems-text);box-shadow:var(--ems-shadow-popover,var(--ems-shadow-card));z-index:12001;overflow:auto}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-menu:not([open]){display:none!important}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-menu::backdrop{background:transparent}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-menu-label{margin:0;padding:8px 9px 6px;font-size:11px;color:var(--ems-text-muted)}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-menu button{display:flex;align-items:center;gap:9px;width:100%;min-height:38px;padding:8px 9px;border:0;border-radius:6px;background:transparent;color:var(--ems-text);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-menu button:hover,.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-menu button:focus-visible{background:var(--ems-control-hover-bg);color:var(--ems-primary)}
+.fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-menu svg{width:16px;height:16px;flex:none}
+/* Settings: one register, not a white wrapper around seven cards. */
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-head{margin:0;padding:16px;min-height:0}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-page.active{display:grid;gap:0;overflow:hidden;padding:0;margin:0;border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface)}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-directory-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ems-border-light)}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-directory-head h2{margin:0;font-size:19px;font-weight:600;color:var(--ems-text-deep)}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-directory-head p{margin:4px 0 0;font-size:12px;color:var(--ems-text-muted)}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-directory-head>span{font-size:12px;color:var(--ems-text-muted);white-space:nowrap}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-hub{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:transparent}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-card{width:100%;min-height:76px;padding:12px 16px;border:0;border-bottom:1px solid var(--ems-border-light);border-radius:0;box-shadow:none;grid-template-columns:42px minmax(0,1fr) 20px;background:transparent;gap:12px}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-card:last-of-type{border-bottom:0}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-card:hover{background:var(--ems-control-hover-bg);border-color:var(--ems-border-light);box-shadow:none}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-card:focus-visible{outline-offset:-2px}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,auto);align-items:center;gap:3px 16px}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-copy h3{grid-column:1;margin:0}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-copy p{grid-column:1;margin:0}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-meta{grid-column:2;grid-row:1 / span 2;margin:0;text-align:right;font-weight:500;color:var(--ems-text-muted)}
+.fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-empty{margin:12px;min-height:100px}
+/* Employee register: remove doubled grid spacing without touching the map or visit workflow. */
+.fo-self-page.erp-page{background:transparent;box-shadow:none;border:0;gap:12px}
+.fo-self-page :is(.fo-self-erp-hero,.fo-self-erp-kpis,.fo-self-erp-toolbar){margin-bottom:0}
+@media(max-width:760px){
+ .fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-copy{grid-template-columns:minmax(0,1fr)}
+ .fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-meta{grid-column:1;grid-row:auto;text-align:left;margin-top:2px}
+ .fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-card{grid-template-columns:38px minmax(0,1fr) 16px;padding:12px;gap:10px}
+ .fieldops-page[data-fieldops-page-mode="configs"] .fo-settings-head{align-items:stretch;flex-direction:column}
+ .fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-icl-shortcuts{flex-wrap:nowrap;overflow-x:auto}
+ .fieldops-page[data-fieldops-page-mode="fieldwork"] .fwr-action-menu button{min-height:44px}
+}

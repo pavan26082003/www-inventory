@@ -1,0 +1,160 @@
+{
+    "prefix": "EXIT-FINAL-UAT-20260808-051ff4-",
+    "counts": {
+        "PASS": 24,
+        "FAIL": 0,
+        "NOT_RUN": 0
+    },
+    "results": [
+        {
+            "case": "UI_NO_NATIVE_DIALOGS",
+            "status": "PASS",
+            "message": "Exit dashboard has 0 alert\/confirm\/prompt calls.",
+            "evidence": []
+        },
+        {
+            "case": "SEPARATION_TYPE_SMOKE",
+            "status": "PASS",
+            "message": "All 10 separation types mapped correctly.",
+            "evidence": []
+        },
+        {
+            "case": "REQUEST_NO_EXIT_BEFORE_CONVERT",
+            "status": "PASS",
+            "message": "req=102 msg=Request submitted successfully.",
+            "evidence": []
+        },
+        {
+            "case": "REQUEST_CONVERT_ONE_CASE",
+            "status": "PASS",
+            "message": "exit_id=1206 req_status=converted_to_exit",
+            "evidence": []
+        },
+        {
+            "case": "REQUEST_CONVERT_IDEMPOTENT",
+            "status": "PASS",
+            "message": "count=1 again=1206",
+            "evidence": []
+        },
+        {
+            "case": "HOLD_RESUME",
+            "status": "PASS",
+            "message": "held=on_hold resumed=manager_review",
+            "evidence": []
+        },
+        {
+            "case": "MANAGER_HR_NOTICE_OFFBOARDING",
+            "status": "PASS",
+            "message": "status=offboarding_active",
+            "evidence": []
+        },
+        {
+            "case": "KT_COMPLETE",
+            "status": "PASS",
+            "message": "plan=completed",
+            "evidence": []
+        },
+        {
+            "case": "CLEARANCES_COMPLETED",
+            "status": "PASS",
+            "message": "Non-system checklist items completed.",
+            "evidence": []
+        },
+        {
+            "case": "INTERVIEW_PRIVACY",
+            "status": "PASS",
+            "message": "Employee redaction hides HR confidential notes.",
+            "evidence": []
+        },
+        {
+            "case": "DOCUMENT_RELEASE",
+            "status": "PASS",
+            "message": "Employee-visible relieving letter released.",
+            "evidence": []
+        },
+        {
+            "case": "SETTLEMENT_UNAVAILABLE",
+            "status": "PASS",
+            "message": "status=integration_unavailable",
+            "evidence": []
+        },
+        {
+            "case": "COMPLETION_READINESS_BLOCKS",
+            "status": "PASS",
+            "message": "Premature completion rejected.",
+            "evidence": []
+        },
+        {
+            "case": "COMPLETION_WITH_OWNERS",
+            "status": "PASS",
+            "message": "status=completed",
+            "evidence": []
+        },
+        {
+            "case": "EMPLOYER_TERMINATION_CREATE",
+            "status": "PASS",
+            "message": "term_id=1208 emp_self_termination_blocked=0",
+            "evidence": []
+        },
+        {
+            "case": "TOXIC_NO_EXIT_BEFORE_DECISION",
+            "status": "PASS",
+            "message": "Bob exits before decision=0",
+            "evidence": []
+        },
+        {
+            "case": "HR_CASE_EXIT_REFERRAL_IDEMPOTENT",
+            "status": "PASS",
+            "message": "bob_exit=1210 again=1210",
+            "evidence": []
+        },
+        {
+            "case": "TOXIC_ALICE_REMAINS_RESIGNATION",
+            "status": "PASS",
+            "message": "alice_type=resignation",
+            "evidence": []
+        },
+        {
+            "case": "REFERRAL_HIGH_LEVEL_REASON",
+            "status": "PASS",
+            "message": "source=hr_cases",
+            "evidence": []
+        },
+        {
+            "case": "ABSCONDING_EXIT_REFERRAL",
+            "status": "PASS",
+            "message": "exit=1211 outcome=separated_absconding",
+            "evidence": []
+        },
+        {
+            "case": "IDOR_CROSS_BRAND_GUARD",
+            "status": "PASS",
+            "message": "Cross-brand\/task misuse blocked.",
+            "evidence": []
+        },
+        {
+            "case": "WITHDRAWAL_APPROVED",
+            "status": "PASS",
+            "message": "status=withdrawn",
+            "evidence": []
+        },
+        {
+            "case": "REAL_EXIT_CASES_INTACT",
+            "status": "PASS",
+            "message": "Missing pre-existing cases=0",
+            "evidence": []
+        },
+        {
+            "case": "SYNTHETIC_CLEANUP",
+            "status": "PASS",
+            "message": "{\"users\":0,\"exits\":0,\"requests\":0,\"hr_cases\":0}",
+            "evidence": []
+        }
+    ],
+    "leftovers": {
+        "users": 0,
+        "exits": 0,
+        "requests": 0,
+        "hr_cases": 0
+    }
+}

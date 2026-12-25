@@ -1,0 +1,284 @@
+{
+    "started_at": "2026-07-25T12:43:29+00:00",
+    "run_id": "20260725-124329-50f59ea7",
+    "out_dir": "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-124329-50f59ea7",
+    "state_path": "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-124329-50f59ea7/fixture-state.json",
+    "base_url": "http://localhost/index.php",
+    "pass": 21,
+    "fail": 6,
+    "not_tested": 1,
+    "tests": [
+        {
+            "area": "Permissions",
+            "name": "viewer_cannot_verify_identity",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "area": "Permissions",
+            "name": "creator_can_verify_identity",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "area": "Permissions",
+            "name": "updater_can_manage_factor_assets",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "area": "Brand isolation",
+            "name": "verified_draft_bound_to_actor_and_brand",
+            "status": "PASS",
+            "detail": {
+                "same_actor": {
+                    "allowed": true,
+                    "source": "verified_session",
+                    "employee_id": 0
+                },
+                "other_actor": {
+                    "allowed": false,
+                    "source": "unverified",
+                    "employee_id": 0
+                },
+                "other_brand": {
+                    "allowed": false,
+                    "source": "unverified",
+                    "employee_id": 0
+                }
+            }
+        },
+        {
+            "area": "Brand isolation",
+            "name": "verification_grant_clears",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "area": "Brand isolation",
+            "name": "factor_assets_cross_brand_denied",
+            "status": "PASS",
+            "detail": {
+                "brand1": {
+                    "allowed": false,
+                    "source": "brand_mismatch",
+                    "employee_id": 0
+                },
+                "brand2": {
+                    "allowed": true,
+                    "source": "current_brand_employee",
+                    "employee_id": 325
+                }
+            }
+        },
+        {
+            "area": "Identity",
+            "name": "exact_factor_triple_required",
+            "status": "FAIL",
+            "detail": {
+                "good": false,
+                "bad": false
+            }
+        },
+        {
+            "area": "Bank details",
+            "name": "bank_number_hashed_encrypted_masked",
+            "status": "FAIL",
+            "detail": {
+                "bank_account_id": 0,
+                "last4": ""
+            }
+        },
+        {
+            "area": "Documents",
+            "name": "custom_document_fixture_saved_with_owner",
+            "status": "FAIL",
+            "detail": {
+                "document_id": 0
+            }
+        },
+        {
+            "area": "Positions and assignments",
+            "name": "assignment_integrity_invariants",
+            "status": "PASS",
+            "detail": {
+                "multiPrimary": 0,
+                "seatDup": 0,
+                "crossAssignment": 0
+            }
+        },
+        {
+            "area": "Organization",
+            "name": "organization_positions_seats_readiness",
+            "status": "PASS",
+            "detail": {
+                "roots": 1,
+                "units": 14,
+                "positions": 18,
+                "seats": 26
+            }
+        },
+        {
+            "area": "Authentication",
+            "name": "admin_persona_login",
+            "status": "PASS",
+            "detail": {
+                "login_code": 200,
+                "shell_code": 200
+            }
+        },
+        {
+            "area": "Authentication",
+            "name": "manager_persona_login",
+            "status": "PASS",
+            "detail": {
+                "login_code": 200,
+                "shell_code": 200
+            }
+        },
+        {
+            "area": "Authentication",
+            "name": "employee_persona_login",
+            "status": "PASS",
+            "detail": {
+                "login_code": 200,
+                "shell_code": 200
+            }
+        },
+        {
+            "area": "Employee UI",
+            "name": "admin_page_employee_list",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bytes": 365812
+            }
+        },
+        {
+            "area": "Employee UI",
+            "name": "admin_page_employee_details_employee_id_324",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bytes": 68660
+            }
+        },
+        {
+            "area": "Employee UI",
+            "name": "admin_page_employee_organization",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bytes": 155504
+            }
+        },
+        {
+            "area": "Employee UI",
+            "name": "admin_page_employee_positions_workforce",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bytes": 149450
+            }
+        },
+        {
+            "area": "Employee UI",
+            "name": "admin_page_employee_movements",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "bytes": 52726
+            }
+        },
+        {
+            "area": "Brand isolation",
+            "name": "http_cross_brand_factor_bank_denied",
+            "status": "PASS",
+            "detail": {
+                "code": 404,
+                "json": {
+                    "success": false,
+                    "message": "Employee asset record was not found in the current brand.",
+                    "data": []
+                }
+            }
+        },
+        {
+            "area": "Identity",
+            "name": "http_verify_grants_draft_asset_access",
+            "status": "FAIL",
+            "detail": {
+                "verify_code": 404,
+                "assets_code": 404
+            }
+        },
+        {
+            "area": "Brand isolation",
+            "name": "route_form_factor_id_mismatch_rejected",
+            "status": "FAIL",
+            "detail": {
+                "code": 404
+            }
+        },
+        {
+            "area": "Permissions",
+            "name": "manager_viewer_cannot_verify_factor_identity",
+            "status": "PASS",
+            "detail": {
+                "code": 403
+            }
+        },
+        {
+            "area": "Permissions",
+            "name": "employee_own_profile_only",
+            "status": "FAIL",
+            "detail": {
+                "own": 200,
+                "foreign": 200
+            }
+        },
+        {
+            "area": "GPS/photo entry point",
+            "name": "field_employee_context_eligible",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "mode": "field"
+            }
+        },
+        {
+            "area": "GPS/photo entry point",
+            "name": "live_photo_required_and_posted_employee_ignored",
+            "status": "PASS",
+            "detail": {
+                "code": 422,
+                "message": "Capture a fresh live photo and try again."
+            }
+        },
+        {
+            "area": "GPS/photo entry point",
+            "name": "check_in_out_with_gps_photo_fixture",
+            "status": "NOT TESTED",
+            "detail": {
+                "reason": "GD extension is unavailable for a synthetic 200x200 PNG."
+            }
+        },
+        {
+            "area": "Cleanup",
+            "name": "all_fixture_rows_removed",
+            "status": "PASS",
+            "detail": {
+                "hrms_users": 0,
+                "erp_users": 0,
+                "factor_users": 0
+            }
+        }
+    ],
+    "cleanup": {
+        "hrms_users": 0,
+        "erp_users": 0,
+        "factor_users": 0
+    },
+    "finished_at": "2026-07-25T12:43:37+00:00",
+    "ready": false
+}

@@ -1,0 +1,186 @@
+{
+  "run_id": "APP-E2E-20260722-093359",
+  "generated_at": "2026-07-22T09:50:42+05:30",
+  "source": "HRMS_Assets/js/hrms.js APPRAISAL_HASH_REWRITE + review-finalize.php + appraisal-dashboard.php",
+  "verification": {
+    "code_path_audit": "pass",
+    "browser_navigation": "not_run"
+  },
+  "legacy_hash_rewrites": [
+    {
+      "legacy_hash": "appraisal-overview",
+      "target_hash": "appraisal-dashboard",
+      "tab": "overview",
+      "workflow_stage": "",
+      "session_keys": ["hrms_appraisal_pending_tab"],
+      "example_url": "/index.php/hrms/admin#appraisal-dashboard?tab=overview",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-reports",
+      "target_hash": "appraisal-dashboard",
+      "tab": "analytics",
+      "workflow_stage": "",
+      "example_url": "/index.php/hrms/admin#appraisal-dashboard?tab=analytics",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-self-review",
+      "target_hash": "my-appraisal",
+      "tab": "current",
+      "workflow_stage": "",
+      "example_url": "/index.php/hrms/admin#my-appraisal?tab=current",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-history",
+      "target_hash": "my-appraisal",
+      "tab": "history",
+      "workflow_stage": "",
+      "example_url": "/index.php/hrms/admin#my-appraisal?tab=history",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-team-reviews",
+      "target_hash": "team-appraisals",
+      "tab": "queue",
+      "workflow_stage": "",
+      "example_url": "/index.php/hrms/admin#team-appraisals?tab=queue",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-cycles",
+      "target_hash": "appraisal-setup",
+      "tab": "cycles",
+      "workflow_stage": "",
+      "example_url": "/index.php/hrms/admin#appraisal-setup?tab=cycles",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-form-templates",
+      "target_hash": "appraisal-setup",
+      "tab": "templates",
+      "workflow_stage": "",
+      "example_url": "/index.php/hrms/admin#appraisal-setup?tab=templates",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-settings",
+      "target_hash": "appraisal-setup",
+      "tab": "settings",
+      "workflow_stage": "",
+      "example_url": "/index.php/hrms/admin#appraisal-setup?tab=settings",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-approval-desk",
+      "target_hash": "review-finalize",
+      "tab": "queue",
+      "workflow_stage": "department",
+      "session_keys": ["hrms_appraisal_pending_tab", "hrms_appraisal_pending_stage"],
+      "review_finalize_default_stage": "department",
+      "example_url": "/index.php/hrms/admin#review-finalize?tab=queue&workflow_stage=department",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-approval",
+      "target_hash": "review-finalize",
+      "tab": "queue",
+      "workflow_stage": "department",
+      "session_keys": ["hrms_appraisal_pending_tab", "hrms_appraisal_pending_stage"],
+      "review_finalize_default_stage": "department",
+      "example_url": "/index.php/hrms/admin#review-finalize?tab=queue&workflow_stage=department",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-calibration",
+      "target_hash": "review-finalize",
+      "tab": "queue",
+      "workflow_stage": "calibration",
+      "session_keys": ["hrms_appraisal_pending_tab", "hrms_appraisal_pending_stage"],
+      "review_finalize_default_stage": "calibration",
+      "example_url": "/index.php/hrms/admin#review-finalize?tab=queue&workflow_stage=calibration",
+      "browser_status": "not_run"
+    },
+    {
+      "legacy_hash": "appraisal-final-results",
+      "target_hash": "review-finalize",
+      "tab": "results",
+      "workflow_stage": "publish",
+      "session_keys": ["hrms_appraisal_pending_tab", "hrms_appraisal_pending_stage"],
+      "review_finalize_default_stage": "publish",
+      "example_url": "/index.php/hrms/admin#review-finalize?tab=results&workflow_stage=publish",
+      "browser_status": "not_run"
+    }
+  ],
+  "dashboard_deep_links": [
+    {
+      "source": "appraisal-dashboard.php",
+      "target_route": "my-appraisal",
+      "tab": "current",
+      "query_params": ["assignment_id", "cycle_id"],
+      "example": {
+        "assignment_id": 74,
+        "cycle_id": 11
+      },
+      "browser_status": "not_run"
+    },
+    {
+      "source": "appraisal-dashboard.php",
+      "target_route": "my-appraisal",
+      "tab": "result",
+      "query_params": ["result_id", "assignment_id", "cycle_id"],
+      "example": {
+        "result_id": 4,
+        "assignment_id": 74,
+        "cycle_id": 11
+      },
+      "browser_status": "not_run"
+    },
+    {
+      "source": "appraisal-dashboard.php",
+      "target_route": "team-appraisals",
+      "tab": "queue",
+      "query_params": ["assignment_id", "cycle_id"],
+      "example": {
+        "assignment_id": 75,
+        "cycle_id": 11
+      },
+      "browser_status": "not_run"
+    },
+    {
+      "source": "appraisal-dashboard.php",
+      "target_route": "review-finalize",
+      "tab": "queue",
+      "query_params": ["assignment_id", "cycle_id", "calibration_id", "workflow_stage"],
+      "workflow_stage_values": ["department", "calibration", "management", "publish"],
+      "example": {
+        "assignment_id": 74,
+        "cycle_id": 11,
+        "calibration_id": 14,
+        "workflow_stage": "calibration"
+      },
+      "browser_status": "not_run"
+    },
+    {
+      "source": "appraisal-dashboard.php",
+      "target_route": "review-finalize",
+      "tab": "results",
+      "query_params": ["result_id", "assignment_id", "cycle_id", "workflow_stage"],
+      "example": {
+        "result_id": 4,
+        "assignment_id": 74,
+        "cycle_id": 11,
+        "workflow_stage": "publish"
+      },
+      "browser_status": "not_run"
+    }
+  ],
+  "e2e_record_examples": {
+    "cycle_id": 11,
+    "cycle_code": "E2E-APP-20260722-093359",
+    "happy_path_assignment_id": 74,
+    "happy_path_result_id": 4,
+    "calibration_ids": [14, 15, 16, 17, 18, 19]
+  }
+}

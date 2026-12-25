@@ -1,0 +1,14 @@
+PASS Storage root is Face_Recognition - C:/Program Files/Ampps/www/files/attendance/Face_Recognition
+PASS Attendance user 1 maps to HRMS 3222 - {"id":"1","brand_id":"BR26W3Z5V8AD","branch_id":"BH26NDX76FG5","hrms_employee_id":"3222","profile_photo_relpath":null}
+PASS Existing enrollment image rows present - count=3
+PASS Existing enrollment images resolve under Face_Recognition - BR26W3Z5V8AD/BH26NDX76FG5/3222/enroll/1/s1.jpg
+PASS Protected face-image path resolves - C:/Program Files/Ampps/www/files/attendance/Face_Recognition/BR26W3Z5V8AD/BH26NDX76FG5/3222/enroll/1/s1.jpg
+PASS Employee profile photo uses Face_Recognition - C:/Program Files/Ampps/www/files/attendance/Face_Recognition/BR26W3Z5V8AD/BH26NDX76FG5/3222/profile/photo_f9987ee53adaac1a.jpg
+PASS New enrollment JPEGs created under Face_Recognition - BR26W3Z5V8AD/BH26NDX76FG5/3222/enroll/2/s1.jpg
+PASS Face recognition still works - distance=0.01592
+PASS Check In still works - Check In saved and Daily Attendance updated.
+PASS Check Out still works - Check Out saved and Daily Attendance updated.
+PASS Daily Attendance synchronization remains correct - {"check_in_at":"2026-11-11 10:58:25","check_out_at":"2026-11-11 10:58:25"}
+PASS Direct public access protection files present
+PASS Direct public URL denied or blocked - HTTP 403
+Passed: 13  Failed: 0

@@ -1,0 +1,50 @@
+Manager Recommendation Form — Validation Report
+Date: 2026-09-29T08:19:09+00:00
+Passed: 27
+Failed: 0
+
+PASS | CSS hides [hidden] panels
+PASS | JS increment+promotion_increment panel
+PASS | JS promotion panel
+PASS | JS PIP panel
+PASS | JS training panel
+PASS | JS reward panel
+PASS | JS summary builder
+PASS | JS strips hidden fields
+PASS | JS required toggles
+PASS | JS guidance card
+PASS | JS CTC calc
+PASS | JS core annual types
+PASS | JS View Recommendation when active
+PASS | Workbench label promotion_increment
+PASS | PHP promotion_increment registered
+PASS | PHP type-conditional details
+PASS | PHP number validation
+PASS | PHP summary builder
+PASS | PHP duplicate active guard
+PASS | PHP recommendation context
+PASS | API recommendation_context
+PASS | API active_recommendation
+PASS | Increment excludes PIP keys
+PASS | No-action empty keys
+PASS | JS syntax (node Function) — OK
+PASS | PHP lint PerformanceModel — No syntax errors detected in c:/Program Files/Ampps/www/app/Models/HRMS/Performance/PerformanceModel.php
+PASS | PHP lint PerformanceApiController — No syntax errors detected in c:/Program Files/Ampps/www/API/V1/HRMS/Performance/PerformanceApiController.php
+
+Architecture discovered
+- UI: HRMS_Assets/js/performance/performance-legacy-runtime.js (openRecommendationWorkflow + recommendationPanels)
+- Theme: HRMS_Assets/css/performance/performance-common.css ([hidden] was overridden by .pv-field{display:grid})
+- API: API/V1/HRMS/Performance/PerformanceApiController.php saveRecommendation / review()
+- Model: app/Models/HRMS/Performance/PerformanceModel.php saveRecommendation + recommendationDetailsJson
+- Workbench reads hrms_performance_recommendations.recommended_value + details_json; decision/execution separate
+- System guidance comes from outcome eligibility rules; manager recommendation remains editable and non-binding
+- CTC read-only from hrms_employee_salary_structures when present; never written by this modal
+
+Before / after by type:
+1. Salary Increment — before: all panels visible/required; after: CTC/%/amount/proposed CTC/effective date/justification only
+2. Promotion — before: mixed required PIP/learning; after: designation/department/effective date/justification only
+3. Promotion + Increment — new combined type showing both groups
+4. PIP — after: duration/start/review/expectations/justification only
+5. Learning — after: development area/training/target date/justification only
+6. Reward — after: recognition/bonus/effective date/justification only
+7. No Change — after: justification (+ generated summary) only

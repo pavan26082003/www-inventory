@@ -1,0 +1,36 @@
+<?php
+
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath((string) $_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
+/**
+ * Copy to HRMS_AttendanceService.local.php on the server.
+ * Do not commit the copy. Rotate tokens when devices are decommissioned.
+ *
+ * token           — optional outbound HRMS → Attendance filter API credential
+ * inbound_token   — preferred secret for external face/attendance clients → HRMS
+ * allowed_brands  — optional Factor BR… allow-list (empty = any valid brand on request)
+ * scopes          — optional scope list; empty = all integration scopes
+ * max_face_templates — optional match ceiling for verify/punch (default 2000)
+ */
+return array(
+    'token' => '',
+    'inbound_token' => '',
+    'allowed_brands' => array(
+        // 'BR26XXXXXXXX',
+    ),
+    'scopes' => array(
+        // 'health.read',
+        // 'employees.read',
+        // 'registration.write',
+        // 'face.read',
+        // 'face.write',
+        // 'face.verify',
+        // 'punches.write',
+        // 'punches.read',
+        // 'reports.read',
+    ),
+    'max_face_templates' => 2000,
+);

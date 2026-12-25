@@ -1,0 +1,276 @@
+{
+    "inventory_db.inventory_delivery_proofs": {
+        "before": 0,
+        "deleted": 0,
+        "after": 0
+    },
+    "inventory_db.inventory_outbound_exceptions": {
+        "before": 0,
+        "deleted": 0,
+        "after": 0
+    },
+    "inventory_db.inventory_outbound_return_lines": {
+        "before": 0,
+        "deleted": 0,
+        "after": 0
+    },
+    "inventory_db.inventory_outbound_returns": {
+        "before": 0,
+        "deleted": 0,
+        "after": 0
+    },
+    "inventory_db.inventory_gate_passes": {
+        "before": 11,
+        "deleted": 11,
+        "after": 0
+    },
+    "inventory_db.inventory_outbound_package_items": {
+        "before": 0,
+        "deleted": 0,
+        "after": 0
+    },
+    "inventory_db.inventory_outbound_packages": {
+        "before": 0,
+        "deleted": 0,
+        "after": 0
+    },
+    "inventory_db.inventory_outbound_reservation_allocations": {
+        "before": 2,
+        "deleted": 2,
+        "after": 0
+    },
+    "inventory_db.inventory_outbound_events": {
+        "before": 6,
+        "deleted": 6,
+        "after": 0
+    },
+    "inventory_db.inventory_outbound_dispatch_lines": {
+        "before": 2,
+        "deleted": 2,
+        "after": 0
+    },
+    "inventory_db.inventory_outbound_dispatches": {
+        "before": 3,
+        "deleted": 3,
+        "after": 0
+    },
+    "inventory_db.inventory_inbound_receiving_lines": {
+        "before": 69,
+        "deleted": 69,
+        "after": 0
+    },
+    "inventory_db.inventory_inbound_deliveries": {
+        "before": 49,
+        "deleted": 49,
+        "after": 0
+    },
+    "inventory_db.inventory_request_supply_components": {
+        "before": 0,
+        "deleted": 0,
+        "after": 0
+    },
+    "inventory_db.inventory_request_supply_plan_lines": {
+        "before": 13,
+        "deleted": 13,
+        "after": 0
+    },
+    "inventory_db.inventory_request_supply_plans": {
+        "before": 7,
+        "deleted": 7,
+        "after": 0
+    },
+    "inventory_db.inventory_reservation_items": {
+        "before": 4,
+        "deleted": 4,
+        "after": 0
+    },
+    "inventory_db.inventory_reservations": {
+        "before": 9,
+        "deleted": 9,
+        "after": 0
+    },
+    "inventory_db.inventory_stock_voucher_items": {
+        "before": 105,
+        "deleted": 105,
+        "after": 0
+    },
+    "inventory_db.inventory_stock_vouchers": {
+        "before": 98,
+        "deleted": 98,
+        "after": 0
+    },
+    "inventory_db.inventory_stock_ledger": {
+        "before": 112,
+        "deleted": 112,
+        "after": 0
+    },
+    "inventory_db.inventory_stock_balances": {
+        "before": 27,
+        "deleted": 27,
+        "after": 0
+    },
+    "inventory_db.inventory_batches": {
+        "before": 3,
+        "deleted": 3,
+        "after": 0
+    },
+    "inventory_db.inventory_serial_numbers": {
+        "before": 3,
+        "deleted": 3,
+        "after": 0
+    },
+    "inventory_db.inventory_adjustment_items": {
+        "before": 1,
+        "deleted": 1,
+        "after": 0
+    },
+    "inventory_db.inventory_adjustments": {
+        "before": 1,
+        "deleted": 1,
+        "after": 0
+    },
+    "inventory_db.inventory_transfer_items": {
+        "before": 2,
+        "deleted": 2,
+        "after": 0
+    },
+    "inventory_db.inventory_transfers": {
+        "before": 1,
+        "deleted": 1,
+        "after": 0
+    },
+    "inventory_db.inventory_physical_count_items": {
+        "before": 2,
+        "deleted": 2,
+        "after": 0
+    },
+    "inventory_db.inventory_physical_counts": {
+        "before": 1,
+        "deleted": 1,
+        "after": 0
+    },
+    "inventory_db.inventory_opening_stock_items": {
+        "before": 12,
+        "deleted": 12,
+        "after": 0
+    },
+    "inventory_db.inventory_opening_stock": {
+        "before": 3,
+        "deleted": 3,
+        "after": 0
+    },
+    "inventory_db.inventory_bom_version_lines": {
+        "before": 15,
+        "deleted": 15,
+        "after": 0
+    },
+    "inventory_db.inventory_bom_versions": {
+        "before": 3,
+        "deleted": 3,
+        "after": 0
+    },
+    "inventory_db.inventory_boms": {
+        "before": 3,
+        "deleted": 3,
+        "after": 0
+    },
+    "inventory_db.inventory_item_attribute_values": {
+        "before": 161,
+        "deleted": 161,
+        "after": 0
+    },
+    "inventory_db.inventory_item_uoms": {
+        "before": 72,
+        "deleted": 72,
+        "after": 0
+    },
+    "inventory_db.inventory_item_attribute_options": {
+        "before": 3,
+        "deleted": 3,
+        "after": 0
+    },
+    "inventory_db.inventory_barcode_tags": {
+        "before": 3,
+        "deleted": 3,
+        "after": 0
+    },
+    "inventory_db.inventory_rfid_tags": {
+        "before": 1,
+        "deleted": 1,
+        "after": 0
+    },
+    "inventory_db.inventory_reorder_rules": {
+        "before": 4,
+        "deleted": 4,
+        "after": 0
+    },
+    "inventory_db.inventory_purchase_suggestions": {
+        "before": 3,
+        "deleted": 3,
+        "after": 0
+    },
+    "inventory_db.inventory_item_import_maps": {
+        "before": 1,
+        "deleted": 1,
+        "after": 0
+    },
+    "inventory_db.inventory_item_import_jobs": {
+        "before": 0,
+        "deleted": 0,
+        "after": 0
+    },
+    "inventory_db.inventory_items": {
+        "before": 71,
+        "deleted": 71,
+        "after": 0
+    },
+    "inventory_db.inventory_family_attribute_values": {
+        "before": 0,
+        "deleted": 0,
+        "after": 0
+    },
+    "inventory_db.inventory_product_families": {
+        "before": 8,
+        "deleted": 8,
+        "after": 0
+    },
+    "inventory_db.inventory_item_template_attributes": {
+        "before": 10,
+        "deleted": 10,
+        "after": 0
+    },
+    "inventory_db.inventory_item_template_categories": {
+        "before": 9,
+        "deleted": 9,
+        "after": 0
+    },
+    "inventory_db.inventory_item_templates": {
+        "before": 3,
+        "deleted": 3,
+        "after": 0
+    },
+    "inventory_db.inventory_item_attributes": {
+        "before": 13,
+        "deleted": 13,
+        "after": 0
+    },
+    "inventory_db.inventory_categories": {
+        "before": 26,
+        "deleted": 26,
+        "after": 0
+    },
+    "inventory_db.inventory_audit_logs": {
+        "before": 195,
+        "deleted": 195,
+        "after": 0
+    },
+    "erp:DELETE FROM erp_module_integration_requests WHERE brand_id=1 AND request_id IN (": 4,
+    "erp:DELETE FROM erp_request_approvals WHERE request_id IN (4,9,10,11,12,13,14,165,16": 0,
+    "erp:DELETE FROM erp_request_attachments WHERE request_id IN (4,9,10,11,12,13,14,165,": 0,
+    "erp:DELETE FROM erp_request_comments WHERE request_id IN (4,9,10,11,12,13,14,165,166": 0,
+    "erp:DELETE FROM erp_request_documents WHERE request_id IN (4,9,10,11,12,13,14,165,16": 0,
+    "erp:DELETE FROM erp_request_events WHERE request_id IN (4,9,10,11,12,13,14,165,166,1": 43,
+    "erp:DELETE FROM erp_request_items WHERE request_id IN (4,9,10,11,12,13,14,165,166,17": 18,
+    "erp:DELETE FROM erp_request_module_links WHERE request_id IN (4,9,10,11,12,13,14,165": 19,
+    "erp:DELETE FROM erp_requests WHERE brand_id=1 AND id IN (4,9,10,11,12,13,14,165,166,": 12
+}

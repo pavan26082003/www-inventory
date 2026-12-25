@@ -1,0 +1,310 @@
+[
+    {
+        "question_id": 44,
+        "template_question_id": 44,
+        "question_type": "numeric",
+        "audience": "all",
+        "section_name": "Business Goals",
+        "persistence": {
+            "question_type": "numeric",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 45,
+        "template_question_id": 45,
+        "question_type": "kra",
+        "audience": "all",
+        "section_name": "Business Goals",
+        "persistence": {
+            "question_type": "kra",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 38,
+        "template_question_id": 38,
+        "question_type": "rating_5",
+        "audience": "all",
+        "section_name": "Core Competencies",
+        "persistence": {
+            "question_type": "rating_5",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 39,
+        "template_question_id": 39,
+        "question_type": "rating_10",
+        "audience": "all",
+        "section_name": "Core Competencies",
+        "persistence": {
+            "question_type": "rating_10",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 49,
+        "template_question_id": 49,
+        "question_type": "rating_5",
+        "audience": "all",
+        "section_name": "Core Competencies",
+        "persistence": {
+            "question_type": "rating_5",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 40,
+        "template_question_id": 40,
+        "question_type": "text",
+        "audience": "employee",
+        "section_name": "Employee Reflection",
+        "persistence": {
+            "question_type": "text",
+            "audience": "employee"
+        }
+    },
+    {
+        "question_id": 41,
+        "template_question_id": 41,
+        "question_type": "text",
+        "audience": "all",
+        "section_name": "Employee Reflection",
+        "persistence": {
+            "question_type": "text",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 46,
+        "template_question_id": 46,
+        "question_type": "evidence",
+        "audience": "employee",
+        "section_name": "Employee Reflection",
+        "persistence": {
+            "question_type": "evidence",
+            "audience": "employee"
+        }
+    },
+    {
+        "question_id": 48,
+        "template_question_id": 48,
+        "question_type": "text",
+        "audience": "employee",
+        "section_name": "Employee Reflection",
+        "persistence": {
+            "question_type": "text",
+            "audience": "employee"
+        }
+    },
+    {
+        "question_id": 42,
+        "template_question_id": 42,
+        "question_type": "yes_no",
+        "audience": "all",
+        "section_name": "Development",
+        "persistence": {
+            "question_type": "yes_no",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 43,
+        "template_question_id": 43,
+        "question_type": "dropdown",
+        "audience": "all",
+        "section_name": "Development",
+        "persistence": {
+            "question_type": "dropdown",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 50,
+        "template_question_id": 50,
+        "question_type": "manager_only",
+        "audience": "manager",
+        "section_name": "Manager Assessment",
+        "persistence": {
+            "question_type": "manager_only",
+            "audience": "manager"
+        }
+    },
+    {
+        "question_id": 51,
+        "template_question_id": 51,
+        "question_type": "hr_only",
+        "audience": "hr",
+        "section_name": "Manager Assessment",
+        "persistence": {
+            "question_type": "hr_only",
+            "audience": "hr"
+        }
+    },
+    {
+        "question_id": 47,
+        "template_question_id": 47,
+        "question_type": "attendance",
+        "audience": "employee",
+        "section_name": "Attendance Context",
+        "persistence": {
+            "question_type": "attendance",
+            "audience": "employee"
+        }
+    },
+    {
+        "question_id": 44,
+        "template_question_id": 44,
+        "question_type": "numeric",
+        "audience": "all",
+        "section_name": "Business Goals",
+        "persistence": {
+            "question_type": "numeric",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 45,
+        "template_question_id": 45,
+        "question_type": "kra",
+        "audience": "all",
+        "section_name": "Business Goals",
+        "persistence": {
+            "question_type": "kra",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 38,
+        "template_question_id": 38,
+        "question_type": "rating_5",
+        "audience": "all",
+        "section_name": "Core Competencies",
+        "persistence": {
+            "question_type": "rating_5",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 39,
+        "template_question_id": 39,
+        "question_type": "rating_10",
+        "audience": "all",
+        "section_name": "Core Competencies",
+        "persistence": {
+            "question_type": "rating_10",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 49,
+        "template_question_id": 49,
+        "question_type": "rating_5",
+        "audience": "all",
+        "section_name": "Core Competencies",
+        "persistence": {
+            "question_type": "rating_5",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 40,
+        "template_question_id": 40,
+        "question_type": "text",
+        "audience": "employee",
+        "section_name": "Employee Reflection",
+        "persistence": {
+            "question_type": "text",
+            "audience": "employee"
+        }
+    },
+    {
+        "question_id": 41,
+        "template_question_id": 41,
+        "question_type": "text",
+        "audience": "all",
+        "section_name": "Employee Reflection",
+        "persistence": {
+            "question_type": "text",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 46,
+        "template_question_id": 46,
+        "question_type": "evidence",
+        "audience": "employee",
+        "section_name": "Employee Reflection",
+        "persistence": {
+            "question_type": "evidence",
+            "audience": "employee"
+        }
+    },
+    {
+        "question_id": 48,
+        "template_question_id": 48,
+        "question_type": "text",
+        "audience": "employee",
+        "section_name": "Employee Reflection",
+        "persistence": {
+            "question_type": "text",
+            "audience": "employee"
+        }
+    },
+    {
+        "question_id": 42,
+        "template_question_id": 42,
+        "question_type": "yes_no",
+        "audience": "all",
+        "section_name": "Development",
+        "persistence": {
+            "question_type": "yes_no",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 43,
+        "template_question_id": 43,
+        "question_type": "dropdown",
+        "audience": "all",
+        "section_name": "Development",
+        "persistence": {
+            "question_type": "dropdown",
+            "audience": "all"
+        }
+    },
+    {
+        "question_id": 50,
+        "template_question_id": 50,
+        "question_type": "manager_only",
+        "audience": "manager",
+        "section_name": "Manager Assessment",
+        "persistence": {
+            "question_type": "manager_only",
+            "audience": "manager"
+        }
+    },
+    {
+        "question_id": 51,
+        "template_question_id": 51,
+        "question_type": "hr_only",
+        "audience": "hr",
+        "section_name": "Manager Assessment",
+        "persistence": {
+            "question_type": "hr_only",
+            "audience": "hr"
+        }
+    },
+    {
+        "question_id": 47,
+        "template_question_id": 47,
+        "question_type": "attendance",
+        "audience": "employee",
+        "section_name": "Attendance Context",
+        "persistence": {
+            "question_type": "attendance",
+            "audience": "employee"
+        }
+    }
+]

@@ -1,0 +1,2 @@
+SELECT TABLE_NAME, TABLE_ROWS FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME LIKE 'hrms_field_monthly_travel_claim%';
+SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'hrms_field_monthly_travel_claims' ORDER BY INDEX_NAME;

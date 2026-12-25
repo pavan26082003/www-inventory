@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "prefix": "PAGELOAD_REFRESH_E2E_20260825_",
+    "test_date": "2026-08-30",
+    "alt_date": "2026-08-29",
+    "brand_id": 1,
+    "branch_id": 1,
+    "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+    "unknown_factor_user_id": 919998877
+  },
+  "employees": [
+    {
+      "hrms_user_id": 3,
+      "factor_user_id": 1002,
+      "employee_code": "EMP002",
+      "employee_name": "Harish Kumar",
+      "shift": "Demo General Shift 09:00-18:00",
+      "scenario": "normal"
+    },
+    {
+      "hrms_user_id": 7,
+      "factor_user_id": 9104,
+      "employee_code": "EMP006",
+      "employee_name": "Meena Iyer",
+      "shift": "General Shift 09:00-18:00",
+      "scenario": "late_style"
+    },
+    {
+      "hrms_user_id": 5,
+      "factor_user_id": 74,
+      "employee_code": "EMP004",
+      "employee_name": "Neha Reddy",
+      "shift": "General Shift 09:00-18:00",
+      "scenario": "ot_style"
+    },
+    {
+      "hrms_user_id": 4,
+      "factor_user_id": 9103,
+      "employee_code": "EMP003",
+      "employee_name": "Rahul Kumar",
+      "shift": "General Shift 09:00-18:00",
+      "scenario": "missed_checkout"
+    }
+  ],
+  "events": [
+    {
+      "event_id": 300001,
+      "event_uid": "PAGELOAD_REFRESH_E2E_20260825_001",
+      "factor_user_id": 1002,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+      "device_user_code": "EMP002",
+      "event_at": "2026-08-30T09:05:00+05:30",
+      "event_type": "check_in",
+      "verification_method": "fingerprint",
+      "confidence": 99.5,
+      "location_name": "PageLoad Refresh E2E Device"
+    },
+    {
+      "event_id": 300002,
+      "event_uid": "PAGELOAD_REFRESH_E2E_20260825_002",
+      "factor_user_id": 1002,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+      "device_user_code": "EMP002",
+      "event_at": "2026-08-30T18:10:00+05:30",
+      "event_type": "check_out",
+      "verification_method": "fingerprint",
+      "confidence": 99.4,
+      "location_name": "PageLoad Refresh E2E Device"
+    },
+    {
+      "event_id": 300003,
+      "event_uid": "PAGELOAD_REFRESH_E2E_20260825_003",
+      "factor_user_id": 9104,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+      "device_user_code": "EMP006",
+      "event_at": "2026-08-30T09:22:00+05:30",
+      "event_type": "check_in",
+      "verification_method": "fingerprint",
+      "confidence": 98.9,
+      "location_name": "PageLoad Refresh E2E Device"
+    },
+    {
+      "event_id": 300004,
+      "event_uid": "PAGELOAD_REFRESH_E2E_20260825_004",
+      "factor_user_id": 9104,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+      "device_user_code": "EMP006",
+      "event_at": "2026-08-30T18:05:00+05:30",
+      "event_type": "check_out",
+      "verification_method": "fingerprint",
+      "confidence": 98.8,
+      "location_name": "PageLoad Refresh E2E Device"
+    },
+    {
+      "event_id": 300005,
+      "event_uid": "PAGELOAD_REFRESH_E2E_20260825_005",
+      "factor_user_id": 74,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+      "device_user_code": "EMP004",
+      "event_at": "2026-08-30T08:58:00+05:30",
+      "event_type": "check_in",
+      "verification_method": "fingerprint",
+      "confidence": 99.6,
+      "location_name": "PageLoad Refresh E2E Device"
+    },
+    {
+      "event_id": 300006,
+      "event_uid": "PAGELOAD_REFRESH_E2E_20260825_006",
+      "factor_user_id": 74,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+      "device_user_code": "EMP004",
+      "event_at": "2026-08-30T18:45:00+05:30",
+      "event_type": "check_out",
+      "verification_method": "fingerprint",
+      "confidence": 99.3,
+      "location_name": "PageLoad Refresh E2E Device"
+    },
+    {
+      "event_id": 300007,
+      "event_uid": "PAGELOAD_REFRESH_E2E_20260825_007",
+      "factor_user_id": 9103,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+      "device_user_code": "EMP003",
+      "event_at": "2026-08-30T09:30:00+05:30",
+      "event_type": "check_in",
+      "verification_method": "fingerprint",
+      "confidence": 97.5,
+      "location_name": "PageLoad Refresh E2E Device"
+    },
+    {
+      "event_id": 300090,
+      "event_uid": "PAGELOAD_REFRESH_E2E_20260825_UNK",
+      "factor_user_id": 919998877,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+      "device_user_code": "UNKNOWN",
+      "event_at": "2026-08-30T10:00:00+05:30",
+      "event_type": "check_in",
+      "verification_method": "fingerprint",
+      "confidence": 90.0,
+      "location_name": "PageLoad Refresh E2E Device"
+    }
+  ],
+  "refresh_extra_event": {
+    "event_id": 300008,
+    "event_uid": "PAGELOAD_REFRESH_E2E_20260825_008",
+    "factor_user_id": 9103,
+    "factor_brand_id": "1",
+    "factor_branch_id": 1,
+    "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+    "device_user_code": "EMP003",
+    "event_at": "2026-08-30T18:20:00+05:30",
+    "event_type": "check_out",
+    "verification_method": "fingerprint",
+    "confidence": 97.2,
+    "location_name": "PageLoad Refresh E2E Device"
+  },
+  "alt_date_events": [
+    {
+      "event_id": 300101,
+      "event_uid": "PAGELOAD_REFRESH_E2E_20260825_ALT01",
+      "factor_user_id": 1002,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+      "device_user_code": "EMP002",
+      "event_at": "2026-08-29T09:10:00+05:30",
+      "event_type": "check_in",
+      "verification_method": "fingerprint",
+      "confidence": 99.0,
+      "location_name": "PageLoad Refresh E2E Device"
+    },
+    {
+      "event_id": 300102,
+      "event_uid": "PAGELOAD_REFRESH_E2E_20260825_ALT02",
+      "factor_user_id": 1002,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "PAGELOAD_REFRESH_TEST_DEVICE",
+      "device_user_code": "EMP002",
+      "event_at": "2026-08-29T18:00:00+05:30",
+      "event_type": "check_out",
+      "verification_method": "fingerprint",
+      "confidence": 99.0,
+      "location_name": "PageLoad Refresh E2E Device"
+    }
+  ]
+}

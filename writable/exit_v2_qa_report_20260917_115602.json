@@ -1,0 +1,273 @@
+{
+    "run_id": "EXITV2_QA_20260917_115555",
+    "pass": 47,
+    "fail": 0,
+    "phase": {
+        "requests_submission": true,
+        "visible_in_exit_v2": true,
+        "take_into_exit": true,
+        "duplicate_protection": true,
+        "hr_approval": true,
+        "task_generation": true,
+        "task_workflow": true,
+        "hold_resume": true,
+        "completion_readiness": true,
+        "exit_completion": true,
+        "requests_sync": true,
+        "negative_tests": true,
+        "ui_regression": true,
+        "v1_regression": true
+    },
+    "results": [
+        {
+            "name": "FIXTURE_USERS",
+            "ok": true,
+            "detail": "primary=2959"
+        },
+        {
+            "name": "P2_REQUEST_CREATED",
+            "ok": true,
+            "detail": "Request submitted successfully. id=109"
+        },
+        {
+            "name": "P3_NEEDS_ATTENTION",
+            "ok": true,
+            "detail": "employee=EXITV2_QA_20260917_115555 PRIMARY"
+        },
+        {
+            "name": "P3_REVIEW_PAYLOAD",
+            "ok": true,
+            "detail": "{\"id\":109,\"lwd\":\"2026-09-16\",\"exit_type\":\"resignation\"}"
+        },
+        {
+            "name": "P3_NO_CASE_YET",
+            "ok": true,
+            "detail": "count=0"
+        },
+        {
+            "name": "P4_TAKE_INTO_EXIT",
+            "ok": true,
+            "detail": "case=3 status=submitted"
+        },
+        {
+            "name": "P4_ACTIVITY_CREATED",
+            "ok": true,
+            "detail": "events=3"
+        },
+        {
+            "name": "P4_DUPLICATE_PROTECTED",
+            "ok": true,
+            "detail": "cases=1"
+        },
+        {
+            "name": "P5_APPROVE",
+            "ok": true,
+            "detail": "status=offboarding approvals=1"
+        },
+        {
+            "name": "P5_NO_V1_LIFECYCLE",
+            "ok": true,
+            "detail": "status=offboarding"
+        },
+        {
+            "name": "P6_TASKS_GENERATED",
+            "ok": true,
+            "detail": "total=11 required=9 streams=manager,it_admin,finance,hr"
+        },
+        {
+            "name": "P6_NO_DUP_TASKS_ON_REAPPROVE",
+            "ok": true,
+            "detail": "tasks=11"
+        },
+        {
+            "name": "P7_PENDING_TO_IN_PROGRESS",
+            "ok": true,
+            "detail": "in_progress"
+        },
+        {
+            "name": "P7_BLOCKED",
+            "ok": true,
+            "detail": "EXITV2_QA_20260917_115555 waiting on asset"
+        },
+        {
+            "name": "P7_UNBLOCK",
+            "ok": true,
+            "detail": "ok"
+        },
+        {
+            "name": "P7_SKIP_REQUIRED_BLOCKED",
+            "ok": true,
+            "detail": "required cannot skip"
+        },
+        {
+            "name": "P7_SKIP_OPTIONAL",
+            "ok": true,
+            "detail": "skipped"
+        },
+        {
+            "name": "P7_COMPLETE_ONE",
+            "ok": true,
+            "detail": "by=1"
+        },
+        {
+            "name": "P8_HOLD",
+            "ok": true,
+            "detail": "held_from=offboarding"
+        },
+        {
+            "name": "P8_TASKS_INTACT_ON_HOLD",
+            "ok": true,
+            "detail": "tasks=11"
+        },
+        {
+            "name": "P8_RESUME",
+            "ok": true,
+            "detail": "status=offboarding"
+        },
+        {
+            "name": "P9_COMPLETE_BEFORE_READY_BLOCKED",
+            "ok": true,
+            "detail": "Exit V2 is not ready to complete. Resolve the remaining required items first. Blockers: Reassign ongoing work; Collect company laptop; Collect ID card \/ access items; Prepare account and system access cutoff; Confirm outstanding advances and recoveries; Confirm final settlement; Confirm attendance and leave; Prepare exit documents."
+        },
+        {
+            "name": "P9_EMPLOYEE_NOT_CHANGED_YET",
+            "ok": true,
+            "detail": "{\"status\":\"active\",\"employment_stage\":\"confirmed\",\"can_login\":1}"
+        },
+        {
+            "name": "P9_BLOCKERS_PRESENT",
+            "ok": true,
+            "detail": "blockers=8"
+        },
+        {
+            "name": "P9_READY_TRUE",
+            "ok": true,
+            "detail": "{\"ready\":true,\"required\":9,\"completed\":9}"
+        },
+        {
+            "name": "P10_COMPLETE_EXIT",
+            "ok": true,
+            "detail": "{\"status\":\"resigned\",\"employment_stage\":\"exited\",\"exit_date\":\"2026-09-16\",\"can_login\":0}"
+        },
+        {
+            "name": "P10_EMPLOYMENT_PERIOD",
+            "ok": true,
+            "detail": "{\"status\":\"closed\",\"employment_stage\":\"exited\",\"exit_date\":\"2026-09-16\"}"
+        },
+        {
+            "name": "P10_JOB_ASSIGNMENT",
+            "ok": true,
+            "detail": "{\"status\":\"inactive\"}"
+        },
+        {
+            "name": "P10_COMPLETE_IDEMPOTENT",
+            "ok": true,
+            "detail": "status=completed"
+        },
+        {
+            "name": "P11_REQUEST_STILL_LINKED",
+            "ok": true,
+            "detail": "{\"status\":\"converted_to_exit\",\"linked_module\":\"exit_management_v2\",\"linked_record_id\":3}"
+        },
+        {
+            "name": "P11_RETURN_FOR_INFO",
+            "ok": true,
+            "detail": "{\"status\":\"returned_for_information\"}"
+        },
+        {
+            "name": "P11_REJECT_REQUEST",
+            "ok": true,
+            "detail": "cases=0"
+        },
+        {
+            "name": "N1_CONVERT_TWICE",
+            "ok": true,
+            "detail": "idempotent"
+        },
+        {
+            "name": "N2_SECOND_ACTIVE_EXIT_BLOCKED",
+            "ok": true,
+            "detail": "This employee already has an active Exit V2 case."
+        },
+        {
+            "name": "N3_APPROVE_TWICE",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N4_TASK_GEN_TWICE",
+            "ok": true,
+            "detail": "no duplicates"
+        },
+        {
+            "name": "N5_COMPLETE_BEFORE_READY",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N6_SKIP_REQUIRED",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N7_COMPLETE_TWICE",
+            "ok": true,
+            "detail": "idempotent"
+        },
+        {
+            "name": "N8_INVALID_REQUEST",
+            "ok": true,
+            "detail": "Exit request was not found."
+        },
+        {
+            "name": "N9_INVALID_CASE",
+            "ok": true,
+            "detail": "Exit V2 case was not found."
+        },
+        {
+            "name": "N10_CROSS_BRAND",
+            "ok": true,
+            "detail": "empty"
+        },
+        {
+            "name": "N11_UNAUTHORIZED_PERM",
+            "ok": true,
+            "detail": "requests.view cannot approve"
+        },
+        {
+            "name": "P13_UI_ASSETS",
+            "ok": true,
+            "detail": "view\/js\/css\/routes"
+        },
+        {
+            "name": "P14_V1_PRESERVED",
+            "ok": true,
+            "detail": "V1 model present; V2 does not write V1 tables"
+        },
+        {
+            "name": "CLEANUP_ZERO_REMAINING",
+            "ok": true,
+            "detail": "{\"0\":\"cases=2\",\"1\":\"requests=4\",\"2\":\"users=4\",\"remaining_cases\":0,\"remaining_requests\":0,\"remaining_users\":0}"
+        },
+        {
+            "name": "PHP_LINT",
+            "ok": true,
+            "detail": "modified files"
+        }
+    ],
+    "fixes": [
+        "API\/V1\/HRMS\/HRMSRequestsApiController.php \u2014 returnForInformation now uses ExitManagementV2\\ExitRequestIntakeService",
+        "ExitManagementV2Model::completeCase \u2014 readiness failure message includes blocker titles",
+        "ExitManagementV2Model::completeEmployeeMasterHandoff \u2014 close all active job\/position assignments on completion (do not leave active rows when effective_from > LWD)"
+    ],
+    "bugs": [],
+    "cleanup": {
+        "0": "cases=2",
+        "1": "requests=4",
+        "2": "users=4",
+        "remaining_cases": 0,
+        "remaining_requests": 0,
+        "remaining_users": 0
+    },
+    "all_core": true
+}

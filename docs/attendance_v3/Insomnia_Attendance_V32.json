@@ -1,0 +1,119 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-11T13:00:00.000Z",
+  "__export_source": "hrms.attendance.v3.2",
+  "resources": [
+    {
+      "_id": "wrk_att_v32",
+      "_type": "workspace",
+      "name": "HRMS Attendance V3.2 External Bearer API",
+      "description": "Static Bearer token placeholders only. Do not paste the live token, descriptors, or session cookies into this file."
+    },
+    {
+      "_id": "env_att_v32",
+      "_type": "environment",
+      "parentId": "wrk_att_v32",
+      "name": "Production",
+      "data": {
+        "base_url": "https://efactor.tech",
+        "api_token": "",
+        "employee_id": "3302",
+        "client_event_id": "evt-example-0001"
+      }
+    },
+    {"_id": "fld_v32", "_type": "request_group", "parentId": "wrk_att_v32", "name": "External attendance", "environment": {}},
+    {
+      "_id": "req_v32_employees",
+      "_type": "request",
+      "parentId": "fld_v32",
+      "name": "GET employees",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/hrms/attendance/employees?page=1&limit=50",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Authorization", "value": "Bearer {{ _.api_token }}"}
+      ]
+    },
+    {
+      "_id": "req_v32_employee",
+      "_type": "request",
+      "parentId": "fld_v32",
+      "name": "GET employee",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/hrms/attendance/employees/{{ _.employee_id }}",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Authorization", "value": "Bearer {{ _.api_token }}"}
+      ]
+    },
+    {
+      "_id": "req_v32_register",
+      "_type": "request",
+      "parentId": "fld_v32",
+      "name": "POST register",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/hrms/attendance/employees/{{ _.employee_id }}/register",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "Authorization", "value": "Bearer {{ _.api_token }}"}
+      ],
+      "body": {"mimeType": "application/json", "text": "{}"}
+    },
+    {
+      "_id": "req_v32_face",
+      "_type": "request",
+      "parentId": "fld_v32",
+      "name": "POST face enroll",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/hrms/attendance/employees/{{ _.employee_id }}/face",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "Authorization", "value": "Bearer {{ _.api_token }}"}
+      ],
+      "body": {"mimeType": "application/json", "text": "{\n  \"consent_confirmed\": true,\n  \"replace\": false,\n  \"samples\": []\n}"}
+    },
+    {
+      "_id": "req_v32_verify",
+      "_type": "request",
+      "parentId": "fld_v32",
+      "name": "POST face verify",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/hrms/attendance/face/verify",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "Authorization", "value": "Bearer {{ _.api_token }}"}
+      ],
+      "body": {"mimeType": "application/json", "text": "{\n  \"consent_confirmed\": true,\n  \"descriptor\": []\n}"}
+    },
+    {
+      "_id": "req_v32_punch",
+      "_type": "request",
+      "parentId": "fld_v32",
+      "name": "POST punch",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/v1/hrms/attendance/punch",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "Authorization", "value": "Bearer {{ _.api_token }}"}
+      ],
+      "body": {"mimeType": "application/json", "text": "{\n  \"consent_confirmed\": true,\n  \"punch_type\": \"check_in\",\n  \"client_event_id\": \"{{ _.client_event_id }}\",\n  \"descriptor\": []\n}"}
+    },
+    {
+      "_id": "req_v32_records",
+      "_type": "request",
+      "parentId": "fld_v32",
+      "name": "GET records",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/hrms/attendance/records?from=2026-11-11&to=2026-11-11&employee_id={{ _.employee_id }}&page=1&limit=50",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Authorization", "value": "Bearer {{ _.api_token }}"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+﻿{
+    "run_id":  "INV-E2E-20260730-ub47vts0",
+    "status":  "ABORTED_BEFORE_CREATE",
+    "created_records":  [
+
+                        ],
+    "note":  "No test records were created because the required item code was missing."
+}

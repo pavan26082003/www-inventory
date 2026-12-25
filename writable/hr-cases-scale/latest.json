@@ -1,0 +1,293 @@
+{
+    "prefix": "HRCASE-SCALE-20260807-",
+    "brand_id": 1,
+    "started_at": "2026-08-07T12:59:43+00:00",
+    "php_version": "8.2.31",
+    "stage_a": {
+        "cases": 500,
+        "events": 2000,
+        "insert_ms": 442.73,
+        "insert_seconds": 0.443
+    },
+    "stage_b": {
+        "attempted": true,
+        "cases": 4500,
+        "events": 4500,
+        "insert_ms": 1269.525,
+        "skipped_reason": "",
+        "insert_seconds": 1.27,
+        "completed_5000": true
+    },
+    "measurements": {
+        "inbox_first_page": {
+            "row_count": 25,
+            "elapsed_ms": 31.677,
+            "payload_bytes_estimate": 8677,
+            "payload_kb_estimate": 8.474
+        },
+        "search_case_number_like": {
+            "needle": "HRCASE-SCALE-20260807-C000001",
+            "row_count": 1,
+            "elapsed_ms": 13.961
+        },
+        "search_case_number_exact": {
+            "needle": "HRCASE-SCALE-20260807-C000001",
+            "elapsed_ms": 0.427
+        },
+        "overdue_filter": {
+            "row_count": 25,
+            "elapsed_ms": 8.762
+        }
+    },
+    "explain": {
+        "inbox_first_page": [
+            {
+                "id": "1",
+                "select_type": "SIMPLE",
+                "table": "c",
+                "partitions": null,
+                "type": "ref",
+                "possible_keys": "uq_hr_cases_brand_number,idx_hr_cases_inbox,idx_hr_cases_owner,idx_hr_cases_investigator,idx_hr_cases_subject,idx_hr_cases_reporter,idx_hr_cases_type,idx_hr_cases_opened,idx_hr_cases_conf",
+                "key": "uq_hr_cases_brand_number",
+                "key_len": "8",
+                "ref": "const",
+                "rows": "2500",
+                "filtered": "100.00",
+                "Extra": "Using filesort"
+            }
+        ],
+        "search_case_number_like": [
+            {
+                "id": "1",
+                "select_type": "SIMPLE",
+                "table": "c",
+                "partitions": null,
+                "type": "ref",
+                "possible_keys": "uq_hr_cases_brand_number,idx_hr_cases_inbox,idx_hr_cases_owner,idx_hr_cases_investigator,idx_hr_cases_subject,idx_hr_cases_reporter,idx_hr_cases_type,idx_hr_cases_opened,idx_hr_cases_conf",
+                "key": "uq_hr_cases_brand_number",
+                "key_len": "8",
+                "ref": "const",
+                "rows": "2500",
+                "filtered": "29.76",
+                "Extra": "Using where; Using filesort"
+            }
+        ],
+        "search_case_number_exact": [
+            {
+                "id": "1",
+                "select_type": "SIMPLE",
+                "table": "hrms_hr_cases",
+                "partitions": null,
+                "type": "const",
+                "possible_keys": "uq_hr_cases_brand_number,idx_hr_cases_inbox,idx_hr_cases_owner,idx_hr_cases_investigator,idx_hr_cases_subject,idx_hr_cases_reporter,idx_hr_cases_type,idx_hr_cases_opened,idx_hr_cases_conf",
+                "key": "uq_hr_cases_brand_number",
+                "key_len": "250",
+                "ref": "const,const",
+                "rows": "1",
+                "filtered": "100.00",
+                "Extra": null
+            }
+        ],
+        "overdue_filter": [
+            {
+                "id": "1",
+                "select_type": "SIMPLE",
+                "table": "c",
+                "partitions": null,
+                "type": "ref",
+                "possible_keys": "uq_hr_cases_brand_number,idx_hr_cases_inbox,idx_hr_cases_owner,idx_hr_cases_investigator,idx_hr_cases_subject,idx_hr_cases_reporter,idx_hr_cases_type,idx_hr_cases_opened,idx_hr_cases_conf",
+                "key": "uq_hr_cases_brand_number",
+                "key_len": "8",
+                "ref": "const",
+                "rows": "2500",
+                "filtered": "24.00",
+                "Extra": "Using where; Using filesort"
+            }
+        ]
+    },
+    "indexes": [
+        {
+            "key_name": "PRIMARY",
+            "column": "id",
+            "seq": 1
+        },
+        {
+            "key_name": "uq_hr_cases_brand_number",
+            "column": "brand_id",
+            "seq": 1
+        },
+        {
+            "key_name": "uq_hr_cases_brand_number",
+            "column": "case_number",
+            "seq": 2
+        },
+        {
+            "key_name": "uq_hr_cases_source_request",
+            "column": "source_request_id",
+            "seq": 1
+        },
+        {
+            "key_name": "idx_hr_cases_inbox",
+            "column": "brand_id",
+            "seq": 1
+        },
+        {
+            "key_name": "idx_hr_cases_inbox",
+            "column": "status",
+            "seq": 2
+        },
+        {
+            "key_name": "idx_hr_cases_inbox",
+            "column": "severity",
+            "seq": 3
+        },
+        {
+            "key_name": "idx_hr_cases_inbox",
+            "column": "due_at",
+            "seq": 4
+        },
+        {
+            "key_name": "idx_hr_cases_owner",
+            "column": "brand_id",
+            "seq": 1
+        },
+        {
+            "key_name": "idx_hr_cases_owner",
+            "column": "case_owner_user_id",
+            "seq": 2
+        },
+        {
+            "key_name": "idx_hr_cases_owner",
+            "column": "status",
+            "seq": 3
+        },
+        {
+            "key_name": "idx_hr_cases_investigator",
+            "column": "brand_id",
+            "seq": 1
+        },
+        {
+            "key_name": "idx_hr_cases_investigator",
+            "column": "investigator_user_id",
+            "seq": 2
+        },
+        {
+            "key_name": "idx_hr_cases_investigator",
+            "column": "status",
+            "seq": 3
+        },
+        {
+            "key_name": "idx_hr_cases_subject",
+            "column": "brand_id",
+            "seq": 1
+        },
+        {
+            "key_name": "idx_hr_cases_subject",
+            "column": "primary_subject_user_id",
+            "seq": 2
+        },
+        {
+            "key_name": "idx_hr_cases_subject",
+            "column": "status",
+            "seq": 3
+        },
+        {
+            "key_name": "idx_hr_cases_reporter",
+            "column": "brand_id",
+            "seq": 1
+        },
+        {
+            "key_name": "idx_hr_cases_reporter",
+            "column": "reporter_user_id",
+            "seq": 2
+        },
+        {
+            "key_name": "idx_hr_cases_reporter",
+            "column": "status",
+            "seq": 3
+        },
+        {
+            "key_name": "idx_hr_cases_type",
+            "column": "brand_id",
+            "seq": 1
+        },
+        {
+            "key_name": "idx_hr_cases_type",
+            "column": "case_type_key",
+            "seq": 2
+        },
+        {
+            "key_name": "idx_hr_cases_type",
+            "column": "status",
+            "seq": 3
+        },
+        {
+            "key_name": "idx_hr_cases_opened",
+            "column": "brand_id",
+            "seq": 1
+        },
+        {
+            "key_name": "idx_hr_cases_opened",
+            "column": "opened_at",
+            "seq": 2
+        },
+        {
+            "key_name": "idx_hr_cases_conf",
+            "column": "brand_id",
+            "seq": 1
+        },
+        {
+            "key_name": "idx_hr_cases_conf",
+            "column": "confidentiality",
+            "seq": 2
+        },
+        {
+            "key_name": "idx_hr_cases_conf",
+            "column": "status",
+            "seq": 3
+        }
+    ],
+    "cleanup": {
+        "pre": {
+            "deleted_cases": 0,
+            "deleted_events_estimate": 0,
+            "remaining_cases": 0,
+            "remaining_events": 0
+        },
+        "post": {
+            "deleted_cases": 5000,
+            "deleted_events_estimate": 6500,
+            "remaining_cases": 0,
+            "remaining_events": 0
+        }
+    },
+    "verdict": "ENTERPRISE-READY AT SCALE (local synthetic)",
+    "risks": [
+        {
+            "level": "P2",
+            "item": "LIKE search acceptable at current fixture volume; monitor under multi-tenant growth."
+        },
+        {
+            "level": "P3",
+            "item": "Inbox first page timing acceptable at measured dataset size."
+        },
+        {
+            "level": "P3",
+            "item": "Overdue filter timing acceptable at measured dataset size."
+        },
+        {
+            "level": "P0",
+            "item": "Do not ship without cleanup of scale fixtures after any local load test."
+        },
+        {
+            "level": "P2",
+            "item": "List payloads include allegation for authorized full-scope callers \u2014 keep page size capped."
+        }
+    ],
+    "dataset": {
+        "cases": 5000,
+        "events": 6500
+    },
+    "cleanup_ok": true,
+    "finished_at": "2026-08-07T12:59:48+00:00"
+}

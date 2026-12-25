@@ -1,0 +1,234 @@
+{
+    "prefix": "EXIT-CLOSURE-READY-TX-20260813-050535-",
+    "authoritative_model": "MANUAL",
+    "counts": {
+        "PASS": 29,
+        "FAIL": 0,
+        "NOT_RUN": 0
+    },
+    "results": [
+        {
+            "case": "REAL_CASE_FOUND",
+            "status": "PASS",
+            "message": "id=650 status=offboarding_active",
+            "evidence": []
+        },
+        {
+            "case": "REAL_CASE_OFFBOARDING_READY",
+            "status": "PASS",
+            "message": "status=offboarding_active",
+            "evidence": []
+        },
+        {
+            "case": "REAL_READINESS_TRUE",
+            "status": "PASS",
+            "message": "ready=true",
+            "evidence": []
+        },
+        {
+            "case": "SM_ALLOWS_OFFBOARDING_TO_CLOSURE_READY",
+            "status": "PASS",
+            "message": "offboarding_active \u2192 closure_ready allowed",
+            "evidence": []
+        },
+        {
+            "case": "UI_HAS_MARK_READY",
+            "status": "PASS",
+            "message": "Mark Ready for Closure CTA present",
+            "evidence": []
+        },
+        {
+            "case": "UI_NO_DEAD_END_CHIP",
+            "status": "PASS",
+            "message": "Awaiting Closure Ready dead-end removed",
+            "evidence": []
+        },
+        {
+            "case": "UI_READY_FOR_CLOSURE_COPY",
+            "status": "PASS",
+            "message": "Ready for closure copy present",
+            "evidence": []
+        },
+        {
+            "case": "API_HAS_CLOSURE_READY_PATH",
+            "status": "PASS",
+            "message": "API transitionExitCase handles closure_ready",
+            "evidence": []
+        },
+        {
+            "case": "PERM_EMPLOYEE_DENIED",
+            "status": "PASS",
+            "message": "Employee cannot mark closure ready \/ complete",
+            "evidence": []
+        },
+        {
+            "case": "PERM_MANAGER_NO_COMPLETE",
+            "status": "PASS",
+            "message": "Manager lacks exit.cases.complete by default",
+            "evidence": []
+        },
+        {
+            "case": "PERM_HR_CAN_MARK",
+            "status": "PASS",
+            "message": "HR complete\/approve\/manage can mark Closure Ready",
+            "evidence": []
+        },
+        {
+            "case": "PERM_NOACCESS_DENIED",
+            "status": "PASS",
+            "message": "NoAccess denied",
+            "evidence": []
+        },
+        {
+            "case": "SYNTH_OFFBOARDING",
+            "status": "PASS",
+            "message": "status=offboarding_active",
+            "evidence": []
+        },
+        {
+            "case": "BLOCKED_READINESS",
+            "status": "PASS",
+            "message": "blockers=6",
+            "evidence": []
+        },
+        {
+            "case": "BLOCKED_CANNOT_MARK_CLOSURE_READY",
+            "status": "PASS",
+            "message": "Exit completion is blocked: Mandatory offboarding tasks remain open. Knowledge-transfer plan is incomplete. Open Handover \u2192 Complete KT plan (add items, verify, sign off \u2014 or waive when policy allows). Final settlement is not settled (or marked no payment due). Open Settlement \u2192 Record outcome. Asset clearance is pending. Open Clearance \u2192 Complete Asset confirmation (manual items or mark no company assets). Attendance\/Leave confirmation is incomplete. Open Clearance \u2192 Complete Attendance\/Leave confirmation. Required Exit document obligation is not satisfied. Open Documents \u2192 Generate\/upload\/record required document (local metadata, DMS when connected, or mark not required).",
+            "evidence": []
+        },
+        {
+            "case": "READY_AFTER_SATISFY",
+            "status": "PASS",
+            "message": "ready=true gates=10",
+            "evidence": {
+                "blockers": []
+            }
+        },
+        {
+            "case": "TRANSITION_TO_CLOSURE_READY",
+            "status": "PASS",
+            "message": "from=offboarding_active to=closure_ready",
+            "evidence": []
+        },
+        {
+            "case": "NEXT_ACTION_COMPLETE_EXIT",
+            "status": "PASS",
+            "message": "next_action=Complete Exit",
+            "evidence": []
+        },
+        {
+            "case": "AUDIT_EVENT_RECORDED",
+            "status": "PASS",
+            "message": "events +1 type=exit.transition.closure_ready",
+            "evidence": []
+        },
+        {
+            "case": "AUDIT_HAS_STATUS_TRANSITION",
+            "status": "PASS",
+            "message": "audit before\/after status present",
+            "evidence": []
+        },
+        {
+            "case": "AUDIT_HAS_READINESS_SNAPSHOT",
+            "status": "PASS",
+            "message": "readiness snapshot on audit after",
+            "evidence": []
+        },
+        {
+            "case": "AUDIT_SOURCE_MARK",
+            "status": "PASS",
+            "message": "source_reference=mark_closure_ready",
+            "evidence": []
+        },
+        {
+            "case": "DUPLICATE_TRANSITION_SAFE",
+            "status": "PASS",
+            "message": "Exit case is already Closure Ready.",
+            "evidence": []
+        },
+        {
+            "case": "SYSTEM_TASKS_STILL_OPEN",
+            "status": "PASS",
+            "message": "system-controlled tasks reserved for Complete Exit (open_count=2)",
+            "evidence": []
+        },
+        {
+            "case": "COMPLETE_REQUIRES_CLOSURE_READY",
+            "status": "PASS",
+            "message": "Exit can be completed only from closure ready.",
+            "evidence": []
+        },
+        {
+            "case": "COMPLETE_FRESH_READINESS",
+            "status": "PASS",
+            "message": "Exit completion is blocked: Required Exit document obligation is not satisfied. Open Documents \u2192 Generate\/upload\/record required document (local metadata, DMS when connected, or mark not required).",
+            "evidence": []
+        },
+        {
+            "case": "WORKSPACE_AFTER_MARK",
+            "status": "PASS",
+            "message": "workspace status + closure_readiness.ready",
+            "evidence": []
+        },
+        {
+            "case": "SYNTHETIC_CLEANUP",
+            "status": "PASS",
+            "message": "leftover_exits=0 leftover_users=0",
+            "evidence": []
+        },
+        {
+            "case": "REAL_CASE_UNCHANGED",
+            "status": "PASS",
+            "message": "EXIT-2026-000650 unchanged",
+            "evidence": []
+        }
+    ],
+    "pre_650": {
+        "case": {
+            "id": 650,
+            "brand_id": 1,
+            "case_number": "EXIT-2026-000650",
+            "status": "offboarding_active",
+            "version_no": 7,
+            "updated_at": "2026-08-11 01:34:31",
+            "current_stage": "offboarding_active",
+            "next_action": "Complete mandatory workstreams",
+            "user_id": 1627
+        },
+        "timeline": 31,
+        "timeline_max": 3029,
+        "primary_assignments": 0,
+        "system_tasks": {
+            "cutoff_rows": "1",
+            "cutoff_done": "0",
+            "conf_rows": "1",
+            "conf_done": "0"
+        },
+        "hrms_cutoff_executed": 0
+    },
+    "post_650": {
+        "case": {
+            "id": 650,
+            "brand_id": 1,
+            "case_number": "EXIT-2026-000650",
+            "status": "offboarding_active",
+            "version_no": 7,
+            "updated_at": "2026-08-11 01:34:31",
+            "current_stage": "offboarding_active",
+            "next_action": "Complete mandatory workstreams",
+            "user_id": 1627
+        },
+        "timeline": 31,
+        "timeline_max": 3029,
+        "primary_assignments": 0,
+        "system_tasks": {
+            "cutoff_rows": "1",
+            "cutoff_done": "0",
+            "conf_rows": "1",
+            "conf_done": "0"
+        },
+        "hrms_cutoff_executed": 0
+    },
+    "finished_at": "2026-08-13T05:05:39+00:00"
+}

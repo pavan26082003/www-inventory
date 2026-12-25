@@ -1,0 +1,14 @@
+{
+    "note": "Local development integration fixtures only.",
+    "processed": [
+        "PO-2026-00001"
+    ],
+    "payload_files": [
+        "PO-2026-00001_vendor_accepted.json",
+        "PO-2026-00002_fixture.json",
+        "PO-2026-00003_fixture.json"
+    ],
+    "idempotent": true,
+    "consumer_flag_disabled": true,
+    "execution_path": "createExpectedInboundFromPurchaseOrder"
+}

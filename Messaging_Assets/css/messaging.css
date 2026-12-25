@@ -1,0 +1,7 @@
+/*
+ * Shared Messaging surface tokens.
+ * The current HRMS Messages page keeps its existing scoped styles in Build 01.
+ * New module views may use these neutral hooks.
+ */
+.ef-msg-shell { min-width: 0; min-height: 0; }
+.ef-msg-hidden { display: none !important; }

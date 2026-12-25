@@ -1,0 +1,10 @@
+{
+    "note": "Local development Finance acknowledgement fixtures â€” not legal tax documents.",
+    "files": [
+        "FIN-ACK-2026-00001_grn_accepted.json",
+        "FIN-ACK-2026-00002_grn_rejected.json",
+        "FIN-ACK-2026-00003_adjustment_pending.json"
+    ],
+    "stock_unchanged_on_ack": true,
+    "idempotent": true
+}

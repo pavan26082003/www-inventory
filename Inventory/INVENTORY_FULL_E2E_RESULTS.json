@@ -1,0 +1,1006 @@
+{
+    "run_id": "INV-FULL-E2E-20261002-115932-abeb92",
+    "started_at": "2026-10-02T11:59:32-05:00",
+    "finished_at": "2026-10-02T12:01:52-05:00",
+    "commands": [
+        "cmd \/c \"\"C:\\Program Files\\Ampps\\mysql\\bin\\mysqldump.exe\" -h127.0.0.1 -uroot -pmysql --single-transaction --routines --triggers --set-gtid-purged=OFF inventory_db > \"C:\\Users\\ADMIN\\AppData\\Local\\Temp\\inventory_full_e2e_20261002_115932.sql\"\"",
+        "cmd \/c \"\"C:\\Program Files\\Ampps\\mysql\\bin\\mysql.exe\" -h127.0.0.1 -uroot -pmysql inventory_full_e2e_20261002_115932 < \"C:\\Users\\ADMIN\\AppData\\Local\\Temp\\inventory_full_e2e_20261002_115932.sql\"\"",
+        "cmd \/c \"\"C:\\Program Files\\Ampps\\mysql\\bin\\mysqldump.exe\" -h127.0.0.1 -uroot -pmysql --single-transaction --routines --triggers --set-gtid-purged=OFF erp_db > \"C:\\Users\\ADMIN\\AppData\\Local\\Temp\\erp_full_e2e_20261002_115932.sql\"\"",
+        "cmd \/c \"\"C:\\Program Files\\Ampps\\mysql\\bin\\mysql.exe\" -h127.0.0.1 -uroot -pmysql erp_full_e2e_20261002_115932 < \"C:\\Users\\ADMIN\\AppData\\Local\\Temp\\erp_full_e2e_20261002_115932.sql\"\"",
+        "cmd \/c \"\"C:\\Program Files\\Ampps\\mysql\\bin\\mysqldump.exe\" -h127.0.0.1 -uroot -pmysql --single-transaction --routines --triggers --set-gtid-purged=OFF procurement_db > \"C:\\Users\\ADMIN\\AppData\\Local\\Temp\\procurement_full_e2e_20261002_115932.sql\"\"",
+        "cmd \/c \"\"C:\\Program Files\\Ampps\\mysql\\bin\\mysql.exe\" -h127.0.0.1 -uroot -pmysql procurement_full_e2e_20261002_115932 < \"C:\\Users\\ADMIN\\AppData\\Local\\Temp\\procurement_full_e2e_20261002_115932.sql\"\"",
+        "\"C:\\Program Files\\Ampps\\php82\\php.exe\" \"C:\\Program Files\\Ampps\\www\\Inventory\/DB\/patches\/apply_2026_08_06_core_workflow.php\""
+    ],
+    "clones": {
+        "inventory": "inventory_full_e2e_20261002_115932",
+        "erp": "erp_full_e2e_20261002_115932",
+        "procurement": "procurement_full_e2e_20261002_115932"
+    },
+    "live_databases": [
+        "inventory_db",
+        "erp_db",
+        "procurement_db"
+    ],
+    "live_before": {
+        "inventory": {
+            "schema": "inventory_db",
+            "inventory_stock_balances": {
+                "count": 1333,
+                "on_hand": 208375,
+                "reserved": 1,
+                "available": 208360
+            },
+            "inventory_stock_vouchers": {
+                "count": 3722
+            },
+            "inventory_stock_ledger": {
+                "count": 3934
+            },
+            "inventory_items": {
+                "count": 1335
+            },
+            "inventory_inbound_deliveries": {
+                "count": 4
+            },
+            "inventory_outbound_dispatches": {
+                "count": 2
+            },
+            "inventory_outbound_execution_allocations": {
+                "count": 1
+            },
+            "inventory_serial_numbers": {
+                "count": 111
+            }
+        },
+        "erp": {
+            "schema": "erp_db",
+            "erp_requests": {
+                "count": 154
+            },
+            "erp_request_items": {
+                "count": 111
+            },
+            "erp_request_module_links": {
+                "count": 98
+            }
+        },
+        "procurement": {
+            "schema": "procurement_db",
+            "proc_pm_purchase_orders": {
+                "count": 13
+            },
+            "proc_pm_purchase_order_items": {
+                "count": 21
+            },
+            "proc_pm_purchase_returns": {
+                "count": 126
+            }
+        }
+    },
+    "live_after": {
+        "inventory": {
+            "schema": "inventory_db",
+            "inventory_stock_balances": {
+                "count": 1333,
+                "on_hand": 208375,
+                "reserved": 1,
+                "available": 208360
+            },
+            "inventory_stock_vouchers": {
+                "count": 3722
+            },
+            "inventory_stock_ledger": {
+                "count": 3934
+            },
+            "inventory_items": {
+                "count": 1335
+            },
+            "inventory_inbound_deliveries": {
+                "count": 4
+            },
+            "inventory_outbound_dispatches": {
+                "count": 2
+            },
+            "inventory_outbound_execution_allocations": {
+                "count": 1
+            },
+            "inventory_serial_numbers": {
+                "count": 111
+            }
+        },
+        "erp": {
+            "schema": "erp_db",
+            "erp_requests": {
+                "count": 154
+            },
+            "erp_request_items": {
+                "count": 111
+            },
+            "erp_request_module_links": {
+                "count": 98
+            }
+        },
+        "procurement": {
+            "schema": "procurement_db",
+            "proc_pm_purchase_orders": {
+                "count": 13
+            },
+            "proc_pm_purchase_order_items": {
+                "count": 21
+            },
+            "proc_pm_purchase_returns": {
+                "count": 126
+            }
+        }
+    },
+    "cleanup": [
+        "DROP DATABASE IF EXISTS inventory_full_e2e_20261002_115932",
+        "DROP DATABASE IF EXISTS erp_full_e2e_20261002_115932",
+        "DROP DATABASE IF EXISTS procurement_full_e2e_20261002_115932"
+    ],
+    "fixtures": {
+        "cloned_tables": {
+            "inventory": 129,
+            "erp": 51,
+            "procurement": 30
+        }
+    },
+    "scenarios": [
+        {
+            "id": "IM-01",
+            "title": "Create stockable\/purchasable\/saleable\/returnable buy item",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "item_id": 1427,
+                "item_code": "FE2EABEB92-BUY-01"
+            }
+        },
+        {
+            "id": "IM-02",
+            "title": "Create manufacturable make item + batch\/expiry\/serial items",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "make_id": 1428,
+                "mob_id": 1429,
+                "batch_id": 1430,
+                "serial_id": 1431,
+                "rm_id": 1432,
+                "bom_id": 12,
+                "bom_version_id": 12
+            }
+        },
+        {
+            "id": "WH-01",
+            "title": "Create warehouse with system staging and operational locations",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "warehouse_id": 7,
+                "locations": {
+                    "receiving_stage": 68,
+                    "outbound_stage": 69,
+                    "qc_hold": 70,
+                    "quarantine": 71,
+                    "forward_pick": 72,
+                    "production_issue_stage": 73,
+                    "returns_inspection": 74,
+                    "scrap": 75,
+                    "damaged_stock": 76
+                }
+            }
+        },
+        {
+            "id": "OS-01",
+            "title": "Opening stock voucher\/ledger\/balance for untracked item",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "voucher_id": 3910,
+                "balance": {
+                    "quantity_on_hand": "20.0000",
+                    "available_quantity": "20.0000"
+                }
+            }
+        },
+        {
+            "id": "PL-01",
+            "title": "Plan fully available stock request",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "request_id": 339,
+                "route": "",
+                "shortage": 0,
+                "plan": [
+                    "status",
+                    "schema",
+                    "plan",
+                    "lines",
+                    "components"
+                ]
+            }
+        },
+        {
+            "id": "PL-02",
+            "title": "Plan partial availability + purchasable shortage",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "request_id": 340,
+                "shortage": 985
+            }
+        },
+        {
+            "id": "PL-03",
+            "title": "Plan manufacturable shortage with BOM explosion",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "request_id": 341,
+                "plan_id": 178,
+                "components": 1
+            }
+        },
+        {
+            "id": "PL-04",
+            "title": "Plan make-or-buy shortage",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "request_id": 342,
+                "keys": [
+                    "status",
+                    "schema",
+                    "plan",
+                    "lines",
+                    "components"
+                ]
+            }
+        },
+        {
+            "id": "PL-05",
+            "title": "Other-warehouse availability detected in planning pool",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "main_wh": 15,
+                "e2e_wh": 20
+            }
+        },
+        {
+            "id": "FF-01",
+            "title": "Request \u2192 reserve \u2192 outbound \u2192 pick\/pack \u2192 stock-out \u2192 gate \u2192 POD",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "request_id": 343,
+                "dispatch_id": 66,
+                "issued": 2,
+                "gate_dispatch_id": 67,
+                "gate_pass_id": 38,
+                "purpose_key": "manual_exception",
+                "outbound_error": ""
+            }
+        },
+        {
+            "id": "TR-01",
+            "title": "Quick untracked warehouse transfer",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "result": {
+                    "voucher_id": 3915,
+                    "voucher_item_id": 4043,
+                    "source_ledger_id": 4191,
+                    "destination_ledger_id": 4192,
+                    "source_balance_id": 1395,
+                    "destination_balance_id": 1394,
+                    "voucher_no": "TRF-20261002-120138-9B1C",
+                    "quantity": 1,
+                    "source_balance_after": 11,
+                    "destination_balance_after": 21,
+                    "message": "Stock transfer posted successfully."
+                },
+                "dest_available": 21
+            }
+        },
+        {
+            "id": "PR-01",
+            "title": "Procurement shortage child request + seeded PO expected inbound",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "request_id": 344,
+                "child": {
+                    "already_exists": false,
+                    "child_request": {
+                        "id": 345,
+                        "request_no": "REQ-00220",
+                        "request_status": "sent_to_procurement"
+                    },
+                    "plan": {
+                        "status": "planned",
+                        "schema": {
+                            "ready": true,
+                            "missing_tables": [],
+                            "schema_version": "request_outbound_reservation_link_v1"
+                        },
+                        "plan": {
+                            "id": 181,
+                            "brand_id": 1,
+                            "branch_id": 1,
+                            "erp_request_id": 344,
+                            "request_no": "REQ-00219",
+                            "plan_no": "SPL-000344",
+                            "plan_status": "handoff_pending",
+                            "planning_version": 1,
+                            "item_count": 1,
+                            "stock_ready_lines": 1,
+                            "manufacturing_lines": 0,
+                            "procurement_component_lines": 1,
+                            "blocked_lines": 0,
+                            "component_readiness_percent": "0.00",
+                            "procurement_child_request_id": 345,
+                            "snapshot_json": "{\"request_id\":344,\"request_no\":\"REQ-00219\",\"planning_version\":1,\"generated_at\":\"2026-10-02 12:01:38\",\"summary\":{\"item_count\":1,\"stock_ready_lines\":1,\"manufacturing_lines\":0,\"procurement_component_lines\":1,\"blocked_lines\":0,\"total_component_required_qty\":0,\"total_component_allocated_qty\":0},\"lines\":[{\"erp_request_item_id\":346,\"item_id\":1427,\"route\":\"stock_procurement\",\"stock_allocation_qty\":11,\"allocation_warehouse_id\":5,\"shortage_qty\":489,\"production_qty\":0,\"bom_id\":null,\"bom_version_id\":null,\"component_readiness_percent\":0}]}",
+                            "generated_by_user_id": 177,
+                            "generated_at": "2026-10-02 12:01:38",
+                            "created_at": "2026-10-02 12:01:38",
+                            "updated_at": "2026-10-02 12:01:39",
+                            "snapshot": {
+                                "request_id": 344,
+                                "request_no": "REQ-00219",
+                                "planning_version": 1,
+                                "generated_at": "2026-10-02 12:01:38",
+                                "summary": {
+                                    "item_count": 1,
+                                    "stock_ready_lines": 1,
+                                    "manufacturing_lines": 0,
+                                    "procurement_component_lines": 1,
+                                    "blocked_lines": 0,
+                                    "total_component_required_qty": 0,
+                                    "total_component_allocated_qty": 0
+                                },
+                                "lines": [
+                                    {
+                                        "erp_request_item_id": 346,
+                                        "item_id": 1427,
+                                        "route": "stock_procurement",
+                                        "stock_allocation_qty": 11,
+                                        "allocation_warehouse_id": 5,
+                                        "shortage_qty": 489,
+                                        "production_qty": 0,
+                                        "bom_id": null,
+                                        "bom_version_id": null,
+                                        "component_readiness_percent": 0
+                                    }
+                                ]
+                            },
+                            "supply_route": "stock_procurement",
+                            "outbound_status": "not_started",
+                            "next_action": "Reserve finished stock"
+                        },
+                        "lines": [
+                            {
+                                "id": 190,
+                                "plan_id": 181,
+                                "brand_id": 1,
+                                "erp_request_id": 344,
+                                "erp_request_item_id": 346,
+                                "item_id": 1427,
+                                "item_code": "FE2EABEB92-BUY-01",
+                                "item_name": "FE2Eabeb92 Buy Stockable",
+                                "requested_qty": "500.0000",
+                                "approved_qty": "500.0000",
+                                "open_demand_qty": "500.0000",
+                                "available_finished_qty": "11.0000",
+                                "stock_allocation_qty": "11.0000",
+                                "allocation_warehouse_id": 5,
+                                "shortage_qty": "489.0000",
+                                "supply_policy": "buy",
+                                "is_manufacturable": 0,
+                                "is_purchasable": 1,
+                                "fulfillment_route": "stock_procurement",
+                                "bom_id": null,
+                                "bom_version_id": null,
+                                "bom_status": "not_required",
+                                "production_qty": "0.0000",
+                                "component_required_count": 0,
+                                "component_shortage_count": 0,
+                                "component_readiness_percent": "0.00",
+                                "manufacturing_handoff_status": "not_required",
+                                "manufacturing_mir_id": null,
+                                "procurement_handoff_status": "sent",
+                                "procurement_child_request_id": 345,
+                                "outbound_status": "ready_to_reserve",
+                                "notes": null,
+                                "snapshot_json": "{\"request_item\":{\"id\":346,\"request_id\":344,\"brand_id\":1,\"line_no\":1,\"item_source_module\":\"inventory\",\"item_reference_type\":\"inventory_item\",\"item_reference_id\":1427,\"item_code\":\"FE2EABEB92-BUY-01\",\"item_name\":\"FE2Eabeb92 Buy Stockable\",\"item_description\":\"Full E2E buy stockable item for validation.\",\"category_id\":40,\"unit_id\":2,\"unit_name\":\"Box\",\"requested_qty\":\"500.000\",\"approved_qty\":\"500.000\",\"available_qty\":\"0.000\",\"reserved_qty\":\"0.000\",\"issued_qty\":\"0.000\",\"shortage_qty\":\"0.000\",\"estimated_unit_price\":\"0.00\",\"estimated_total\":\"0.00\",\"currency_code\":\"INR\",\"item_status\":\"pending\",\"item_snapshot_json\":\"{\\\"item_reference_id\\\":1427,\\\"item_id\\\":1427,\\\"requested_qty\\\":500,\\\"warehouse_id\\\":5,\\\"delivery_warehouse_id\\\":5,\\\"preferred_warehouse_id\\\":5,\\\"delivery_warehouse_name\\\":\\\"Main Warehouse\\\",\\\"warehouse_name\\\":\\\"Main Warehouse\\\",\\\"warehouse_code\\\":\\\"MAIN-WH\\\",\\\"warehouse_type\\\":\\\"main\\\",\\\"delivery_address\\\":\\\"Demo Industrial Area, Hyderabad, Telangana, 500001, India\\\",\\\"warehouse_address\\\":\\\"Demo Industrial Area, Hyderabad, Telangana, 500001, India\\\",\\\"item_reference_type\\\":\\\"inventory_item\\\",\\\"item_source_module\\\":\\\"inventory\\\",\\\"item_code\\\":\\\"FE2EABEB92-BUY-01\\\",\\\"item_name\\\":\\\"FE2Eabeb92 Buy Stockable\\\",\\\"item_description\\\":\\\"Full E2E buy stockable item for validation.\\\",\\\"category_id\\\":40,\\\"unit_id\\\":2,\\\"unit_name\\\":\\\"Box\\\"}\",\"status\":\"active\",\"created_at\":\"2026-10-02 12:01:38\",\"updated_at\":\"2026-10-02 12:01:38\",\"subtotal_amount\":\"0.00\",\"tax_amount\":\"0.00\",\"gst_rate\":\"0.00\",\"gst_type\":\"not_applicable\",\"total_amount\":\"0.00\",\"warehouse_id\":null,\"warehouse_name\":null,\"delivery_address\":null,\"line_payload_json\":null,\"erp_request_id\":null,\"item_type\":\"asset\",\"asset_tag_uid\":null,\"user_tag_uid\":null,\"quantity\":\"1.0000\",\"uom\":\"NOS\",\"line_status\":\"pending\"},\"inventory_item\":{\"id\":1427,\"brand_id\":1,\"item_code\":\"FE2EABEB92-BUY-01\",\"sku\":null,\"item_name\":\"FE2Eabeb92 Buy Stockable\",\"category_id\":40,\"unit_id\":2,\"item_type\":\"raw_material\",\"hsn_code\":null,\"barcode_value\":null,\"description\":\"Full E2E buy stockable item for validation.\",\"standard_cost\":\"10.0000\",\"standard_selling_price\":\"0.0000\",\"reorder_level\":\"0.0000\",\"minimum_order_quantity\":\"0.0000\",\"maximum_stock_level\":\"0.0000\",\"lead_time_days\":0,\"batch_tracking_enabled\":0,\"serial_tracking_enabled\":0,\"expiry_tracking_enabled\":0,\"warranty_tracking_enabled\":0,\"is_asset_item\":0,\"valuation_method\":\"weighted_average\",\"status\":\"active\",\"created_by_user_id\":177,\"updated_by_user_id\":177,\"created_at\":\"2026-10-02 12:01:33\",\"updated_at\":null,\"supply_policy\":\"buy\",\"is_stockable\":1,\"is_purchasable\":1,\"is_saleable\":1,\"is_manufacturable\":0,\"is_returnable\":1,\"is_qc_required\":0,\"safety_stock\":\"0.0000\",\"order_multiple\":\"0.0000\",\"tax_category\":null,\"weight_kg\":null,\"length_cm\":null,\"width_cm\":null,\"height_cm\":null,\"unit_name\":\"Box\",\"unit_short_name\":\"BOX\"},\"bom\":[]}",
+                                "created_at": "2026-10-02 12:01:38",
+                                "updated_at": "2026-10-02 12:01:39",
+                                "components": [],
+                                "current_open_demand_qty": 500,
+                                "reservation_target_qty": 11,
+                                "open_reserved_qty": 0,
+                                "outbound_linked_open_qty": 0,
+                                "outbound_unlinked_reserved_qty": 0,
+                                "outbound_dispatchable_qty": 0,
+                                "outbound_action_status": "ready_to_reserve"
+                            }
+                        ],
+                        "components": []
+                    }
+                },
+                "po_id": 33,
+                "inbound_id": 95
+            }
+        },
+        {
+            "id": "MF-01",
+            "title": "BOM explosion via supply plan for manufacturable demand",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "request_id": 346,
+                "plan_id": 182,
+                "component": {
+                    "id": "232",
+                    "plan_id": "182",
+                    "plan_line_id": "191",
+                    "brand_id": "1",
+                    "parent_component_id": null,
+                    "level_no": "1",
+                    "path_key": "1428\/1432-56",
+                    "source_bom_id": "12",
+                    "source_bom_version_id": "12",
+                    "component_item_id": "1432",
+                    "component_code": "FE2EABEB92-RM-01",
+                    "component_name": "FE2Eabeb92 RM Component",
+                    "line_type": "component",
+                    "required_qty": "4.0000",
+                    "available_qty": "8.0000",
+                    "stock_allocation_qty": "4.0000",
+                    "allocation_warehouse_id": null,
+                    "shortage_qty": "0.0000",
+                    "supply_policy": "buy",
+                    "is_manufacturable": "0",
+                    "is_purchasable": "1",
+                    "fulfillment_action": "stock",
+                    "child_bom_id": null,
+                    "child_bom_version_id": null,
+                    "child_production_qty": "0.0000",
+                    "procurement_required_qty": "0.0000",
+                    "component_status": "ready",
+                    "snapshot_json": "{\"level_no\":1,\"path_key\":\"1428\/1432-56\",\"parent_path_key\":\"\",\"source_bom_id\":12,\"source_bom_version_id\":12,\"component_item_id\":1432,\"component_code\":\"FE2EABEB92-RM-01\",\"component_name\":\"FE2Eabeb92 RM Component\",\"line_type\":\"component\",\"required_qty\":4,\"available_qty\":8,\"stock_allocation_qty\":4,\"allocation_warehouse_id\":null,\"shortage_qty\":0,\"supply_policy\":\"buy\",\"is_manufacturable\":0,\"is_purchasable\":1,\"fulfillment_action\":\"stock\",\"child_bom_id\":null,\"child_bom_version_id\":null,\"child_production_qty\":0,\"procurement_required_qty\":0,\"component_status\":\"ready\"}",
+                    "created_at": "2026-10-02 12:01:39",
+                    "updated_at": "2026-10-02 12:01:39"
+                }
+            }
+        },
+        {
+            "id": "MF-02",
+            "title": "Manufacturing integration schema + unimplemented stock capabilities",
+            "classification": "structural",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "schema": {
+                    "ready": true,
+                    "schema_version": "inventory_manufacturing_integration_readiness_v1",
+                    "handoff_schema_version": "inventory_manufacturing_requirement_v1",
+                    "callback_schema_version": "manufacturing_inventory_callback_v1",
+                    "missing_tables": []
+                },
+                "stock_capabilities_unimplemented": true,
+                "capabilities_sample": [
+                    "material_return",
+                    "status_callbacks",
+                    "production_receipt",
+                    "requirement_handoff",
+                    "callback_idempotency",
+                    "material_consumption",
+                    "scrap_reconciliation",
+                    "component_reservation",
+                    "material_issue_to_wip",
+                    "production_order_reference",
+                    "finished_goods_request_allocation"
+                ]
+            }
+        },
+        {
+            "id": "MF-03",
+            "title": "Manufacturing stock execution (issue\/WO\/receipt) unavailable \u2014 documented",
+            "classification": "not_executed",
+            "status": "NOT_EXECUTED",
+            "detail": "No manufacturing_db; InventoryManufacturingIntegrationModel does not post material_issue \/ production_receipt stock. BOM planning + MIR handoff contracts only.",
+            "evidence": []
+        },
+        {
+            "id": "MF-04",
+            "title": "MIR handoff createManufacturingHandoffs when available",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "request_id": 347,
+                "handoff": {
+                    "request_id": 347,
+                    "created": [
+                        {
+                            "id": 182,
+                            "request_item_id": 349,
+                            "production_qty": 1
+                        }
+                    ],
+                    "existing": [],
+                    "plan": {
+                        "status": "planned",
+                        "schema": {
+                            "ready": true,
+                            "missing_tables": [],
+                            "schema_version": "request_outbound_reservation_link_v1"
+                        },
+                        "plan": {
+                            "id": 183,
+                            "brand_id": 1,
+                            "branch_id": 1,
+                            "erp_request_id": 347,
+                            "request_no": "REQ-00222",
+                            "plan_no": "SPL-000347",
+                            "plan_status": "handoff_pending",
+                            "planning_version": 1,
+                            "item_count": 1,
+                            "stock_ready_lines": 0,
+                            "manufacturing_lines": 1,
+                            "procurement_component_lines": 0,
+                            "blocked_lines": 0,
+                            "component_readiness_percent": "100.00",
+                            "procurement_child_request_id": null,
+                            "snapshot_json": "{\"request_id\":347,\"request_no\":\"REQ-00222\",\"planning_version\":1,\"generated_at\":\"2026-10-02 12:01:39\",\"summary\":{\"item_count\":1,\"stock_ready_lines\":0,\"manufacturing_lines\":1,\"procurement_component_lines\":0,\"blocked_lines\":0,\"total_component_required_qty\":2,\"total_component_allocated_qty\":2},\"lines\":[{\"erp_request_item_id\":349,\"item_id\":1428,\"route\":\"manufacturing\",\"stock_allocation_qty\":0,\"allocation_warehouse_id\":5,\"shortage_qty\":1,\"production_qty\":1,\"bom_id\":12,\"bom_version_id\":12,\"component_readiness_percent\":100}]}",
+                            "generated_by_user_id": 177,
+                            "generated_at": "2026-10-02 12:01:39",
+                            "created_at": "2026-10-02 12:01:39",
+                            "updated_at": "2026-10-02 12:01:40",
+                            "snapshot": {
+                                "request_id": 347,
+                                "request_no": "REQ-00222",
+                                "planning_version": 1,
+                                "generated_at": "2026-10-02 12:01:39",
+                                "summary": {
+                                    "item_count": 1,
+                                    "stock_ready_lines": 0,
+                                    "manufacturing_lines": 1,
+                                    "procurement_component_lines": 0,
+                                    "blocked_lines": 0,
+                                    "total_component_required_qty": 2,
+                                    "total_component_allocated_qty": 2
+                                },
+                                "lines": [
+                                    {
+                                        "erp_request_item_id": 349,
+                                        "item_id": 1428,
+                                        "route": "manufacturing",
+                                        "stock_allocation_qty": 0,
+                                        "allocation_warehouse_id": 5,
+                                        "shortage_qty": 1,
+                                        "production_qty": 1,
+                                        "bom_id": 12,
+                                        "bom_version_id": 12,
+                                        "component_readiness_percent": 100
+                                    }
+                                ]
+                            },
+                            "supply_route": "manufacturing",
+                            "outbound_status": "not_started",
+                            "next_action": "Send to Manufacturing"
+                        },
+                        "lines": [
+                            {
+                                "id": 192,
+                                "plan_id": 183,
+                                "brand_id": 1,
+                                "erp_request_id": 347,
+                                "erp_request_item_id": 349,
+                                "item_id": 1428,
+                                "item_code": "FE2EABEB92-MAKE-01",
+                                "item_name": "FE2Eabeb92 Make FG",
+                                "requested_qty": "1.0000",
+                                "approved_qty": "1.0000",
+                                "open_demand_qty": "1.0000",
+                                "available_finished_qty": "0.0000",
+                                "stock_allocation_qty": "0.0000",
+                                "allocation_warehouse_id": 5,
+                                "shortage_qty": "1.0000",
+                                "supply_policy": "make",
+                                "is_manufacturable": 1,
+                                "is_purchasable": 0,
+                                "fulfillment_route": "manufacturing",
+                                "bom_id": 12,
+                                "bom_version_id": 12,
+                                "bom_status": "approved",
+                                "production_qty": "1.0000",
+                                "component_required_count": 1,
+                                "component_shortage_count": 0,
+                                "component_readiness_percent": "100.00",
+                                "manufacturing_handoff_status": "sent",
+                                "manufacturing_mir_id": 182,
+                                "procurement_handoff_status": "not_required",
+                                "procurement_child_request_id": null,
+                                "outbound_status": "not_started",
+                                "notes": null,
+                                "snapshot_json": "{\"request_item\":{\"id\":349,\"request_id\":347,\"brand_id\":1,\"line_no\":1,\"item_source_module\":\"inventory\",\"item_reference_type\":\"inventory_item\",\"item_reference_id\":1428,\"item_code\":\"FE2EABEB92-MAKE-01\",\"item_name\":\"FE2Eabeb92 Make FG\",\"item_description\":\"Full E2E manufacturable finished good.\",\"category_id\":40,\"unit_id\":2,\"unit_name\":\"Box\",\"requested_qty\":\"1.000\",\"approved_qty\":\"1.000\",\"available_qty\":\"0.000\",\"reserved_qty\":\"0.000\",\"issued_qty\":\"0.000\",\"shortage_qty\":\"0.000\",\"estimated_unit_price\":\"0.00\",\"estimated_total\":\"0.00\",\"currency_code\":\"INR\",\"item_status\":\"pending\",\"item_snapshot_json\":\"{\\\"item_reference_id\\\":1428,\\\"item_id\\\":1428,\\\"requested_qty\\\":1,\\\"warehouse_id\\\":5,\\\"delivery_warehouse_id\\\":5,\\\"preferred_warehouse_id\\\":5,\\\"delivery_warehouse_name\\\":\\\"Main Warehouse\\\",\\\"warehouse_name\\\":\\\"Main Warehouse\\\",\\\"warehouse_code\\\":\\\"MAIN-WH\\\",\\\"warehouse_type\\\":\\\"main\\\",\\\"delivery_address\\\":\\\"Demo Industrial Area, Hyderabad, Telangana, 500001, India\\\",\\\"warehouse_address\\\":\\\"Demo Industrial Area, Hyderabad, Telangana, 500001, India\\\",\\\"item_reference_type\\\":\\\"inventory_item\\\",\\\"item_source_module\\\":\\\"inventory\\\",\\\"item_code\\\":\\\"FE2EABEB92-MAKE-01\\\",\\\"item_name\\\":\\\"FE2Eabeb92 Make FG\\\",\\\"item_description\\\":\\\"Full E2E manufacturable finished good.\\\",\\\"category_id\\\":40,\\\"unit_id\\\":2,\\\"unit_name\\\":\\\"Box\\\"}\",\"status\":\"active\",\"created_at\":\"2026-10-02 12:01:39\",\"updated_at\":\"2026-10-02 12:01:39\",\"subtotal_amount\":\"0.00\",\"tax_amount\":\"0.00\",\"gst_rate\":\"0.00\",\"gst_type\":\"not_applicable\",\"total_amount\":\"0.00\",\"warehouse_id\":null,\"warehouse_name\":null,\"delivery_address\":null,\"line_payload_json\":null,\"erp_request_id\":null,\"item_type\":\"asset\",\"asset_tag_uid\":null,\"user_tag_uid\":null,\"quantity\":\"1.0000\",\"uom\":\"NOS\",\"line_status\":\"pending\"},\"inventory_item\":{\"id\":1428,\"brand_id\":1,\"item_code\":\"FE2EABEB92-MAKE-01\",\"sku\":null,\"item_name\":\"FE2Eabeb92 Make FG\",\"category_id\":40,\"unit_id\":2,\"item_type\":\"raw_material\",\"hsn_code\":null,\"barcode_value\":null,\"description\":\"Full E2E manufacturable finished good.\",\"standard_cost\":\"50.0000\",\"standard_selling_price\":\"0.0000\",\"reorder_level\":\"0.0000\",\"minimum_order_quantity\":\"0.0000\",\"maximum_stock_level\":\"0.0000\",\"lead_time_days\":0,\"batch_tracking_enabled\":0,\"serial_tracking_enabled\":0,\"expiry_tracking_enabled\":0,\"warranty_tracking_enabled\":0,\"is_asset_item\":0,\"valuation_method\":\"weighted_average\",\"status\":\"active\",\"created_by_user_id\":177,\"updated_by_user_id\":177,\"created_at\":\"2026-10-02 12:01:33\",\"updated_at\":null,\"supply_policy\":\"make\",\"is_stockable\":1,\"is_purchasable\":0,\"is_saleable\":1,\"is_manufacturable\":1,\"is_returnable\":1,\"is_qc_required\":0,\"safety_stock\":\"0.0000\",\"order_multiple\":\"0.0000\",\"tax_category\":null,\"weight_kg\":null,\"length_cm\":null,\"width_cm\":null,\"height_cm\":null,\"unit_name\":\"Box\",\"unit_short_name\":\"BOX\"},\"bom\":{\"bom_id\":12,\"bom_code\":\"FE2EABEB92-BOM-01\",\"bom_name\":\"FE2Eabeb92 FG BOM\",\"bom_header_status\":\"active\",\"version_id\":12,\"version_no\":1,\"output_quantity\":\"1.0000\",\"output_uom_id\":2,\"yield_percent\":\"100.0000\",\"scrap_percent\":\"0.0000\",\"effective_from\":\"2026-10-02\",\"effective_to\":null,\"version_status\":\"approved\",\"readiness_status\":\"approved\"}}",
+                                "created_at": "2026-10-02 12:01:39",
+                                "updated_at": "2026-10-02 12:01:39",
+                                "components": [
+                                    {
+                                        "id": 233,
+                                        "plan_id": 183,
+                                        "plan_line_id": 192,
+                                        "brand_id": 1,
+                                        "parent_component_id": null,
+                                        "level_no": 1,
+                                        "path_key": "1428\/1432-56",
+                                        "source_bom_id": 12,
+                                        "source_bom_version_id": 12,
+                                        "component_item_id": 1432,
+                                        "component_code": "FE2EABEB92-RM-01",
+                                        "component_name": "FE2Eabeb92 RM Component",
+                                        "line_type": "component",
+                                        "required_qty": "2.0000",
+                                        "available_qty": "8.0000",
+                                        "stock_allocation_qty": "2.0000",
+                                        "allocation_warehouse_id": null,
+                                        "shortage_qty": "0.0000",
+                                        "supply_policy": "buy",
+                                        "is_manufacturable": 0,
+                                        "is_purchasable": 1,
+                                        "fulfillment_action": "stock",
+                                        "child_bom_id": null,
+                                        "child_bom_version_id": null,
+                                        "child_production_qty": "0.0000",
+                                        "procurement_required_qty": "0.0000",
+                                        "component_status": "ready",
+                                        "snapshot_json": "{\"level_no\":1,\"path_key\":\"1428\/1432-56\",\"parent_path_key\":\"\",\"source_bom_id\":12,\"source_bom_version_id\":12,\"component_item_id\":1432,\"component_code\":\"FE2EABEB92-RM-01\",\"component_name\":\"FE2Eabeb92 RM Component\",\"line_type\":\"component\",\"required_qty\":2,\"available_qty\":8,\"stock_allocation_qty\":2,\"allocation_warehouse_id\":null,\"shortage_qty\":0,\"supply_policy\":\"buy\",\"is_manufacturable\":0,\"is_purchasable\":1,\"fulfillment_action\":\"stock\",\"child_bom_id\":null,\"child_bom_version_id\":null,\"child_production_qty\":0,\"procurement_required_qty\":0,\"component_status\":\"ready\"}",
+                                        "created_at": "2026-10-02 12:01:39",
+                                        "updated_at": "2026-10-02 12:01:39"
+                                    }
+                                ],
+                                "current_open_demand_qty": 1,
+                                "reservation_target_qty": 0,
+                                "open_reserved_qty": 0,
+                                "outbound_linked_open_qty": 0,
+                                "outbound_unlinked_reserved_qty": 0,
+                                "outbound_dispatchable_qty": 0,
+                                "outbound_action_status": "not_started"
+                            }
+                        ],
+                        "components": [
+                            {
+                                "id": 233,
+                                "plan_id": 183,
+                                "plan_line_id": 192,
+                                "brand_id": 1,
+                                "parent_component_id": null,
+                                "level_no": 1,
+                                "path_key": "1428\/1432-56",
+                                "source_bom_id": 12,
+                                "source_bom_version_id": 12,
+                                "component_item_id": 1432,
+                                "component_code": "FE2EABEB92-RM-01",
+                                "component_name": "FE2Eabeb92 RM Component",
+                                "line_type": "component",
+                                "required_qty": "2.0000",
+                                "available_qty": "8.0000",
+                                "stock_allocation_qty": "2.0000",
+                                "allocation_warehouse_id": null,
+                                "shortage_qty": "0.0000",
+                                "supply_policy": "buy",
+                                "is_manufacturable": 0,
+                                "is_purchasable": 1,
+                                "fulfillment_action": "stock",
+                                "child_bom_id": null,
+                                "child_bom_version_id": null,
+                                "child_production_qty": "0.0000",
+                                "procurement_required_qty": "0.0000",
+                                "component_status": "ready",
+                                "snapshot_json": "{\"level_no\":1,\"path_key\":\"1428\/1432-56\",\"parent_path_key\":\"\",\"source_bom_id\":12,\"source_bom_version_id\":12,\"component_item_id\":1432,\"component_code\":\"FE2EABEB92-RM-01\",\"component_name\":\"FE2Eabeb92 RM Component\",\"line_type\":\"component\",\"required_qty\":2,\"available_qty\":8,\"stock_allocation_qty\":2,\"allocation_warehouse_id\":null,\"shortage_qty\":0,\"supply_policy\":\"buy\",\"is_manufacturable\":0,\"is_purchasable\":1,\"fulfillment_action\":\"stock\",\"child_bom_id\":null,\"child_bom_version_id\":null,\"child_production_qty\":0,\"procurement_required_qty\":0,\"component_status\":\"ready\"}",
+                                "created_at": "2026-10-02 12:01:39",
+                                "updated_at": "2026-10-02 12:01:39"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "id": "IN-01",
+            "title": "Inbound untracked receipt + putaway + closure",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "inbound_id": 96,
+                "allocations": [
+                    6
+                ]
+            }
+        },
+        {
+            "id": "IN-02",
+            "title": "Inbound mixed damaged + closure block while exception pending",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "inbound_id": 97,
+                "blocked": true
+            }
+        },
+        {
+            "id": "OB-01",
+            "title": "Outbound FEFO\/exec pick-pack stock-out retry + reallocate path present",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "dispatch_id": 68
+            }
+        },
+        {
+            "id": "RT-01",
+            "title": "Accepted return after issue + over-return rejection",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "return_id": 5
+            }
+        },
+        {
+            "id": "RT-02",
+            "title": "PRN path structural + idempotency",
+            "classification": "structural",
+            "status": "PASS",
+            "detail": "prn_path_ok",
+            "evidence": []
+        },
+        {
+            "id": "TR-02",
+            "title": "Controlled transfer gate-in \u2192 receiving \u2192 putaway chain",
+            "classification": "not_executed",
+            "status": "NOT_EXECUTED",
+            "detail": "Quick untracked transfer (TR-01) proven. Controlled transfer with destination expected inbound \/ gate-in \/ putaway was not executed in this pass; prior core freeze suite covers demand\/outbound custody.",
+            "evidence": []
+        },
+        {
+            "id": "PR-02",
+            "title": "Procurement QC disposition \u2192 putaway\/quarantine \u2192 re-reserve against original demand",
+            "classification": "not_executed",
+            "status": "NOT_EXECUTED",
+            "detail": "PR-01 proved shortage planning + PO-seeded expected inbound creation. Full QC disposition waves and original-request re-reservation after putaway were not executed in this condensed pass.",
+            "evidence": []
+        },
+        {
+            "id": "OS-02",
+            "title": "Opening stock batch\/expiry\/serial custody posting",
+            "classification": "not_executed",
+            "status": "NOT_EXECUTED",
+            "detail": "Batch\/expiry\/serial item masters were created (IM-02). Opening-stock posting with batch\/serial custody lines was not executed in this pass (untracked opening stock proven in OS-01).",
+            "evidence": []
+        },
+        {
+            "id": "RT-03",
+            "title": "PRN refund \/ credit note \/ replacement inbound finance callbacks",
+            "classification": "not_executed",
+            "status": "NOT_EXECUTED",
+            "detail": "PRN stock posting path is structural (RT-02). Finance refund, credit note and replacement inbound callbacks are outside Inventory clone scope \/ not executed here.",
+            "evidence": []
+        },
+        {
+            "id": "RECON-01",
+            "title": "Final zero-exception reconciliation",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "negative_stock": 0,
+                "voucher_without_lines": 0,
+                "voucher_line_without_ledger": 0,
+                "duplicate_outbound_stockout": 0,
+                "execution_over_issue": 0,
+                "execution_over_pick": 0,
+                "quarantine_positive_available": 0,
+                "orphan_execution": 0
+            }
+        }
+    ],
+    "runtime_e2e_passed": [
+        {
+            "id": "IM-01",
+            "title": "Create stockable\/purchasable\/saleable\/returnable buy item",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "IM-02",
+            "title": "Create manufacturable make item + batch\/expiry\/serial items",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "WH-01",
+            "title": "Create warehouse with system staging and operational locations",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "OS-01",
+            "title": "Opening stock voucher\/ledger\/balance for untracked item",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "PL-01",
+            "title": "Plan fully available stock request",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "PL-02",
+            "title": "Plan partial availability + purchasable shortage",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "PL-03",
+            "title": "Plan manufacturable shortage with BOM explosion",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "PL-04",
+            "title": "Plan make-or-buy shortage",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "PL-05",
+            "title": "Other-warehouse availability detected in planning pool",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "FF-01",
+            "title": "Request \u2192 reserve \u2192 outbound \u2192 pick\/pack \u2192 stock-out \u2192 gate \u2192 POD",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "TR-01",
+            "title": "Quick untracked warehouse transfer",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "PR-01",
+            "title": "Procurement shortage child request + seeded PO expected inbound",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "MF-01",
+            "title": "BOM explosion via supply plan for manufacturable demand",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "MF-04",
+            "title": "MIR handoff createManufacturingHandoffs when available",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "IN-01",
+            "title": "Inbound untracked receipt + putaway + closure",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "IN-02",
+            "title": "Inbound mixed damaged + closure block while exception pending",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "OB-01",
+            "title": "Outbound FEFO\/exec pick-pack stock-out retry + reallocate path present",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "RT-01",
+            "title": "Accepted return after issue + over-return rejection",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "RECON-01",
+            "title": "Final zero-exception reconciliation",
+            "status": "PASS",
+            "detail": ""
+        }
+    ],
+    "runtime_e2e_failed": [],
+    "structural_passed": [
+        {
+            "id": "MF-02",
+            "title": "Manufacturing integration schema + unimplemented stock capabilities",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "RT-02",
+            "title": "PRN path structural + idempotency",
+            "status": "PASS",
+            "detail": "prn_path_ok"
+        }
+    ],
+    "not_executed": [
+        {
+            "id": "MF-03",
+            "title": "Manufacturing stock execution (issue\/WO\/receipt) unavailable \u2014 documented",
+            "status": "NOT_EXECUTED",
+            "detail": "No manufacturing_db; InventoryManufacturingIntegrationModel does not post material_issue \/ production_receipt stock. BOM planning + MIR handoff contracts only."
+        },
+        {
+            "id": "TR-02",
+            "title": "Controlled transfer gate-in \u2192 receiving \u2192 putaway chain",
+            "status": "NOT_EXECUTED",
+            "detail": "Quick untracked transfer (TR-01) proven. Controlled transfer with destination expected inbound \/ gate-in \/ putaway was not executed in this pass; prior core freeze suite covers demand\/outbound custody."
+        },
+        {
+            "id": "PR-02",
+            "title": "Procurement QC disposition \u2192 putaway\/quarantine \u2192 re-reserve against original demand",
+            "status": "NOT_EXECUTED",
+            "detail": "PR-01 proved shortage planning + PO-seeded expected inbound creation. Full QC disposition waves and original-request re-reservation after putaway were not executed in this condensed pass."
+        },
+        {
+            "id": "OS-02",
+            "title": "Opening stock batch\/expiry\/serial custody posting",
+            "status": "NOT_EXECUTED",
+            "detail": "Batch\/expiry\/serial item masters were created (IM-02). Opening-stock posting with batch\/serial custody lines was not executed in this pass (untracked opening stock proven in OS-01)."
+        },
+        {
+            "id": "RT-03",
+            "title": "PRN refund \/ credit note \/ replacement inbound finance callbacks",
+            "status": "NOT_EXECUTED",
+            "detail": "PRN stock posting path is structural (RT-02). Finance refund, credit note and replacement inbound callbacks are outside Inventory clone scope \/ not executed here."
+        }
+    ],
+    "failures": [],
+    "reconciliation": {
+        "negative_stock": 0,
+        "voucher_without_lines": 0,
+        "voucher_line_without_ledger": 0,
+        "duplicate_outbound_stockout": 0,
+        "execution_over_issue": 0,
+        "execution_over_pick": 0,
+        "quarantine_positive_available": 0,
+        "orphan_execution": 0
+    },
+    "verdict": "Ready for controlled operator UAT",
+    "live_unchanged": true
+}

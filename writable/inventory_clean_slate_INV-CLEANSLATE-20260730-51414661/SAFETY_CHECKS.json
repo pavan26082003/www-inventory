@@ -1,0 +1,50 @@
+{
+    "run_id": "INV-CLEANSLATE-20260730-51414661",
+    "timestamp": "2026-07-30T08:45:27+00:00",
+    "production": false,
+    "checks": [
+        {
+            "name": "ENVIRONMENT",
+            "expected": "development",
+            "actual": "development",
+            "ok": true
+        },
+        {
+            "name": "host_local_ampps",
+            "expected": "local AMPPS machine",
+            "actual": "DESKTOP-RS4BIDG",
+            "ok": true
+        },
+        {
+            "name": "brand_id",
+            "expected": 1,
+            "actual": 1,
+            "ok": true
+        },
+        {
+            "name": "user_id_context",
+            "expected": 177,
+            "actual": 177,
+            "ok": true
+        },
+        {
+            "name": "databases",
+            "expected": "inventory_db + erp_db",
+            "actual": "inventory_db + erp_db",
+            "ok": true
+        },
+        {
+            "name": "production_flag",
+            "expected": "No",
+            "actual": "No",
+            "ok": true
+        },
+        {
+            "name": "backup_outside_webroot",
+            "expected": "C:\\Program Files\\Ampps\\backups\\inventory_clean_slate_INV-CLEANSLATE-20260730-51414661",
+            "actual": "C:\\Program Files\\Ampps\\backups\\inventory_clean_slate_INV-CLEANSLATE-20260730-51414661",
+            "ok": true
+        }
+    ],
+    "pass": true
+}

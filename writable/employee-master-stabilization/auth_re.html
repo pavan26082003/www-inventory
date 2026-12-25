@@ -1,0 +1,5084 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+    <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" >
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="">
+<meta name="author" content="fairsketch">
+<link rel="icon" href="http://localhost/files/system/_file60ed85245779a-favicon.png" />
+
+<title>EFACTOR</title>    
+
+<script type="text/javascript">
+    AppHelper = {};
+    AppHelper.baseUrl = "http://localhost";
+    AppHelper.assetsDirectory = "http://localhost/assets/";
+    AppHelper.settings = {};
+    AppHelper.settings.firstDayOfWeek = "0" || 0;
+    AppHelper.settings.currencySymbol = "Rs";
+    AppHelper.settings.currencyPosition = "left" || "left";
+    AppHelper.settings.decimalSeparator = ".";
+    AppHelper.settings.thousandSeparator = "";
+    AppHelper.settings.noOfDecimals = ("2" == "0") ? 0 : 2;
+    AppHelper.settings.displayLength = "10";
+    AppHelper.settings.dateFormat = "d/m/Y";
+    AppHelper.settings.timeFormat = "capital";
+    AppHelper.settings.scrollbar = "jquery";
+    AppHelper.settings.enableRichTextEditor = "";
+    AppHelper.settings.notificationSoundVolume = "";
+    AppHelper.settings.disableKeyboardShortcuts = "";
+    AppHelper.userId = "177";
+    AppHelper.notificationSoundSrc = "http://localhost/files/system/notification.mp3";
+
+    //push notification
+    AppHelper.settings.enablePushNotification = "";
+    AppHelper.settings.userEnableWebNotification = "1";
+    AppHelper.settings.userDisablePushNotification = "";
+    AppHelper.settings.pusherKey = "";
+    AppHelper.settings.pusherCluster = "";
+    AppHelper.settings.pushNotficationMarkAsReadUrl = "http://localhost/index.php/notifications/set_notification_status_as_read";
+    AppHelper.https = "0";
+
+    AppHelper.settings.disableResponsiveDataTableForMobile = "";
+    AppHelper.settings.disableResponsiveDataTable = "";
+
+    AppHelper.csrfTokenName = "";
+    AppHelper.csrfHash = "";
+
+    AppHelper.settings.defaultThemeColor = "404040";
+
+    AppHelper.settings.timepickerMinutesInterval = 5;
+
+    AppHelper.settings.weekends = "";
+
+</script>    <script type="text/javascript">
+    AppLanugage = {};
+    AppLanugage.locale = "en";
+    AppLanugage.localeLong = "en-US";
+
+    AppLanugage.days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    AppLanugage.daysShort = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    AppLanugage.daysMin = ["Su","Mo","Tu","We","Th","Fr","Sa"];
+
+    AppLanugage.months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    AppLanugage.monthsShort = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+    AppLanugage.today = "Today";
+    AppLanugage.yesterday = "Yesterday";
+    AppLanugage.tomorrow = "Tomorrow";
+
+    AppLanugage.search = "Search";
+    AppLanugage.noRecordFound = "No record found.";
+    AppLanugage.print = "Print";
+    AppLanugage.excel = "Excel";
+    AppLanugage.printButtonTooltip = "Press escape when finished.";
+
+    AppLanugage.fileUploadInstruction = "Drag-and-drop documents here <br /> (or click to browse...)";
+    AppLanugage.fileNameTooLong = "Filename is too long.";
+
+    AppLanugage.custom = "Custom";
+    AppLanugage.clear = "Clear";
+
+    AppLanugage.total = "Total";
+    AppLanugage.totalOfAllPages = "Total of all pages";
+
+    AppLanugage.all = "All";
+
+    AppLanugage.preview_next_key = "Next (Right arrow key)";
+    AppLanugage.preview_previous_key = "Previous (Left arrow key)";
+
+    AppLanugage.filters = "Filters";
+
+</script>
+    <link rel='stylesheet' type='text/css' href='http://localhost/assets/bootstrap/css/bootstrap.min.css?v=2.7' /><link rel='stylesheet' type='text/css' href='http://localhost/assets/js/select2/select2.css?v=2.7' /><link rel='stylesheet' type='text/css' href='http://localhost/assets/js/select2/select2-bootstrap.min.css?v=2.7' /><link rel='stylesheet' type='text/css' href='http://localhost/assets/css/app.all.css?v=2.7' /><link rel='stylesheet' type='text/css' href='http://localhost/assets/css/custom-style.css?v=2.7' /><script type='text/javascript'  src='http://localhost/assets/js/app.all.js?v=2.7'></script>
+        
+</head>    <body>
+
+        <script type='text/javascript'  src='http://localhost/assets/js/push_notification/pusher/pusher.min.js?v=2.7'></script><style>
+
+
+/* =========================================================
+   KI PREMIUM RESPONSIVE NAVBAR
+   CSS ONLY - DO NOT CHANGE HTML / PHP / JS
+   Professional Google-style responsive topbar
+========================================================= */
+
+html body {
+    --ki-sidebar-width: 286px !important;
+    --ki-sidebar-mini-width: 86px !important;
+    --ki-topbar-height: 64px !important;
+
+    --ki-nav-bg: rgba(255, 255, 255, 0.98) !important;
+    --ki-nav-card: #ffffff !important;
+    --ki-nav-text: #202124 !important;
+    --ki-nav-muted: #5f6368 !important;
+    --ki-nav-soft: #9aa0a6 !important;
+    --ki-nav-border: #e8eaed !important;
+    --ki-nav-hover: #f1f3f4 !important;
+    --ki-nav-active: #e8f0fe !important;
+    --ki-nav-blue: #1a73e8 !important;
+    --ki-nav-danger: #ef4444 !important;
+
+    --ki-nav-shadow: 0 1px 0 rgba(60, 64, 67, 0.08), 0 8px 24px rgba(60, 64, 67, 0.06) !important;
+    --ki-menu-shadow: 0 14px 38px rgba(60, 64, 67, 0.18) !important;
+}
+
+/* Navbar shell */
+html body #kiPremiumNavbar.navbar-custom,
+html body #default-navbar.ki-premium-navbar {
+    position: fixed !important;
+    top: 0 !important;
+
+    min-height: var(--ki-topbar-height) !important;
+    height: var(--ki-topbar-height) !important;
+
+    padding: 0 20px !important;
+    margin: 0 !important;
+
+    background: var(--ki-nav-bg) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+
+    border: 0 !important;
+    border-bottom: 1px solid var(--ki-nav-border) !important;
+    box-shadow: var(--ki-nav-shadow) !important;
+
+    z-index: 1040 !important;
+    transition: left 0.22s ease, width 0.22s ease, height 0.22s ease, padding 0.22s ease !important;
+}
+
+/* Desktop alignment with sidebar */
+@media (min-width: 992px) {
+    html body.ki-has-premium-sidebar #kiPremiumNavbar,
+    html body.ki-has-premium-sidebar #default-navbar.ki-premium-navbar {
+        left: var(--ki-sidebar-width) !important;
+        width: calc(100% - var(--ki-sidebar-width)) !important;
+    }
+
+    html body.ki-has-premium-sidebar.ki-sidebar-collapsed #kiPremiumNavbar,
+    html body.ki-has-premium-sidebar.ki-sidebar-collapsed #default-navbar.ki-premium-navbar {
+        left: var(--ki-sidebar-mini-width) !important;
+        width: calc(100% - var(--ki-sidebar-mini-width)) !important;
+    }
+}
+
+/* Main container */
+html body #kiPremiumNavbar .container-fluid {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: var(--ki-topbar-height) !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Force navbar content visible and responsive */
+html body #kiPremiumNavbar .navbar-collapse,
+html body #kiPremiumNavbar .navbar-collapse.collapse,
+html body #kiPremiumNavbar .navbar-collapse.collapse:not(.show) {
+    height: 100% !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Left section */
+html body #kiPremiumNavbar .ki-navbar-left {
+    height: 100% !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 720px !important;
+}
+
+/* Right section */
+html body #kiPremiumNavbar .ki-navbar-right {
+    height: 100% !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+
+    margin-left: auto !important;
+}
+
+/* Navbar list */
+html body #kiPremiumNavbar .ki-navbar-list,
+html body #kiPremiumNavbar .navbar-nav {
+    height: 100% !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+
+    flex-wrap: nowrap !important;
+}
+
+/* Nav items */
+html body #kiPremiumNavbar .nav-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    position: relative !important;
+}
+
+/* Mobile/sidebar button */
+html body #kiPremiumNavbar .ki-mobile-sidebar-btn {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+
+    display: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+
+    background: transparent !important;
+    color: var(--ki-nav-muted) !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+    cursor: pointer !important;
+}
+
+html body #kiPremiumNavbar .ki-mobile-sidebar-btn:hover,
+html body #kiPremiumNavbar .ki-mobile-sidebar-btn:focus {
+    background: var(--ki-nav-hover) !important;
+    color: var(--ki-nav-text) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html body #kiPremiumNavbar .ki-mobile-sidebar-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke: currentColor !important;
+}
+
+/* Bootstrap toggler safety */
+html body #kiPremiumNavbar .navbar-toggler {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+
+    background: transparent !important;
+    color: var(--ki-nav-muted) !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+html body #kiPremiumNavbar .navbar-toggler:hover,
+html body #kiPremiumNavbar .navbar-toggler:focus {
+    background: var(--ki-nav-hover) !important;
+    color: var(--ki-nav-text) !important;
+    box-shadow: none !important;
+}
+
+/* Search wrapper */
+html body #kiPremiumNavbar .global-search-btn-wrapper {
+    width: 100% !important;
+    max-width: 640px !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    min-width: 0 !important;
+}
+
+/* Search button */
+html body #kiPremiumNavbar #global-search-btn,
+html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link {
+    width: 100% !important;
+    height: 42px !important;
+    min-height: 42px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 11px !important;
+
+    padding: 0 16px !important;
+    margin: 0 !important;
+
+    background: #ffffff !important;
+    border: 1px solid #dfe1e5 !important;
+    border-radius: 999px !important;
+
+    color: var(--ki-nav-muted) !important;
+
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+    text-decoration: none !important;
+
+    white-space: nowrap !important;
+    overflow: hidden !important;
+
+    transition: box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease !important;
+}
+
+html body #kiPremiumNavbar #global-search-btn:hover,
+html body #kiPremiumNavbar #global-search-btn:focus,
+html body #kiPremiumNavbar #global-search-btn:active,
+html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link:hover,
+html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link:focus,
+html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link:active {
+    background: #ffffff !important;
+    border-color: transparent !important;
+    color: var(--ki-nav-text) !important;
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.20) !important;
+}
+
+/* Search icon */
+html body #kiPremiumNavbar #global-search-btn i,
+html body #kiPremiumNavbar #global-search-btn svg,
+html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link i,
+html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link svg {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+
+    color: var(--ki-nav-soft) !important;
+    stroke: currentColor !important;
+    fill: none !important;
+}
+
+/* Search text */
+html body #kiPremiumNavbar .search-text {
+    min-width: 0 !important;
+
+    display: block !important;
+
+    color: var(--ki-nav-muted) !important;
+
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* General navbar links/buttons */
+html body #kiPremiumNavbar .navbar-nav .nav-link,
+html body #kiPremiumNavbar .language-selector-btn,
+html body #kiPremiumNavbar .more-dropdown-btn {
+    height: 40px !important;
+    min-width: 40px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+
+    padding: 0 10px !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+
+    color: var(--ki-nav-muted) !important;
+
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+    text-decoration: none !important;
+
+    cursor: pointer !important;
+    white-space: nowrap !important;
+
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+html body #kiPremiumNavbar .navbar-nav .nav-link:hover,
+html body #kiPremiumNavbar .navbar-nav .nav-link:focus,
+html body #kiPremiumNavbar .language-selector-btn:hover,
+html body #kiPremiumNavbar .language-selector-btn:focus,
+html body #kiPremiumNavbar .more-dropdown-btn:hover,
+html body #kiPremiumNavbar .more-dropdown-btn:focus {
+    background: var(--ki-nav-hover) !important;
+    color: var(--ki-nav-text) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+/* Icon consistency */
+html body #kiPremiumNavbar .navbar-nav .nav-link i,
+html body #kiPremiumNavbar .navbar-nav .nav-link svg,
+html body #kiPremiumNavbar .language-selector-btn i,
+html body #kiPremiumNavbar .language-selector-btn svg,
+html body #kiPremiumNavbar .more-dropdown-btn i,
+html body #kiPremiumNavbar .more-dropdown-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+
+    color: currentColor !important;
+    stroke: currentColor !important;
+    fill: none !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Notification bell */
+html body #kiPremiumNavbar .notification-bell {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+html body #kiPremiumNavbar .notification-bell-link {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    position: relative !important;
+    overflow: visible !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: #ffffff !important;
+    border: 1px solid var(--ki-nav-border) !important;
+    border-radius: 999px !important;
+
+    color: var(--ki-nav-muted) !important;
+    text-decoration: none !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+
+html body #kiPremiumNavbar .notification-bell-link:hover,
+html body #kiPremiumNavbar .notification-bell-link:focus {
+    background: var(--ki-nav-hover) !important;
+    color: var(--ki-nav-text) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html body #kiPremiumNavbar .notification-bell-svg {
+    width: 19px !important;
+    height: 19px !important;
+
+    display: block !important;
+
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+
+    color: currentColor !important;
+}
+
+/* Badge */
+html body #kiPremiumNavbar #unread-message-count,
+html body #kiPremiumNavbar .notification-bell-badge {
+    position: absolute !important;
+    top: -3px !important;
+    right: -3px !important;
+
+    min-width: 17px !important;
+    height: 17px !important;
+    padding: 0 5px !important;
+
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: var(--ki-nav-danger) !important;
+    color: #ffffff !important;
+
+    border: 2px solid #ffffff !important;
+    border-radius: 999px !important;
+
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.28) !important;
+    z-index: 4 !important;
+}
+
+/* Language selector */
+html body #kiPremiumNavbar .language-selector-wrapper {
+    display: flex !important;
+    align-items: center !important;
+}
+
+html body #kiPremiumNavbar .language-selector-btn {
+    min-width: auto !important;
+    max-width: 160px !important;
+}
+
+html body #kiPremiumNavbar .selected-language-text {
+    color: currentColor !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+
+    max-width: 96px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+html body #kiPremiumNavbar .language-selector-btn::after {
+    margin-left: 3px !important;
+    color: currentColor !important;
+}
+
+/* User avatar */
+html body #kiPremiumNavbar #user-dropdown {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 2px !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+
+    color: var(--ki-nav-muted) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+html body #kiPremiumNavbar #user-dropdown:hover,
+html body #kiPremiumNavbar #user-dropdown:focus {
+    background: var(--ki-nav-hover) !important;
+    color: var(--ki-nav-text) !important;
+}
+
+html body #kiPremiumNavbar #user-dropdown::after {
+    display: none !important;
+}
+
+html body #kiPremiumNavbar #user-dropdown .avatar-xs {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+
+    border-radius: 999px !important;
+    overflow: hidden !important;
+
+    box-shadow: 0 0 0 1px rgba(60, 64, 67, 0.12) !important;
+}
+
+html body #kiPremiumNavbar #user-dropdown .avatar-xs img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    border-radius: inherit !important;
+}
+
+/* More button */
+html body #kiPremiumNavbar .more-dropdown-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+html body #kiPremiumNavbar .more-dropdown-btn {
+    width: 40px !important;
+    min-width: 40px !important;
+    padding: 0 !important;
+}
+
+html body #kiPremiumNavbar .more-dropdown-btn span,
+html body #kiPremiumNavbar .more-dropdown-btn::after {
+    display: none !important;
+}
+
+/* Dropdown menus */
+html body #kiPremiumNavbar .dropdown-menu,
+html body #kiPremiumNavbar .more-dropdown-menu,
+html body #kiPremiumNavbar .language-dropdown {
+    margin-top: 9px !important;
+    padding: 8px !important;
+
+    background: #ffffff !important;
+    border: 1px solid var(--ki-nav-border) !important;
+    border-radius: 16px !important;
+
+    box-shadow: var(--ki-menu-shadow) !important;
+
+    min-width: 220px !important;
+    max-width: min(320px, calc(100vw - 24px)) !important;
+
+    overflow: hidden !important;
+    z-index: 3000 !important;
+}
+
+html body #kiPremiumNavbar .dropdown-menu-end {
+    right: 0 !important;
+    left: auto !important;
+}
+
+/* Dropdown items */
+html body #kiPremiumNavbar .dropdown-item,
+html body #kiPremiumNavbar .dropdown-menu li > a,
+html body #kiPremiumNavbar .more-dropdown-menu li > a {
+    min-height: 38px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+
+    padding: 9px 11px !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    border-radius: 11px !important;
+
+    color: #3c4043 !important;
+
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+
+    text-decoration: none !important;
+    outline: none !important;
+
+    transition: background 0.16s ease, color 0.16s ease !important;
+}
+
+html body #kiPremiumNavbar .dropdown-item:hover,
+html body #kiPremiumNavbar .dropdown-item:focus,
+html body #kiPremiumNavbar .dropdown-menu li > a:hover,
+html body #kiPremiumNavbar .dropdown-menu li > a:focus,
+html body #kiPremiumNavbar .more-dropdown-menu li > a:hover,
+html body #kiPremiumNavbar .more-dropdown-menu li > a:focus {
+    background: var(--ki-nav-hover) !important;
+    color: var(--ki-nav-text) !important;
+}
+
+/* Dropdown icons */
+html body #kiPremiumNavbar .dropdown-item i,
+html body #kiPremiumNavbar .dropdown-item svg,
+html body #kiPremiumNavbar .dropdown-menu li > a i,
+html body #kiPremiumNavbar .dropdown-menu li > a svg {
+    width: 17px !important;
+    height: 17px !important;
+    min-width: 17px !important;
+
+    color: currentColor !important;
+    stroke: currentColor !important;
+}
+
+/* Divider */
+html body #kiPremiumNavbar .dropdown-divider {
+    margin: 7px 4px !important;
+    border-color: var(--ki-nav-border) !important;
+    opacity: 1 !important;
+}
+
+/* Remove focus decoration */
+html body #kiPremiumNavbar a,
+html body #kiPremiumNavbar button {
+    outline: none !important;
+    text-decoration: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+html body #kiPremiumNavbar a:focus,
+html body #kiPremiumNavbar button:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Notification toast container */
+html body #notification-container {
+    position: fixed !important;
+    right: 22px !important;
+    bottom: 22px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+
+    width: 360px !important;
+    max-width: calc(100vw - 32px) !important;
+
+    z-index: 9999 !important;
+}
+
+html body .in-app-notification {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+
+    padding: 14px !important;
+
+    background: #ffffff !important;
+    border: 1px solid var(--ki-nav-border) !important;
+    border-radius: 18px !important;
+
+    box-shadow: var(--ki-menu-shadow) !important;
+
+    cursor: pointer !important;
+    animation: kiSlideInRight 0.24s ease both !important;
+}
+
+html body .notification-content {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+}
+
+html body .notification-avatar {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+
+    border-radius: 999px !important;
+    object-fit: cover !important;
+}
+
+html body .notification-content strong {
+    display: block !important;
+
+    color: #202124 !important;
+
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+}
+
+html body .notification-content p {
+    margin: 4px 0 0 !important;
+
+    color: var(--ki-nav-muted) !important;
+
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+}
+
+html body .notification-close {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+
+    border: 0 !important;
+    border-radius: 999px !important;
+
+    background: var(--ki-nav-hover) !important;
+    color: var(--ki-nav-muted) !important;
+
+    font-size: 18px !important;
+    line-height: 1 !important;
+
+    cursor: pointer !important;
+}
+
+html body .notification-close:hover {
+    background: var(--ki-nav-active) !important;
+    color: var(--ki-nav-blue) !important;
+}
+
+/* Animations */
+@keyframes kiSlideInRight {
+    from {
+        transform: translateX(120%) !important;
+        opacity: 0 !important;
+    }
+    to {
+        transform: translateX(0) !important;
+        opacity: 1 !important;
+    }
+}
+
+html body #kiPremiumNavbar .pulse {
+    animation: kiPulse 0.6s cubic-bezier(0.4, 0, 0.6, 1) !important;
+}
+
+@keyframes kiPulse {
+    0% {
+        transform: scale(1) !important;
+    }
+    50% {
+        transform: scale(1.18) !important;
+    }
+    100% {
+        transform: scale(1) !important;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE TABLET
+========================================================= */
+@media (max-width: 991.98px) {
+    html body {
+        --ki-topbar-height: 58px !important;
+    }
+
+    html body #kiPremiumNavbar.navbar-custom,
+    html body #default-navbar.ki-premium-navbar,
+    html body #kiPremiumNavbar {
+        left: 0 !important;
+        width: 100% !important;
+
+        min-height: var(--ki-topbar-height) !important;
+        height: var(--ki-topbar-height) !important;
+
+        padding: 0 12px !important;
+    }
+
+    html body #kiPremiumNavbar .container-fluid {
+        min-height: var(--ki-topbar-height) !important;
+        height: var(--ki-topbar-height) !important;
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
+    }
+
+    html body #kiPremiumNavbar .ki-mobile-sidebar-btn {
+        display: inline-flex !important;
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+    }
+
+    html body #kiPremiumNavbar .navbar-collapse,
+    html body #kiPremiumNavbar .navbar-collapse.collapse,
+    html body #kiPremiumNavbar .navbar-collapse.collapse:not(.show),
+    html body #kiPremiumNavbar .navbar-collapse.show {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+
+        height: var(--ki-topbar-height) !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-left {
+        height: var(--ki-topbar-height) !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-right {
+        height: var(--ki-topbar-height) !important;
+        flex: 0 0 auto !important;
+        min-width: max-content !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-list,
+    html body #kiPremiumNavbar .navbar-nav {
+        height: var(--ki-topbar-height) !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        gap: 4px !important;
+    }
+
+    html body #kiPremiumNavbar .global-search-btn-wrapper {
+        max-width: none !important;
+        min-width: 0 !important;
+    }
+
+    html body #kiPremiumNavbar #global-search-btn,
+    html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link {
+        height: 38px !important;
+        min-height: 38px !important;
+        padding: 0 13px !important;
+        gap: 9px !important;
+    }
+
+    html body #kiPremiumNavbar .navbar-nav .nav-link,
+    html body #kiPremiumNavbar .language-selector-btn,
+    html body #kiPremiumNavbar .more-dropdown-btn,
+    html body #kiPremiumNavbar .notification-bell-link,
+    html body #kiPremiumNavbar #user-dropdown {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        padding: 0 !important;
+    }
+
+    html body #kiPremiumNavbar #user-dropdown {
+        padding: 2px !important;
+    }
+
+    html body #kiPremiumNavbar #user-dropdown .avatar-xs {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+    }
+
+    html body #kiPremiumNavbar .selected-language-text {
+        display: none !important;
+    }
+
+    html body #kiPremiumNavbar .language-selector-btn::after {
+        display: none !important;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+@media (max-width: 575.98px) {
+    html body {
+        --ki-topbar-height: 56px !important;
+    }
+
+    html body #kiPremiumNavbar.navbar-custom,
+    html body #default-navbar.ki-premium-navbar,
+    html body #kiPremiumNavbar {
+        min-height: var(--ki-topbar-height) !important;
+        height: var(--ki-topbar-height) !important;
+
+        padding: 0 8px !important;
+    }
+
+    html body #kiPremiumNavbar .container-fluid {
+        min-height: var(--ki-topbar-height) !important;
+        height: var(--ki-topbar-height) !important;
+        gap: 6px !important;
+    }
+
+    html body #kiPremiumNavbar .ki-mobile-sidebar-btn {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+    }
+
+    html body #kiPremiumNavbar .navbar-collapse,
+    html body #kiPremiumNavbar .navbar-collapse.collapse,
+    html body #kiPremiumNavbar .navbar-collapse.collapse:not(.show),
+    html body #kiPremiumNavbar .navbar-collapse.show {
+        height: var(--ki-topbar-height) !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-left,
+    html body #kiPremiumNavbar .ki-navbar-right,
+    html body #kiPremiumNavbar .ki-navbar-list,
+    html body #kiPremiumNavbar .navbar-nav {
+        height: var(--ki-topbar-height) !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-list,
+    html body #kiPremiumNavbar .navbar-nav {
+        gap: 2px !important;
+    }
+
+    html body #kiPremiumNavbar #global-search-btn,
+    html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link {
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 11px !important;
+        gap: 8px !important;
+    }
+
+    html body #kiPremiumNavbar .search-text {
+        font-size: 13px !important;
+    }
+
+    html body #kiPremiumNavbar .navbar-nav .nav-link,
+    html body #kiPremiumNavbar .language-selector-btn,
+    html body #kiPremiumNavbar .more-dropdown-btn,
+    html body #kiPremiumNavbar .notification-bell-link,
+    html body #kiPremiumNavbar #user-dropdown {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+    }
+
+    html body #kiPremiumNavbar #user-dropdown .avatar-xs {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+    }
+
+    html body #kiPremiumNavbar .navbar-nav .nav-link i,
+    html body #kiPremiumNavbar .navbar-nav .nav-link svg,
+    html body #kiPremiumNavbar .language-selector-btn i,
+    html body #kiPremiumNavbar .language-selector-btn svg,
+    html body #kiPremiumNavbar .more-dropdown-btn i,
+    html body #kiPremiumNavbar .more-dropdown-btn svg,
+    html body #kiPremiumNavbar .notification-bell-svg {
+        width: 17px !important;
+        height: 17px !important;
+        min-width: 17px !important;
+    }
+
+    html body #kiPremiumNavbar .dropdown-menu,
+    html body #kiPremiumNavbar .more-dropdown-menu,
+    html body #kiPremiumNavbar .language-dropdown {
+        position: absolute !important;
+        right: 0 !important;
+        left: auto !important;
+
+        min-width: 210px !important;
+        max-width: calc(100vw - 18px) !important;
+
+        margin-top: 8px !important;
+        border-radius: 14px !important;
+    }
+
+    html body #notification-container {
+        right: 12px !important;
+        bottom: 12px !important;
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+
+    html body .in-app-notification {
+        border-radius: 16px !important;
+    }
+}
+
+/* =========================================================
+   EXTRA SMALL MOBILE
+========================================================= */
+@media (max-width: 420px) {
+    html body #kiPremiumNavbar {
+        padding: 0 6px !important;
+    }
+
+    html body #kiPremiumNavbar .container-fluid {
+        gap: 4px !important;
+    }
+
+    html body #kiPremiumNavbar .ki-mobile-sidebar-btn {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+    }
+
+    html body #kiPremiumNavbar #global-search-btn,
+    html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link {
+        width: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+
+    html body #kiPremiumNavbar .search-text {
+        display: none !important;
+    }
+
+    html body #kiPremiumNavbar .navbar-nav .nav-link,
+    html body #kiPremiumNavbar .language-selector-btn,
+    html body #kiPremiumNavbar .more-dropdown-btn,
+    html body #kiPremiumNavbar .notification-bell-link,
+    html body #kiPremiumNavbar #user-dropdown {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+    }
+
+    html body #kiPremiumNavbar #user-dropdown .avatar-xs {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+    }
+
+    html body #kiPremiumNavbar #unread-message-count,
+    html body #kiPremiumNavbar .notification-bell-badge {
+        top: -2px !important;
+        right: -2px !important;
+
+        min-width: 15px !important;
+        height: 15px !important;
+
+        font-size: 8px !important;
+        border-width: 2px !important;
+    }
+}
+/* =========================================================
+   KI TOPBAR RESPONSIVE FIX: 575px to 995px
+   Fix search, bell gap, profile dropdown, more dropdown
+   Add at VERY BOTTOM of navbar CSS
+========================================================= */
+
+@media (min-width: 575px) and (max-width: 995px) {
+    html body {
+        --ki-topbar-height: 58px !important;
+    }
+
+    html body #kiPremiumNavbar.navbar-custom,
+    html body #default-navbar.ki-premium-navbar,
+    html body #kiPremiumNavbar {
+        left: 0 !important;
+        width: 100% !important;
+
+        min-height: var(--ki-topbar-height) !important;
+        height: var(--ki-topbar-height) !important;
+
+        padding: 0 10px !important;
+
+        overflow: visible !important;
+        z-index: 99980 !important;
+    }
+
+    html body #kiPremiumNavbar .container-fluid {
+        width: 100% !important;
+        max-width: 100% !important;
+
+        height: var(--ki-topbar-height) !important;
+        min-height: var(--ki-topbar-height) !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+
+        gap: 8px !important;
+
+        padding: 0 !important;
+        margin: 0 !important;
+
+        flex-wrap: nowrap !important;
+        overflow: visible !important;
+    }
+
+    html body #kiPremiumNavbar .navbar-collapse,
+    html body #kiPremiumNavbar .navbar-collapse.collapse,
+    html body #kiPremiumNavbar .navbar-collapse.collapse:not(.show),
+    html body #kiPremiumNavbar .navbar-collapse.show {
+        width: auto !important;
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+
+        height: var(--ki-topbar-height) !important;
+        min-height: var(--ki-topbar-height) !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        padding: 0 !important;
+        margin: 0 !important;
+
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+
+        overflow: visible !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-left {
+        height: var(--ki-topbar-height) !important;
+
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+
+        display: flex !important;
+        align-items: center !important;
+
+        overflow: hidden !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-right {
+        height: var(--ki-topbar-height) !important;
+
+        flex: 0 0 auto !important;
+        min-width: max-content !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+
+        margin-left: 6px !important;
+
+        overflow: visible !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-list,
+    html body #kiPremiumNavbar .navbar-nav {
+        height: var(--ki-topbar-height) !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+
+        flex-wrap: nowrap !important;
+
+        gap: 3px !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        overflow: visible !important;
+    }
+
+    html body #kiPremiumNavbar .nav-item {
+        margin: 0 !important;
+        padding: 0 !important;
+
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        position: relative !important;
+
+        overflow: visible !important;
+    }
+
+    /* Search should shrink properly instead of pushing icons */
+    html body #kiPremiumNavbar .global-search-btn-wrapper {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+
+        flex: 1 1 auto !important;
+
+        display: flex !important;
+        align-items: center !important;
+
+        overflow: hidden !important;
+    }
+
+    html body #kiPremiumNavbar #global-search-btn,
+    html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+
+        height: 38px !important;
+        min-height: 38px !important;
+
+        padding: 0 12px !important;
+        gap: 8px !important;
+
+        border-radius: 999px !important;
+
+        overflow: hidden !important;
+    }
+
+    html body #kiPremiumNavbar .search-text {
+        display: block !important;
+
+        min-width: 0 !important;
+        max-width: 100% !important;
+
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+
+        font-size: 13px !important;
+    }
+
+    html body #kiPremiumNavbar #global-search-btn i,
+    html body #kiPremiumNavbar #global-search-btn svg,
+    html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link i,
+    html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link svg {
+        width: 17px !important;
+        height: 17px !important;
+        min-width: 17px !important;
+    }
+
+    /* Compact topbar buttons */
+    html body #kiPremiumNavbar .navbar-nav .nav-link,
+    html body #kiPremiumNavbar .language-selector-btn,
+    html body #kiPremiumNavbar .more-dropdown-btn,
+    html body #kiPremiumNavbar .notification-bell-link,
+    html body #kiPremiumNavbar #user-dropdown {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+
+        padding: 0 !important;
+        margin: 0 !important;
+
+        border-radius: 999px !important;
+
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        overflow: visible !important;
+    }
+
+    /* Reduce bell/profile/more spacing */
+    html body #kiPremiumNavbar .notification-bell {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    html body #kiPremiumNavbar .more-dropdown-wrapper {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Avatar compact */
+    html body #kiPremiumNavbar #user-dropdown {
+        padding: 2px !important;
+    }
+
+    html body #kiPremiumNavbar #user-dropdown .avatar-xs {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    html body #kiPremiumNavbar #user-dropdown .avatar-xs img {
+        width: 100% !important;
+        height: 100% !important;
+
+        object-fit: cover !important;
+        border-radius: 999px !important;
+    }
+
+    /* Hide language text in this width range to save space */
+    html body #kiPremiumNavbar .selected-language-text {
+        display: none !important;
+    }
+
+    html body #kiPremiumNavbar .language-selector-btn::after {
+        display: none !important;
+    }
+
+    /* Icon sizing */
+    html body #kiPremiumNavbar .navbar-nav .nav-link i,
+    html body #kiPremiumNavbar .navbar-nav .nav-link svg,
+    html body #kiPremiumNavbar .language-selector-btn i,
+    html body #kiPremiumNavbar .language-selector-btn svg,
+    html body #kiPremiumNavbar .more-dropdown-btn i,
+    html body #kiPremiumNavbar .more-dropdown-btn svg,
+    html body #kiPremiumNavbar .notification-bell-svg {
+        width: 17px !important;
+        height: 17px !important;
+        min-width: 17px !important;
+
+        margin: 0 !important;
+    }
+
+    /* Badge position */
+    html body #kiPremiumNavbar #unread-message-count,
+    html body #kiPremiumNavbar .notification-bell-badge {
+        top: -3px !important;
+        right: -3px !important;
+
+        min-width: 16px !important;
+        height: 16px !important;
+
+        padding: 0 5px !important;
+
+        font-size: 8px !important;
+        border-width: 2px !important;
+    }
+
+    /* Dropdowns should not get clipped */
+    html body #kiPremiumNavbar .dropdown,
+    html body #kiPremiumNavbar .dropdown-menu,
+    html body #kiPremiumNavbar .more-dropdown-menu,
+    html body #kiPremiumNavbar .language-dropdown {
+        overflow: visible !important;
+    }
+
+    html body #kiPremiumNavbar .dropdown-menu,
+    html body #kiPremiumNavbar .more-dropdown-menu,
+    html body #kiPremiumNavbar .language-dropdown {
+        position: absolute !important;
+
+        top: 100% !important;
+        right: 0 !important;
+        left: auto !important;
+
+        min-width: 220px !important;
+        max-width: calc(100vw - 20px) !important;
+
+        margin-top: 8px !important;
+        padding: 8px !important;
+
+        border-radius: 14px !important;
+
+        z-index: 100000 !important;
+
+        transform: none !important;
+    }
+
+    /* Profile dropdown special fix */
+    html body #kiPremiumNavbar #user-dropdown + .dropdown-menu,
+    html body #kiPremiumNavbar li.dropdown > #user-dropdown ~ .dropdown-menu {
+        right: 0 !important;
+        left: auto !important;
+
+        min-width: 220px !important;
+        max-width: calc(100vw - 20px) !important;
+    }
+
+    /* More dropdown special fix */
+    html body #kiPremiumNavbar .more-dropdown-wrapper .dropdown-menu,
+    html body #kiPremiumNavbar .more-dropdown-wrapper .more-dropdown-menu {
+        right: 0 !important;
+        left: auto !important;
+
+        min-width: 220px !important;
+        max-width: calc(100vw - 20px) !important;
+    }
+
+    /* Mobile/sidebar button compact */
+    html body #kiPremiumNavbar .ki-mobile-sidebar-btn,
+    html body .ki-mobile-sidebar-btn {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        flex: 0 0 38px !important;
+    }
+}
+
+/* =========================================================
+   EXTRA FIX: 900px to 995px desktop-edge range
+   Bootstrap lg begins around 992px, so this prevents overflow
+========================================================= */
+
+@media (min-width: 900px) and (max-width: 995px) {
+    html body #kiPremiumNavbar .global-search-btn-wrapper {
+        max-width: 520px !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-list,
+    html body #kiPremiumNavbar .navbar-nav {
+        gap: 4px !important;
+    }
+}
+
+/* =========================================================
+   EXTRA FIX: 575px to 700px
+   Keep search usable but prevent icon overflow
+========================================================= */
+
+@media (min-width: 575px) and (max-width: 700px) {
+    html body #kiPremiumNavbar {
+        padding: 0 8px !important;
+    }
+
+    html body #kiPremiumNavbar .container-fluid {
+        gap: 5px !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-right {
+        margin-left: 4px !important;
+    }
+
+    html body #kiPremiumNavbar .ki-navbar-list,
+    html body #kiPremiumNavbar .navbar-nav {
+        gap: 1px !important;
+    }
+
+    html body #kiPremiumNavbar #global-search-btn,
+    html body #kiPremiumNavbar .global-search-btn-wrapper .nav-link {
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 10px !important;
+    }
+
+    html body #kiPremiumNavbar .navbar-nav .nav-link,
+    html body #kiPremiumNavbar .language-selector-btn,
+    html body #kiPremiumNavbar .more-dropdown-btn,
+    html body #kiPremiumNavbar .notification-bell-link,
+    html body #kiPremiumNavbar #user-dropdown,
+    html body #kiPremiumNavbar .ki-mobile-sidebar-btn,
+    html body .ki-mobile-sidebar-btn {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        max-width: 36px !important;
+    }
+
+    html body #kiPremiumNavbar #user-dropdown .avatar-xs {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+    }
+}
+</style>
+<nav class="navbar navbar-expand-lg navbar-light navbar-custom fixed-top ki-premium-navbar" role="navigation" id="kiPremiumNavbar">
+    <div class="container-fluid">
+
+        <button class="ki-mobile-sidebar-btn" type="button" aria-label="Open sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16"></path>
+                <path d="M4 12h16"></path>
+                <path d="M4 18h16"></path>
+            </svg>
+        </button>
+
+        
+
+        <div class="collapse navbar-collapse" id="kiNavbarNav">
+
+            <div class="ki-navbar-left">
+                                    <div class="global-search-btn-wrapper">
+                        <a href="#" class="nav-link" data-modal-title="Search (/)" data-post-hide-header="1" id="global-search-btn" data-act="ajax-modal" data-title="Search (/)" data-action-url="http://localhost/index.php/search/search_modal_form"><i data-feather="search" class="icon"></i><span class="search-text">Search projects, tasks, clients...</span></a>                    </div>
+                            </div>
+
+            <div class="ki-navbar-right">
+                <ul class="navbar-nav ki-navbar-list">
+
+                    <li class="nav-item notification-bell">
+                        <a href="http://localhost/index.php/messages" class="notification-bell-link" aria-label="Messages">
+                            <svg class="notification-bell-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+
+                            <span class="notification-bell-badge" id="unread-message-count">0</span>
+                        </a>
+                    </li>
+
+                        <li class="nav-item dropdown hidden-sm">
+        <a href="#" id="quick-add-icon" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i data-feather='plus-circle' class='icon'></i></a>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+                <a href="#" class="dropdown-item clearfix" title="Add to do" id="js-quick-add-to-do" data-act="ajax-modal" data-title="Add to do" data-action-url="http://localhost/index.php/todo/modal_form">Add to do</a></li>
+        </ul>
+    </li>
+    
+                                            <li class="nav-item dropdown language-selector-wrapper">
+                            <a href="#" id="personal-language-icon" class="nav-link dropdown-toggle language-selector-btn" data-bs-toggle="dropdown"><i data-feather="globe" class="icon"></i><span class="selected-language-text">English</span></a>
+                            <ul class="dropdown-menu dropdown-menu-end language-dropdown">
+                                <li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/Czech">Czech</a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/Dutch">Dutch</a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/English"><strong>English</strong><span class='float-end checkbox-checked m0'></span></a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/French">French</a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/German">German</a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/Greek">Greek</a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/Italian">Italian</a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/Norwegian">Norwegian</a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/Polish">Polish</a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/Portuguese">Portuguese</a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/Russian">Russian</a></li><li><a href="#" class="dropdown-item clearfix" data-reload-on-success="1" data-act="ajax-request" data-action-url="http://localhost/index.php/team_members/save_personal_language/Spanish">Spanish</a></li>                            </ul>
+                        </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a id="user-dropdown" href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false" aria-label="User menu">
+                            <span class="avatar-xs avatar me-1">
+                                <img alt="Profile" src="http://localhost/files/profile_images/_file66a866089e6f4-avatar.png">
+                            </span>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                                                            <li><a href="http://localhost/index.php/team_members/view/177/general" class="dropdown-item"><i data-feather='user' class='icon-16 me-2'></i>My Profile</a></li>
+                                <li><a href="http://localhost/index.php/team_members/view/177/account" class="dropdown-item"><i data-feather='key' class='icon-16 me-2'></i>Change Password</a></li>
+                                <li><a href="http://localhost/index.php/team_members/view/177/my_preferences" class="dropdown-item"><i data-feather='settings' class='icon-16 me-2'></i>My preferences</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a href="http://localhost/index.php/signin/sign_out" class="dropdown-item">
+                                    <i data-feather="log-out" class="icon-16 me-2"></i>
+                                    Sign Out                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown more-dropdown-wrapper">
+                        <button class="btn more-dropdown-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="More">
+                            <i data-feather="more-vertical"></i>
+                            <span>More</span>
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end more-dropdown-menu">
+                                <li class="nav-item hidden-sm">
+        <a href="http://localhost/index.php/todo" class=" nav-link dropdown-toggle"><i data-feather="check-circle" class="icon"></i></a>
+    </li>
+<li class="nav-item dropdown hidden-xs">
+    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" data-real-target="#projects-quick-list-container" data-act="ajax-request" data-action-url="http://localhost/index.php/projects/show_my_starred_projects/"><i data-feather='grid' class='icon'></i></a><style>
+    .icon {
+        color: green;
+    }
+</style>
+    <div class="dropdown-menu dropdown-menu-start w400">
+        <div id="projects-quick-list-container">
+            <div class="list-group">
+                <span class="list-group-item inline-loader p20"></span>                          
+            </div>
+        </div>
+    </div>
+</li><li class="nav-item dropdown hidden-xs">
+    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" data-real-target="#my-dashboards-list-container" data-act="ajax-request" data-action-url="http://localhost/index.php/dashboard/show_my_dashboards/"><i data-feather='monitor' class='icon'></i></a>    <div class="dropdown-menu dropdown-menu-start w300">
+        <div id="my-dashboards-list-container">
+            <div class="list-group">
+                <span class="list-group-item inline-loader p20"></span>                          
+            </div>
+        </div>
+    </div>
+</li>                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<script type="text/javascript">
+$(document).ready(function () {
+    var body = document.body;
+
+    if (document.getElementById("kiPremiumSidebar")) {
+        body.classList.add("ki-has-premium-sidebar");
+    }
+
+    $(document)
+        .off("click.kiNavbarSidebar")
+        .on("click.kiNavbarSidebar", ".ki-mobile-sidebar-btn", function (e) {
+            e.preventDefault();
+
+            if (window.innerWidth <= 991) {
+                $("body").toggleClass("ki-sidebar-open");
+            } else {
+                $("body").toggleClass("ki-sidebar-collapsed").removeClass("ki-sidebar-open");
+            }
+        });
+
+    if (window.feather && typeof window.feather.replace === "function") {
+        window.feather.replace();
+    }
+
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+    }
+
+    function playNotificationSound() {
+        var audio = new Audio('http://localhost/assets/sounds/notification.mp3');
+        audio.play().catch(function (e) {
+            console.log("Audio play failed:", e);
+        });
+    }
+
+    function showDesktopNotification(data) {
+        if (!("Notification" in window)) {
+            return;
+        }
+
+        var notification = new Notification("New message from " + data.sender_name, {
+            body: data.message.substring(0, 100) + (data.message.length > 100 ? "..." : ""),
+            icon: data.sender_avatar || 'http://localhost/assets/images/default-user.png'
+        });
+
+        notification.onclick = function () {
+            window.focus();
+            window.location.href = "http://localhost/index.php/messages";
+        };
+    }
+
+    function showInAppNotification(data) {
+        var notification = document.createElement("div");
+        notification.className = "in-app-notification";
+
+        notification.innerHTML =
+            '<div class="notification-content">' +
+                '<img src="' + (data.sender_avatar || 'http://localhost/assets/images/default-user.png') + '" class="notification-avatar" alt="Avatar">' +
+                '<div>' +
+                    '<strong>New message from ' + data.sender_name + '</strong>' +
+                    '<p>' + data.message.substring(0, 50) + (data.message.length > 50 ? "..." : "") + '</p>' +
+                '</div>' +
+            '</div>' +
+            '<button class="notification-close" type="button">&times;</button>';
+
+        notification.addEventListener("click", function () {
+            window.location.href = "http://localhost/index.php/messages";
+        });
+
+        notification.querySelector(".notification-close").addEventListener("click", function (e) {
+            e.stopPropagation();
+            notification.remove();
+        });
+
+        var container = document.getElementById("notification-container");
+
+        if (!container) {
+            container = document.createElement("div");
+            container.id = "notification-container";
+            document.body.appendChild(container);
+        }
+
+        if (container.firstChild) {
+            container.insertBefore(notification, container.firstChild);
+        } else {
+            container.appendChild(notification);
+        }
+
+        setTimeout(function () {
+            notification.remove();
+        }, 5000);
+    }
+
+    function updateUnreadMessageCount() {
+        $.ajax({
+            url: 'http://localhost/index.php/messages/get_unread_count',
+            type: "GET",
+            dataType: "json",
+            success: function (data) {
+                var badge = document.getElementById("unread-message-count");
+                var count = parseInt(data.unread_count || 0, 10);
+
+                if (!badge) {
+                    return;
+                }
+
+                badge.textContent = count;
+
+                if (count > 0) {
+                    badge.style.display = "flex";
+                    badge.classList.add("pulse");
+
+                    setTimeout(function () {
+                        badge.classList.remove("pulse");
+                    }, 1000);
+                } else {
+                    badge.style.display = "none";
+                }
+            },
+            error: function (error) {
+                console.error("Error fetching unread count:", error);
+            }
+        });
+    }
+
+    function handleNewMessageNotification(data) {
+        playNotificationSound();
+        updateUnreadMessageCount();
+
+        if (Notification.permission === "granted") {
+            showDesktopNotification(data);
+        } else if (Notification.permission !== "denied") {
+            Notification.requestPermission().then(function (permission) {
+                if (permission === "granted") {
+                    showDesktopNotification(data);
+                }
+            });
+        }
+
+        showInAppNotification(data);
+    }
+
+    if (
+        false &&
+        window.Pusher
+    ) {
+        var pusher = new Pusher('', {
+            cluster: '',
+            encrypted: true
+        });
+
+        var channel = pusher.subscribe('private-user-channel-177');
+
+        channel.bind("new-message", function (data) {
+            handleNewMessageNotification(data);
+        });
+    }
+
+    updateUnreadMessageCount();
+    setInterval(updateUnreadMessageCount, 30000);
+
+    var messageOptions = {},
+        notificationOptions = {},
+        messageIcon = "#message-notification-icon",
+        notificationIcon = "#web-notification-icon";
+
+    messageOptions.notificationUrl = "http://localhost/index.php/messages/get_notifications";
+    messageOptions.notificationStatusUpdateUrl = "http://localhost/index.php/messages/update_notification_checking_status";
+    messageOptions.checkNotificationAfterEvery = "60";
+    messageOptions.icon = "mail";
+    messageOptions.notificationSelector = $(messageIcon);
+    messageOptions.isMessageNotification = true;
+
+    if (typeof checkNotifications === "function") {
+        checkNotifications(messageOptions);
+    }
+
+    window.updateLastMessageCheckingStatus = function () {
+        if (typeof checkNotifications === "function") {
+            checkNotifications(messageOptions, true);
+        }
+    };
+
+    $("body").on("show.bs.dropdown", messageIcon, function () {
+        if (typeof checkNotifications === "function") {
+            checkNotifications(messageOptions, true);
+        }
+    });
+
+    notificationOptions.notificationUrl = "http://localhost/index.php/notifications/count_notifications";
+    notificationOptions.notificationStatusUpdateUrl = "http://localhost/index.php/notifications/update_notification_checking_status";
+    notificationOptions.checkNotificationAfterEvery = "60";
+    notificationOptions.icon = "bell";
+    notificationOptions.notificationSelector = $(notificationIcon);
+    notificationOptions.notificationType = "web";
+    notificationOptions.pushNotification = "";
+
+    if (typeof checkNotifications === "function") {
+        checkNotifications(notificationOptions);
+    }
+
+    if (typeof isMobile === "function" && isMobile()) {
+        notificationOptions.notificationUrlForMobile = "http://localhost/index.php/notifications/get_notifications";
+
+        if (typeof checkNotifications === "function") {
+            checkNotifications(notificationOptions);
+        }
+    }
+
+    $("body").on("show.bs.dropdown", notificationIcon, function () {
+        notificationOptions.notificationUrl = "http://localhost/index.php/notifications/get_notifications";
+
+        if (typeof checkNotifications === "function") {
+            checkNotifications(notificationOptions, true);
+        }
+    });
+
+    $('[data-bs-toggle="tooltip"]').tooltip();
+});
+
+$(document).click(function (e) {
+    if (!$(e.target).closest("#kiPremiumNavbar").length && typeof isMobile === "function" && isMobile()) {
+        $("#kiNavbarNav").collapse("hide");
+    }
+});
+</script>
+
+
+
+
+
+
+
+
+
+    <style>
+
+        
+
+        .init-chat-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            cursor: pointer;
+        }
+        .chat-min-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background-color: #7367F0;
+            color: white;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .chat-min-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        .chat-notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #FF3B30;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid #fff;
+        }
+        .has-message .chat-min-icon {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .rise-chat-wrapper {
+            position: fixed;
+            bottom: 70px;
+            right: 20px;
+            width: 320px;
+            height: 400px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 998;
+            overflow: hidden;
+        }
+        .move-chat-icon {
+            right: 340px !important;
+        }
+        .chat-close {
+            font-size: 20px;
+            line-height: 40px;
+        }
+        @media (max-width: 767px) {
+            .rise-chat-wrapper {
+                width: 100%;
+                height: 70vh;
+                bottom: 0;
+                right: 0;
+                border-radius: 8px 8px 0 0;
+            }
+            .move-chat-icon {
+                right: 20px !important;
+                bottom: calc(70vh + 20px) !important;
+            }
+        }
+    </style>
+
+    <script type="text/javascript">
+
+ if (typeof window.chatInitialized === 'undefined') {
+            window.chatInitialized = true;
+            
+            $(document).ready(function () {
+                // Your existing JavaScript code
+            });
+        }
+
+
+
+
+        $(document).ready(function () {
+
+            // Initialize chat icon content
+            chatIconContent = {
+                "open": "<i data-feather='message-circle' class='icon-18'></i>",
+                "close": "<span class='chat-close'>&times;</span>",
+                "unread": "<i data-feather='message-circle' class='icon-18'></i><span class='chat-notification-badge'></span>"
+            };
+
+            // Set chat icon state
+            setChatIcon = function (type, count) {
+                // Don't show count if notifications are temporarily disabled
+                if ($("#js-chat-min-icon").attr("data-prevent-notification-count") === "1" && type === "unread") {
+                    return false;
+                }
+
+                var iconHtml = chatIconContent[type];
+                if (type === "unread" && count) {
+                    var displayCount = count > 9 ? '9+' : count;
+                    iconHtml = iconHtml.replace('</span>', displayCount + '</span>');
+                }
+
+                $("#js-chat-min-icon").attr("data-type", type).html(iconHtml);
+
+                if (type === "open") {
+                    $("#js-rise-chat-wrapper").addClass("hide");
+                    $("#js-init-chat-icon").removeClass("has-message");
+                } else if (type === "close") {
+                    $("#js-rise-chat-wrapper").removeClass("hide");
+                    $("#js-init-chat-icon").removeClass("has-message");
+                } else if (type === "unread") {
+                    $("#js-init-chat-icon").addClass("has-message");
+                }
+
+                feather.replace();
+            };
+
+            // Change chat icon position
+            changeChatIconPosition = function (type) {
+                if (type === "close") {
+                    $("#js-init-chat-icon").addClass("move-chat-icon");
+                } else if (type === "open") {
+                    $("#js-init-chat-icon").removeClass("move-chat-icon");
+                }
+            };
+
+            // Check for active chat
+            var activeChatId = getCookie("active_chat_id"),
+                isChatBoxOpen = getCookie("chatbox_open"),
+                $chatIcon = $("#js-init-chat-icon");
+
+            // Chat icon click handler
+            $chatIcon.click(function () {
+                $("#js-rise-chat-wrapper").html("");
+                window.updateLastMessageCheckingStatus();
+
+                var $chatIcon = $("#js-chat-min-icon");
+
+                if ($chatIcon.attr("data-type") === "unread") {
+                    $chatIcon.attr("data-prevent-notification-count", "1");
+                    // Re-enable notifications after 11 seconds
+                    setTimeout(function () {
+                        $chatIcon.attr("data-prevent-notification-count", "0");
+                    }, 11000);
+                }
+
+                var windowSize = window.matchMedia("(max-width: 767px)");
+
+                if ($chatIcon.attr("data-type") !== "close") {
+                    // Open chat
+                    setTimeout(function () {
+                        loadChatTabs();
+                    }, 200);
+                    setChatIcon("close");
+                    setCookie("chatbox_open", "1");
+                    if (windowSize.matches) {
+                        changeChatIconPosition("close");
+                    }
+                } else {
+                    // Close chat
+                    setChatIcon("open");
+                    setCookie("chatbox_open", "");
+                    setCookie("active_chat_id", "");
+                    if (windowSize.matches) {
+                        changeChatIconPosition("open");
+                    }
+                }
+
+                if (window.activeChatChecker) {
+                    window.clearInterval(window.activeChatChecker);
+                }
+
+                if (typeof window.placeCartBox === "function") {
+                    window.placeCartBox();
+                }
+                
+                feather.replace();
+            });
+
+            // Open chat box if needed
+            if (isChatBoxOpen) {
+                if (activeChatId) {
+                    getActiveChat(activeChatId);
+                } else {
+                    loadChatTabs();
+                }
+            }
+
+            // Adjust position for mobile
+            var windowSize = window.matchMedia("(max-width: 767px)");
+            if (windowSize.matches && isChatBoxOpen) {
+                $("#js-init-chat-icon").addClass("move-chat-icon");
+            }
+
+            // Event delegation for chat items
+            $('body #js-rise-chat-wrapper').on('click', '.js-message-row', function () {
+                getActiveChat($(this).attr("data-id"));
+            });
+
+            $('body #js-rise-chat-wrapper').on('click', '.js-message-row-of-team-members-tab', function () {
+                getChatlistOfUser($(this).attr("data-id"), "team_members");
+            });
+
+            $('body #js-rise-chat-wrapper').on('click', '.js-message-row-of-clients-tab', function () {
+                getChatlistOfUser($(this).attr("data-id"), "clients");
+            });
+        });
+
+        // Load chat list for a specific user
+        function getChatlistOfUser(user_id, tab_type) {
+            setChatIcon("close");
+            appLoader.show({container: "#js-rise-chat-wrapper", css: "bottom: 40%; right: 35%;"});
+            $.ajax({
+                url: "http://localhost/index.php/messages/get_chatlist_of_user",
+                type: "POST",
+                data: {user_id: user_id, tab_type: tab_type},
+                success: function (response) {
+                    $("#js-rise-chat-wrapper").html(response);
+                    appLoader.hide();
+                }
+            });
+        }
+
+        // Load chat tabs
+        function loadChatTabs(trigger_from_user_chat) {
+            setChatIcon("close");
+            setCookie("active_chat_id", "");
+            appLoader.show({container: "#js-rise-chat-wrapper", css: "bottom: 40%; right: 35%;"});
+            $.ajax({
+                url: "http://localhost/index.php/messages/chat_list",
+                data: { type: "inbox" },
+                success: function (response) {
+                    $("#js-rise-chat-wrapper").html(response);
+
+                    if (!trigger_from_user_chat) {
+                        $("#chat-inbox-tab-button a").trigger("click");
+                    } else if (trigger_from_user_chat === "team_members") {
+                        $("#chat-users-tab-button").find("a").trigger("click");
+                    } else if (trigger_from_user_chat === "clients") {
+                        $("#chat-clients-tab-button").find("a").trigger("click");
+                    }
+                    appLoader.hide();
+                }
+            });
+        }
+
+        // Load active chat
+        function getActiveChat(message_id) {
+            setChatIcon("close");
+            appLoader.show({container: "#js-rise-chat-wrapper", css: "bottom: 40%; right: 35%;"});
+            $.ajax({
+                url: "http://localhost/index.php/messages/get_active_chat",
+                type: "POST",
+                data: { message_id: message_id },
+                success: function (response) {
+                    $("#js-rise-chat-wrapper").html(response);
+                    appLoader.hide();
+                    setCookie("active_chat_id", message_id);
+                    $("#js-chat-message-textarea").focus();
+                }
+            });
+        }
+
+        // Prepare unread message notification
+        window.prepareUnreadMessageChatBox = function (totalMessages) {
+            setChatIcon("unread", totalMessages);
+        };
+
+        // Trigger active chat
+        window.triggerActiveChat = function (message_id) {
+            getActiveChat(message_id);
+        }
+    </script>  
+
+        <div id="left-menu-toggle-mask">
+            
+<div class="sidebar sidebar-off ki-premium-sidebar" id="kiPremiumSidebar">
+    
+    <!-- SIDEBAR TOP -->
+    <div class="ki-sidebar-top">
+        <a class="sidebar-brand brand-logo ki-brand-logo" href="http://localhost/index.php/dashboard" aria-label="Dashboard">
+            <img src="/files/system/EFactor-logo.svg" alt="Logo">
+        </a>
+
+        <a class="sidebar-brand brand-logo-mini ki-brand-logo-mini" href="http://localhost/index.php/dashboard" aria-label="Dashboard">
+            <img class="dashboard-image" src="http://localhost/files/system/_file60ed85245779a-favicon.png" alt="Mini Logo">
+        </a>
+
+        <a class="sidebar-toggle-btn ki-sidebar-toggle" href="javascript:void(0);" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                <path d="M9 3v18"></path>
+            </svg>
+        </a>
+    </div>
+
+    <!-- SIDEBAR MENU -->
+    <div class="sidebar-scroll ki-sidebar-scroll">
+        <ul id="sidebar-menu" class="sidebar-menu ki-sidebar-menu">
+            
+                <li class="main active  ">
+                    <a
+                                                                        href="http://localhost/index.php/dashboard"
+                        class="ki-menu-link "
+                        data-menu-url="http://localhost/index.php/dashboard"
+                        aria-expanded="false"
+                    >
+                        <i data-feather="monitor" class="icon ki-menu-icon"></i>
+
+                        <span class="menu-text ki-menu-text ">
+                            Home                        </span>
+
+                        
+                                            </a>
+
+                                    </li>
+
+            
+                <li class="main   ">
+                    <a
+                                                                        href="http://localhost/index.php/messages"
+                        class="ki-menu-link "
+                        data-menu-url="http://localhost/index.php/messages"
+                        aria-expanded="false"
+                    >
+                        <i data-feather="message-circle" class="icon ki-menu-icon"></i>
+
+                        <span class="menu-text ki-menu-text ">
+                            Mails                        </span>
+
+                        
+                                            </a>
+
+                                    </li>
+
+            
+                <li class="main   ">
+                    <a
+                                                                        href="http://localhost/index.php/items"
+                        class="ki-menu-link "
+                        data-menu-url="http://localhost/index.php/items"
+                        aria-expanded="false"
+                    >
+                        <i data-feather="list" class="icon ki-menu-icon"></i>
+
+                        <span class="menu-text ki-menu-text ">
+                            Products                        </span>
+
+                        
+                                            </a>
+
+                                    </li>
+
+            
+                <li class="main  expand ">
+                    <a
+                                                                        href="javascript:void(0);"
+                        class="ki-menu-link ki-parent-menu-link"
+                        data-menu-url="http://localhost/index.php/help"
+                        aria-expanded="false"
+                    >
+                        <i data-feather="help-circle" class="icon ki-menu-icon"></i>
+
+                        <span class="menu-text ki-menu-text ">
+                            Customer Support                        </span>
+
+                        
+                                                    <i data-feather="chevron-down" class="ki-submenu-arrow"></i>
+                                            </a>
+
+                                            <ul class="submenu ki-submenu">
+                            
+                                <li>
+                                    <a
+                                                                                                                        href="http://localhost/index.php/knowledge_base"
+                                        class="ki-submenu-link"
+                                    >
+                                        <span class="ki-submenu-dot"></span>
+                                        <span>Knowledge base</span>
+                                    </a>
+                                </li>
+
+                                                    </ul>
+                                    </li>
+
+                    </ul>
+    </div>
+</div>
+
+<style>
+/* =========================================================
+   KI PREMIUM SIDEBAR INJECTION
+   High-specificity + !important to beat theme CSS / SCSS
+========================================================= */
+
+html body {
+    --ki-sidebar-width: 240px !important;
+    --ki-sidebar-mini-width: 86px !important;
+    --ki-topbar-height: 84px !important;
+    --ki-blue: #2563eb !important;
+    --ki-blue-soft: #eff6ff !important;
+    --ki-blue-border: #dbeafe !important;
+    --ki-text: #111827 !important;
+    --ki-muted: #64748b !important;
+    --ki-border: #e6edf7 !important;
+    --ki-bg: #ffffff !important;
+}
+
+/* Sidebar shell */
+html body .sidebar.ki-premium-sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: var(--ki-sidebar-width) !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-right: 1px solid var(--ki-border) !important;
+    box-shadow: 1px 0 0 rgba(15, 23, 42, 0.03) !important;
+    overflow: hidden !important;
+    z-index: 1045 !important;
+    transition: width 0.24s ease, transform 0.24s ease !important;
+}
+
+/* Sidebar top */
+html body .sidebar.ki-premium-sidebar .ki-sidebar-top {
+    height: var(--ki-topbar-height) !important;
+    min-height: var(--ki-topbar-height) !important;
+    width: 100% !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    background: #ffffff !important;
+   
+}
+
+/* Logo */
+html body .sidebar.ki-premium-sidebar .ki-brand-logo {
+    display: flex !important;
+    align-items: center !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+    text-decoration: none !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-brand-logo img {
+    width: 132px !important;
+    max-width: 132px !important;
+    height: auto !important;
+    max-height: 42px !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-brand-logo-mini {
+    display: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-brand-logo-mini img {
+    width: 38px !important;
+    height: 38px !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+/* Toggle button - no ugly selection/focus decoration */
+html body .sidebar.ki-premium-sidebar .ki-sidebar-toggle,
+html body .sidebar.ki-premium-sidebar .sidebar-toggle-btn {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 14px !important;
+
+    color: #334155 !important;
+    text-decoration: none !important;
+
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-sidebar-toggle:hover,
+html body .sidebar.ki-premium-sidebar .sidebar-toggle-btn:hover {
+    background: #f6f9ff !important;
+    border-color: #edf3ff !important;
+    color: var(--ki-blue) !important;
+    outline: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-sidebar-toggle:focus,
+html body .sidebar.ki-premium-sidebar .ki-sidebar-toggle:focus-visible,
+html body .sidebar.ki-premium-sidebar .ki-sidebar-toggle:active,
+html body .sidebar.ki-premium-sidebar .sidebar-toggle-btn:focus,
+html body .sidebar.ki-premium-sidebar .sidebar-toggle-btn:focus-visible,
+html body .sidebar.ki-premium-sidebar .sidebar-toggle-btn:active {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: #334155 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-sidebar-toggle svg,
+html body .sidebar.ki-premium-sidebar .sidebar-toggle-btn svg {
+    width: 21px !important;
+    height: 21px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+    display: block !important;
+}
+
+/* Scroll area */
+html body .sidebar.ki-premium-sidebar .ki-sidebar-scroll {
+    height: calc(100vh - var(--ki-topbar-height)) !important;
+    max-height: calc(100vh - var(--ki-topbar-height)) !important;
+    padding: 14px 12px 18px !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: #ffffff !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-sidebar-scroll::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-sidebar-scroll::-webkit-scrollbar-thumb {
+    background: #dbe4f0 !important;
+    border-radius: 999px !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+/* Menu reset */
+html body .sidebar.ki-premium-sidebar .ki-sidebar-menu,
+html body .sidebar.ki-premium-sidebar .sidebar-menu {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-sidebar-menu li,
+html body .sidebar.ki-premium-sidebar .sidebar-menu li {
+    list-style: none !important;
+    margin: 0 0 6px 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+/* Main menu links */
+html body .sidebar.ki-premium-sidebar .ki-sidebar-menu > li.main > a,
+html body .sidebar.ki-premium-sidebar .sidebar-menu > li.main > a {
+    min-height: 50px !important;
+    width: 100% !important;
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+
+    padding: 12px 14px !important;
+    margin: 0 !important;
+
+    border-radius: 16px !important;
+    border: 1px solid transparent !important;
+
+    background: transparent !important;
+    color: #334155 !important;
+
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    line-height: 1.25 !important;
+
+    text-decoration: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    position: relative !important;
+    overflow: hidden !important;
+
+    -webkit-tap-highlight-color: transparent !important;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
+}
+
+/* Lite hover */
+html body .sidebar.ki-premium-sidebar .ki-sidebar-menu > li.main > a:hover,
+html body .sidebar.ki-premium-sidebar .sidebar-menu > li.main > a:hover {
+    background: #f7faff !important;
+    color: var(--ki-blue) !important;
+    border-color: #edf3ff !important;
+    box-shadow: none !important;
+}
+
+/* Lite selected / open */
+html body .sidebar.ki-premium-sidebar .ki-sidebar-menu > li.main.active > a,
+html body .sidebar.ki-premium-sidebar .ki-sidebar-menu > li.main.open > a,
+html body .sidebar.ki-premium-sidebar .sidebar-menu > li.main.active > a,
+html body .sidebar.ki-premium-sidebar .sidebar-menu > li.main.open > a {
+    background: #f1f6ff !important;
+    color: var(--ki-blue) !important;
+    border-color: var(--ki-blue-border) !important;
+    box-shadow: none !important;
+}
+
+/* Menu icon */
+html body .sidebar.ki-premium-sidebar .ki-menu-icon,
+html body .sidebar.ki-premium-sidebar .sidebar-menu .icon,
+html body .sidebar.ki-premium-sidebar .sidebar-menu svg {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    color: currentColor !important;
+    stroke: currentColor !important;
+    stroke-width: 1.9 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: inline-block !important;
+}
+
+/* Text */
+html body .sidebar.ki-premium-sidebar .ki-menu-text,
+html body .sidebar.ki-premium-sidebar .menu-text {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    color: currentColor !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* Badge */
+html body .sidebar.ki-premium-sidebar .ki-menu-badge {
+    margin-left: auto !important;
+    padding: 4px 8px !important;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+/* Arrow */
+html body .sidebar.ki-premium-sidebar .ki-submenu-arrow {
+    width: 17px !important;
+    height: 17px !important;
+    min-width: 17px !important;
+    margin-left: auto !important;
+    color: currentColor !important;
+    stroke: currentColor !important;
+    transition: transform 0.2s ease !important;
+}
+
+html body .sidebar.ki-premium-sidebar li.main.open > a .ki-submenu-arrow {
+    transform: rotate(180deg) !important;
+}
+
+/* Submenu */
+html body .sidebar.ki-premium-sidebar .ki-submenu,
+html body .sidebar.ki-premium-sidebar .submenu,
+html body .sidebar.ki-premium-sidebar li.expand > ul {
+    display: none !important;
+    list-style: none !important;
+    margin: 6px 0 8px 0 !important;
+    padding: 4px 0 4px 34px !important;
+    background: transparent !important;
+}
+
+html body .sidebar.ki-premium-sidebar li.main.open > .ki-submenu,
+html body .sidebar.ki-premium-sidebar li.main.open > .submenu,
+html body .sidebar.ki-premium-sidebar li.main.open > ul {
+    display: block !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-submenu li,
+html body .sidebar.ki-premium-sidebar .submenu li {
+    margin: 2px 0 !important;
+    padding: 0 !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-submenu-link,
+html body .sidebar.ki-premium-sidebar .submenu li a {
+    min-height: 38px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+
+    padding: 9px 12px !important;
+    margin: 0 !important;
+
+    border-radius: 12px !important;
+    border: 1px solid transparent !important;
+
+    background: transparent !important;
+    color: #64748b !important;
+
+    font-size: 13px !important;
+    font-weight: 550 !important;
+    line-height: 1.25 !important;
+
+    text-decoration: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    transition: background 0.18s ease, color 0.18s ease !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-submenu-link:hover,
+html body .sidebar.ki-premium-sidebar .submenu li a:hover {
+    background: #f8fbff !important;
+    color: var(--ki-blue) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-submenu-dot {
+    width: 6px !important;
+    height: 6px !important;
+    min-width: 6px !important;
+    border-radius: 999px !important;
+    background: #cbd5e1 !important;
+    display: inline-block !important;
+}
+
+html body .sidebar.ki-premium-sidebar .ki-submenu-link:hover .ki-submenu-dot {
+    background: var(--ki-blue) !important;
+}
+
+/* Desktop collapsed */
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar {
+    width: var(--ki-sidebar-mini-width) !important;
+}
+
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-brand-logo {
+    display: none !important;
+}
+
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-brand-logo-mini {
+    display: flex !important;
+}
+
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-sidebar-top {
+    padding: 0 10px !important;
+    justify-content: center !important;
+}
+
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-sidebar-toggle {
+    position: absolute !important;
+    right: 8px !important;
+    top: 21px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+}
+
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-sidebar-menu > li.main > a {
+    justify-content: center !important;
+    padding: 12px !important;
+}
+
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-menu-text,
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-menu-badge,
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-submenu-arrow,
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-submenu,
+html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .submenu {
+    display: none !important;
+}
+
+/* Topbar alignment/theme */
+html body .navbar-custom,
+html body #default-navbar {
+    min-height: var(--ki-topbar-height) !important;
+    height: var(--ki-topbar-height) !important;
+    left: var(--ki-sidebar-width) !important;
+    width: calc(100% - var(--ki-sidebar-width)) !important;
+    padding: 0 28px !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    border-bottom: 1px solid var(--ki-border) !important;
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 12px 35px rgba(15, 23, 42, 0.035) !important;
+    transition: left 0.24s ease, width 0.24s ease !important;
+}
+
+html body.ki-sidebar-collapsed .navbar-custom,
+html body.ki-sidebar-collapsed #default-navbar {
+    left: var(--ki-sidebar-mini-width) !important;
+    width: calc(100% - var(--ki-sidebar-mini-width)) !important;
+}
+
+/* Mobile topbar sidebar button */
+html body .ki-mobile-sidebar-btn {
+    display: none !important;
+}
+
+/* Mobile */
+@media (max-width: 991.98px) {
+    html body {
+        --ki-topbar-height: 72px !important;
+    }
+
+    html body .sidebar.ki-premium-sidebar {
+        width: 286px !important;
+        transform: translateX(-106%) !important;
+        box-shadow: 24px 0 70px rgba(15, 23, 42, 0.20) !important;
+    }
+
+    html body.ki-sidebar-open .sidebar.ki-premium-sidebar {
+        transform: translateX(0) !important;
+    }
+
+    html body .navbar-custom,
+    html body #default-navbar,
+    html body.ki-sidebar-collapsed .navbar-custom,
+    html body.ki-sidebar-collapsed #default-navbar {
+        left: 0 !important;
+        width: 100% !important;
+        min-height: var(--ki-topbar-height) !important;
+        height: auto !important;
+        padding: 10px 14px !important;
+    }
+
+    html body .ki-mobile-sidebar-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        margin-right: 8px !important;
+
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        border: 1px solid var(--ki-border) !important;
+        border-radius: 14px !important;
+
+        background: #ffffff !important;
+        color: #111827 !important;
+
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    html body .ki-mobile-sidebar-btn:hover {
+        background: #f6f9ff !important;
+        color: var(--ki-blue) !important;
+        border-color: #edf3ff !important;
+    }
+
+    html body .ki-mobile-sidebar-btn svg {
+        width: 21px !important;
+        height: 21px !important;
+        stroke: currentColor !important;
+    }
+
+    html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-brand-logo {
+        display: flex !important;
+    }
+
+    html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-brand-logo-mini {
+        display: none !important;
+    }
+
+    html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-menu-text,
+    html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-menu-badge,
+    html body.ki-sidebar-collapsed .sidebar.ki-premium-sidebar .ki-submenu-arrow {
+        display: inline-flex !important;
+    }
+}
+
+/* Backdrop */
+html body .ki-sidebar-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(15, 23, 42, 0.38) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    z-index: 1040 !important;
+    transition: opacity 0.2s ease, visibility 0.2s ease !important;
+}
+
+html body.ki-sidebar-open .ki-sidebar-backdrop {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+/* =========================================================
+   FIX: DUPLICATE SIDEBAR ARROW + HIDE LOGO ON COLLAPSE
+   Add at VERY BOTTOM of sidebar CSS
+========================================================= */
+
+/* Remove old theme/SCSS auto arrow */
+html body #kiPremiumSidebar.sidebar.ki-premium-sidebar .sidebar-menu li.expand > a::after,
+html body #kiPremiumSidebar.sidebar.ki-premium-sidebar .sidebar-menu li.expand > a::before,
+html body #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-menu li.expand > a::after,
+html body #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-menu li.expand > a::before,
+html body #kiPremiumSidebar.sidebar.ki-premium-sidebar li.main.expand > a::after,
+html body #kiPremiumSidebar.sidebar.ki-premium-sidebar li.main.expand > a::before {
+    content: none !important;
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    border: 0 !important;
+    background: none !important;
+}
+
+/* Keep only your custom feather arrow */
+html body #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-submenu-arrow {
+    display: inline-block !important;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    max-width: 14px !important;
+    margin-left: auto !important;
+    color: currentColor !important;
+    stroke: currentColor !important;
+    opacity: 0.65 !important;
+    visibility: visible !important;
+    transform: rotate(0deg) !important;
+    transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+/* Rotate only your custom arrow when open */
+html body #kiPremiumSidebar.sidebar.ki-premium-sidebar li.main.open > a .ki-submenu-arrow {
+    transform: rotate(180deg) !important;
+    opacity: 1 !important;
+}
+
+/* Hide full logo AND mini logo when sidebar is collapsed */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo-mini,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .brand-logo,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .brand-logo-mini {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    max-width: 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Hide logo images too, in case old CSS forces image display */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo img,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo-mini img,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .brand-logo img,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .brand-logo-mini img {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Collapsed header should show only the toggle button */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-top {
+    padding: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+/* Keep toggle visible and clean when collapsed */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-toggle,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .sidebar-toggle-btn {
+    position: static !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    margin: 0 auto !important;
+    display: inline-flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Mobile override: collapsed should still hide logo */
+@media (max-width: 991.98px) {
+    html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo,
+    html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo-mini,
+    html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .brand-logo,
+    html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .brand-logo-mini {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        max-width: 0 !important;
+        min-width: 0 !important;
+    }
+
+    html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-top {
+        padding: 0 !important;
+        justify-content: center !important;
+    }
+}
+/* =========================================================
+   CHATGPT-STYLE COLLAPSED SIDEBAR HEADER
+   Collapsed: show mini logo
+   Hover: show panel toggle icon
+   Add at VERY BOTTOM of sidebar CSS
+========================================================= */
+
+/* Make sidebar top position-safe */
+html body #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-top {
+    position: relative !important;
+}
+
+/* COLLAPSED: hide full logo only */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .brand-logo:not(.ki-brand-logo-mini) {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    max-width: 0 !important;
+    min-width: 0 !important;
+    pointer-events: none !important;
+}
+
+/* COLLAPSED: show mini logo by default */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo-mini,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .brand-logo-mini {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+
+    border-radius: 14px !important;
+    background: transparent !important;
+    text-decoration: none !important;
+
+    z-index: 2 !important;
+    transition: opacity 0.16s ease, transform 0.16s ease, background 0.16s ease !important;
+}
+
+/* Mini logo image */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo-mini img,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .brand-logo-mini img {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+
+    display: block !important;
+    object-fit: contain !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Mini logo hover feel */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo-mini:hover,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .brand-logo-mini:hover {
+    background: #f6f9ff !important;
+}
+
+/* COLLAPSED: keep toggle hidden until hover */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-toggle,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .sidebar-toggle-btn {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -50%) !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border-radius: 14px !important;
+    border: 1px solid transparent !important;
+
+    background: transparent !important;
+    color: #334155 !important;
+
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+
+    z-index: 5 !important;
+
+    outline: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+
+    transition: opacity 0.16s ease, visibility 0.16s ease, background 0.16s ease, color 0.16s ease !important;
+}
+
+/* When collapsed header is hovered: hide mini logo */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-top:hover .ki-brand-logo-mini,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-top:hover .brand-logo-mini {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* When collapsed header is hovered: show panel toggle */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-top:hover .ki-sidebar-toggle,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-top:hover .sidebar-toggle-btn {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* Toggle hover style */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-toggle:hover,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .sidebar-toggle-btn:hover {
+    background: #f6f9ff !important;
+    border-color: #edf3ff !important;
+    color: var(--ki-blue) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Toggle SVG size */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-toggle svg,
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .sidebar-toggle-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    fill: none !important;
+    display: block !important;
+}
+
+/* Collapsed header layout */
+html body.ki-sidebar-collapsed #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-top {
+    padding: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+/* Mobile safety: when sidebar is open on mobile, keep normal full logo */
+@media (max-width: 991.98px) {
+    html body.ki-sidebar-open #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo {
+        display: flex !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        width: auto !important;
+        max-width: 132px !important;
+        pointer-events: auto !important;
+    }
+
+    html body.ki-sidebar-open #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-brand-logo-mini {
+        display: none !important;
+    }
+
+    html body.ki-sidebar-open #kiPremiumSidebar.sidebar.ki-premium-sidebar .ki-sidebar-toggle {
+        position: static !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: none !important;
+    }
+}
+
+</style>
+
+<script>
+(function () {
+    "use strict";
+
+    function ready(callback) {
+        if (document.readyState !== "loading") {
+            callback();
+            return;
+        }
+
+        document.addEventListener("DOMContentLoaded", callback);
+    }
+
+    ready(function () {
+        var body = document.body;
+        var sidebar = document.getElementById("kiPremiumSidebar");
+        var menu = document.getElementById("sidebar-menu");
+
+        if (!sidebar || !menu) {
+            return;
+        }
+
+        /* Add mobile button to topbar safely */
+        var topbarContainer =
+            document.querySelector(".navbar-custom .container-fluid") ||
+            document.querySelector("#default-navbar .container-fluid") ||
+            document.querySelector(".navbar-custom") ||
+            document.querySelector("#default-navbar");
+
+        if (topbarContainer && !document.querySelector(".ki-mobile-sidebar-btn")) {
+            var mobileBtn = document.createElement("button");
+            mobileBtn.type = "button";
+            mobileBtn.className = "ki-mobile-sidebar-btn";
+            mobileBtn.setAttribute("aria-label", "Open sidebar");
+            mobileBtn.innerHTML =
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg>';
+
+            topbarContainer.insertBefore(mobileBtn, topbarContainer.firstChild);
+        }
+
+        /* Backdrop */
+        if (!document.querySelector(".ki-sidebar-backdrop")) {
+            var backdrop = document.createElement("div");
+            backdrop.className = "ki-sidebar-backdrop";
+            document.body.appendChild(backdrop);
+        }
+
+        /* Initialize submenu states */
+        var parentItems = menu.querySelectorAll("li.expand");
+
+        parentItems.forEach(function (li) {
+            var submenu = li.querySelector(":scope > ul, :scope > .submenu");
+            var link = li.querySelector(":scope > a");
+
+            if (!submenu || !link) {
+                return;
+            }
+
+            if (li.classList.contains("open") || li.classList.contains("active")) {
+                li.classList.add("open");
+                submenu.style.display = "block";
+                link.setAttribute("aria-expanded", "true");
+            } else {
+                submenu.style.display = "none";
+                link.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        /* Dropdown fix: Customer Support and every parent menu */
+        menu.addEventListener("click", function (event) {
+            var parentLink = event.target.closest("li.expand > a");
+
+            if (!parentLink || !menu.contains(parentLink)) {
+                return;
+            }
+
+            event.preventDefault();
+
+            var currentLi = parentLink.closest("li.expand");
+            var currentSubmenu = currentLi.querySelector(":scope > ul, :scope > .submenu");
+
+            if (!currentSubmenu) {
+                return;
+            }
+
+            var isOpen = currentLi.classList.contains("open");
+
+            parentItems.forEach(function (li) {
+                if (li === currentLi) {
+                    return;
+                }
+
+                var submenu = li.querySelector(":scope > ul, :scope > .submenu");
+                var link = li.querySelector(":scope > a");
+
+                li.classList.remove("open");
+
+                if (submenu) {
+                    submenu.style.display = "none";
+                }
+
+                if (link) {
+                    link.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            if (isOpen) {
+                currentLi.classList.remove("open");
+                currentSubmenu.style.display = "none";
+                parentLink.setAttribute("aria-expanded", "false");
+            } else {
+                currentLi.classList.add("open");
+                currentSubmenu.style.display = "block";
+                parentLink.setAttribute("aria-expanded", "true");
+            }
+
+            if (window.feather && typeof window.feather.replace === "function") {
+                window.feather.replace();
+            }
+        });
+
+       /* Toggle sidebar - safe mobile + desktop */
+document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".ki-sidebar-toggle, .sidebar-toggle-btn, .ki-mobile-sidebar-btn");
+
+    if (!toggle) {
+        return;
+    }
+
+    event.preventDefault();
+
+    /*
+      IMPORTANT:
+      On mobile, always open when clicking topbar hamburger.
+      This prevents double-toggle conflicts with navbar JS.
+    */
+    if (window.innerWidth <= 991) {
+        if (toggle.classList.contains("ki-mobile-sidebar-btn")) {
+            body.classList.add("ki-sidebar-open");
+        } else {
+            body.classList.toggle("ki-sidebar-open");
+        }
+
+        body.classList.remove("ki-sidebar-collapsed");
+    } else {
+        body.classList.toggle("ki-sidebar-collapsed");
+        body.classList.remove("ki-sidebar-open");
+    }
+
+    if (window.feather && typeof window.feather.replace === "function") {
+        window.feather.replace();
+    }
+});
+
+        /* Backdrop close */
+        document.addEventListener("click", function (event) {
+            if (event.target.classList.contains("ki-sidebar-backdrop")) {
+                body.classList.remove("ki-sidebar-open");
+            }
+        });
+
+        /* Close mobile sidebar after submenu link click */
+        menu.addEventListener("click", function (event) {
+            var realLink = event.target.closest(".ki-submenu-link, li:not(.expand) > a");
+
+            if (realLink && window.innerWidth <= 991) {
+                body.classList.remove("ki-sidebar-open");
+            }
+        });
+
+        /* Escape close */
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                body.classList.remove("ki-sidebar-open");
+            }
+        });
+
+        /* Resize safety */
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 991) {
+                body.classList.remove("ki-sidebar-open");
+            }
+        });
+
+        if (window.feather && typeof window.feather.replace === "function") {
+            window.feather.replace();
+        }
+    });
+})();
+</script>            <div class="page-container overflow-auto ">
+                <div id="pre-loader">
+                    <div id="pre-loade" class="app-loader"><div class="loading"></div></div>
+                </div>
+                <div class="scrollable-page main-scrollable-page">
+                    
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dashboard - Efactor</title>
+
+    <!-- Existing stylesheets kept safely -->
+    <link rel="stylesheet"
+        href="https://d19m59y37dris4.cloudfront.net/dashboard/1-4-5/vendor/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://d19m59y37dris4.cloudfront.net/dashboard/1-4-5/css/fontastic.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
+    <link rel="stylesheet"
+        href="https://d19m59y37dris4.cloudfront.net/dashboard/1-4-5/css/grasp_mobile_progress_circle-1.0.0.min.css">
+    <link rel="stylesheet"
+        href="https://d19m59y37dris4.cloudfront.net/dashboard/1-4-5/vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css">
+    <link rel="stylesheet" href="https://d19m59y37dris4.cloudfront.net/dashboard/1-4-5/css/style.default.css"
+        id="theme-stylesheet">
+    <link rel="stylesheet" href="https://d19m59y37dris4.cloudfront.net/dashboard/1-4-5/css/custom.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================
+           PREMIUM GOOGLE LIGHT HOME DASHBOARD
+           Scoped CSS only. Does not touch sidebar/navbar globally.
+        ========================================================== */
+
+        .ef-home-dashboard,
+        .ef-home-dashboard * {
+            box-sizing: border-box !important;
+        }
+
+        .ef-home-dashboard {
+            width: 100% !important;
+            min-height: calc(100vh - 20px) !important;
+            padding: 28px 32px 36px !important;
+            background:
+                radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.075), transparent 34%),
+                radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.06), transparent 34%),
+                linear-gradient(180deg, #fbfdff 0%, #f7faff 48%, #ffffff 100%) !important;
+            color: #111827 !important;
+            font-family: 'Roboto', Arial, sans-serif !important;
+            overflow-x: hidden !important;
+        }
+
+        .ef-home-shell {
+            width: 100% !important;
+            max-width: 1480px !important;
+            margin: 0 auto !important;
+            position: relative !important;
+        }
+
+        .ef-home-topbar {
+            display: flex !important;
+            align-items: flex-start !important;
+            justify-content: space-between !important;
+            gap: 22px !important;
+            margin-bottom: 28px !important;
+            position: relative !important;
+            z-index: 20 !important;
+        }
+
+        .ef-home-welcome {
+            min-width: 0 !important;
+        }
+
+        .ef-home-title {
+            margin: 0 0 8px !important;
+            color: #0f172a !important;
+            font-size: clamp(24px, 2.3vw, 34px) !important;
+            line-height: 1.15 !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.035em !important;
+        }
+
+        .ef-home-subtitle {
+            margin: 0 !important;
+            color: #475569 !important;
+            font-size: 15px !important;
+            line-height: 1.65 !important;
+            font-weight: 400 !important;
+        }
+
+        .ef-notification-area {
+            position: relative !important;
+            flex: 0 0 auto !important;
+        }
+
+        .ef-bell-button {
+            position: relative !important;
+            width: 72px !important;
+            height: 72px !important;
+            border-radius: 999px !important;
+            border: 0 !important;
+            outline: 0 !important;
+            cursor: pointer !important;
+            background: linear-gradient(145deg, #2563eb, #005cff) !important;
+            color: #ffffff !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-shadow: 0 20px 38px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+        }
+
+        .ef-bell-button:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 24px 45px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+        }
+
+        .ef-bell-button i {
+            font-size: 27px !important;
+            line-height: 1 !important;
+        }
+
+        .ef-bell-count {
+            position: absolute !important;
+            top: 6px !important;
+            right: 6px !important;
+            min-width: 23px !important;
+            height: 23px !important;
+            padding: 0 6px !important;
+            border-radius: 999px !important;
+            background: #ef4444 !important;
+            color: #ffffff !important;
+            border: 2px solid #ffffff !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 12px !important;
+            font-weight: 800 !important;
+            line-height: 1 !important;
+        }
+
+        .ef-notification-panel {
+            position: absolute !important;
+            top: 92px !important;
+            right: 0 !important;
+            width: min(390px, calc(100vw - 42px)) !important;
+            max-height: 570px !important;
+            background: rgba(255, 255, 255, 0.98) !important;
+            border: 1px solid rgba(226, 232, 240, 0.95) !important;
+            border-radius: 18px !important;
+            box-shadow: 0 30px 75px rgba(15, 23, 42, 0.14) !important;
+            backdrop-filter: blur(18px) !important;
+            overflow: hidden !important;
+            z-index: 1000 !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            transform: translateY(12px) scale(0.985) !important;
+            transform-origin: top right !important;
+            transition: all 0.22s ease !important;
+        }
+
+        .ef-notification-panel.is-open {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: translateY(0) scale(1) !important;
+        }
+
+        .ef-notification-panel::before {
+            content: "" !important;
+            position: absolute !important;
+            top: -10px !important;
+            right: 122px !important;
+            width: 22px !important;
+            height: 22px !important;
+            background: #ffffff !important;
+            border-left: 1px solid rgba(226, 232, 240, 0.9) !important;
+            border-top: 1px solid rgba(226, 232, 240, 0.9) !important;
+            transform: rotate(45deg) !important;
+        }
+
+        .ef-notification-head {
+            position: relative !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 12px !important;
+            padding: 18px 20px !important;
+            border-bottom: 1px solid #eef2f7 !important;
+            background: #ffffff !important;
+            z-index: 2 !important;
+        }
+
+        .ef-notification-head h3 {
+            margin: 0 !important;
+            font-size: 14px !important;
+            font-weight: 800 !important;
+            color: #0f172a !important;
+            letter-spacing: -0.01em !important;
+        }
+
+        .ef-mark-read {
+            border: 0 !important;
+            background: transparent !important;
+            color: #2563eb !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            cursor: pointer !important;
+            padding: 4px 0 !important;
+        }
+
+        #notification-window {
+            max-height: 445px !important;
+            overflow-y: auto !important;
+            background: #ffffff !important;
+        }
+
+        #notification-window::-webkit-scrollbar {
+            width: 7px !important;
+        }
+
+        #notification-window::-webkit-scrollbar-track {
+            background: #f8fafc !important;
+        }
+
+        #notification-window::-webkit-scrollbar-thumb {
+            background: #cbd5e1 !important;
+            border-radius: 99px !important;
+        }
+
+        .ef-notification-footer {
+            border-top: 1px solid #eef2f7 !important;
+            padding: 15px 20px !important;
+            text-align: center !important;
+            background: #ffffff !important;
+        }
+
+        .ef-notification-footer button {
+            border: 0 !important;
+            background: transparent !important;
+            color: #2563eb !important;
+            font-size: 14px !important;
+            font-weight: 800 !important;
+            cursor: pointer !important;
+        }
+
+        .ef-app-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 26px !important;
+            margin-bottom: 26px !important;
+        }
+
+        .ef-product-card {
+            position: relative !important;
+            min-height: 116px !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 20px !important;
+            padding: 22px !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            border: 1px solid rgba(226, 232, 240, 0.95) !important;
+            border-radius: 16px !important;
+            text-decoration: none !important;
+            color: inherit !important;
+            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.045) !important;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+            overflow: hidden !important;
+        }
+
+        .ef-product-card:hover {
+            text-decoration: none !important;
+            color: inherit !important;
+            transform: translateY(-4px) !important;
+            border-color: rgba(37, 99, 235, 0.18) !important;
+            box-shadow: 0 22px 55px rgba(15, 23, 42, 0.08) !important;
+        }
+
+        .ef-product-icon {
+            width: 66px !important;
+            height: 66px !important;
+            flex: 0 0 66px !important;
+            border-radius: 17px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #ffffff !important;
+            box-shadow: 0 16px 32px rgba(37, 99, 235, 0.22) !important;
+        }
+
+        .ef-product-icon i {
+            font-size: 27px !important;
+            line-height: 1 !important;
+        }
+
+        .ef-blue {
+            background: linear-gradient(145deg, #2563eb, #0061ff) !important;
+        }
+
+        .ef-purple {
+            background: linear-gradient(145deg, #7c3aed, #4f46e5) !important;
+        }
+
+        .ef-orange {
+            background: linear-gradient(145deg, #ff7a1a, #ff5a00) !important;
+        }
+
+        .ef-green {
+            background: linear-gradient(145deg, #22c55e, #16a34a) !important;
+        }
+
+        .ef-teal {
+            background: linear-gradient(145deg, #0f766e, #0891b2) !important;
+        }
+
+        .ef-indigo {
+            background: linear-gradient(145deg, #4f46e5, #2563eb) !important;
+        }
+
+        .ef-soft-blue {
+            background: rgba(37, 99, 235, 0.09) !important;
+            color: #2563eb !important;
+        }
+
+        .ef-soft-green {
+            background: rgba(34, 197, 94, 0.1) !important;
+            color: #16a34a !important;
+        }
+
+        .ef-soft-orange {
+            background: rgba(249, 115, 22, 0.1) !important;
+            color: #f97316 !important;
+        }
+
+        .ef-product-copy {
+            min-width: 0 !important;
+            flex: 1 1 auto !important;
+        }
+
+        .ef-product-copy h3 {
+            margin: 0 0 7px !important;
+            color: #111827 !important;
+            font-size: 17px !important;
+            line-height: 1.25 !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.02em !important;
+        }
+
+        .ef-product-copy p {
+            margin: 0 !important;
+            color: #475569 !important;
+            font-size: 14px !important;
+            line-height: 1.55 !important;
+            font-weight: 400 !important;
+        }
+
+        .ef-card-arrow {
+            color: #334155 !important;
+            font-size: 22px !important;
+            opacity: 0.9 !important;
+        }
+
+        .ef-stats-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 26px !important;
+            margin-bottom: 34px !important;
+        }
+
+        .ef-stat-card {
+            min-height: 132px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 18px !important;
+            padding: 26px 24px !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            border: 1px solid rgba(226, 232, 240, 0.95) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.045) !important;
+            cursor: pointer !important;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+        }
+
+        .ef-stat-card:hover {
+            transform: translateY(-4px) !important;
+            border-color: rgba(37, 99, 235, 0.18) !important;
+            box-shadow: 0 22px 55px rgba(15, 23, 42, 0.08) !important;
+        }
+
+        .ef-stat-left {
+            display: flex !important;
+            align-items: center !important;
+            gap: 18px !important;
+            min-width: 0 !important;
+        }
+
+        .ef-stat-icon {
+            width: 64px !important;
+            height: 64px !important;
+            flex: 0 0 64px !important;
+            border-radius: 18px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 26px !important;
+        }
+
+        .ef-stat-text {
+            min-width: 0 !important;
+        }
+
+        .ef-stat-label {
+            margin: 0 0 6px !important;
+            color: #1f2937 !important;
+            font-size: 15px !important;
+            line-height: 1.2 !important;
+            font-weight: 800 !important;
+        }
+
+        .ef-stat-number {
+            margin: 0 !important;
+            color: #020617 !important;
+            font-size: 30px !important;
+            line-height: 1 !important;
+            font-weight: 900 !important;
+            letter-spacing: -0.04em !important;
+        }
+
+        .ef-stat-trend {
+            margin-top: 10px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 7px !important;
+            color: #64748b !important;
+            font-size: 12px !important;
+            font-weight: 500 !important;
+        }
+
+        .ef-stat-trend strong {
+            font-weight: 900 !important;
+        }
+
+        .ef-trend-up strong {
+            color: #2563eb !important;
+        }
+
+        .ef-trend-green strong {
+            color: #16a34a !important;
+        }
+
+        .ef-trend-down strong {
+            color: #f97316 !important;
+        }
+
+        .ef-stat-graph {
+            width: 55px !important;
+            height: 55px !important;
+            flex: 0 0 55px !important;
+            border-radius: 15px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 24px !important;
+        }
+
+        .ef-section-head {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 18px !important;
+            margin: 0 0 16px !important;
+        }
+
+        .ef-section-title {
+            margin: 0 !important;
+            color: #111827 !important;
+            font-size: 22px !important;
+            line-height: 1.25 !important;
+            font-weight: 900 !important;
+            letter-spacing: -0.035em !important;
+        }
+
+        .ef-section-link {
+            color: #2563eb !important;
+            font-size: 14px !important;
+            font-weight: 800 !important;
+            text-decoration: none !important;
+            white-space: nowrap !important;
+        }
+
+        .ef-section-link:hover {
+            color: #1d4ed8 !important;
+            text-decoration: none !important;
+        }
+
+        .ef-quick-grid {
+            display: grid !important;
+            grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+            gap: 16px !important;
+            margin-bottom: 34px !important;
+        }
+
+        .ef-quick-card {
+            min-height: 150px !important;
+            padding: 18px 14px !important;
+            border-radius: 15px !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            border: 1px solid rgba(226, 232, 240, 0.95) !important;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04) !important;
+            text-decoration: none !important;
+            color: inherit !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            cursor: pointer !important;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+        }
+
+        .ef-quick-card:hover {
+            transform: translateY(-4px) !important;
+            color: inherit !important;
+            text-decoration: none !important;
+            border-color: rgba(37, 99, 235, 0.18) !important;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.075) !important;
+        }
+
+        .ef-quick-icon {
+            width: 58px !important;
+            height: 58px !important;
+            margin-bottom: 14px !important;
+            border-radius: 999px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            background: rgba(37, 99, 235, 0.09) !important;
+            color: #2563eb !important;
+            font-size: 24px !important;
+        }
+
+        .ef-quick-card h4 {
+            margin: 0 0 7px !important;
+            color: #1e293b !important;
+            font-size: 14px !important;
+            line-height: 1.25 !important;
+            font-weight: 900 !important;
+            letter-spacing: -0.015em !important;
+        }
+
+        .ef-quick-card p {
+            margin: 0 !important;
+            color: #64748b !important;
+            font-size: 12px !important;
+            line-height: 1.45 !important;
+            font-weight: 500 !important;
+        }
+
+        .ef-videos-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 24px !important;
+            margin-bottom: 34px !important;
+        }
+
+        .ef-video-card {
+            min-height: 218px !important;
+            display: grid !important;
+            grid-template-columns: 275px minmax(0, 1fr) !important;
+            gap: 24px !important;
+            align-items: center !important;
+            padding: 20px !important;
+            border-radius: 16px !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            border: 1px solid rgba(226, 232, 240, 0.95) !important;
+            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.045) !important;
+            overflow: hidden !important;
+            position: relative !important;
+        }
+
+        .ef-video-media {
+            position: relative !important;
+            height: 174px !important;
+            border-radius: 12px !important;
+            overflow: hidden !important;
+            background: linear-gradient(145deg, #eff6ff, #eef2ff) !important;
+            box-shadow: inset 0 0 0 1px rgba(226, 232, 240, 0.85) !important;
+        }
+
+        .ef-video-media video {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            border: 0 !important;
+            outline: 0 !important;
+        }
+
+        .ef-video-duration {
+            position: absolute !important;
+            top: 10px !important;
+            right: 10px !important;
+            z-index: 2 !important;
+            background: #eaf2ff !important;
+            color: #2563eb !important;
+            border-radius: 999px !important;
+            padding: 4px 8px !important;
+            font-size: 11px !important;
+            line-height: 1 !important;
+            font-weight: 900 !important;
+        }
+
+        .ef-video-info {
+            min-width: 0 !important;
+        }
+
+        .ef-video-info h4 {
+            margin: 0 0 10px !important;
+            color: #0f172a !important;
+            font-size: 16px !important;
+            line-height: 1.35 !important;
+            font-weight: 900 !important;
+            letter-spacing: -0.02em !important;
+        }
+
+        .ef-video-info p {
+            margin: 0 0 18px !important;
+            color: #64748b !important;
+            font-size: 14px !important;
+            line-height: 1.55 !important;
+            font-weight: 400 !important;
+        }
+
+        .ef-watch-link {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            color: #2563eb !important;
+            text-decoration: none !important;
+            font-size: 14px !important;
+            font-weight: 900 !important;
+            cursor: pointer !important;
+        }
+
+        .ef-watch-link:hover {
+            color: #1d4ed8 !important;
+            text-decoration: none !important;
+        }
+
+        .ef-resources-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 18px !important;
+        }
+
+        .ef-resource-card {
+            padding: 22px !important;
+            border-radius: 16px !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            border: 1px solid rgba(226, 232, 240, 0.95) !important;
+            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.045) !important;
+            min-height: 150px !important;
+        }
+
+        .ef-resource-card h4 {
+            margin: 0 0 8px !important;
+            color: #0f172a !important;
+            font-size: 15px !important;
+            line-height: 1.3 !important;
+            font-weight: 900 !important;
+        }
+
+        .ef-resource-card p {
+            margin: 0 0 15px !important;
+            color: #64748b !important;
+            font-size: 13px !important;
+            line-height: 1.45 !important;
+        }
+
+        .ef-primary-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            min-height: 39px !important;
+            padding: 9px 15px !important;
+            border-radius: 999px !important;
+            border: 0 !important;
+            background: #2563eb !important;
+            color: #ffffff !important;
+            text-decoration: none !important;
+            font-size: 13px !important;
+            font-weight: 900 !important;
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.2) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+        }
+
+        .ef-primary-btn:hover {
+            color: #ffffff !important;
+            text-decoration: none !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 14px 28px rgba(37, 99, 235, 0.25) !important;
+        }
+
+        .notification-item {
+            position: relative !important;
+            display: grid !important;
+            grid-template-columns: 44px minmax(0, 1fr) 10px !important;
+            gap: 14px !important;
+            align-items: flex-start !important;
+            padding: 18px 20px !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            border: 0 !important;
+            border-bottom: 1px solid #eef2f7 !important;
+            background: #ffffff !important;
+            box-shadow: none !important;
+            cursor: pointer !important;
+            transition: background 0.2s ease !important;
+            animation: efNotificationIn 0.26s ease both !important;
+        }
+
+        .notification-item:hover {
+            transform: none !important;
+            background: #f8fbff !important;
+            box-shadow: none !important;
+        }
+
+        .notification-item.new-notification {
+            background: #f8fbff !important;
+            border-left: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .notification-avatar {
+            width: 44px !important;
+            height: 44px !important;
+            border-radius: 50% !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #ffffff !important;
+            font-weight: 900 !important;
+            font-size: 16px !important;
+            flex: 0 0 44px !important;
+            background: linear-gradient(145deg, #2563eb, #0061ff) !important;
+        }
+
+        .notification-body {
+            min-width: 0 !important;
+        }
+
+        .notification-title {
+            margin: 0 0 6px !important;
+            color: #0f172a !important;
+            font-size: 14px !important;
+            line-height: 1.45 !important;
+            font-weight: 700 !important;
+        }
+
+        .notification-date {
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+            color: #64748b !important;
+            font-size: 13px !important;
+            line-height: 1.35 !important;
+            font-weight: 500 !important;
+        }
+
+        .notification-dot {
+            width: 10px !important;
+            height: 10px !important;
+            border-radius: 999px !important;
+            background: #2563eb !important;
+            margin-top: 15px !important;
+        }
+
+        .user-list {
+            display: none !important;
+        }
+
+        .user-item {
+            display: none !important;
+        }
+
+        .ef-empty-state {
+            padding: 38px 20px !important;
+            text-align: center !important;
+            color: #64748b !important;
+            font-size: 14px !important;
+        }
+
+        .ef-empty-state i {
+            display: block !important;
+            margin-bottom: 12px !important;
+            color: #94a3b8 !important;
+            font-size: 28px !important;
+        }
+
+        @keyframes efNotificationIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1280px) {
+            .ef-home-dashboard {
+                padding: 24px !important;
+            }
+
+            .ef-app-grid,
+            .ef-stats-grid {
+                gap: 18px !important;
+            }
+
+            .ef-quick-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            }
+
+            .ef-videos-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        @media (max-width: 992px) {
+
+            .ef-app-grid,
+            .ef-stats-grid,
+            .ef-resources-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .ef-video-card {
+                grid-template-columns: 1fr !important;
+            }
+
+            .ef-video-media {
+                height: 230px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .ef-home-dashboard {
+                padding: 18px 14px 28px !important;
+            }
+
+            .ef-home-topbar {
+                align-items: center !important;
+                gap: 14px !important;
+            }
+
+            .ef-bell-button {
+                width: 58px !important;
+                height: 58px !important;
+            }
+
+            .ef-bell-button i {
+                font-size: 22px !important;
+            }
+
+            .ef-notification-panel {
+                position: fixed !important;
+                top: 86px !important;
+                right: 14px !important;
+                left: 14px !important;
+                width: auto !important;
+                max-height: calc(100vh - 110px) !important;
+            }
+
+            .ef-notification-panel::before {
+                display: none !important;
+            }
+
+            #notification-window {
+                max-height: calc(100vh - 235px) !important;
+            }
+
+            .ef-product-card,
+            .ef-stat-card {
+                padding: 18px !important;
+            }
+
+            .ef-product-icon,
+            .ef-stat-icon {
+                width: 58px !important;
+                height: 58px !important;
+                flex-basis: 58px !important;
+            }
+
+            .ef-quick-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            .ef-section-head {
+                align-items: flex-start !important;
+                flex-direction: column !important;
+                gap: 6px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ef-home-topbar {
+                flex-direction: row !important;
+            }
+
+            .ef-home-title {
+                font-size: 23px !important;
+            }
+
+            .ef-home-subtitle {
+                font-size: 13px !important;
+            }
+
+            .ef-product-card {
+                align-items: flex-start !important;
+                gap: 14px !important;
+            }
+
+            .ef-card-arrow {
+                display: none !important;
+            }
+
+            .ef-stat-card {
+                align-items: flex-start !important;
+                flex-direction: column !important;
+            }
+
+            .ef-stat-graph {
+                display: none !important;
+            }
+
+            .ef-quick-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .ef-video-media {
+                height: 185px !important;
+            }
+        }
+
+
+
+        /* ===== Minimal top product card icons ===== */
+        .ef-product-card {
+            min-height: 96px !important;
+            gap: 16px !important;
+            padding: 18px 20px !important;
+        }
+
+        .ef-product-icon {
+            width: 36px !important;
+            height: 36px !important;
+            min-width: 36px !important;
+            flex: 0 0 36px !important;
+            border-radius: 11px !important;
+            box-shadow: none !important;
+        }
+
+        .ef-product-icon i {
+            font-size: 14px !important;
+            line-height: 1 !important;
+        }
+
+        .ef-product-copy h3 {
+            font-size: 15px !important;
+            margin-bottom: 6px !important;
+        }
+
+        .ef-product-copy p {
+            font-size: 13px !important;
+            line-height: 1.45 !important;
+        }
+
+        .ef-card-arrow {
+            font-size: 18px !important;
+        }
+
+        /* ===== Minimal notification button ===== */
+        .ef-bell-button {
+            width: 46px !important;
+            height: 46px !important;
+            min-width: 46px !important;
+            border-radius: 50% !important;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18) !important;
+        }
+
+        .ef-bell-button i {
+            font-size: 18px !important;
+        }
+
+        .ef-bell-button:hover {
+            transform: translateY(-1px) !important;
+            box-shadow: 0 14px 28px rgba(37, 99, 235, 0.22) !important;
+        }
+
+        .ef-bell-count {
+            top: -3px !important;
+            right: -3px !important;
+            min-width: 17px !important;
+            height: 17px !important;
+            padding: 0 5px !important;
+            border: 2px solid #ffffff !important;
+            font-size: 10px !important;
+        }
+
+        /* Keep notification popup aligned with smaller bell */
+        .ef-notification-panel {
+            top: 62px !important;
+        }
+
+        .ef-notification-panel::before {
+            right: 14px !important;
+        }
+
+        /* Mobile size should stay minimal too */
+        @media (max-width: 768px) {
+            .ef-bell-button {
+                width: 42px !important;
+                height: 42px !important;
+                min-width: 42px !important;
+            }
+
+            .ef-bell-button i {
+                font-size: 17px !important;
+            }
+
+            .ef-product-icon {
+                width: 34px !important;
+                height: 34px !important;
+                min-width: 34px !important;
+                flex: 0 0 34px !important;
+                border-radius: 10px !important;
+            }
+
+            .ef-product-icon i {
+                font-size: 13px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="ef-home-dashboard">
+        <div class="ef-home-shell">
+
+            <!-- Header + Notifications -->
+            <div class="ef-home-topbar">
+                <div class="ef-home-welcome">
+                    <h1 class="ef-home-title">Welcome back, prafulsshah@yahoo.com</h1>
+                    <p class="ef-home-subtitle">Manage your workspace, products, and business tools from one place</p>
+                </div>
+
+                <div class="ef-notification-area">
+                    <button type="button" class="ef-bell-button" id="efNotificationToggle"
+                        aria-label="Open notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="notifCountBadge" class="ef-bell-count">0</span>
+                    </button>
+
+                    <section class="ef-notification-panel" id="efNotificationPanel" aria-label="Notifications">
+                        <div class="ef-notification-head">
+                            <h3>Notifications</h3>
+                            <button type="button" class="ef-mark-read" id="efMarkReadBtn">Mark all as read</button>
+                        </div>
+
+                        <div id="notification-window">
+                            <div class="ef-empty-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Loading notifications...
+                            </div>
+                        </div>
+
+                        <div class="ef-notification-footer">
+                            <button type="button" id="efViewAllNotifications">View all notifications</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Product Cards -->
+            <section class="ef-app-grid" aria-label="Main modules">
+                <a href="https://efactor.tech/efactor_visiting_profile.php?user_id=177"
+                    class="ef-product-card">
+                    <span class="ef-product-icon ef-blue">
+                        <i class="fa-solid fa-grip"></i>
+                    </span>
+                    <span class="ef-product-copy">
+                        <h3>GRID</h3>
+                        <p>Manage your QR codes and smart links</p>
+                    </span>
+                    <i class="fa-solid fa-chevron-right ef-card-arrow"></i>
+                </a>
+
+                <a href="https://efactor.tech/visiting_card_studio.php?user_id=177"
+                    class="ef-product-card">
+                    <span class="ef-product-icon ef-purple">
+                        <i class="fa-regular fa-address-card"></i>
+                    </span>
+                    <span class="ef-product-copy">
+                        <h3>Visiting Card Studio</h3>
+                        <p>Create and manage digital visiting cards</p>
+                    </span>
+                    <i class="fa-solid fa-chevron-right ef-card-arrow"></i>
+                </a>
+
+                <a href="http://localhost/restaurant-system/main?user_id=177&appuser=prafulsshah%40yahoo.com"
+                    class="ef-product-card">
+                    <span class="ef-product-icon ef-orange">
+                        <i class="fa-solid fa-utensils"></i>
+                    </span>
+                    <span class="ef-product-copy">
+                        <h3>Restaurant</h3>
+                        <p>Manage menu, orders, and restaurant settings</p>
+                    </span>
+                    <i class="fa-solid fa-chevron-right ef-card-arrow"></i>
+                </a>
+
+                <a href="http://localhost/index.php/hrms/admin?user_id=177&appuser=prafulsshah%40yahoo.com"
+                    class="ef-product-card">
+                    <span class="ef-product-icon ef-green">
+                        <i class="fa-solid fa-user-check"></i>
+                    </span>
+                    <span class="ef-product-copy">
+                        <h3>HRMS</h3>
+                        <p>Manage employees, attendance, payroll, and reports</p>
+                    </span>
+                    <i class="fa-solid fa-chevron-right ef-card-arrow"></i>
+                </a>
+
+                <a href="http://localhost/index.php/inventory?user_id=177&appuser=prafulsshah%40yahoo.com"
+                    class="ef-product-card">
+                    <span class="ef-product-icon ef-teal">
+                        <i class="fa-solid fa-warehouse"></i>
+                    </span>
+                    <span class="ef-product-copy">
+                        <h3>Inventory Management</h3>
+                        <p>Manage stock, warehouses, transfers, and inventory reports</p>
+                    </span>
+                    <i class="fa-solid fa-chevron-right ef-card-arrow"></i>
+                </a>
+
+                <a href="http://localhost/index.php/finance/main?user_id=177&appuser=prafulsshah%40yahoo.com"
+                    class="ef-product-card">
+                    <span class="ef-product-icon ef-blue">
+                        <i class="fa-solid fa-calculator"></i>
+                    </span>
+                    <span class="ef-product-copy">
+                        <h3>Accounting & Finance</h3>
+                        <p>Manage vouchers, ledgers, reports, requests, and finance approvals</p>
+                    </span>
+                    <i class="fa-solid fa-chevron-right ef-card-arrow"></i>
+                </a>
+
+                <a href="http://localhost/index.php/procurement/admin?user_id=177&appuser=prafulsshah%40yahoo.com"
+                    class="ef-product-card">
+                    <span class="ef-product-icon ef-purple">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </span>
+                    <span class="ef-product-copy">
+                        <h3>Procurement</h3>
+                        <p>Launch requisitions, approvals, vendors, RFQ, purchase orders and invoices</p>
+                    </span>
+                    <i class="fa-solid fa-chevron-right ef-card-arrow"></i>
+                </a>
+
+                <a href="http://localhost/index.php/project-management?user_id=177&appuser=prafulsshah%40yahoo.com&brand_id=1" class="ef-product-card">
+                    <span class="ef-product-icon ef-indigo">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </span>
+                    <span class="ef-product-copy">
+                        <h3>Project Management</h3>
+                        <p>Plan projects, assign work, track boards, milestones, meetings, and reports</p>
+                    </span>
+                    <i class="fa-solid fa-chevron-right ef-card-arrow"></i>
+                </a>
+            </section>
+
+            <!-- User Module Stats -->
+            <section class="ef-stats-grid" aria-label="Module overview">
+                <article class="ef-stat-card" onclick="location.href='items/index'">
+                    <div class="ef-stat-left">
+                        <span class="ef-stat-icon ef-soft-blue">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </span>
+                        <div class="ef-stat-text">
+                            <p class="ef-stat-label">Total Modules</p>
+                            <p class="ef-stat-number">
+                                2</p>
+                            <span class="ef-stat-trend ef-trend-up">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                <strong>12%</strong> from last month
+                            </span>
+                        </div>
+                    </div>
+                    <span class="ef-stat-graph ef-soft-blue">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </span>
+                </article>
+
+                <article class="ef-stat-card" onclick="location.href='items/index?search=Online'">
+                    <div class="ef-stat-left">
+                        <span class="ef-stat-icon ef-soft-green">
+                            <i class="fa-solid fa-wifi"></i>
+                        </span>
+                        <div class="ef-stat-text">
+                            <p class="ef-stat-label">Online Modules</p>
+                            <p class="ef-stat-number">
+                                0                            </p>
+                            <span class="ef-stat-trend ef-trend-green">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                <strong>8%</strong> from last month
+                            </span>
+                        </div>
+                    </div>
+                    <span class="ef-stat-graph ef-soft-green">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                </article>
+
+                <article class="ef-stat-card" onclick="location.href='items/index?search=Offline'">
+                    <div class="ef-stat-left">
+                        <span class="ef-stat-icon ef-soft-orange">
+                            <!-- <i class="fa fa-ban"></i> -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-wifi-off-icon lucide-wifi-off">
+                                <path d="M12 20h.01" />
+                                <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+                                <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+                                <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+                                <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+                                <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+                                <path d="m2 2 20 20" />
+                            </svg>
+                        </span>
+                        <div class="ef-stat-text">
+                            <p class="ef-stat-label">Offline Modules</p>
+                            <p class="ef-stat-number">
+                                2                            </p>
+                            <span class="ef-stat-trend ef-trend-down">
+                                <i class="fa-solid fa-arrow-down"></i>
+                                <strong>4%</strong> from last month
+                            </span>
+                        </div>
+                    </div>
+                    <span class="ef-stat-graph ef-soft-orange">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                </article>
+            </section>
+
+            <!-- Quick Access -->
+
+                            <!-- Non-admin tools - existing functionality preserved -->
+                <section aria-label="User tools">
+                    <div class="ef-section-head">
+                        <h2 class="ef-section-title">Module Tools</h2>
+                    </div>
+
+                    <div class="ef-quick-grid">
+                        <div class="ef-quick-card" onclick="location.href='http://localhost/index.php/items/vendor'">
+                            <span class="ef-quick-icon"><i class="fa-solid fa-eye"></i></span>
+                            <h4>View Efactor Models</h4>
+                            <p>Browse all available models</p>
+                        </div>
+
+                        <div class="ef-quick-card" onclick="location.href='http://localhost/index.php/items/vendor'">
+                            <span class="ef-quick-icon"><i class="fa-solid fa-key"></i></span>
+                            <h4>APP ID Generation</h4>
+                            <p>Generate and manage app IDs</p>
+                        </div>
+
+                        <div class="ef-quick-card">
+                            <span class="ef-quick-icon"><i class="fa-solid fa-upload"></i></span>
+                            <h4>App Registration</h4>
+                            <p>Register new application details</p>
+                        </div>
+
+                        <div class="ef-quick-card" onclick="window.location.href='http://localhost/resources.html'">
+                            <span class="ef-quick-icon"><i class="fa-regular fa-circle-question"></i></span>
+                            <h4>API Form Help</h4>
+                            <p>How to add API form</p>
+                        </div>
+                    </div>
+                </section>
+            
+            <!-- Videos / Tutorials -->
+            <section aria-label="Videos and tutorials">
+                <div class="ef-section-head">
+                    <h2 class="ef-section-title">Videos / Tutorials</h2>
+                    <a class="ef-section-link" href="javascript:void(0);">View all tutorials <i
+                            class="fa-solid fa-chevron-right"></i></a>
+                </div>
+
+                <div class="ef-videos-grid">
+                    <article class="ef-video-card">
+                        <div class="ef-video-media">
+                            <span class="ef-video-duration">5:24</span>
+                            <video controls preload="metadata">
+                                <source src="https://efactor.tech/appstore/app_install.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="ef-video-info">
+                            <h4>Getting Started with GRID</h4>
+                            <p>Learn how to create your first QR code and manage smart links effectively.</p>
+                            <a class="ef-watch-link" href="https://efactor.tech/appstore/app_install.mp4"
+                                target="_blank">
+                                Watch tutorial <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="ef-video-card">
+                        <div class="ef-video-media">
+                            <span class="ef-video-duration">6:15</span>
+                            <video controls preload="metadata">
+                                <source src="https://efactor.tech/appstore/peer-to-peer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="ef-video-info">
+                            <h4>Create Digital Visiting Cards</h4>
+                            <p>Step-by-step guide to create, customize, and share your digital visiting cards.</p>
+                            <a class="ef-watch-link" href="https://efactor.tech/appstore/peer-to-peer.mp4"
+                                target="_blank">
+                                Watch tutorial <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="ef-video-card">
+                        <div class="ef-video-media">
+                            <span class="ef-video-duration">4:20</span>
+                            <video controls preload="metadata">
+                                <source src="https://efactor.tech/appstore/ping.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="ef-video-info">
+                            <h4>Ping Setup Guide</h4>
+                            <p>Understand the ping workflow and setup steps for your connected module.</p>
+                            <a class="ef-watch-link" href="https://efactor.tech/appstore/ping.mp4" target="_blank">
+                                Watch tutorial <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="ef-video-card">
+                        <div class="ef-video-media">
+                            <span class="ef-video-duration">7:10</span>
+                            <video controls preload="metadata">
+                                <source src="https://efactor.tech/appstore/addnet.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="ef-video-info">
+                            <h4>Adding Device to Network</h4>
+                            <p>Learn how to connect and manage devices inside your workspace network.</p>
+                            <a class="ef-watch-link" href="https://efactor.tech/appstore/addnet.mp4" target="_blank">
+                                Watch tutorial <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Resources / Downloads -->
+            <section aria-label="Resources and downloads">
+                <div class="ef-section-head">
+                    <h2 class="ef-section-title">Resources</h2>
+                </div>
+
+                <div class="ef-resources-grid">
+                    <article class="ef-resource-card">
+                        <h4><i class="fas fa-download"></i> Download API</h4>
+                        <p>API_Specification.xlsx</p>
+                        <a href="https://efactor.tech/appstore/API_Specification.xlsx" class="ef-primary-btn" download>
+                            <i class="fa-solid fa-download"></i> Download
+                        </a>
+                    </article>
+
+                    <article class="ef-resource-card">
+                        <h4><i class="fas fa-book"></i> Efactor Library</h4>
+                        <p>Open the Efactor library documentation and integration guide.</p>
+                        <a href="https://efactor.tech/v8/EfactorLibrary.html" class="ef-primary-btn" target="_blank">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Library
+                        </a>
+                    </article>
+
+                    <article class="ef-resource-card">
+                        <h4><i class="fas fa-file-code"></i> Provision Files</h4>
+                        <p>Download Java and XML provision files.</p>
+                        <a href="https://efactor.tech/v8/ProvisionActivity.java" class="ef-primary-btn" download>
+                            Java File
+                        </a>
+                        <a href="https://efactor.tech/v8/activity_provision.xml" class="ef-primary-btn" download
+                            style="margin-left: 8px !important;">
+                            XML File
+                        </a>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // ==========================================================
+        // PREMIUM HOME DASHBOARD JS
+        // Existing functionality preserved:
+        // - Fetch dashboard notifications
+        // - Poll every 30 seconds
+        // - Update title unread count
+        // - Keep old routes and links
+        // ==========================================================
+
+        let lastNotificationData = [];
+        let currentUnreadCount = 0;
+
+        const notificationToggle = document.getElementById('efNotificationToggle');
+        const notificationPanel = document.getElementById('efNotificationPanel');
+        const markReadBtn = document.getElementById('efMarkReadBtn');
+        const viewAllNotificationsBtn = document.getElementById('efViewAllNotifications');
+
+        if (notificationToggle && notificationPanel) {
+            notificationToggle.addEventListener('click', function (event) {
+                event.stopPropagation();
+                notificationPanel.classList.toggle('is-open');
+            });
+
+            notificationPanel.addEventListener('click', function (event) {
+                event.stopPropagation();
+            });
+
+            document.addEventListener('click', function () {
+                notificationPanel.classList.remove('is-open');
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    notificationPanel.classList.remove('is-open');
+                }
+            });
+        }
+
+        if (markReadBtn) {
+            markReadBtn.addEventListener('click', function () {
+                const badge = document.getElementById('notifCountBadge');
+                if (badge) {
+                    badge.innerText = '0';
+                }
+
+                document.querySelectorAll('.notification-dot').forEach(function (dot) {
+                    dot.style.display = 'none';
+                });
+            });
+        }
+
+        if (viewAllNotificationsBtn && notificationPanel) {
+            viewAllNotificationsBtn.addEventListener('click', function () {
+                notificationPanel.classList.add('is-open');
+            });
+        }
+
+        function fetchNotifications() {
+            fetch("http://localhost/dashboard/notifications")
+                .then(function (res) {
+                    if (!res.ok) {
+                        throw new Error('Network error');
+                    }
+
+                    return res.json();
+                })
+                .then(function (data) {
+                    const container = document.getElementById("notification-window");
+                    const badge = document.getElementById('notifCountBadge');
+
+                    if (!container) {
+                        return;
+                    }
+
+                    const previousIds = lastNotificationData.map(function (item) {
+                        return String(item.date || '') + String(item.count || '');
+                    });
+
+                    container.innerHTML = "";
+
+                    if (!data || !Array.isArray(data) || data.length === 0) {
+                        container.innerHTML = `
+                            <div class="ef-empty-state">
+                                <i class="fas fa-bell-slash"></i>
+                                <p style="margin:0 !important;">No new notifications</p>
+                            </div>
+                        `;
+
+                        if (badge) {
+                            badge.innerText = '0';
+                        }
+
+                        lastNotificationData = [];
+                        return;
+                    }
+
+                    let totalUsersCount = 0;
+
+                    data.forEach(function (item, idx) {
+                        const dateLabel = item.date || "Just now";
+                        const count = Number(item.count || 0);
+                        const users = Array.isArray(item.users) ? item.users : [];
+
+                        totalUsersCount += count;
+
+                        const isNew = lastNotificationData.length > 0 &&
+                            !previousIds.includes(String(item.date || '') + String(item.count || ''));
+
+                        let firstEmail = 'New dashboard update';
+                        if (users.length > 0 && users[0] && users[0].email) {
+                            firstEmail = users[0].email;
+                        }
+
+                        const avatarText = getNotificationAvatarText(firstEmail, idx);
+                        const avatarColorClass = idx % 3 === 0 ? 'ef-blue' : (idx % 3 === 1 ? 'ef-green' : 'ef-orange');
+
+                        const card = document.createElement("div");
+                        card.className = "notification-item";
+                        if (isNew) {
+                            card.classList.add("new-notification");
+                        }
+
+                        card.innerHTML = `
+                            <div class="notification-avatar ${avatarColorClass}">
+                                ${avatarText}
+                            </div>
+
+                            <div class="notification-body">
+                                <p class="notification-title">
+                                    ${buildNotificationTitle(users, count)}
+                                </p>
+                                <span class="notification-date">${escapeHtml(dateLabel)}</span>
+                            </div>
+
+                            <span class="notification-dot"></span>
+                        `;
+
+                        container.appendChild(card);
+                    });
+
+                    if (badge) {
+                        badge.innerText = String(totalUsersCount);
+                    }
+
+                    lastNotificationData = data;
+                })
+                .catch(function (err) {
+                    console.error("Notification fetch error:", err);
+
+                    const container = document.getElementById("notification-window");
+                    if (container && container.innerHTML.indexOf('Loading notifications') !== -1) {
+                        container.innerHTML = `
+                            <div class="ef-empty-state">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <p style="margin:0 !important;">Unable to load notifications</p>
+                            </div>
+                        `;
+                    }
+                });
+        }
+
+        function buildNotificationTitle(users, count) {
+            if (users.length > 0) {
+                const email = escapeHtml(users[0].email || 'A user');
+                const moreCount = Math.max(0, count - 1);
+
+                if (moreCount > 0) {
+                    return `${email} and ${moreCount} more user${moreCount > 1 ? 's' : ''} registered.`;
+                }
+
+                return `${email} registered successfully.`;
+            }
+
+            if (count > 0) {
+                return `${count} new user${count > 1 ? 's' : ''} registered.`;
+            }
+
+            return `New dashboard notification received.`;
+        }
+
+        function getNotificationAvatarText(text, index) {
+            if (!text || typeof text !== 'string') {
+                return String(index + 1);
+            }
+
+            const cleanText = text.trim();
+            if (!cleanText) {
+                return String(index + 1);
+            }
+
+            return escapeHtml(cleanText.charAt(0).toUpperCase());
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) {
+                return '';
+            }
+
+            return String(str).replace(/[&<>"']/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                if (m === '"') return '&quot;';
+                if (m === "'") return '&#039;';
+                return m;
+            });
+        }
+
+        function updateTitleWithUnreadCount() {
+            fetch('http://localhost/index.php/messages/get_unread_count?t=' + Date.now())
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Network error');
+                    }
+
+                    return response.json();
+                })
+                .then(function (data) {
+                    if (data && data.unread_count !== undefined && data.unread_count !== currentUnreadCount) {
+                        currentUnreadCount = data.unread_count;
+                        document.title = `(${data.unread_count}) Dashboard`;
+                    }
+                })
+                .catch(function (error) {
+                    console.error('Error fetching unread count:', error);
+                })
+                .finally(function () {
+                    setTimeout(updateTitleWithUnreadCount, 5000);
+                });
+        }
+
+        // Smooth video behavior: pause other videos when one starts
+        document.addEventListener('play', function (event) {
+            const target = event.target;
+            if (!target || target.tagName !== 'VIDEO') {
+                return;
+            }
+
+            document.querySelectorAll('.ef-video-media video').forEach(function (video) {
+                if (video !== target) {
+                    video.pause();
+                }
+            });
+        }, true);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            fetchNotifications();
+            setInterval(fetchNotifications, 30000);
+            updateTitleWithUnreadCount();
+        });
+    </script>
+
+</body>
+
+</html>                </div>
+                
+            </div>
+        </div>
+
+        <!-- Modal -->
+<div class="modal fade" id="ajaxModal" role="dialog" aria-labelledby="ajaxModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="ajaxModalTitle" data-title="EFACTOR"></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="ajaxModalContent">
+
+            </div>
+            <div id='ajaxModalOriginalContent' class='hide'>
+                <div class="original-modal-body">
+                    <div class="circle-loader"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>        <!-- Modal -->
+<div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="confirmationModal" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 400px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="confirmationModalTitle">Delete?</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="confirmationModalContent" class="modal-body">
+                <div class="container-fluid">
+                     Are you sure? You won't be able to undo this action!                </div>
+            </div>
+            <div class="modal-footer clearfix">
+                <button id="confirmDeleteButton" type="button" class="btn btn-danger" data-bs-dismiss="modal"><i data-feather="trash-2" class="icon-16"></i> Delete</button>
+                <button type="button" class="btn btn-default" data-bs-dismiss="modal"><i data-feather="x" class="icon-16"></i> Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>        <link rel='stylesheet' type='text/css' href='http://localhost/assets/js/summernote/summernote.css?v=2.7' /><script type='text/javascript'  src='http://localhost/assets/js/summernote/summernote.min.js?v=2.7'></script><script type='text/javascript'  src='http://localhost/assets/js/summernote/lang/summernote-en-US.js?v=2.7'></script>        <div style='display: none;'>
+            <script type='text/javascript'>
+                feather.replace();
+
+            </script>
+        </div>
+
+    </body>
+</html>

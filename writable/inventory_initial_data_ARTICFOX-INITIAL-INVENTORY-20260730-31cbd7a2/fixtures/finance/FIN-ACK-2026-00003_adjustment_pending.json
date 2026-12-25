@@ -1,0 +1,14 @@
+{
+    "bridge": {
+        "source_module": "finance",
+        "target_module": "inventory",
+        "request_key": "inventory.adjustment.requested",
+        "request_status": "pending"
+    },
+    "payload": {
+        "decision": "pending",
+        "amount_inr": 500,
+        "fixture_source": "local_development_integration_fixture",
+        "run_id": "ARTICFOX-INITIAL-INVENTORY-20260730-31cbd7a2"
+    }
+}

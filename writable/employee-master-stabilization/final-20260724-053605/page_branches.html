@@ -1,0 +1,57 @@
+<div class="hrms-page employees-branches-page">
+  <div class="page-header-row">
+    <div>
+      <h2 class="page-title">Branches</h2>
+      <p class="page-subtitle">Brand-scoped branch masters. Manage configuration from Employee Setup.</p>
+    </div>
+    <div class="page-actions">
+      <a href="#employee-setup" data-route="employee-setup" class="btn btn-secondary">Employee Setup</a>
+    </div>
+  </div>
+
+  <div class="kpi-strip" aria-label="Branch summary">
+    <div class="kpi-item"><span class="kpi-label">Branches</span><span class="kpi-value">5</span></div>
+  </div>
+
+      <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Code</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+                      <tr>
+              <td>Corporate Office</td>
+              <td>CORP</td>
+              <td>active</td>
+            </tr>
+                      <tr>
+              <td>Main Factory</td>
+              <td>MAIN</td>
+              <td>active</td>
+            </tr>
+                      <tr>
+              <td>TM Demo Head Office</td>
+              <td>TMDEMO-HO</td>
+              <td>active</td>
+            </tr>
+                      <tr>
+              <td>Warehouse Branch</td>
+              <td>WH-01</td>
+              <td>active</td>
+            </tr>
+                  </tbody>
+      </table>
+    </div>
+  </div>
+<style>
+.employees-branches-page .page-header-row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.employees-branches-page .page-subtitle{margin:.25rem 0 0;opacity:.8}
+.employees-branches-page .kpi-strip{display:flex;gap:1rem;margin-bottom:1rem}
+.employees-branches-page .kpi-item{display:flex;flex-direction:column}
+.employees-branches-page .table-wrap{overflow-x:auto}
+.employees-branches-page .empty-state{padding:1.5rem;opacity:.8}
+</style>

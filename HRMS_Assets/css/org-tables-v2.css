@@ -1,0 +1,70 @@
+/* Departments + Designations registers styled like the Internal Careers table.
+   Loaded after the pages' inline styles. Theme tokens only. */
+
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-card,.desig-card){background:var(--ems-surface);border:1px solid var(--ems-border-card);border-radius:8px;box-shadow:var(--ems-shadow-card);min-width:0;overflow:hidden}
+
+/* Toolbar */
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-filter-bar,.desig-filter-bar){padding:12px 14px;gap:8px;border-bottom:1px solid var(--ems-border);background:transparent}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-filter-input,.dept-filter-select,.desig-filter-input,.desig-filter-select){height:38px;min-height:38px;border-radius:6px;border:1px solid var(--ems-border-control);background:var(--ems-control-bg);color:var(--ems-text);font-size:13px;font-weight:400}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-filter-input,.desig-filter-input){padding-left:35px}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-filter-input,.dept-filter-select,.desig-filter-input,.desig-filter-select):focus{border-color:var(--ems-primary);box-shadow:none}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-result-count,.desig-result-count){font-size:12px;font-weight:500;color:var(--ems-text-muted)}
+
+/* Table */
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-table-wrap,.desig-table-wrap){background:transparent}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-table,.desig-table){border-collapse:separate;border-spacing:0}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-table,.desig-table) th{padding:10px 12px;background:var(--ems-surface-soft);border-bottom:1px solid var(--ems-border);color:var(--ems-text-muted);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-table,.desig-table) td{padding:0 12px;height:68px;border-bottom:1px solid var(--ems-border-light);vertical-align:middle;color:var(--ems-text);font-size:13px;font-weight:400;background:transparent}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-table,.desig-table) tbody tr{background:transparent;cursor:pointer}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-table,.desig-table) tbody tr:hover{background:var(--ems-surface-soft)}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-table,.desig-table) tbody tr:hover .org-chevron{background:var(--ems-primary-soft)}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-table,.desig-table) tbody tr:focus-visible{outline:2px solid var(--ems-blue);outline-offset:-2px;box-shadow:none;background:var(--ems-surface-soft)}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-table,.desig-table) tbody tr:last-child td{border-bottom:0}
+
+/* Name column: icon tile + two-line copy */
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-person{display:flex;align-items:center;gap:10px;min-width:0}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-glyph{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:8px;background:var(--ems-purple-soft);color:var(--ems-purple)}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-glyph svg{width:16px;height:16px}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-copy{min-width:0}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-name-cell,.desig-title-cell){font-size:13px;font-weight:600;line-height:1.3;color:var(--ems-text)}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-code-cell,.desig-code-cell,.desig-cell-sub,.dept-manager-role){margin-top:2px;font-size:12px;font-weight:400;color:var(--ems-text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .desig-title-compact{font-size:13px;font-weight:600}
+
+/* Two-line value cells (like Openings) */
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-cell{min-width:0}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-cell strong{display:block;font-size:13px;font-weight:600;color:var(--ems-text);font-variant-numeric:tabular-nums}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-cell small{display:block;margin-top:2px;font-size:12px;color:var(--ems-text-muted)}
+
+/* HOD */
+.erp-page:is(.ems-dept-page,.ems-desig-page) .dept-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:8px;background:var(--ems-blue-soft);color:var(--ems-blue);border:0;font-size:12px;font-weight:600}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .dept-manager-name{font-size:13px;font-weight:600;color:var(--ems-text)}
+
+/* Numbers (designations) */
+.erp-page:is(.ems-dept-page,.ems-desig-page) .desig-number{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:24px;padding:2px 8px;border-radius:5px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--ems-surface-soft);color:var(--ems-text);border:1px solid var(--ems-border)}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .desig-number.is-zero{background:transparent;border-color:transparent;color:var(--ems-text-muted);font-weight:500}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .desig-number.has-joining{background:var(--ems-blue-soft);color:var(--ems-blue);border-color:transparent}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .desig-number.has-vacancy{background:var(--ems-orange-soft);color:var(--ems-orange);border-color:transparent}
+
+/* Status badge */
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-badge{display:inline-flex;align-items:center;justify-content:center;min-height:0;height:auto;padding:3px 8px;border-radius:5px;border:1px solid var(--ems-border);background:var(--ems-surface-soft);color:var(--ems-text-soft);font-size:11px;font-weight:500;line-height:1.3;white-space:nowrap}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-badge::before{display:none}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-badge.success{background:var(--ems-green-soft);color:var(--ems-green);border-color:transparent}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-badge.warning{background:var(--ems-orange-soft);color:var(--ems-orange);border-color:transparent}
+.erp-page:is(.ems-dept-page,.ems-desig-page) .org-badge.danger{background:var(--ems-red-soft);color:var(--ems-red);border-color:transparent}
+
+/* Row actions */
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-row-actions,.desig-row-actions){display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-icon-btn,.desig-icon-btn,.org-chevron){width:34px;height:34px;display:inline-grid;place-items:center;flex:0 0 auto;border:1px solid var(--ems-border-control);border-radius:6px;background:var(--ems-control-bg);color:var(--ems-text);transform:none;box-shadow:none}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-icon-btn,.desig-icon-btn):hover{background:var(--ems-control-hover-bg);border-color:var(--ems-border-control);transform:none}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-icon-btn,.desig-icon-btn).danger{color:var(--ems-red);background:var(--ems-control-bg);border-color:var(--ems-border-control)}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-icon-btn,.desig-icon-btn).danger:hover{background:var(--ems-red-soft)}
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-icon-btn,.desig-icon-btn,.org-chevron) svg{width:15px;height:15px}
+
+/* Footer */
+.erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-foot,.desig-foot){padding:10px 14px;border-top:1px solid var(--ems-border);background:transparent;font-size:12px;font-weight:400;color:var(--ems-text-muted)}
+
+/* Phone: keep the pages' own stacked-row behaviour; just tidy the chevron. */
+@media(max-width:768px){
+  .erp-page:is(.ems-dept-page,.ems-desig-page) :is(.dept-table,.desig-table) td{height:auto;padding:12px}
+  .erp-page:is(.ems-dept-page,.ems-desig-page) .org-chevron{display:none}
+}

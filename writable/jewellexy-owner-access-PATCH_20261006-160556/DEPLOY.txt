@@ -1,0 +1,27 @@
+JEWELLEXY OWNER ACCESS — SERVER PATCH
+=====================================
+
+Contents (paths relative to web root / www):
+  app/Controllers/Inventory/InventoryBaseController.php
+  sql/01_jewellexy_live_owner_access.sql
+  sql/02_jewellexy_access_diagnostic.sql
+
+Deploy order
+------------
+1. BACKUP erp_db (and current InventoryBaseController.php).
+2. Upload/overwrite:
+     app/Controllers/Inventory/InventoryBaseController.php
+3. On LIVE MySQL, run against erp_db:
+     sql/01_jewellexy_live_owner_access.sql
+4. Optional verify:
+     sql/02_jewellexy_access_diagnostic.sql
+5. Log in as jewellexysrm.acc@gmail.com (Factor user 731) and open Inventory.
+   Expect: company "jewellexy" + Owner (not Viewer / No assigned company).
+
+Do NOT run jewellexy_local_owner_seed.sql on the server (local AMPPS only).
+
+Code fix summary
+----------------
+- Resolve Factor login id → erp_users.id (id match or external_user_id).
+- Honour erp_owner / brand_admin with NULL module_key.
+- Elevate shell role when module access_level is owner/admin.

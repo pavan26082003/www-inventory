@@ -1,0 +1,188 @@
+{
+    "marker": "EREXIT_QA_20260918_044637",
+    "overall": "PASS",
+    "pass": 33,
+    "fail": 0,
+    "results": [
+        {
+            "name": "SETUP_ER_CASE",
+            "ok": true,
+            "detail": "case=7"
+        },
+        {
+            "name": "ER_RESOLVED_EXIT_OUTCOME",
+            "ok": true,
+            "detail": "resolved"
+        },
+        {
+            "name": "ER_EXIT_ONE_CREATED",
+            "ok": true,
+            "detail": "exit_id=8"
+        },
+        {
+            "name": "ER_EXIT_CORRECT_EMPLOYEE",
+            "ok": true,
+            "detail": "emp=2976"
+        },
+        {
+            "name": "ER_EXIT_CORRECT_BRAND",
+            "ok": true,
+            "detail": "brand=1"
+        },
+        {
+            "name": "ER_EXIT_NOT_AUTO_APPROVED",
+            "ok": true,
+            "detail": "submitted"
+        },
+        {
+            "name": "ER_LINKED_TO_EXIT",
+            "ok": true,
+            "detail": "linked=8"
+        },
+        {
+            "name": "EXIT_SOURCE_POINTS_ER",
+            "ok": true,
+            "detail": "er=7"
+        },
+        {
+            "name": "ER_REMAINS_RESOLVED",
+            "ok": true,
+            "detail": "resolved"
+        },
+        {
+            "name": "ER_NOT_AUTO_CLOSED",
+            "ok": true,
+            "detail": "resolved"
+        },
+        {
+            "name": "ER_CONFIDENTIALITY",
+            "ok": true,
+            "detail": "Employment separation initiated following Employee Relations review. Related ER case: ER2-2026-000007."
+        },
+        {
+            "name": "ER_ACTIVITY_CREATED",
+            "ok": true,
+            "detail": "count=1"
+        },
+        {
+            "name": "EXIT_ACTIVITY_CREATED",
+            "ok": true,
+            "detail": "count=1"
+        },
+        {
+            "name": "DUPLICATE_START_NO_NEW_EXIT",
+            "ok": true,
+            "detail": "idempotent=1 count=1"
+        },
+        {
+            "name": "EXISTING_ACTIVE_EXIT_NO_SECOND",
+            "ok": true,
+            "detail": "count=1"
+        },
+        {
+            "name": "EXISTING_ACTIVE_EXIT_LINKED",
+            "ok": true,
+            "detail": "exit=9"
+        },
+        {
+            "name": "REQ_EXIT_RETURN_VIA_EXIT_INTAKE",
+            "ok": true,
+            "detail": "returned_for_information"
+        },
+        {
+            "name": "REQ_ER_RETURN_VIA_ER_INTAKE",
+            "ok": true,
+            "detail": "er_req=119"
+        },
+        {
+            "name": "REQ_ER_NOT_VIA_EXIT_INTAKE",
+            "ok": true,
+            "detail": "Exit intake correctly rejects ER request"
+        },
+        {
+            "name": "REQ_RETURN_CONTROLLER_MODULE_AWARE",
+            "ok": true,
+            "detail": "HRMSRequestsApiController routing"
+        },
+        {
+            "name": "REQ_REJECT_ROUTING",
+            "ok": true,
+            "detail": "shared reject remains blocked; module endpoints own reject"
+        },
+        {
+            "name": "NEG_INVALID_ER_CASE",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "NEG_ER_WITHOUT_EMPLOYEE",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "NEG_WRONG_OUTCOME",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "NEG_INVALID_REQUEST_ID",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "NEG_UNKNOWN_REQUEST_TYPE",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "NEGATIVE_SUITE",
+            "ok": true,
+            "detail": "5/5"
+        },
+        {
+            "name": "REG_EXIT_REQUEST_INTAKE",
+            "ok": true,
+            "detail": "exit=10"
+        },
+        {
+            "name": "REG_ER_REQUEST_INTAKE",
+            "ok": true,
+            "detail": "case=11"
+        },
+        {
+            "name": "REG_NO_V1_WRITES",
+            "ok": true,
+            "detail": "ER model avoids V1 exit tables"
+        },
+        {
+            "name": "CLEANUP_ZERO_REMAINING",
+            "ok": true,
+            "detail": "{\"deleted\":[\"cases=5\",\"exit_cases=3\",\"requests=4\",\"users=7\"],\"remaining_cases\":0,\"remaining_exit\":0,\"remaining_requests\":0,\"remaining_users\":0,\"remaining_total\":0}"
+        },
+        {
+            "name": "PHP_LINT",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "JS_CHECK",
+            "ok": true,
+            "detail": ""
+        }
+    ],
+    "bugs": [],
+    "fixes": [],
+    "cleanup": {
+        "deleted": [
+            "cases=5",
+            "exit_cases=3",
+            "requests=4",
+            "users=7"
+        ],
+        "remaining_cases": 0,
+        "remaining_exit": 0,
+        "remaining_requests": 0,
+        "remaining_users": 0,
+        "remaining_total": 0
+    }
+}

@@ -1,0 +1,185 @@
+HRMS RECRUITMENT AUTOMATIC COMMUNICATIONS — CHANGED FILES
+Generated: 2026-07-31 Asia/Calcutta
+Project root: C:\Program Files\Ampps\www
+
+Scope classification for every entry: RECRUITMENT (source, Recruitment-owned SQL, test, or report).
+No Recruitment-external module source file is included.
+
+PRE-CHANGE EVIDENCE
+Source/database snapshot: writable/backups/hrms-recruitment-auto-communication-20260731-155057
+Snapshot manifest SHA-256: 8C8AFD360793768960ECB093255D2DD77C42F14B7843872F42B99D36340BB725
+
+MODIFIED FILES (17)
+
+1. API/V1/HRMS/Recruitment/CandidatePipelineApiController.php
+   Reason: brand/scoped communication history, explicit retry/resend, and exceptional custom-message endpoints; routine communicate compatibility narrowed.
+   Before: E8FAA9CC906A5116295773247CE4090FE5ECDA1D7B626743D3B6A20422FFD7EB
+   After:  28C55594B324B01F79C5728EC6087ACDF157E4F1E8465D1A31EFA0EDA30BBF64
+
+2. API/V1/HRMS/Recruitment/RecruitmentOnboardingApiController.php
+   Reason: automatically queue acknowledgement-request communication after a governed link is created.
+   Before: 617B61C247066957226932A3E555D935BC023A53026BA79ECE912CA49FA0B357
+   After:  717D31E3A20B408E1E04D43910004FB0493AFB5F662E445EA3ADB0D233E3B132
+
+3. app/Config/HRMS_Routes.php
+   Reason: register communication history/retry/custom routes for both active admin and API v1 route families.
+   Before: 0D7F27D0200033F45397304304BB89DFEBD24314CD3B8032C03F222F6E6AB15D
+   After:  FEAE09E94ADC802EAED869120D25EFBDB1B08579B1A7E271753EE8FF1AB2D8C6
+
+4. app/Controllers/HRMS/HRMSController.php
+   Reason: resolve Recruitment page access through canonical Recruitment permission intents.
+   Before: 313F6765D22D8358C2C2E0E57120366141DF119C23D5852230ECFC5204039E57
+   After:  8200049D109E399DD7B7C8764DB6EB8DD63F8BACC9115FB03816A7A45B1E339A
+
+5. app/Models/HRMS/Recruitment/RecruitmentSetupModel.php
+   Reason: persist and validate event version, recipients, schedule, filters, CC/BCC, retry, internal-only, and candidate-visibility configuration.
+   Before: F25752DAC05A2A8B112AF6C6028E6935C9979E7719EB83A77C7005AC9A1201C6
+   After:  72E9713A7F42C9E3ECEDB314B6B91EBFAD5105078DEE475911DD7104557C6B2F
+
+6. app/Services/HRMS/Recruitment/CandidateApplicationService.php
+   Reason: enqueue application/stage/specific-selection events transactionally and dispatch after commit.
+   Before: 4791B2B6D84701CFA93197E0A3064E005975BBBE85BF407DE868668C1AB8F44D
+   After:  E6CA77CE8C3972F77AC8BFAF5F9FCAC3709D230BBE59433006739815D941185C
+
+7. app/Services/HRMS/Recruitment/InterviewWorkflowService.php
+   Reason: transactional schedule/reschedule/cancel events, 24h/1h reminders, obsolete-reminder cancellation, and explicit retry.
+   Before: 0BF9295E3A373765D5720061D0B2774647DC9C4AB878067D5EE1BBDD11E66B3F
+   After:  FE358960168FDED6B141C61D7CE3B4277307A21C4FE8569384B622B925800992
+
+8. app/Services/HRMS/Recruitment/OfferWorkflowService.php
+   Reason: queue approval/send/expiry/acceptance/decline events without coupling business success to SMTP.
+   Before: 105AAFABA7CAB1306FFFB8979D05954AD72118376BAF12D729DD83109E6BBB74
+   After:  84D30B0CA98EF25759475781754CE25AF7B8C6126DDD637E6F77095719B8C721
+
+9. app/Services/HRMS/Recruitment/RecruitmentCommunicationService.php
+   Reason: deliver immutable snapshots, support CC/BCC, and record provider outcome without rebuilding historical content.
+   Before: 83B512C4360D81DFB0348EA3FDB9F1085896D43E1B45BBC220B9B488E7FD898D
+   After:  AE88CE5425CA1C62914B0B97DAD7FB9DA15FC7FA2A0F187C17509BCEB9777B79
+
+10. app/Services/HRMS/Recruitment/RecruitmentOnboardingWorkflowService.php
+    Reason: transactional onboarding, document, joining-reminder, and employee-created events with post-commit delivery.
+    Before: 8F5532E40784B7DF4E5491926000B7BBA1E9D66AEA8D5686145D4D3E5A6AD522
+    After:  51FA57C40926AE09302A6C96CFE3B097CEA3C0C2419820E4216FB5EC2CC7160C
+
+11. app/Services/HRMS/Recruitment/RecruitmentPermissionResolver.php
+    Reason: align pages/APIs and recognize active legacy talent aliases without allowing read grants to authorize writes.
+    Before: E92DC3B560D78D9F1023AB856865F49C056EB11E8C7212BDEC297726658048B1
+    After:  747F801ADC1CD486B2970F3E7B5E8BBEF38DEA37F2D2FAEA88B8FDD21516DE02
+
+12. app/Services/HRMS/Recruitment/RecruitmentTemplateFieldRegistry.php
+    Reason: define one exact 20-event registry and per-event approved merge fields.
+    Before: 405860D632DDF3A1920FA6E741EBF6687F2CD3C6FEB082A999BFF76576DE8D8F
+    After:  6661E73374A73F70D22C99DFE4FCDCC2C12DB0C26154FAB50A00B09921AAC590
+
+13. app/Services/HRMS/Recruitment/SelectionDecisionService.php
+    Reason: enqueue governed selected/rejected and internal stage events in the selection transaction.
+    Before: 59FB1992AA8FE5B55DA35F29D180B768660B9560CF5159415C942B14D05EABFE
+    After:  8A68ABA0BA2C88019043F9EA4B816ADD961444EE7AFF04A746D979D15D3DA63F
+
+14. app/Views/Hrms/index.php
+    Reason: make Recruitment navigation visibility use the same canonical intent resolver as page/API access.
+    Before: NOT CAPTURED — this shell file was omitted from the task's pre-change source selection; no false hash is asserted.
+    After:  EAE6BD929C3283CE76D67A312E394FC1A396672C896B7EAA9786BBAFEAB25BEE
+
+15. app/Views/Hrms/pages/recruitment/candidate-pipeline.php
+    Reason: replace routine Communicate with Communication History, chronological statuses, preview, resend, and custom message; show additive delivery feedback.
+    Before: ADA0422ADFC4C247566DE3DD13AACD4D3D169C86662BB09C82D4F29F30E31E88
+    After:  D43268ECA5DE1B8170A76700BBC743DFA2E951E19E73E29AE21B9CE31D52CB51
+
+16. app/Views/Hrms/pages/recruitment/setup.php
+    Reason: expose all automatic-delivery controls and explain recorded skip/disabled/suppressed outcomes.
+    Before: C92103B4B5421D3EF8E4801187EDE68AA3513647113274F00B914E09B96D54B7
+    After:  7B72B25624AC2E3E103E039375EADE16420C206C6C49ECAD67F9FB5C7BCA1BB1
+
+17. tests/recruitment/recruitment_to_employee_e2e/run_recruitment_to_employee_e2e.php
+    Reason: cover automatic communication and broaden guaranteed cleanup to correct outbox/timeline columns and residual checks.
+    Before: E4C206F765AB692954ED025207DDF44725A21E35E241A777D1D210D14E6B8845
+    After:  C1BF647B0B642480E7F52BB6CC893DC392CFA13F6CCCBE40E6B99B6107B38B6D
+
+NEW FILES (25 INCLUDING THIS INVENTORY)
+
+18. app/Commands/RecruitmentCommunicationsWork.php
+    Reason: scheduler/CLI worker for due and retrying outbox rows.
+    SHA-256: 833B2D23C59DFEF9133AF1FCBDC0D67C34C8A3AF63F4EE2906E307E2490F60FD
+
+19. app/Services/HRMS/Recruitment/RecruitmentCommunicationOutboxService.php
+    Reason: brand-scoped transactional outbox, immutable snapshots, filters, idempotency, attempts, history, resend, custom messages, and reminder cancellation.
+    SHA-256: 690448CC16718AEAF769CA0F7AA8E443501AFBC8C92891B3DAA5AF38312E588B
+
+20. database/recruitment_cleanup/01_BACKUP_TABLE_PRECHECK.sql
+    Reason: fail-closed dependency, source-table, and row-count precheck.
+    SHA-256: 419BC895EFE6CA25AA6E2956F010E09AB03A6FADDFDD9D0D62CF244A13FF5F3F
+21. database/recruitment_cleanup/02_BACKUP_TABLE_EXPORT_MANIFEST.md
+    Reason: reviewed export locations and hashes.
+    SHA-256: 6614EBA6DF1129B90C04592143AF0056A97C4D417CC5C873810CEEB3E2613174
+22. database/recruitment_cleanup/03_DROP_CONFIRMED_BACKUP_TABLES.sql
+    Reason: guarded drop of only 29 approved/exported tables.
+    SHA-256: 1A9847B1973487A8F296C55729FA56DDF65B9DAE6D285B3EF62CE50EEE696A1C
+23. database/recruitment_cleanup/04_VERIFY_BACKUP_TABLE_REMOVAL.sql
+    Reason: post-drop removal, active workforce, and intentional-retention verification.
+    SHA-256: E4C1C194639CD96F83FA04FDAD6AF829D4AE1CCB395CE23B9F2CF5A4C3A15F27
+24. database/recruitment_cleanup/05_RESTORE_BACKUP_TABLES.sql
+    Reason: explicit reviewed restore path with collision guard.
+    SHA-256: 3B4D0B83015F7E76DAE9820F0A1D4D9C58705D8201AD24978090BA02719FA114
+25. database/recruitment_cleanup/06_CLEAN_CONFIRMED_RECRUITMENT_E2E_RUN.sql
+    Reason: delete one exact exported failed E2E run in dependency-safe order.
+    SHA-256: 8FC40AB6A7671AA7DBDAFAC85033E0593364AC6A5FF6E8844AEE57634D36B5CE
+26. database/recruitment_cleanup/07_VERIFY_TEST_RECORD_CLEANUP.sql
+    Reason: exact post-cleanup run-key verification.
+    SHA-256: DDDC92A812566B15837C5A5F80BD3B97AE90C82E6765D3445C7156A12E5256A9
+27. database/recruitment_cleanup/08_CLEAN_CONFIRMED_ORPHAN_E2E_ROWS.sql
+    Reason: delete only the separately exported/proven orphan interview and timeline rows.
+    SHA-256: 19C18A92FD9EE5AD6137FDB99C1920C09A39E853F85CB6FFA43074D738B9111D
+28. database/recruitment_cleanup/09_VERIFY_CONFIRMED_ORPHAN_REMOVAL.sql
+    Reason: exact orphan cleanup verification.
+    SHA-256: 2906A333F2C63221C1395DCD652A8CEFDF38D82E938510E203FD0CA16149C95D
+29. database/recruitment_cleanup/BACKUP_TABLE_AUDIT.csv
+    Reason: 43-table evidence and disposition inventory.
+    SHA-256: B446B53CD016233D996A1914D60743FA065BF1FD556CC8023FF7EE491220C06F
+30. database/recruitment_cleanup/TEST_RECORD_AUDIT.csv
+    Reason: exact/demo/orphan record inventory after cleanup.
+    SHA-256: 796C3449B223C95071921ADC4137F6F60462BEAE69802AC5557647A9EB5D74CC
+
+31. database/recruitment_communication_outbox/01_PRECHECK.sql
+    Reason: additive migration precheck.
+    SHA-256: 02D393FCF8FC5652095B79C56CDD69DB6D77BCF932A024D1CFEA8DCE5B854DE9
+32. database/recruitment_communication_outbox/02_APPLY.sql
+    Reason: add configuration columns, create outbox/attempt tables, and seed missing brand events.
+    SHA-256: 9ABE9F47BD7475FE724329640FC2B5EE1BA78F553EA8110A5FD7FC6A38A6D733
+33. database/recruitment_communication_outbox/03_VERIFY.sql
+    Reason: verify schema and exact per-brand event coverage.
+    SHA-256: 743B47EBD04E1E7E3B4B72863907515362F65760993C32314FFF70130BE45AEA
+34. database/recruitment_communication_outbox/04_ROLLBACK.sql
+    Reason: explicit reviewed rollback; not executed.
+    SHA-256: FBAB0172DEDC112D3F43649126EF9C8D71EBDA32F40F0E2397E651E181EA5D24
+
+35. tests/recruitment/automatic_communications/audit_recruitment_residue.php
+    Reason: repeatable read-only exact/demo/orphan inventory generator.
+    SHA-256: 582769B88983C46E752A322B38377DF17F43DAB52604E85B05C62A963976566A
+36. tests/recruitment/automatic_communications/run_automatic_communication_audit.php
+    Reason: disposable focused automatic-communication, permissions, isolation, retry, and cleanup harness.
+    SHA-256: 6EEA8E55387EF3205071122CE00F2C6A0AA5ECA7E589BF1D368231CF65B25DB9
+
+37. docs/recruitment/automatic_communications/README.md
+    Reason: delivery and operations index.
+    SHA-256: 938AF791575A2857CB47140C7E920647835C4CF7201DBD4B3E83DCED323B3820
+38. docs/recruitment/automatic_communications/ROOT_CAUSE_AND_DESIGN_REPORT.md
+    Reason: root cause, architecture, permissions, interfaces, and scope report.
+    SHA-256: 9CB313E13FABBE450EEA040F5619F5D5493BD901BCFFA8493F9A992BC7238923
+39. docs/recruitment/automatic_communications/AUTOMATIC_COMMUNICATION_EVENT_MATRIX.md
+    Reason: exact 20-event trigger/default-recipient/delivery matrix.
+    SHA-256: B01D591220EC8CF1A6C3A51DBFA7CE137DF4781F442F2E9CBB2B33184BDE1DDE
+40. docs/recruitment/automatic_communications/TEST_REPORT.md
+    Reason: automated, database, browser, cleanup, and runtime result report.
+    SHA-256: 1305912141DFBCDC18E99B61777F9DBFDB1094DE94921D3C7144E57861DDF740
+41. docs/recruitment/automatic_communications/CLEANUP_REPORT.md
+    Reason: exported/dropped/retained table and record evidence.
+    SHA-256: B5A4B978601BD4B61BE97C3E70F123C95C849372C95C1996D6330EB108DAFD92
+42. docs/recruitment/automatic_communications/CHANGED_FILES.txt
+    Reason: this exact inventory. Its final hash is recorded in the external package manifest to avoid a self-referential checksum.
+
+RUNTIME EVIDENCE EXCLUDED FROM CHANGED-FILES PACKAGE
+The writable backup trees, E2E result JSON, framework logs/cache/session data, and browser fixture state are operational evidence, not deployable changed source. The four reviewed backup directories are named in README.md and CLEANUP_REPORT.md. The disposable browser state file no longer exists.
+
+UNRELATED CONCURRENT FILES
+Inventory/Warehouse files observed in the workspace were not opened for editing, are not claimed, and are not included in the Recruitment package.

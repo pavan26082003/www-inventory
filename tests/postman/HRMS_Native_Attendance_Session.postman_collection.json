@@ -1,0 +1,353 @@
+{
+  "info": {
+    "_postman_id": "hrms-native-attendance-session-20261110",
+    "name": "HRMS Native Attendance APIs (Session Cookie)",
+    "description": "Native HRMS Attendance/Employee APIs only.\n\nAuth: browser Factor/HRMS login session cookie `ci_session`.\nNo API keys / Bearer / integration tokens.\n\nBrand and branch are resolved from the authorized HRMS session context (Factor BR… / BH…). Query `branch_id` is a filter within authorized scope, not an authorization override.\n\nSet collection variables:\n- base_url = http://127.0.0.1\n- ci_session = <copy from browser after HRMS login>\n- hrms_employee_id = e.g. 3\n\nDo not paste production secrets or real biometric descriptors into shared collections.\nFace enroll/replace bodies require camera-captured 128-float samples from the authorized HRMS UI workflow.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1" },
+    { "key": "ci_session", "value": "" },
+    { "key": "hrms_employee_id", "value": "3" },
+    { "key": "date", "value": "2026-11-10" },
+    { "key": "month", "value": "2026-11" },
+    { "key": "branch_id", "value": "BH26NDX76FG5" }
+  ],
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "0. Auth notes",
+      "item": [
+        {
+          "name": "How to authenticate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/index.php/signin",
+            "description": "1) Open HRMS in a browser while logged into Factor/main site as an authorized HRMS user.\n2) DevTools → Application → Cookies → copy `ci_session`.\n3) In Postman: Cookies for 127.0.0.1 OR add Cookie header `ci_session={{ci_session}}`.\n4) Global CSRF is off for these attendance employee endpoints (`Config\\\\App::$csrf_protection = false`; attendance paths not in CSRF before-filter).\n5) Brand/branch come from authorized session resolve — not from inventing IDs.\n6) Expired/missing session → redirect/login denial (often HTTP 302 to signin, or 401/403 from requireHrmsAjaxLogin)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Employees",
+      "item": [
+        {
+          "name": "Get all HRMS employees",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/index.php/hrms/admin/employees-data",
+              "host": ["{{base_url}}"],
+              "path": ["index.php", "hrms", "admin", "employees-data"]
+            },
+            "description": "Native employee directory JSON for the authorized session brand/branch scope.\nAlias: /api/v1/hrms/employees/list\nPermission: users.view or users.manage.\nBrand/branch are NOT accepted as authorization params here — session context applies."
+          },
+          "response": [
+            {
+              "name": "Success shape",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Employee list loaded.\",\n  \"data\": {\n    \"/* employee-list page payload: employees/rows, filters, permissions */\": true\n  }\n}"
+            },
+            {
+              "name": "Unauthenticated",
+              "status": "Found / Unauthorized",
+              "code": 302,
+              "_postman_previewlanguage": "text",
+              "body": "Redirect to signin or access-denied body when session is missing/expired."
+            }
+          ]
+        },
+        {
+          "name": "Employee details page (HTML context)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/index.php/hrms/admin/page/employee-details?employee_id={{hrms_employee_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["index.php", "hrms", "admin", "page", "employee-details"],
+              "query": [
+                { "key": "employee_id", "value": "{{hrms_employee_id}}" }
+              ]
+            },
+            "description": "Native employee details is an HTML page route, not a dedicated JSON employee-by-id API.\nFor JSON attendance identity use Registration status / Face status below."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Attendance registration",
+      "item": [
+        {
+          "name": "Attendance DB health",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "url": "{{base_url}}/index.php/hrms/admin/attendance/db-health",
+            "description": "Requires admin attendance/users permissions."
+          },
+          "response": [
+            {
+              "name": "Healthy",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"message\": \"Attendance database connection checked.\",\n  \"data\": {\n    \"configured\": true,\n    \"connected\": true,\n    \"schema_ready\": true,\n    \"tables\": {\n      \"users\": true,\n      \"face_data\": true,\n      \"attendance_events\": true,\n      \"hrms_face_enrollment_audit\": true\n    },\n    \"missing_columns\": []\n  }\n}"
+            },
+            {
+              "name": "Not configured",
+              "status": "Service Unavailable",
+              "code": 503,
+              "body": "{\n  \"success\": false,\n  \"message\": \"Attendance database integration is not configured.\",\n  \"data\": {\n    \"configured\": false,\n    \"connected\": false,\n    \"integration_state\": \"database_not_configured\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Check Attendance registration status",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "url": "{{base_url}}/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/status"
+          },
+          "response": [
+            {
+              "name": "Registered",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"message\": \"Attendance registration status loaded.\",\n  \"data\": {\n    \"status\": \"registered\",\n    \"registered\": true,\n    \"attendance_user_id\": 73,\n    \"attendance_status\": \"active\",\n    \"face_enrolled\": false,\n    \"has_photo\": false,\n    \"legacy_photo_present\": false\n  }\n}"
+            },
+            {
+              "name": "Not registered",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"message\": \"Attendance registration status loaded.\",\n  \"data\": {\n    \"status\": \"not_registered\",\n    \"registered\": false,\n    \"face_enrolled\": false,\n    \"has_photo\": false\n  }\n}"
+            },
+            {
+              "name": "Not found / forbidden",
+              "status": "Not Found / Forbidden",
+              "code": 404,
+              "body": "{\n  \"success\": false,\n  \"message\": \"Employee was not found in the current company.\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Register / sync employee to Attendance",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "url": "{{base_url}}/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/register",
+            "description": "No body. Uses session brand + path employee id.\nRequires directory create/update permission.\nUse staging employee only."
+          },
+          "response": [
+            {
+              "name": "Synced",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"message\": \"Employee registered or synchronized in the Attendance database.\",\n  \"data\": {\n    \"status\": \"registered\",\n    \"registered\": true,\n    \"attendance_user_id\": 73,\n    \"attendance_status\": \"active\",\n    \"face_enrolled\": false,\n    \"has_photo\": false,\n    \"legacy_photo_present\": false\n  }\n}"
+            },
+            {
+              "name": "Permission denied",
+              "status": "Forbidden",
+              "code": 403,
+              "body": "{\n  \"success\": false,\n  \"message\": \"Employee Directory create/update permission is required.\",\n  \"data\": {}\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Face enrollment",
+      "item": [
+        {
+          "name": "Get face enrollment status",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "url": "{{base_url}}/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/face"
+          },
+          "response": [
+            {
+              "name": "Enrolled",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"message\": \"Face enrollment status loaded.\",\n  \"data\": {\n    \"face_enrolled\": true,\n    \"face_id\": 12,\n    \"enrolled_at\": \"2026-11-01 10:15:00\",\n    \"enrollment_status\": \"enrolled\"\n  }\n}"
+            },
+            {
+              "name": "Not enrolled / not registered",
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "body": "{\n  \"success\": false,\n  \"message\": \"Register the HRMS employee in Attendance before enrolling a face.\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Register employee face",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consent_confirmed\": true,\n  \"replace\": false,\n  \"samples\": [\n    [],\n    [],\n    []\n  ]\n}"
+            },
+            "url": "{{base_url}}/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/face",
+            "description": "Replace empty sample arrays with THREE camera-captured arrays of exactly 128 floats each.\nDo not invent descriptors.\nRequires directory.update or attendance.face.enroll / attendance.workbench.manage.\nStaging only."
+          },
+          "response": [
+            {
+              "name": "Enrolled",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"message\": \"Employee face enrolled successfully.\",\n  \"data\": {\n    \"face_enrolled\": true,\n    \"face_id\": 12,\n    \"enrolled_at\": \"2026-11-10 12:00:00\",\n    \"enrollment_status\": \"enrolled\"\n  }\n}"
+            },
+            {
+              "name": "Validation error",
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "body": "{\n  \"success\": false,\n  \"message\": \"Capture exactly three live face samples.\",\n  \"data\": {}\n}"
+            }
+          ]
+        },
+        {
+          "name": "Replace employee face",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consent_confirmed\": true,\n  \"replace\": true,\n  \"samples\": [\n    [],\n    [],\n    []\n  ]\n}"
+            },
+            "url": "{{base_url}}/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/face",
+            "description": "Same as enroll with replace=true. Camera descriptors required. Staging only."
+          }
+        },
+        {
+          "name": "Revoke face enrollment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": true,\n  \"reason\": \"Staging revoke for Postman verification only.\"\n}"
+            },
+            "url": "{{base_url}}/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/face",
+            "description": "Reason must be 8–250 characters. Staging only."
+          },
+          "response": [
+            {
+              "name": "Revoked",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"message\": \"Biometric enrollment revoked.\",\n  \"data\": {\n    \"face_enrolled\": false,\n    \"face_id\": null,\n    \"enrolled_at\": null,\n    \"enrollment_status\": \"not_enrolled\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Daily / Monthly attendance",
+      "item": [
+        {
+          "name": "Get Daily Attendance",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/index.php/hrms/admin/attendance/daily-data?date={{date}}&limit=100&branch_id={{branch_id}}&auto_sync=0",
+              "host": ["{{base_url}}"],
+              "path": ["index.php", "hrms", "admin", "attendance", "daily-data"],
+              "query": [
+                { "key": "date", "value": "{{date}}" },
+                { "key": "limit", "value": "100" },
+                { "key": "branch_id", "value": "{{branch_id}}", "description": "Optional filter within authorized session brand; Factor BH… key" },
+                { "key": "department_id", "value": "", "disabled": true },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "status", "value": "", "disabled": true },
+                { "key": "auto_sync", "value": "0" },
+                { "key": "force_sync", "value": "0", "disabled": true }
+              ]
+            },
+            "description": "Permission: attendance.daily view.\nAlias: /api/v1/hrms/attendance/daily\nbrand_id is forced from session (getCurrentBrandId), not client-chosen authorization.\nbranch_id filter uses Factor BH… identifiers."
+          },
+          "response": [
+            {
+              "name": "Loaded",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"message\": \"Daily attendance loaded.\",\n  \"data\": {\n    \"rows\": [],\n    \"filtered_employee_count\": 0,\n    \"total_employees\": 0,\n    \"stats\": {},\n    \"sync\": {\n      \"attempted\": false,\n      \"skipped\": true,\n      \"success\": true,\n      \"warning\": null,\n      \"message\": null,\n      \"summary\": null\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Monthly Attendance",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Cookie", "value": "ci_session={{ci_session}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/index.php/hrms/admin/attendance/monthly-data?month={{month}}&limit=500&branch_id={{branch_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["index.php", "hrms", "admin", "attendance", "monthly-data"],
+              "query": [
+                { "key": "month", "value": "{{month}}" },
+                { "key": "limit", "value": "500" },
+                { "key": "branch_id", "value": "{{branch_id}}" },
+                { "key": "employee_id", "value": "{{hrms_employee_id}}", "disabled": true, "description": "Enable for single-employee detail mode" },
+                { "key": "department_id", "value": "", "disabled": true },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "force_sync", "value": "0", "disabled": true }
+              ]
+            },
+            "description": "Permission: attendance.monthly view.\nAlias: /api/v1/hrms/attendance/monthly\nDo not treat shell/page user_id (Factor login) as HRMS employee id; use employee_id for detail."
+          },
+          "response": [
+            {
+              "name": "Loaded",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"message\": \"Monthly attendance loaded.\",\n  \"data\": {\n    \"rows\": [],\n    \"heatmap\": [],\n    \"sync_warning\": null\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

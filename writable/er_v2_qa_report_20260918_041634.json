@@ -1,0 +1,326 @@
+{
+    "run_id": "ERV2_QA_20260918_041621",
+    "pass": 57,
+    "fail": 0,
+    "phase": {
+        "static": true,
+        "create": true,
+        "people": true,
+        "investigation": true,
+        "requests_intake": true,
+        "conversion": true,
+        "duplicate": true,
+        "return_reject": true,
+        "resolution": true,
+        "followup": true,
+        "readiness": true,
+        "close": true,
+        "hold_resume": true,
+        "cancel": true,
+        "er_exit": "NOT_IMPLEMENTED",
+        "negative": true,
+        "ui": true,
+        "v1": true,
+        "exit_reg": true
+    },
+    "results": [
+        {
+            "name": "P1_STATIC_AUDIT",
+            "ok": true,
+            "detail": "page\/api\/assets\/no-v1-writes"
+        },
+        {
+            "name": "FIXTURE_USERS",
+            "ok": true,
+            "detail": "subject=2963"
+        },
+        {
+            "name": "P2_CASE_CREATED",
+            "ok": true,
+            "detail": "id=2 status=open"
+        },
+        {
+            "name": "P2_ACTIVITY",
+            "ok": true,
+            "detail": "events=1"
+        },
+        {
+            "name": "P3_PEOPLE",
+            "ok": true,
+            "detail": "count=5 rels=reporter,subject,affected,witness,manager"
+        },
+        {
+            "name": "P3_INVALID_EMPLOYEE",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "P4_INVESTIGATION",
+            "ok": true,
+            "detail": "entries=5 status=open"
+        },
+        {
+            "name": "P5_REQUEST_INTAKE",
+            "ok": true,
+            "detail": "request_id=115"
+        },
+        {
+            "name": "P5_REVIEW_PAYLOAD",
+            "ok": true,
+            "detail": "status=pending"
+        },
+        {
+            "name": "P6_TAKE_INTO_ER",
+            "ok": true,
+            "detail": "case=3 status=open"
+        },
+        {
+            "name": "P6_DUPLICATE_PROTECTED",
+            "ok": true,
+            "detail": "cases=1"
+        },
+        {
+            "name": "P7_RETURN_FOR_INFO",
+            "ok": true,
+            "detail": "status=returned_for_information"
+        },
+        {
+            "name": "P7_REJECT_REQUEST",
+            "ok": true,
+            "detail": "cases=0"
+        },
+        {
+            "name": "P7_CONVERT_USES_V2",
+            "ok": true,
+            "detail": "Requests convertToHrCase -> ER V2"
+        },
+        {
+            "name": "P8_INVALID_RESOLUTION",
+            "ok": true,
+            "detail": "missing summary blocked"
+        },
+        {
+            "name": "P8_RESOLUTION_SAVED",
+            "ok": true,
+            "detail": "id=1"
+        },
+        {
+            "name": "P8_RESOLVE_CASE",
+            "ok": true,
+            "detail": "status=resolved"
+        },
+        {
+            "name": "P9_ACTION_CREATED",
+            "ok": true,
+            "detail": "required=1 optional=2"
+        },
+        {
+            "name": "P9_ACTION_IN_PROGRESS",
+            "ok": true,
+            "detail": "in_progress"
+        },
+        {
+            "name": "P9_SKIP_REQUIRED_BLOCKED",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "P9_SKIP_OPTIONAL",
+            "ok": true,
+            "detail": "ok"
+        },
+        {
+            "name": "P10_CLOSE_BEFORE_READY",
+            "ok": true,
+            "detail": "Complete the required follow-up actions before closing this case. Blockers: 1 required follow-up action(s) remain."
+        },
+        {
+            "name": "P10_BLOCKERS_PRESENT",
+            "ok": true,
+            "detail": "required_open=1"
+        },
+        {
+            "name": "P10_READY_TRUE",
+            "ok": true,
+            "detail": "{\"ready\":true,\"required_open\":0,\"required_complete\":1}"
+        },
+        {
+            "name": "P11_CLOSE",
+            "ok": true,
+            "detail": "status=closed"
+        },
+        {
+            "name": "P11_READ_AFTER_CLOSE",
+            "ok": true,
+            "detail": "entries=5"
+        },
+        {
+            "name": "P11_CLOSE_TWICE",
+            "ok": true,
+            "detail": "blocked when not resolved"
+        },
+        {
+            "name": "P12_HOLD",
+            "ok": true,
+            "detail": "held_from=open"
+        },
+        {
+            "name": "P12_DATA_INTACT_ON_HOLD",
+            "ok": true,
+            "detail": "people=2"
+        },
+        {
+            "name": "P12_MUTATE_WHILE_HELD_BLOCKED",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "P12_RESUME",
+            "ok": true,
+            "detail": "status=open"
+        },
+        {
+            "name": "P13_CANCEL",
+            "ok": true,
+            "detail": "status=cancelled"
+        },
+        {
+            "name": "P13_CANCEL_BLOCKS_WORKFLOW",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "P14_ER_EXIT_REFERRAL",
+            "ok": true,
+            "detail": "NOT IMPLEMENTED (outcome exists; no Exit case creation)"
+        },
+        {
+            "name": "N1_INVALID_CASE",
+            "ok": true,
+            "detail": "empty"
+        },
+        {
+            "name": "N2_INVALID_EMPLOYEE",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N3_INVALID_REQUEST",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N4_CONVERT_TWICE",
+            "ok": true,
+            "detail": "idempotent"
+        },
+        {
+            "name": "N5_RESOLVE_TWICE",
+            "ok": true,
+            "detail": "blocked on closed\/non-open"
+        },
+        {
+            "name": "N6_CLOSE_OPEN_BEFORE_RESOLVE",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N7_CLOSE_WITH_BLOCKERS",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N8_CLOSE_ALREADY_CLOSED",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N9_INVALID_ENTRY_TYPE",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N10_ACTION_ON_CANCELLED",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N11_CROSS_BRAND",
+            "ok": true,
+            "detail": "empty"
+        },
+        {
+            "name": "N12_UNAUTHORIZED_PERM",
+            "ok": true,
+            "detail": "requests.view cannot triage"
+        },
+        {
+            "name": "N13_INVALID_OUTCOME",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N14_MISSING_REQUIRED",
+            "ok": true,
+            "detail": "blocked"
+        },
+        {
+            "name": "N15_V1_CASE_ID",
+            "ok": true,
+            "detail": "v1_id=5480"
+        },
+        {
+            "name": "P16_UI_STATIC",
+            "ok": true,
+            "detail": "view\/js\/css\/hidden-modal"
+        },
+        {
+            "name": "P16_UI_AUTH_PAGE",
+            "ok": true,
+            "detail": "200 + data-er2-page"
+        },
+        {
+            "name": "P16_UI_AUTH_API",
+            "ok": true,
+            "detail": "cases API"
+        },
+        {
+            "name": "P17_V1_PRESERVED",
+            "ok": true,
+            "detail": "tables+services+page"
+        },
+        {
+            "name": "P18_EXIT_V2_REGRESSION",
+            "ok": true,
+            "detail": "page\/reg\/request wiring+http"
+        },
+        {
+            "name": "CLEANUP_ZERO_REMAINING",
+            "ok": true,
+            "detail": "{\"0\":\"cases=3\",\"1\":\"requests=3\",\"2\":\"users=7\",\"remaining_cases\":0,\"remaining_requests\":0,\"remaining_users\":0,\"pre_cases\":1,\"post_cases\":1}"
+        },
+        {
+            "name": "PHP_LINT",
+            "ok": true,
+            "detail": "modified files"
+        },
+        {
+            "name": "JS_CHECK",
+            "ok": true,
+            "detail": "employee-relations-v2.js"
+        }
+    ],
+    "fixes": [
+        "EmployeeRelationsV2Model::closeCase \u2014 close readiness failure includes blocker details"
+    ],
+    "bugs": [],
+    "cleanup": {
+        "0": "cases=3",
+        "1": "requests=3",
+        "2": "users=7",
+        "remaining_cases": 0,
+        "remaining_requests": 0,
+        "remaining_users": 0
+    },
+    "all_core": true
+}

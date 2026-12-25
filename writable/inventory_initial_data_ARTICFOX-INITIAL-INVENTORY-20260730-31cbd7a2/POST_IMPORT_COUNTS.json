@@ -1,0 +1,21 @@
+{
+    "inventory_items": 669,
+    "inventory_categories": 41,
+    "inventory_item_templates": 5,
+    "inventory_item_attributes": 38,
+    "inventory_product_families": 15,
+    "inventory_boms": 8,
+    "inventory_bom_versions": 8,
+    "inventory_stock_balances": 669,
+    "inventory_serial_numbers": 40,
+    "inventory_batches": 34,
+    "inventory_reorder_rules": 28,
+    "on_hand_qty": 61796,
+    "reserved_qty": 0,
+    "pkg_boxes": 519,
+    "plc_with_fabric": 53,
+    "plc_without_fabric": 80,
+    "raw_materials_rm": 13,
+    "iot_related": 51,
+    "afval_temp_requests": 0
+}

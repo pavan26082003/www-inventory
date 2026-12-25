@@ -1,0 +1,2745 @@
+{
+    "prefix": "PMS-TEST-PROJECT-E2E-20260909120102",
+    "started_at": "2026-09-09T12:01:02+00:00",
+    "snapshot": {
+        "pm_activity_logs": {
+            "count": 77,
+            "max_id": 80
+        },
+        "pm_brand_template_settings": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_comment_attachments": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_comment_context_reads": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_comment_mentions": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_comments": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_custom_field_definitions": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_custom_field_options": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_custom_field_values": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_documents": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_meeting_action_items": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_meeting_attendees": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_meetings": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_message_attachments": {
+            "count": 7,
+            "max_id": 9
+        },
+        "pm_message_contexts": {
+            "count": 6,
+            "max_id": 10
+        },
+        "pm_message_mentions": {
+            "count": 12,
+            "max_id": 18
+        },
+        "pm_message_pins": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_message_reactions": {
+            "count": 1,
+            "max_id": 20
+        },
+        "pm_message_reminders": {
+            "count": 6,
+            "max_id": 10
+        },
+        "pm_message_saves": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_message_thread_members": {
+            "count": 8,
+            "max_id": 13
+        },
+        "pm_message_threads": {
+            "count": 5,
+            "max_id": 6
+        },
+        "pm_messages": {
+            "count": 40,
+            "max_id": 64
+        },
+        "pm_milestone_work_items": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_milestones": {
+            "count": 2,
+            "max_id": 2
+        },
+        "pm_module_permissions": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_module_role_permissions": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_module_roles": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_notifications": {
+            "count": 69,
+            "max_id": 92
+        },
+        "pm_organizations": {
+            "count": 1,
+            "max_id": 1
+        },
+        "pm_people": {
+            "count": 2,
+            "max_id": 3
+        },
+        "pm_permission_audit_logs": {
+            "count": 5,
+            "max_id": 5
+        },
+        "pm_project_configurations": {
+            "count": 3,
+            "max_id": 3
+        },
+        "pm_project_members": {
+            "count": 4,
+            "max_id": 5
+        },
+        "pm_project_plans": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_project_role_permissions": {
+            "count": 96,
+            "max_id": 96
+        },
+        "pm_project_roles": {
+            "count": 6,
+            "max_id": 6
+        },
+        "pm_project_team_members": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_project_teams": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_projects": {
+            "count": 3,
+            "max_id": 3
+        },
+        "pm_release_work_items": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_releases": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_resource_capacity_weeks": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_saved_views": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_scheduled_messages": {
+            "count": 12,
+            "max_id": 28
+        },
+        "pm_settings": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_sprint_burndown_snapshots": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_sprint_work_items": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_sprints": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_team_members": {
+            "count": 2,
+            "max_id": 2
+        },
+        "pm_teams": {
+            "count": 1,
+            "max_id": 1
+        },
+        "pm_templates": {
+            "count": 10,
+            "max_id": 10
+        },
+        "pm_timesheets": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_user_module_roles": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_user_permission_overrides": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_user_settings": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_users": {
+            "count": 1,
+            "max_id": 177
+        },
+        "pm_work_item_acceptance_criteria": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_work_item_checklists": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_work_item_definition_of_done": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_work_item_relationships": {
+            "count": 0,
+            "max_id": 0
+        },
+        "pm_work_items": {
+            "count": 4,
+            "max_id": 4
+        },
+        "pm_work_items_logged_minutes_backup_p4": {
+            "count": 4,
+            "max_id": 4
+        }
+    },
+    "storage": {
+        "files": {
+            "path": "C:\\Program Files\\Ampps\\www\\files",
+            "files": 414
+        },
+        "writable/uploads": {
+            "path": "C:\\Program Files\\Ampps\\www\\writable\\uploads",
+            "files": 32
+        }
+    },
+    "baseline_projects": [
+        "1",
+        "2",
+        "3"
+    ],
+    "people": [
+        {
+            "id": "1",
+            "display_name": "Praful Shah",
+            "erp_user_id": "177",
+            "work_email": "prafulsshah@yahoo.com",
+            "status": "active"
+        },
+        {
+            "id": "3",
+            "display_name": "Violet Evergarden",
+            "erp_user_id": "184",
+            "work_email": "venisirika@gmail.com",
+            "status": "active"
+        }
+    ],
+    "created": {
+        "pm_projects": [
+            16
+        ],
+        "pm_project_configurations": [
+            15
+        ],
+        "pm_project_members": [
+            24,
+            25
+        ],
+        "pm_activity_logs": [
+            499,
+            500,
+            501,
+            502,
+            503,
+            504,
+            505,
+            506,
+            507,
+            508,
+            509,
+            510,
+            511,
+            512,
+            513,
+            514,
+            515,
+            516,
+            517,
+            518,
+            519,
+            520,
+            521,
+            522,
+            523,
+            524,
+            525,
+            526,
+            527,
+            528,
+            529,
+            530,
+            531,
+            532,
+            533,
+            534,
+            535,
+            536,
+            537,
+            538,
+            539,
+            540,
+            541
+        ],
+        "pm_work_items": [
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86
+        ],
+        "pm_comments": [
+            11
+        ],
+        "pm_comment_attachments": [
+            10
+        ],
+        "pm_project_plans": [
+            10
+        ],
+        "pm_milestones": [
+            19,
+            20
+        ],
+        "pm_milestone_work_items": [
+            9
+        ],
+        "pm_meetings": [
+            8
+        ],
+        "pm_meeting_attendees": [
+            13
+        ],
+        "pm_meeting_action_items": [
+            7
+        ],
+        "pm_documents": [
+            13,
+            14
+        ],
+        "pm_message_threads": [
+            11
+        ],
+        "pm_message_thread_members": [
+            18
+        ]
+    },
+    "sessions": [],
+    "notes": {
+        "project_id": 16,
+        "project_code": "PMSTEST-E2E-20260909120102",
+        "project_title": "PMS-TEST-PROJECT-E2E-20260909120102",
+        "work_ids": [
+            79,
+            80,
+            81,
+            82,
+            83
+        ],
+        "extra_files": [
+            "b1a073b302e789a2f6f6d52a97e0c28c695d.txt",
+            "pms-e2e-attachment.txt"
+        ],
+        "milestone_id": 19,
+        "member_id": 25,
+        "meeting_id": 8,
+        "document_id": 13,
+        "channel_thread_id": 11,
+        "lifecycle_final_status": "archived",
+        "files_to_remove": [
+            "users/177/pms/documents/16/versions/b2234a6e010a2abda31f2c81f44a8df5b642.txt",
+            "users/177/pms/documents/16/versions/856ef62137315f642f40a187d85d91d070d8.txt",
+            "users/177/pms/comments/11/attachments/b1a073b302e789a2f6f6d52a97e0c28c695d.txt"
+        ],
+        "files_removed": 3
+    },
+    "results": {
+        "PROJECTS E2E 1-4 home/create/edit/overview": [
+            {
+                "id": "HOME-01",
+                "what": "Projects page loads",
+                "state": "PASS",
+                "note": "status=200 DashboardProjects Pr"
+            },
+            {
+                "id": "HOME-02",
+                "what": "projects/data returns real portfolio",
+                "state": "PASS",
+                "note": "status=200 Projects loaded."
+            },
+            {
+                "id": "HOME-03",
+                "what": "list count matches non-archived rows in DB",
+                "state": "PASS",
+                "note": "api=3 db=3"
+            },
+            {
+                "id": "HOME-04",
+                "what": "Blocked KPI matches blocked work items in DB",
+                "state": "PASS",
+                "note": "kpi=0 db=0"
+            },
+            {
+                "id": "HOME-05",
+                "what": "KPI recompute function exists and is wired",
+                "state": "PASS",
+                "note": "found=yes"
+            },
+            {
+                "id": "HOME-05b",
+                "what": "KPI row ignores active filters",
+                "state": "NOTE",
+                "note": "Total/Active/Blocked/Due Soon count all cards, not the filtered set"
+            },
+            {
+                "id": "HOME-06",
+                "what": "filter honoured server-side: search",
+                "state": "PASS",
+                "note": "rows=1"
+            },
+            {
+                "id": "HOME-06",
+                "what": "filter honoured server-side: status",
+                "state": "PASS",
+                "note": "rows=3"
+            },
+            {
+                "id": "HOME-06",
+                "what": "filter honoured server-side: priority",
+                "state": "PASS",
+                "note": "rows=1"
+            },
+            {
+                "id": "HOME-06",
+                "what": "filter honoured server-side: health",
+                "state": "PASS",
+                "note": "rows=2"
+            },
+            {
+                "id": "HOME-06",
+                "what": "filter honoured server-side: owner",
+                "state": "PASS",
+                "note": "rows=3"
+            },
+            {
+                "id": "HOME-06",
+                "what": "filter honoured server-side: preset/template",
+                "state": "PASS",
+                "note": "rows=0"
+            },
+            {
+                "id": "HOME-07",
+                "what": "reset (no filters) returns the full portfolio again",
+                "state": "PASS",
+                "note": "rows=3"
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: New Project",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: Project Presets",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: Cards/Table",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: Saved views",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: Reset",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: Search filter",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: Status filter",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: Owner filter",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: Priority filter",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: Health filter",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-08",
+                "what": "control present: Preset filter",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "HOME-09",
+                "what": "saved views endpoint answers",
+                "state": "PASS",
+                "note": "status=200 Saved views loaded."
+            },
+            {
+                "id": "HOME-10",
+                "what": "Project Presets catalogue is populated",
+                "state": "PASS",
+                "note": "presets=10"
+            },
+            {
+                "id": "HOME-11",
+                "what": "deep link projects/view/1 renders the workspace",
+                "state": "PASS",
+                "note": "status=200 Project Details | Pr"
+            },
+            {
+                "id": "HOME-12",
+                "what": "deep link is stable on refresh",
+                "state": "PASS",
+                "note": "status=200"
+            },
+            {
+                "id": "HOME-13",
+                "what": "unknown project id does not leak or 500",
+                "state": "PASS",
+                "note": "status=200"
+            },
+            {
+                "id": "CREATE-01",
+                "what": "validation rejects: missing title",
+                "state": "PASS",
+                "note": "status=400 Project title is required."
+            },
+            {
+                "id": "CREATE-01",
+                "what": "validation rejects: due before start",
+                "state": "PASS",
+                "note": "status=400 Project due date cannot be before the start date."
+            },
+            {
+                "id": "CREATE-01",
+                "what": "validation rejects: illegal project code",
+                "state": "PASS",
+                "note": "status=400 Project code may contain only letters, numbers, dots"
+            },
+            {
+                "id": "CREATE-01",
+                "what": "validation rejects: non-member owner",
+                "state": "PASS",
+                "note": "status=400 Choose an active verified PMS person with an ERP/eFa"
+            },
+            {
+                "id": "CREATE-01",
+                "what": "validation rejects: disabled preset",
+                "state": "PASS",
+                "note": "status=400 The selected project preset is disabled or unavailab"
+            },
+            {
+                "id": "CREATE-02",
+                "what": "no orphan project/config/member left by failed creates",
+                "state": "PASS",
+                "note": "before={\"projects\":3,\"config\":3,\"members\":4} after={\"projects\":3,\"config\":3,\"members\":4}"
+            },
+            {
+                "id": "CREATE-03",
+                "what": "project created through the real API",
+                "state": "PASS",
+                "note": "status=200 Project created."
+            },
+            {
+                "id": "CREATE-04",
+                "what": "project row exists in pm_projects",
+                "state": "PASS",
+                "note": "id=16"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted project_code",
+                "state": "PASS",
+                "note": "want=PMSTEST-E2E-20260909120102 got=PMSTEST-E2E-20260909120102"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted title",
+                "state": "PASS",
+                "note": "want=PMS-TEST-PROJECT-E2E-20260909120102 got=PMS-TEST-PROJECT-E2E-20260909120102"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted summary",
+                "state": "PASS",
+                "note": "want=Temporary end-to-end acceptance project. Safe to delete. got=Temporary end-to-end acceptance project. Safe to delete."
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted template_key",
+                "state": "PASS",
+                "note": "want=internal_company got=internal_company"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted status",
+                "state": "PASS",
+                "note": "want=active got=active"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted health",
+                "state": "PASS",
+                "note": "want=healthy got=healthy"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted priority",
+                "state": "PASS",
+                "note": "want=high got=high"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted owner_user_id",
+                "state": "PASS",
+                "note": "want=177 got=177"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted start_date",
+                "state": "PASS",
+                "note": "want=2026-09-09 got=2026-09-09"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted due_date",
+                "state": "PASS",
+                "note": "want=2026-10-24 got=2026-10-24"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted progress",
+                "state": "PASS",
+                "note": "want=0 got=0"
+            },
+            {
+                "id": "CREATE-05",
+                "what": "persisted brand_id",
+                "state": "PASS",
+                "note": "want=1 got=1"
+            },
+            {
+                "id": "CREATE-06",
+                "what": "owner_name denormalised from ERP identity",
+                "state": "PASS",
+                "note": "owner_name=Praful Shah"
+            },
+            {
+                "id": "CREATE-07",
+                "what": "created_by recorded",
+                "state": "PASS",
+                "note": "created_by=177"
+            },
+            {
+                "id": "CREATE-08",
+                "what": "configuration snapshot row created",
+                "state": "PASS",
+                "note": "cfg_id=15"
+            },
+            {
+                "id": "CREATE-09",
+                "what": "configuration inherits the chosen preset",
+                "state": "PASS",
+                "note": "preset=internal_company"
+            },
+            {
+                "id": "CREATE-10",
+                "what": "creator/owner auto-added as project member",
+                "state": "PASS",
+                "note": "member_id=24"
+            },
+            {
+                "id": "CREATE-11",
+                "what": "owner gets the Project Owner role",
+                "state": "PASS",
+                "note": "role=Project Owner"
+            },
+            {
+                "id": "CREATE-12",
+                "what": "owner has full access level",
+                "state": "PASS",
+                "note": "access=full"
+            },
+            {
+                "id": "CREATE-13",
+                "what": "owner allocation defaults to 100%",
+                "state": "PASS",
+                "note": "alloc=100"
+            },
+            {
+                "id": "CREATE-14",
+                "what": "owner membership links a project_role_id",
+                "state": "PASS",
+                "note": "role_id=1"
+            },
+            {
+                "id": "CREATE-15",
+                "what": "duplicate project code rejected",
+                "state": "PASS",
+                "note": "status=409 Project code already exists for this brand."
+            },
+            {
+                "id": "CREATE-16",
+                "what": "duplicate attempt created no second row",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "CREATE-17",
+                "what": "new project appears on Projects home",
+                "state": "PASS",
+                "note": "ids=1,3,2,16"
+            },
+            {
+                "id": "CREATE-18",
+                "what": "Project Workspace opens immediately",
+                "state": "PASS",
+                "note": "status=200 Project Details | Pr"
+            },
+            {
+                "id": "CREATE-19",
+                "what": "project detail API returns the new project",
+                "state": "PASS",
+                "note": "status=200 Project loaded."
+            },
+            {
+                "id": "CREATE-20",
+                "what": "reload shows exactly the saved values",
+                "state": "PASS",
+                "note": "title/code/priority/due = PMS-TEST-PROJECT-E2E-20260909120102|PMSTEST-E2E-20260909120102|high|2026-10-24"
+            },
+            {
+                "id": "EDIT-01",
+                "what": "edit saved through the real API",
+                "state": "PASS",
+                "note": "status=200 Project updated."
+            },
+            {
+                "id": "EDIT-02",
+                "what": "edit persisted title",
+                "state": "PASS",
+                "note": "got=PMS-TEST-PROJECT-E2E-20260909120102 (edi"
+            },
+            {
+                "id": "EDIT-02",
+                "what": "edit persisted priority",
+                "state": "PASS",
+                "note": "got=critical"
+            },
+            {
+                "id": "EDIT-02",
+                "what": "edit persisted health",
+                "state": "PASS",
+                "note": "got=watch"
+            },
+            {
+                "id": "EDIT-02",
+                "what": "edit persisted due_date",
+                "state": "PASS",
+                "note": "got=2026-11-08"
+            },
+            {
+                "id": "EDIT-02",
+                "what": "edit persisted summary",
+                "state": "PASS",
+                "note": "got=Edited summary for acceptance verificati"
+            },
+            {
+                "id": "EDIT-03",
+                "what": "unedited fields are not clobbered",
+                "state": "PASS",
+                "note": "code=PMSTEST-E2E-20260909120102 template=internal_company"
+            },
+            {
+                "id": "EDIT-04",
+                "what": "updated_at advanced",
+                "state": "PASS",
+                "note": "updated_at=2026-09-09 17:31:12"
+            },
+            {
+                "id": "EDIT-05",
+                "what": "reload reflects the edit without stale values",
+                "state": "PASS",
+                "note": "title=PMS-TEST-PROJECT-E2E-20260909120102 (edited)"
+            },
+            {
+                "id": "EDIT-06",
+                "what": "invalid edit rejected: due before start",
+                "state": "PASS",
+                "note": "status=400 Project due date cannot be before the start da"
+            },
+            {
+                "id": "EDIT-06",
+                "what": "invalid edit rejected: empty title",
+                "state": "PASS",
+                "note": "status=400 Project title is required."
+            },
+            {
+                "id": "EDIT-06",
+                "what": "invalid edit rejected: over-long title",
+                "state": "PASS",
+                "note": "status=400 Project title cannot exceed 180 characters."
+            },
+            {
+                "id": "EDIT-06",
+                "what": "invalid edit rejected: invalid priority",
+                "state": "PASS",
+                "note": "status=400 Invalid project priority value."
+            },
+            {
+                "id": "EDIT-06",
+                "what": "invalid edit rejected: invalid health",
+                "state": "PASS",
+                "note": "status=400 Invalid project health value."
+            },
+            {
+                "id": "EDIT-06",
+                "what": "invalid edit rejected: invalid status",
+                "state": "PASS",
+                "note": "status=400 Selected project status is not enabled in Comp"
+            },
+            {
+                "id": "EDIT-07",
+                "what": "rejected edits left the row unchanged",
+                "state": "PASS",
+                "note": "title=102 (edited) priority=critical"
+            },
+            {
+                "id": "EDIT-08",
+                "what": "update against an unknown project id refused",
+                "state": "PASS",
+                "note": "status=404 Project not found."
+            },
+            {
+                "id": "OVR-01",
+                "what": "overview payload loads for a brand-new project",
+                "state": "PASS",
+                "note": "status=200 Project loaded."
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: project",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: configuration",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: plan",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: members",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: work_items",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: milestones",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: meetings",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: documents",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: activity",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: timesheet_summary",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: permissions",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-02",
+                "what": "detail payload exposes: project_statuses",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "OVR-03",
+                "what": "progress is 0 on an empty project",
+                "state": "PASS",
+                "note": "progress=0"
+            },
+            {
+                "id": "OVR-04",
+                "what": "work/milestone/meeting/document counts start at zero",
+                "state": "PASS",
+                "note": "work=0 ms=0 meet=0 docs=0"
+            },
+            {
+                "id": "OVR-05",
+                "what": "member count reflects the single owner",
+                "state": "PASS",
+                "note": "members=1"
+            },
+            {
+                "id": "OVR-06",
+                "what": "empty project reports no next milestone",
+                "state": "PASS",
+                "note": "next="
+            },
+            {
+                "id": "OVR-07",
+                "what": "project creation recorded in the activity log",
+                "state": "PASS",
+                "note": "rows=2"
+            }
+        ],
+        "PROJECTS E2E 5 work": [
+            {
+                "id": "WORK-01",
+                "what": "create work item 1: 102 WI-1 open task",
+                "state": "PASS",
+                "note": "status=200 Work item created."
+            },
+            {
+                "id": "WORK-01",
+                "what": "create work item 2: 2 WI-2 in progress",
+                "state": "PASS",
+                "note": "status=200 Work item created."
+            },
+            {
+                "id": "WORK-01",
+                "what": "create work item 3: 20102 WI-3 overdue",
+                "state": "PASS",
+                "note": "status=200 Work item created."
+            },
+            {
+                "id": "WORK-01",
+                "what": "create work item 4: 20102 WI-4 blocked",
+                "state": "PASS",
+                "note": "status=200 Work item created."
+            },
+            {
+                "id": "WORK-01",
+                "what": "create work item 5: 2 WI-5 unscheduled",
+                "state": "PASS",
+                "note": "status=200 Work item created."
+            },
+            {
+                "id": "WORK-02",
+                "what": "all five work items persisted",
+                "state": "PASS",
+                "note": "ids=79,80,81,82,83"
+            },
+            {
+                "id": "WORK-03",
+                "what": "work item persisted title",
+                "state": "PASS",
+                "note": "got=PMS-TEST-PROJECT-E2E-2026090912010"
+            },
+            {
+                "id": "WORK-03",
+                "what": "work item persisted work_type",
+                "state": "PASS",
+                "note": "got=Task"
+            },
+            {
+                "id": "WORK-03",
+                "what": "work item persisted status",
+                "state": "PASS",
+                "note": "got=To Do"
+            },
+            {
+                "id": "WORK-03",
+                "what": "work item persisted priority",
+                "state": "PASS",
+                "note": "got=High"
+            },
+            {
+                "id": "WORK-03",
+                "what": "work item persisted start_date",
+                "state": "PASS",
+                "note": "got=2026-09-09"
+            },
+            {
+                "id": "WORK-03",
+                "what": "work item persisted due_date",
+                "state": "PASS",
+                "note": "got=2026-09-19"
+            },
+            {
+                "id": "WORK-03",
+                "what": "work item persisted estimate_text",
+                "state": "PASS",
+                "note": "got=8h"
+            },
+            {
+                "id": "WORK-03",
+                "what": "work item persisted description",
+                "state": "PASS",
+                "note": "got=Created by the Projects E2E accept"
+            },
+            {
+                "id": "WORK-03",
+                "what": "work item persisted project_id",
+                "state": "PASS",
+                "note": "got=16"
+            },
+            {
+                "id": "WORK-04",
+                "what": "assignee resolved and denormalised onto the work item",
+                "state": "PASS",
+                "note": "owner_user_id=177 owner_name=Praful Shah"
+            },
+            {
+                "id": "WORK-05",
+                "what": "work item code auto-generated",
+                "state": "PASS",
+                "note": "code=WI-0005"
+            },
+            {
+                "id": "WORK-06",
+                "what": "rejected: missing title",
+                "state": "PASS",
+                "note": "status=400 Work item title is required."
+            },
+            {
+                "id": "WORK-06",
+                "what": "rejected: unknown project",
+                "state": "PASS",
+                "note": "status=404 Project not found."
+            },
+            {
+                "id": "WORK-06",
+                "what": "rejected: invalid type",
+                "state": "PASS",
+                "note": "status=400 This work item type is not enabled for the proje"
+            },
+            {
+                "id": "WORK-06",
+                "what": "rejected: invalid status",
+                "state": "PASS",
+                "note": "status=400 This workflow status is not enabled for the proj"
+            },
+            {
+                "id": "WORK-06",
+                "what": "rejected: invalid priority",
+                "state": "PASS",
+                "note": "status=400 Priority must be Critical, High, Normal or Low."
+            },
+            {
+                "id": "WORK-06",
+                "what": "rejected: due before start",
+                "state": "PASS",
+                "note": "status=400 Work item Due Date cannot be before Start Date."
+            },
+            {
+                "id": "WORK-06",
+                "what": "rejected: invalid assignee",
+                "state": "PASS",
+                "note": "status=400 Assignee must be an active member of the selecte"
+            },
+            {
+                "id": "WORK-06",
+                "what": "rejected: non-member assignee",
+                "state": "PASS",
+                "note": "status=400 Assignee must be an active member of the selecte"
+            },
+            {
+                "id": "WORK-07",
+                "what": "no partial work item left by rejected creates",
+                "state": "PASS",
+                "note": "count=5"
+            },
+            {
+                "id": "WORK-08",
+                "what": "status change accepted",
+                "state": "PASS",
+                "note": "status=200 Work item updated."
+            },
+            {
+                "id": "WORK-09",
+                "what": "status change persisted",
+                "state": "PASS",
+                "note": "status=In Progress"
+            },
+            {
+                "id": "WORK-10",
+                "what": "board move endpoint accepts a valid column",
+                "state": "PASS",
+                "note": "status=200 Work item moved."
+            },
+            {
+                "id": "WORK-11",
+                "what": "board move rejects a column outside the project workflow",
+                "state": "PASS",
+                "note": "status=400 Target status is not part of this project wo"
+            },
+            {
+                "id": "WORK-12",
+                "what": "comment posted on a work item",
+                "state": "PASS",
+                "note": "status=200 Discussion updated."
+            },
+            {
+                "id": "WORK-13",
+                "what": "comment persisted and linked to the work item",
+                "state": "PASS",
+                "note": "comment_id=11"
+            },
+            {
+                "id": "WORK-13b",
+                "what": "comment readable back through the API",
+                "state": "PASS",
+                "note": "status=200 Comments loaded."
+            },
+            {
+                "id": "WORK-14",
+                "what": "attachment uploaded against the work-item comment",
+                "state": "PASS",
+                "note": "status=200 Attachment added."
+            },
+            {
+                "id": "WORK-15",
+                "what": "attachment row persisted",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "WORK-16",
+                "what": "checklist row added",
+                "state": "PASS",
+                "note": "status=200 Checklist item added."
+            },
+            {
+                "id": "WORK-17",
+                "what": "acceptance criteria row added",
+                "state": "PASS",
+                "note": "status=200 Acceptance criterion added."
+            },
+            {
+                "id": "WORK-18",
+                "what": "definition-of-done row added",
+                "state": "PASS",
+                "note": "status=200 Definition of Done item added."
+            },
+            {
+                "id": "WORK-19",
+                "what": "work item relationship created",
+                "state": "PASS",
+                "note": "status=200 Work-item relationship added."
+            },
+            {
+                "id": "WORK-20",
+                "what": "relationships readable back",
+                "state": "PASS",
+                "note": "status=200 Work-item relationships loaded."
+            },
+            {
+                "id": "WORK-21",
+                "what": "self-relationship rejected",
+                "state": "PASS",
+                "note": "status=400 A work item cannot be related to itself."
+            },
+            {
+                "id": "WORK-22",
+                "what": "Watchers is UI-only",
+                "state": "NOTE",
+                "note": "JS renders a Watchers field but no table, route or model produces it"
+            },
+            {
+                "id": "WORK-22b",
+                "what": "Watchers UI cannot display a false count",
+                "state": "PASS",
+                "note": "render is guarded by a truthy count, so it stays hidden"
+            },
+            {
+                "id": "WORK-23",
+                "what": "Tags are absent from Projects/Work",
+                "state": "NOTE",
+                "note": "no table, no route, no UI - feature is MISSING rather than broken"
+            },
+            {
+                "id": "WORK-20",
+                "what": "global Work filtered by project returns only this project",
+                "state": "PASS",
+                "note": "rows=5"
+            },
+            {
+                "id": "WORK-21",
+                "what": "Project Work tab count matches the database",
+                "state": "PASS",
+                "note": "workspace=5 db=5"
+            },
+            {
+                "id": "WORK-22",
+                "what": "Project Work and global Work agree on the same set",
+                "state": "PASS",
+                "note": "workspace=5 global=5"
+            },
+            {
+                "id": "WORK-23",
+                "what": "workspace payload carries the data needed for overdue display",
+                "state": "PASS",
+                "note": "overdue=1"
+            },
+            {
+                "id": "WORK-24",
+                "what": "project work_count refreshed",
+                "state": "PASS",
+                "note": "work_count=5 db=5"
+            },
+            {
+                "id": "WORK-25",
+                "what": "project blocked_count refreshed",
+                "state": "PASS",
+                "note": "blocked=1 db=1"
+            },
+            {
+                "id": "WORK-26",
+                "what": "Project Work exposes an Open in Board action",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "WORK-27",
+                "what": "Open in Board scopes the global Board to the current project",
+                "state": "PASS",
+                "note": "handler=found"
+            },
+            {
+                "id": "WORK-28",
+                "what": "global Board page loads for the project scope",
+                "state": "PASS",
+                "note": "status=200 DashboardWorkBoard E"
+            },
+            {
+                "id": "WORK-29",
+                "what": "workspace has no project-level Board/Kanban tab",
+                "state": "PASS",
+                "note": "tabs=overview,work,plan,milestones,members,agile,meetings,documents,activity,settings"
+            },
+            {
+                "id": "WORK-30",
+                "what": "workspace tab set matches the intended Projects scope",
+                "state": "PASS",
+                "note": "tabs=overview,work,plan,milestones,members,agile,meetings,documents,activity,settings"
+            }
+        ],
+        "PROJECTS E2E 6-7 plan/milestones": [
+            {
+                "id": "PLAN-01",
+                "what": "project plan is part of the workspace payload",
+                "state": "PASS",
+                "note": "keys=id,project_id,scope_summary,primary_goal,success_criteria,review_cadence,deliverables,risks,dependencies,assumptions,constraints,created_at,updated_at"
+            },
+            {
+                "id": "PLAN-02",
+                "what": "project plan saves",
+                "state": "PASS",
+                "note": "status=200 Project plan saved."
+            },
+            {
+                "id": "PLAN-03",
+                "what": "plan persisted with the submitted values",
+                "state": "PASS",
+                "note": "scope=120102 scope"
+            },
+            {
+                "id": "PLAN-04",
+                "what": "plan reload shows the saved values, not stale ones",
+                "state": "PASS",
+                "note": "scope=120102 scope"
+            },
+            {
+                "id": "PLAN-05",
+                "what": "timeline data endpoint answers for this project",
+                "state": "PASS",
+                "note": "status=200 PMS timeline loaded."
+            },
+            {
+                "id": "PLAN-06",
+                "what": "timeline stays scoped to this project",
+                "state": "PASS",
+                "note": "rows=6 foreign=0"
+            },
+            {
+                "id": "PLAN-07",
+                "what": "project start/due are available to the plan view",
+                "state": "PASS",
+                "note": "start=2026-09-09 due=2026-11-08"
+            },
+            {
+                "id": "PLAN-08",
+                "what": "unscheduled work is identifiable in the plan payload",
+                "state": "PASS",
+                "note": "unscheduled=2"
+            },
+            {
+                "id": "PLAN-09",
+                "what": "the dependency created in section 5 is stored for the plan view",
+                "state": "PASS",
+                "note": "relationships=1"
+            },
+            {
+                "id": "PLAN-10",
+                "what": "work item date change accepted",
+                "state": "PASS",
+                "note": "status=200 Work item updated."
+            },
+            {
+                "id": "PLAN-11",
+                "what": "plan/timeline payload reflects the new date immediately",
+                "state": "PASS",
+                "note": "due=2026-09-30"
+            },
+            {
+                "id": "PLAN-12",
+                "what": "project Plan tab is a project-scoped view, not the global Planning page",
+                "state": "PASS",
+                "note": "panel=found"
+            },
+            {
+                "id": "MS-01",
+                "what": "milestones workspace renderer found",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "MS-02",
+                "what": "no project-level Milestones Timeline toggle",
+                "state": "PASS",
+                "note": "list-only confirmed"
+            },
+            {
+                "id": "MS-03",
+                "what": "milestone created",
+                "state": "PASS",
+                "note": "status=200 Milestone created."
+            },
+            {
+                "id": "MS-04",
+                "what": "milestone row persisted",
+                "state": "PASS",
+                "note": "id=19"
+            },
+            {
+                "id": "MS-05",
+                "what": "milestone persisted title",
+                "state": "PASS",
+                "note": "got=PMS-TEST-PROJECT-E2E-202609091"
+            },
+            {
+                "id": "MS-05",
+                "what": "milestone persisted status",
+                "state": "PASS",
+                "note": "got=planned"
+            },
+            {
+                "id": "MS-05",
+                "what": "milestone persisted health",
+                "state": "PASS",
+                "note": "got=healthy"
+            },
+            {
+                "id": "MS-05",
+                "what": "milestone persisted progress",
+                "state": "PASS",
+                "note": "got=0"
+            },
+            {
+                "id": "MS-06",
+                "what": "milestone owner behaviour is consistent between API and UI",
+                "state": "PASS",
+                "note": "stored=no api_accepts_owner=no"
+            },
+            {
+                "id": "MS-06b",
+                "what": "Milestone owner is display-only",
+                "state": "NOTE",
+                "note": "register renders \"Unassigned\"; no create/update input exists to set owner_user_id"
+            },
+            {
+                "id": "MS-07",
+                "what": "milestone due date stored",
+                "state": "PASS",
+                "note": "due=2026-09-29"
+            },
+            {
+                "id": "MS-08",
+                "what": "milestone update accepted",
+                "state": "PASS",
+                "note": "status=200 Milestone updated."
+            },
+            {
+                "id": "MS-09",
+                "what": "milestone update persisted",
+                "state": "PASS",
+                "note": "title/progress/health= (revised)|45|at_risk"
+            },
+            {
+                "id": "MS-10",
+                "what": "linked work item recorded against the milestone",
+                "state": "PASS",
+                "note": "links=1"
+            },
+            {
+                "id": "MS-11",
+                "what": "milestone edit rejected: empty title",
+                "state": "PASS",
+                "note": "status=400 Milestone title cannot be empty."
+            },
+            {
+                "id": "MS-11",
+                "what": "milestone edit rejected: invalid status",
+                "state": "PASS",
+                "note": "status=400 Invalid milestone status."
+            },
+            {
+                "id": "MS-11",
+                "what": "milestone edit rejected: invalid health",
+                "state": "PASS",
+                "note": "status=400 Invalid milestone health."
+            },
+            {
+                "id": "MS-11",
+                "what": "milestone edit rejected: due before start",
+                "state": "PASS",
+                "note": "status=400 Milestone due date cannot be before its star"
+            },
+            {
+                "id": "MS-12",
+                "what": "milestone detail panel data loads",
+                "state": "PASS",
+                "note": "status=200 Milestone loaded."
+            },
+            {
+                "id": "MS-13",
+                "what": "milestone appears in the workspace list after reload",
+                "state": "PASS",
+                "note": "count=1"
+            },
+            {
+                "id": "MS-14",
+                "what": "project milestone_count refreshed",
+                "state": "PASS",
+                "note": "count=1"
+            },
+            {
+                "id": "MS-15",
+                "what": "portfolio next-milestone now names the real milestone",
+                "state": "PASS",
+                "note": "next=PMS-TEST-PROJECT-E2E-20260909120102 MS-1 checkpoint (revised)"
+            },
+            {
+                "id": "MS-16",
+                "what": "milestone can be moved into the past",
+                "state": "PASS",
+                "note": "status=200 Milestone updated."
+            },
+            {
+                "id": "MS-17",
+                "what": "overdue milestone still carries a past due date the UI can flag",
+                "state": "PASS",
+                "note": "due=2026-09-06"
+            },
+            {
+                "id": "MS-18",
+                "what": "project health vs overdue milestone",
+                "state": "NOTE",
+                "note": "project health stayed 'watch' while a milestone is overdue - health is author-set, not derived"
+            },
+            {
+                "id": "MS-19",
+                "what": "milestone changes are journalled to Activity",
+                "state": "PASS",
+                "note": "rows=3"
+            },
+            {
+                "id": "MS-20",
+                "what": "global Milestones view agrees with the project workspace",
+                "state": "PASS",
+                "note": "global=1"
+            }
+        ],
+        "PROJECTS E2E 8-9 members/meetings": [
+            {
+                "id": "MEM-01",
+                "what": "member list endpoint answers",
+                "state": "PASS",
+                "note": "status=200 Project members loaded."
+            },
+            {
+                "id": "MEM-02",
+                "what": "owner is the only member on a new project",
+                "state": "PASS",
+                "note": "members=1"
+            },
+            {
+                "id": "MEM-03",
+                "what": "Project Owner is identified in the list",
+                "state": "PASS",
+                "note": "roles=Project Owner"
+            },
+            {
+                "id": "MEM-04",
+                "what": "Assigned Teams endpoint answers",
+                "state": "PASS",
+                "note": "status=200 Project teams loaded."
+            },
+            {
+                "id": "MEM-05",
+                "what": "person selector feed returns active PMS people",
+                "state": "PASS",
+                "note": "candidates=2"
+            },
+            {
+                "id": "MEM-06",
+                "what": "Project Role catalogue available to the form",
+                "state": "PASS",
+                "note": "roles=6"
+            },
+            {
+                "id": "MEM-07",
+                "what": "a second active PMS person exists to add",
+                "state": "PASS",
+                "note": "people_id=3 Violet Evergarden"
+            },
+            {
+                "id": "MEM-08",
+                "what": "member added at 50% allocation",
+                "state": "PASS",
+                "note": "status=200 Project member added."
+            },
+            {
+                "id": "MEM-09",
+                "what": "member row persisted",
+                "state": "PASS",
+                "note": "member_id=25"
+            },
+            {
+                "id": "MEM-10",
+                "what": "allocation stored exactly as submitted (50)",
+                "state": "PASS",
+                "note": "alloc=50"
+            },
+            {
+                "id": "MEM-11",
+                "what": "member identity denormalised from ERP",
+                "state": "PASS",
+                "note": "name=Violet Evergarden user=184"
+            },
+            {
+                "id": "MEM-12",
+                "what": "derived access level recorded for the role",
+                "state": "PASS",
+                "note": "access=contribute"
+            },
+            {
+                "id": "MEM-13",
+                "what": "allocation 0% accepted and stored as 0",
+                "state": "PASS",
+                "note": "stored=0"
+            },
+            {
+                "id": "MEM-13",
+                "what": "allocation 100% accepted and stored as 100",
+                "state": "PASS",
+                "note": "stored=100"
+            },
+            {
+                "id": "MEM-14",
+                "what": "invalid allocation handled: negative",
+                "state": "PASS",
+                "note": "before=100 after=0 status=200 Project member updated."
+            },
+            {
+                "id": "MEM-14",
+                "what": "invalid allocation handled: over 100",
+                "state": "PASS",
+                "note": "before=0 after=100 status=200 Project member updated."
+            },
+            {
+                "id": "MEM-14",
+                "what": "invalid allocation handled: non-numeric",
+                "state": "PASS",
+                "note": "before=100 after=100 status=200 Project member updated."
+            },
+            {
+                "id": "MEM-15",
+                "what": "0% allocation is reported as 0, not coerced to 100",
+                "state": "PASS",
+                "note": "api_reports=0"
+            },
+            {
+                "id": "MEM-16",
+                "what": "allocation render does not coerce 0 through a falsy default",
+                "state": "PASS",
+                "note": "guard=no \"|| 100\" coercion"
+            },
+            {
+                "id": "MEM-17",
+                "what": "Avg. Project Allocation is computed client-side from member rows",
+                "state": "PASS",
+                "note": "server does not send an average; UI derives it"
+            },
+            {
+                "id": "MEM-18",
+                "what": "member role change accepted",
+                "state": "PASS",
+                "note": "status=200 Project member updated."
+            },
+            {
+                "id": "MEM-19",
+                "what": "member role change persisted",
+                "state": "PASS",
+                "note": "role_id=2"
+            },
+            {
+                "id": "MEM-20",
+                "what": "invalid project role rejected",
+                "state": "PASS",
+                "note": "status=400 Select a valid active project role."
+            },
+            {
+                "id": "MEM-21",
+                "what": "Project Owner cannot be removed from the project",
+                "state": "PASS",
+                "note": "status=400 The current Project Owner cannot be removed. T"
+            },
+            {
+                "id": "MEM-22",
+                "what": "Project Owner role cannot be downgraded from the member list",
+                "state": "PASS",
+                "note": "status=400 Transfer project ownership from Project Settin"
+            },
+            {
+                "id": "MEM-23",
+                "what": "adding the same person twice does not create a duplicate row",
+                "state": "PASS",
+                "note": "rows=1 status=409 This employee is already activ"
+            },
+            {
+                "id": "MEM-24",
+                "what": "forged people_id rejected",
+                "state": "PASS",
+                "note": "status=400 Selected person is not active in the PMS Peopl"
+            },
+            {
+                "id": "MEM-25",
+                "what": "Manage Teams action exists on the Members tab",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "MEM-26",
+                "what": "an active member can be assigned work",
+                "state": "PASS",
+                "note": "status=200 Work item created."
+            },
+            {
+                "id": "MEM-27a",
+                "what": "removal refused while the member still owns work",
+                "state": "PASS",
+                "note": "status=400 Reassign this member's active responsibilities bef"
+            },
+            {
+                "id": "MEM-27b",
+                "what": "refused removal left the membership active",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "MEM-27",
+                "what": "member removal accepted once responsibilities are reassigned",
+                "state": "PASS",
+                "note": "status=200 Project member removed."
+            },
+            {
+                "id": "MEM-28",
+                "what": "removed member is no longer active on the project",
+                "state": "PASS",
+                "note": "active_rows=0"
+            },
+            {
+                "id": "MEM-29",
+                "what": "work can no longer be assigned to the removed member",
+                "state": "PASS",
+                "note": "status=400 Assignee must be an active member of the selec"
+            },
+            {
+                "id": "MEET-01",
+                "what": "project meetings renderer found",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "MEET-02",
+                "what": "no project-level Meetings Calendar toggle",
+                "state": "PASS",
+                "note": "list/register only confirmed"
+            },
+            {
+                "id": "MEET-02b",
+                "what": "at least one active member can be invited",
+                "state": "PASS",
+                "note": "member_ids=24"
+            },
+            {
+                "id": "MEET-03",
+                "what": "meeting created",
+                "state": "PASS",
+                "note": "status=200 Meeting created."
+            },
+            {
+                "id": "MEET-04",
+                "what": "meeting row persisted",
+                "state": "PASS",
+                "note": "id=8"
+            },
+            {
+                "id": "MEET-05",
+                "what": "meeting bound to the current project (not re-pickable)",
+                "state": "PASS",
+                "note": "project_id=16"
+            },
+            {
+                "id": "MEET-06",
+                "what": "meeting persisted title",
+                "state": "PASS",
+                "note": "got=PMS-TEST-PROJECT-E2E-202609091"
+            },
+            {
+                "id": "MEET-06",
+                "what": "meeting persisted meeting_type",
+                "state": "PASS",
+                "note": "got=General Meeting"
+            },
+            {
+                "id": "MEET-06",
+                "what": "meeting persisted status",
+                "state": "PASS",
+                "note": "got=scheduled"
+            },
+            {
+                "id": "MEET-06",
+                "what": "meeting persisted agenda",
+                "state": "PASS",
+                "note": "got=E2E acceptance agenda."
+            },
+            {
+                "id": "MEET-06",
+                "what": "meeting persisted duration_minutes",
+                "state": "PASS",
+                "note": "got=60"
+            },
+            {
+                "id": "MEET-07",
+                "what": "meeting scheduled_at stored",
+                "state": "PASS",
+                "note": "at=2026-09-11 10:00:00"
+            },
+            {
+                "id": "MEET-08",
+                "what": "attendees recorded",
+                "state": "PASS",
+                "note": "attendees=1"
+            },
+            {
+                "id": "MEET-09",
+                "what": "meeting project cannot be changed after creation",
+                "state": "PASS",
+                "note": "status=400 Meeting project cannot be changed after creati"
+            },
+            {
+                "id": "MEET-10",
+                "what": "meeting still belongs to the test project",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "MEET-11",
+                "what": "minutes and decisions saved",
+                "state": "PASS",
+                "note": "status=200 Meeting updated."
+            },
+            {
+                "id": "MEET-12",
+                "what": "minutes persisted",
+                "state": "PASS",
+                "note": "minutes=E2E minutes recorded."
+            },
+            {
+                "id": "MEET-13",
+                "what": "decisions persisted",
+                "state": "PASS",
+                "note": "decisions=E2E decision recorded."
+            },
+            {
+                "id": "MEET-14",
+                "what": "meeting status advanced to completed",
+                "state": "PASS",
+                "note": "status=completed"
+            },
+            {
+                "id": "MEET-15",
+                "what": "attendee record preserved across the edit",
+                "state": "PASS",
+                "note": "attendees=1"
+            },
+            {
+                "id": "MEET-16",
+                "what": "meeting follow-up action created",
+                "state": "PASS",
+                "note": "status=200 Action item created."
+            },
+            {
+                "id": "MEET-17",
+                "what": "action item persisted against the meeting",
+                "state": "PASS",
+                "note": "action_id=7"
+            },
+            {
+                "id": "MEET-18",
+                "what": "action item converts to a work item",
+                "state": "PASS",
+                "note": "status=200 Action item converted to work item."
+            },
+            {
+                "id": "MEET-19",
+                "what": "converted work item lands in this project",
+                "state": "PASS",
+                "note": "work_item=85"
+            },
+            {
+                "id": "MEET-20",
+                "what": "meeting reopens with its saved record",
+                "state": "PASS",
+                "note": "status=200 Meeting loaded."
+            },
+            {
+                "id": "MEET-21",
+                "what": "meeting appears in the project workspace register",
+                "state": "PASS",
+                "note": "count=1"
+            },
+            {
+                "id": "MEET-22",
+                "what": "project meeting_count refreshed",
+                "state": "PASS",
+                "note": "count=1"
+            },
+            {
+                "id": "MEET-23",
+                "what": "meeting rejected: missing title",
+                "state": "PASS",
+                "note": "status=400 Project and meeting title are required."
+            },
+            {
+                "id": "MEET-23",
+                "what": "meeting rejected: invalid status",
+                "state": "PASS",
+                "note": "status=400 Invalid meeting status."
+            },
+            {
+                "id": "MEET-23",
+                "what": "meeting rejected: disabled type",
+                "state": "PASS",
+                "note": "status=400 This meeting type is not enabled for the proje"
+            },
+            {
+                "id": "MEET-23",
+                "what": "meeting rejected: unknown project",
+                "state": "PASS",
+                "note": "status=404 Project not found."
+            }
+        ],
+        "PROJECTS E2E 10-13 docs/activity/settings/channel": [
+            {
+                "id": "DOC-01",
+                "what": "document uploaded to the project",
+                "state": "PASS",
+                "note": "status=200 Document uploaded."
+            },
+            {
+                "id": "DOC-02",
+                "what": "document row persisted",
+                "state": "PASS",
+                "note": "id=13"
+            },
+            {
+                "id": "DOC-03",
+                "what": "document metadata persisted: document_title",
+                "state": "PASS",
+                "note": "got=PMS-TEST-PROJECT-E2E-202609091"
+            },
+            {
+                "id": "DOC-03",
+                "what": "document metadata persisted: document_type",
+                "state": "PASS",
+                "note": "got=Specification"
+            },
+            {
+                "id": "DOC-03",
+                "what": "document metadata persisted: status",
+                "state": "PASS",
+                "note": "got=draft"
+            },
+            {
+                "id": "DOC-03",
+                "what": "document metadata persisted: notes",
+                "state": "PASS",
+                "note": "got=E2E acceptance document."
+            },
+            {
+                "id": "DOC-03",
+                "what": "document metadata persisted: project_id",
+                "state": "PASS",
+                "note": "got=16"
+            },
+            {
+                "id": "DOC-04",
+                "what": "stored file metadata captured",
+                "state": "PASS",
+                "note": "ref=1f2c81f44a8df5b642.txt size=38"
+            },
+            {
+                "id": "DOC-05",
+                "what": "original filename preserved",
+                "state": "PASS",
+                "note": "name=pms-e2e-doc-v1.txt"
+            },
+            {
+                "id": "DOC-06",
+                "what": "first upload is version 1 and current",
+                "state": "PASS",
+                "note": "v=1 current=1"
+            },
+            {
+                "id": "DOC-07",
+                "what": "uploader identity recorded",
+                "state": "PASS",
+                "note": "by=177"
+            },
+            {
+                "id": "DOC-08",
+                "what": "uploaded file exists on disk",
+                "state": "PASS",
+                "note": "path=sions\\b2234a6e010a2abda31f2c81f44a8df5b642.txt"
+            },
+            {
+                "id": "DOC-09",
+                "what": "document detail panel loads",
+                "state": "PASS",
+                "note": "status=200 Document loaded."
+            },
+            {
+                "id": "DOC-10",
+                "what": "detail response is JSON, not a rendering error",
+                "state": "PASS",
+                "note": "len=3595"
+            },
+            {
+                "id": "DOC-11",
+                "what": "preview endpoint serves the document",
+                "state": "PASS",
+                "note": "status=200 len=38"
+            },
+            {
+                "id": "DOC-12",
+                "what": "download endpoint serves the document",
+                "state": "PASS",
+                "note": "status=200 len=38"
+            },
+            {
+                "id": "DOC-13",
+                "what": "anonymous download refused",
+                "state": "PASS",
+                "note": "status=401"
+            },
+            {
+                "id": "DOC-14",
+                "what": "new document version accepted",
+                "state": "PASS",
+                "note": "status=200 New document version uploaded."
+            },
+            {
+                "id": "DOC-15",
+                "what": "version history contains both versions",
+                "state": "PASS",
+                "note": "versions=2"
+            },
+            {
+                "id": "DOC-16",
+                "what": "exactly one version is current",
+                "state": "PASS",
+                "note": "current=1"
+            },
+            {
+                "id": "DOC-17",
+                "what": "the newest version is the current one",
+                "state": "PASS",
+                "note": "v=2"
+            },
+            {
+                "id": "DOC-18",
+                "what": "document metadata update accepted",
+                "state": "PASS",
+                "note": "status=200 Document updated."
+            },
+            {
+                "id": "DOC-19",
+                "what": "project document list shows one current document",
+                "state": "PASS",
+                "note": "listed=1"
+            },
+            {
+                "id": "DOC-20",
+                "what": "project document_count refreshed",
+                "state": "PASS",
+                "note": "count=1"
+            },
+            {
+                "id": "DOC-21",
+                "what": "download of an unknown document is refused cleanly",
+                "state": "PASS",
+                "note": "status=404"
+            },
+            {
+                "id": "DOC-22",
+                "what": "document archive accepted",
+                "state": "PASS",
+                "note": "status=200 Document archived."
+            },
+            {
+                "id": "DOC-23a",
+                "what": "current version is marked archived",
+                "state": "PASS",
+                "note": "status=archived"
+            },
+            {
+                "id": "DOC-23b",
+                "what": "no document row was deleted by archiving",
+                "state": "PASS",
+                "note": "rows=2"
+            },
+            {
+                "id": "DOC-23c",
+                "what": "archived document leaves the workspace Documents register",
+                "state": "PASS",
+                "note": "listed=0"
+            },
+            {
+                "id": "DOC-23d",
+                "what": "workspace register agrees with the project document_count",
+                "state": "PASS",
+                "note": "list=0 count=0"
+            },
+            {
+                "id": "DOC-23e",
+                "what": "archived document is still retrievable from the global Documents feed",
+                "state": "PASS",
+                "note": "global_listed=1"
+            },
+            {
+                "id": "DOC-24",
+                "what": "upload without a file rejected",
+                "state": "PASS",
+                "note": "status=400 Choose a file to upload."
+            },
+            {
+                "id": "DOC-25",
+                "what": "upload without a title rejected",
+                "state": "PASS",
+                "note": "status=400 Project and document title are required."
+            },
+            {
+                "id": "ACT-01",
+                "what": "activity rows were written for this project",
+                "state": "PASS",
+                "note": "rows=43"
+            },
+            {
+                "id": "ACT-02",
+                "what": "activity records project events",
+                "state": "PASS",
+                "note": "project_created,project_updated,project_plan_updated"
+            },
+            {
+                "id": "ACT-02",
+                "what": "activity records work_item events",
+                "state": "PASS",
+                "note": "work_item_created,work_item_moved,comment_added"
+            },
+            {
+                "id": "ACT-02",
+                "what": "activity records milestone events",
+                "state": "PASS",
+                "note": "milestone_created,milestone_updated"
+            },
+            {
+                "id": "ACT-02",
+                "what": "activity records meeting events",
+                "state": "PASS",
+                "note": "meeting_created,meeting_updated"
+            },
+            {
+                "id": "ACT-02",
+                "what": "activity records no member events",
+                "state": "NOTE",
+                "note": "no pm_activity_logs row with object_type=member"
+            },
+            {
+                "id": "ACT-02",
+                "what": "activity records document events",
+                "state": "PASS",
+                "note": "document_uploaded,document_version_uploaded,document_updated"
+            },
+            {
+                "id": "ACT-03",
+                "what": "activity feed endpoint answers for this project",
+                "state": "PASS",
+                "note": "status=200 Activity loaded."
+            },
+            {
+                "id": "ACT-04",
+                "what": "activity feed is scoped to this project",
+                "state": "PASS",
+                "note": "rows=43 foreign=0"
+            },
+            {
+                "id": "ACT-05",
+                "what": "workspace Activity tab is populated",
+                "state": "PASS",
+                "note": "rows=43"
+            },
+            {
+                "id": "ACT-06",
+                "what": "activity is ordered newest first",
+                "state": "PASS",
+                "note": "first=2026-09-09 17:32:15"
+            },
+            {
+                "id": "ACT-07",
+                "what": "every activity row has a readable label",
+                "state": "PASS",
+                "note": "blank=0"
+            },
+            {
+                "id": "ACT-08",
+                "what": "every activity row records an actor",
+                "state": "PASS",
+                "note": "missing_actor=0"
+            },
+            {
+                "id": "SET-01",
+                "what": "project configuration loads into the Settings tab",
+                "state": "PASS",
+                "note": "keys=source_preset_key,source_preset_name,workflow_columns,board_columns,work_item_types,feature_flags,meeting_types,field_rules,configuration_version,is_snapshot,configuration_mode"
+            },
+            {
+                "id": "SET-02",
+                "what": "configuration exposes workflow_columns",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "SET-02",
+                "what": "configuration exposes work_item_types",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "SET-02",
+                "what": "configuration exposes feature_flags",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "SET-02",
+                "what": "configuration exposes meeting_types",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "SET-03",
+                "what": "project-specific configuration saves",
+                "state": "PASS",
+                "note": "status=200 Project configuration saved."
+            },
+            {
+                "id": "SET-04",
+                "what": "configuration change persisted",
+                "state": "PASS",
+                "note": "columns=To Do|In Progress|Review|Blocked|Done|E2E Review"
+            },
+            {
+                "id": "SET-05",
+                "what": "reload shows the saved configuration",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "SET-06",
+                "what": "configuration_version incremented",
+                "state": "PASS",
+                "note": "version=2"
+            },
+            {
+                "id": "SET-07",
+                "what": "configuration rejected: fewer than two workflow columns",
+                "state": "PASS",
+                "note": "status=400 Keep at least two workflow columns."
+            },
+            {
+                "id": "SET-07b",
+                "what": "emptying the type lists never persists an unusable configuration",
+                "state": "PASS",
+                "note": "work_types=5 meeting_types=5"
+            },
+            {
+                "id": "SET-07c",
+                "what": "empty type lists are silently replaced by preset defaults",
+                "state": "NOTE",
+                "note": "the \"Keep at least one work item type and meeting type\" guard is unreachable because normalisation refills first"
+            },
+            {
+                "id": "SET-08",
+                "what": "settings visibility is permission driven",
+                "state": "PASS",
+                "note": "permissions=25"
+            },
+            {
+                "id": "SET-09",
+                "what": "Settings tab is gated on a project settings permission",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "CHAN-01",
+                "what": "Project Channel action exists in the workspace header",
+                "state": "PASS",
+                "note": ""
+            },
+            {
+                "id": "CHAN-02",
+                "what": "Project Channel action is gated on Messages access",
+                "state": "PASS",
+                "note": "canOpenMessages guard present"
+            },
+            {
+                "id": "CHAN-03",
+                "what": "project channel can be resolved/created for this project",
+                "state": "PASS",
+                "note": "status=200 Project channel ready."
+            },
+            {
+                "id": "CHAN-04",
+                "what": "a project channel exists for exactly this project",
+                "state": "PASS",
+                "note": "thread_id=11"
+            },
+            {
+                "id": "CHAN-04b",
+                "what": "the channel is bound to this project id",
+                "state": "PASS",
+                "note": "source_id=16 type=project"
+            },
+            {
+                "id": "CHAN-05",
+                "what": "the resolved channel opens",
+                "state": "PASS",
+                "note": "status=200 Conversation loaded."
+            },
+            {
+                "id": "CHAN-06",
+                "what": "an unrelated project channel is not substituted",
+                "state": "PASS",
+                "note": "asked=1 got=1"
+            },
+            {
+                "id": "CHAN-08",
+                "what": "channel membership is seeded from the project team",
+                "state": "PASS",
+                "note": "members=1"
+            },
+            {
+                "id": "CHAN-07",
+                "what": "channel action carries an explicit project id",
+                "state": "PASS",
+                "note": "explicit data-project-id on the action"
+            }
+        ],
+        "PROJECTS E2E 14-15 lifecycle/permissions": [
+            {
+                "id": "PERM-01",
+                "what": "PMS Administrator reaches the Projects page",
+                "state": "PASS",
+                "note": "status=200"
+            },
+            {
+                "id": "PERM-02",
+                "what": "PMS module-role holder reaches the Projects page",
+                "state": "PASS",
+                "note": "status=200"
+            },
+            {
+                "id": "PERM-03",
+                "what": "user without ERP project_management module access is refused at module entry",
+                "state": "PASS",
+                "note": "status=403 status=403 ERP Project Management module access is "
+            },
+            {
+                "id": "PERM-04",
+                "what": "a non-member cannot read the project detail",
+                "state": "PASS",
+                "note": "status=404 status=404 Project not found."
+            },
+            {
+                "id": "PERM-05",
+                "what": "the project is absent from a non-member portfolio list",
+                "state": "PASS",
+                "note": "listed=1"
+            },
+            {
+                "id": "PERM-06",
+                "what": "a removed member loses project access",
+                "state": "PASS",
+                "note": "status=200"
+            },
+            {
+                "id": "PERM-07",
+                "what": "a removed member cannot edit the project",
+                "state": "PASS",
+                "note": "status=404 Project not found."
+            },
+            {
+                "id": "PERM-08",
+                "what": "Viewer can read the project",
+                "state": "PASS",
+                "note": "status=200 Project loaded."
+            },
+            {
+                "id": "PERM-09",
+                "what": "Viewer cannot edit the project",
+                "state": "PASS",
+                "note": "status=403 You do not have permission to edit this proj"
+            },
+            {
+                "id": "PERM-10",
+                "what": "Viewer cannot create a work item",
+                "state": "PASS",
+                "note": "status=403 You do not have permission to create work it"
+            },
+            {
+                "id": "PERM-11",
+                "what": "Viewer cannot add a member",
+                "state": "PASS",
+                "note": "status=403 You do not have permission to manage members"
+            },
+            {
+                "id": "PERM-12",
+                "what": "Viewer cannot create a milestone",
+                "state": "PASS",
+                "note": "status=403 You do not have permission to manage milesto"
+            },
+            {
+                "id": "PERM-13",
+                "what": "Viewer cannot create a meeting",
+                "state": "PASS",
+                "note": "status=403 You do not have permission to manage meeting"
+            },
+            {
+                "id": "PERM-14",
+                "what": "Viewer cannot save project settings",
+                "state": "PASS",
+                "note": "status=403 You do not have permission to configure this"
+            },
+            {
+                "id": "PERM-15",
+                "what": "Viewer cannot archive the project",
+                "state": "PASS",
+                "note": "status=403 You do not have permission to archive this p"
+            },
+            {
+                "id": "PERM-16",
+                "what": "Project Member can create a work item",
+                "state": "PASS",
+                "note": "status=200 Work item created."
+            },
+            {
+                "id": "PERM-17",
+                "what": "Project Member cannot edit the project",
+                "state": "PASS",
+                "note": "status=403 You do not have permission to edit this proj"
+            },
+            {
+                "id": "PERM-18",
+                "what": "Project Member cannot manage members",
+                "state": "PASS",
+                "note": "status=403 You do not have permission to manage members"
+            },
+            {
+                "id": "PERM-19",
+                "what": "Project Member cannot rewrite project settings",
+                "state": "PASS",
+                "note": "status=403 You do not have permission to configure this"
+            },
+            {
+                "id": "PERM-20",
+                "what": "Project Manager can edit the project",
+                "state": "PASS",
+                "note": "status=200 Project updated."
+            },
+            {
+                "id": "PERM-21",
+                "what": "Project Manager can create a milestone",
+                "state": "PASS",
+                "note": "status=200 Milestone created."
+            },
+            {
+                "id": "PERM-22",
+                "what": "Project Manager clears the members.manage gate a Project Member is refused at",
+                "state": "PASS",
+                "note": "status=403 You cannot assign a project role with permissions "
+            },
+            {
+                "id": "PERM-22b",
+                "what": "a Project Manager still cannot escalate a member into the Project Owner role",
+                "state": "PASS",
+                "note": "status=403 You cannot assign a project role with permissions "
+            },
+            {
+                "id": "PERM-23",
+                "what": "project ownership transfer is backend-only",
+                "state": "NOTE",
+                "note": "transferProjectOwnership() and the project.owner.transfer capability exist, but no route reaches them"
+            },
+            {
+                "id": "PERM-24",
+                "what": "a member row belonging to another project cannot be edited by id",
+                "state": "PASS",
+                "note": "allocation after attempt=100 status=403"
+            },
+            {
+                "id": "PERM-25",
+                "what": "a non-member cannot open the project channel",
+                "state": "PASS",
+                "note": "status=404 Conversation not found or access denied."
+            },
+            {
+                "id": "PERM-26",
+                "what": "document read is gated by membership alone, not by project role",
+                "state": "NOTE",
+                "note": "Viewer sees 1 document(s); getDocuments() applies no canProject() check"
+            },
+            {
+                "id": "LIFE-01",
+                "what": "completion is refused while work items are still open",
+                "state": "PASS",
+                "note": "open=8 status=400 Project cannot be completed yet: 8 open work items"
+            },
+            {
+                "id": "LIFE-02",
+                "what": "an active project cannot be archived directly",
+                "state": "PASS",
+                "note": "status=400 Only Completed or Cancelled projects can be archiv"
+            },
+            {
+                "id": "LIFE-02b",
+                "what": "closing a work item requires a completion note",
+                "state": "PASS",
+                "note": "status=400 Completion movement requires a completion note."
+            },
+            {
+                "id": "LIFE-03",
+                "what": "completion blockers can be cleared through the normal API",
+                "state": "PASS",
+                "note": "remaining open work=0"
+            },
+            {
+                "id": "LIFE-04",
+                "what": "active -> completed succeeds once blockers are clear",
+                "state": "PASS",
+                "note": "status=completed status=200 Project updated."
+            },
+            {
+                "id": "LIFE-05",
+                "what": "completion forces progress to 100",
+                "state": "PASS",
+                "note": "progress=100"
+            },
+            {
+                "id": "LIFE-06",
+                "what": "work items cannot be created on a completed project",
+                "state": "PASS",
+                "note": "status=400 This project is completed. Work items cannot be cr"
+            },
+            {
+                "id": "LIFE-07",
+                "what": "meetings cannot be created on a completed project",
+                "state": "PASS",
+                "note": "status=400 This project is completed. Meetings cannot be crea"
+            },
+            {
+                "id": "LIFE-08",
+                "what": "milestones cannot be created on a completed project",
+                "state": "PASS",
+                "note": "status=400 This project is completed. Milestones cannot be cr"
+            },
+            {
+                "id": "LIFE-09",
+                "what": "project settings cannot be rewritten on a completed project",
+                "state": "PASS",
+                "note": "status=400 This project is completed. Project configuration c"
+            },
+            {
+                "id": "LIFE-10",
+                "what": "a completed project remains readable",
+                "state": "PASS",
+                "note": "status=200 Project loaded."
+            },
+            {
+                "id": "LIFE-11",
+                "what": "archiving requires a real reason",
+                "state": "PASS",
+                "note": "status=400 Add an archive reason before archiving the project"
+            },
+            {
+                "id": "LIFE-12",
+                "what": "completed -> archived succeeds",
+                "state": "PASS",
+                "note": "status=archived status=200 Project archived."
+            },
+            {
+                "id": "LIFE-13",
+                "what": "an archived project is read-only",
+                "state": "PASS",
+                "note": "status=400 Archived projects are read-only. Historical record"
+            },
+            {
+                "id": "LIFE-14",
+                "what": "archiving preserved every child record",
+                "state": "PASS",
+                "note": "{\"pm_work_items\":8,\"pm_milestones\":2,\"pm_meetings\":1,\"pm_documents\":2,\"pm_project_members\":2}"
+            },
+            {
+                "id": "LIFE-15",
+                "what": "an archived project leaves the active portfolio list",
+                "state": "PASS",
+                "note": "active listed=3"
+            },
+            {
+                "id": "LIFE-16",
+                "what": "archived project history remains readable",
+                "state": "PASS",
+                "note": "status=200 Project loaded."
+            },
+            {
+                "id": "LIFE-17",
+                "what": "project channel access after archive",
+                "state": "NOTE",
+                "note": "status=404 - canAccessChannelSource() excludes archived projects, so the channel closes with the project"
+            },
+            {
+                "id": "LIFE-18",
+                "what": "an archived project cannot be reopened through the API",
+                "state": "PASS",
+                "note": "status=400 Archived projects are read-only. Historical record"
+            },
+            {
+                "id": "LIFE-18b",
+                "what": "archive is a one-way door",
+                "state": "NOTE",
+                "note": "updateProject() is the only writer of status and it refuses archived projects, yet the guard message tells the user to reopen the project"
+            }
+        ]
+    },
+    "totals": {
+        "PROJECTS E2E 1-4 home/create/edit/overview": {
+            "pass": 98,
+            "fail": 0,
+            "notes": 1
+        },
+        "PROJECTS E2E 5 work": {
+            "pass": 53,
+            "fail": 0,
+            "notes": 2
+        },
+        "PROJECTS E2E 6-7 plan/milestones": {
+            "pass": 37,
+            "fail": 0,
+            "notes": 2
+        },
+        "PROJECTS E2E 8-9 members/meetings": {
+            "pass": 65,
+            "fail": 0,
+            "notes": 0
+        },
+        "PROJECTS E2E 10-13 docs/activity/settings/channel": {
+            "pass": 67,
+            "fail": 0,
+            "notes": 2
+        },
+        "PROJECTS E2E 14-15 lifecycle/permissions": {
+            "pass": 43,
+            "fail": 0,
+            "notes": 4
+        }
+    },
+    "cleanup": {
+        "deleted": {
+            "pm_work_item_checklists": 1,
+            "pm_work_item_acceptance_criteria": 1,
+            "pm_work_item_definition_of_done": 1,
+            "pm_meeting_attendees": 1,
+            "pm_meeting_action_items": 1,
+            "pm_milestone_work_items": 1,
+            "pm_activity_logs": 61,
+            "pm_comment_attachments": 1,
+            "pm_comments": 1,
+            "pm_documents": 2,
+            "pm_meetings": 1,
+            "pm_milestones": 2,
+            "pm_notifications": 2,
+            "pm_project_configurations": 1,
+            "pm_project_members": 2,
+            "pm_project_plans": 1,
+            "pm_work_item_relationships": 1,
+            "pm_work_items": 8,
+            "pm_message_thread_members": 1,
+            "pm_message_threads": 1,
+            "pm_projects": 1
+        },
+        "total": 92,
+        "drift": [],
+        "orphans": [],
+        "survivors": [
+            1,
+            2,
+            3
+        ],
+        "clean": true,
+        "at": "2026-09-09T12:03:05+00:00"
+    }
+}

@@ -1,0 +1,337 @@
+/* ============================================================
+   FinCore KPI cards — Sales-style independent cards
+   Values scale with card size (container queries + --kpi-cw).
+   html[data-ams-ui] beats page/module !important leftovers.
+   ============================================================ */
+
+html[data-ams-ui] .finance-page :is(
+    .dash-kpi-row,
+    .gl-kpi-row,
+    .vc-kpi-row,
+    .ap-kpi-row,
+    .ar-kpi-row,
+    .bc-kpi-row,
+    .inv-kpi-row,
+    .as-kpi-row,
+    .tx-kpi-row,
+    .pay-kpi-row,
+    .ac-kpi-row,
+    .req-kpi-row,
+    .cs-kpi-row,
+    .fc-company-summary,
+    .fin-reports-kpis,
+    .rp-kpis,
+    .rp-kpi-row,
+    .set-kpi-row,
+    .exp-kpi-row
+),
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-row,
+html[data-ams-ui] .fincore-cs-page .cs-kpi-row {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 188px), 1fr)) !important;
+    gap: 12px !important;
+    margin: 0 0 16px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+html[data-ams-ui] .finance-page :is(
+    .dash-kpi-row,
+    .gl-kpi-row,
+    .vc-kpi-row,
+    .ap-kpi-row,
+    .ar-kpi-row,
+    .bc-kpi-row,
+    .inv-kpi-row,
+    .as-kpi-row,
+    .tx-kpi-row,
+    .pay-kpi-row,
+    .fin-reports-kpis
+) > *:nth-child(n+6),
+html[data-ams-ui] .fincore-cs-page .cs-kpi-row > *:nth-child(n+7),
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-row > *:nth-child(n+7) {
+    display: flex !important;
+}
+
+html[data-ams-ui] .finance-page :is(
+    .dash-kpi-card,
+    .fc-kpi-card,
+    .gl-kpi,
+    .vc-kpi,
+    .ap-kpi,
+    .ar-kpi,
+    .bc-kpi,
+    .inv-kpi,
+    .as-kpi,
+    .tx-kpi,
+    .pay-kpi,
+    .ac-kpi,
+    .req-kpi,
+    .set-kpi,
+    .rp-kpi,
+    .exp-kpi,
+    .fin-report-kpi-card
+),
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-card,
+html[data-ams-ui] .fincore-cs-page :is(.gl-kpi, .fc-kpi-card) {
+    container-type: inline-size !important;
+    container-name: fincore-kpi !important;
+    --kpi-cw: 200px;
+    min-height: 108px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 16px 18px 14px !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--erp-line, #e0e0e0) !important;
+    background: var(--erp-surface, #ffffff) !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    text-align: left !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    transform: none !important;
+    appearance: none !important;
+    font: inherit !important;
+    color: inherit !important;
+    cursor: pointer !important;
+}
+
+html[data-ams-ui] .finance-page :is(
+    .dash-kpi-card:hover,
+    .fc-kpi-card:hover,
+    .gl-kpi:hover,
+    .vc-kpi:hover,
+    .ap-kpi:hover,
+    .ar-kpi:hover,
+    .bc-kpi:hover,
+    .set-kpi:hover,
+    .rp-kpi:hover,
+    .exp-kpi:hover,
+    .dash-kpi-card.is-active,
+    .fc-kpi-card.is-active,
+    .gl-kpi.is-active,
+    .ap-kpi.is-active,
+    .ar-kpi.is-active
+),
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-card:hover,
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-card.is-active {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: var(--erp-line-strong, #bdc1c6) !important;
+    background: var(--erp-surface, #ffffff) !important;
+    background-image: none !important;
+}
+
+html[data-ams-ui] .finance-page :is(
+    .dash-kpi-icon,
+    .fc-kpi-icon,
+    .gl-kpi-icon,
+    .vc-kpi-icon,
+    .ap-kpi-icon,
+    .ar-kpi-icon,
+    .bc-kpi-icon,
+    .inv-kpi-icon,
+    .as-kpi-icon,
+    .tx-kpi-icon,
+    .pay-kpi-icon,
+    .req-kpi-icon,
+    .set-kpi-icon,
+    .exp-kpi-icon,
+    .fin-report-kpi-icon
+),
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-icon {
+    display: none !important;
+}
+
+html[data-ams-ui] .finance-page :is(
+    .fc-kpi-copy,
+    .dash-kpi-copy,
+    .gl-kpi-copy,
+    .vc-kpi-copy
+),
+html[data-ams-ui] .finance-page .req-kpi > span:last-child,
+html[data-ams-ui] .finance-page .set-kpi > span:last-child,
+html[data-ams-ui] .finance-page .exp-kpi > span:last-child,
+html[data-ams-ui] .finance-page .ar-kpi > span:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    gap: 0 !important;
+}
+
+html[data-ams-ui] .finance-page :is(
+    .dash-kpi-card small,
+    .fc-kpi-copy small,
+    .gl-kpi small,
+    .gl-kpi-copy small,
+    .vc-kpi-copy small,
+    .ap-kpi small,
+    .ar-kpi small,
+    .bc-kpi-title,
+    .inv-kpi-title,
+    .as-kpi-title,
+    .tx-kpi-title,
+    .pay-kpi small,
+    .ac-kpi small,
+    .req-kpi small,
+    .set-kpi small,
+    .rp-kpi small,
+    .exp-kpi-title,
+    .cs-kpi-row small,
+    .fin-report-kpi-label
+),
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-card small,
+html[data-ams-ui] .fincore-cs-page .cs-kpi-row small {
+    display: block !important;
+    color: var(--erp-muted, #5f6368) !important;
+    font-size: clamp(10px, max(6.8cqi, calc(var(--kpi-cw, 200px) * 0.055)), 13px) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    margin: 0 0 8px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+}
+
+html[data-ams-ui] .finance-page :is(
+    .dash-kpi-card strong,
+    .fc-kpi-copy strong,
+    .gl-kpi strong,
+    .gl-kpi-copy strong,
+    .vc-kpi-copy strong,
+    .ap-kpi strong,
+    .ar-kpi strong,
+    .bc-kpi-value,
+    .inv-kpi-value,
+    .as-kpi-value,
+    .tx-kpi-value,
+    .pay-kpi strong,
+    .ac-kpi strong,
+    .req-kpi strong,
+    .set-kpi strong,
+    .rp-kpi strong,
+    .exp-kpi-value,
+    .cs-kpi-row strong,
+    .fin-report-kpi-value
+),
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-card strong,
+html[data-ams-ui] .fincore-cs-page .cs-kpi-row strong {
+    display: block !important;
+    color: var(--erp-text, #202124) !important;
+    font-size: clamp(18px, max(14cqi, calc(var(--kpi-cw, 200px) * 0.145)), 36px) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+}
+
+html[data-ams-ui] .finance-page :is(.dash-kpi-card strong.is-loss, .fc-kpi-copy strong.is-loss) {
+    color: var(--erp-danger, #b3261e) !important;
+}
+
+html[data-ams-ui] .finance-page :is(
+    .dash-kpi-card span.note,
+    .fc-kpi-copy .note,
+    .fc-kpi-copy span.note,
+    .gl-kpi-note,
+    .ap-kpi .note,
+    .ar-kpi .note,
+    .bc-kpi-note,
+    .inv-kpi-note,
+    .as-kpi-note,
+    .tx-kpi-note,
+    .pay-kpi .note,
+    .req-kpi .note,
+    .cs-kpi-row .note,
+    .cs-kpi-row .gl-kpi-note,
+    .fin-report-kpi-change,
+    .rp-kpi .note,
+    .exp-kpi-note,
+    .set-kpi > span > span
+),
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-card span.note {
+    display: block !important;
+    margin-top: 8px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-size: clamp(10px, max(5.8cqi, calc(var(--kpi-cw, 200px) * 0.05)), 13px) !important;
+    font-weight: 500 !important;
+    line-height: 1.25 !important;
+    color: var(--erp-muted, #5f6368) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+    font-style: normal !important;
+}
+
+html[data-ams-ui] .finance-page :is(
+    .dash-kpi-card span.note.dash-up,
+    .fc-kpi-copy .note.is-up,
+    .cs-kpi-row .note
+) {
+    color: var(--erp-success, #137333) !important;
+}
+
+html[data-ams-ui] .finance-page :is(
+    .dash-kpi-card span.note.dash-down,
+    .dash-kpi-card span.note.is-down,
+    .fc-kpi-copy .note.is-down,
+    .gl-kpi-note.is-bad,
+    .req-kpi .note.is-down
+),
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-card span.note.dash-down {
+    color: var(--erp-danger, #b3261e) !important;
+}
+
+html[data-ams-ui] .fincore-dashboard-page .dash-kpi-spark {
+    display: block !important;
+    grid-column: auto !important;
+    width: 100% !important;
+    height: clamp(18px, 10cqi, 28px) !important;
+    margin-top: 8px !important;
+    align-self: stretch !important;
+}
+
+html[data-ams-ui] .finance-page .fc-kpi-card.is-expanded,
+html[data-ams-ui] .finance-page .gl-kpi.is-expanded,
+html[data-ams-ui] .finance-page .ap-kpi.is-expanded {
+    grid-column: 1 / -1 !important;
+    min-height: auto !important;
+    overflow: visible !important;
+}
+
+@supports not (font-size: 1cqi) {
+    html[data-ams-ui] .finance-page :is(.dash-kpi-card small, .fc-kpi-copy small, .gl-kpi small, .cs-kpi-row small) {
+        font-size: clamp(10px, calc(var(--kpi-cw, 200px) * 0.055), 13px) !important;
+    }
+    html[data-ams-ui] .finance-page :is(.dash-kpi-card strong, .fc-kpi-copy strong, .gl-kpi strong, .cs-kpi-row strong) {
+        font-size: clamp(18px, calc(var(--kpi-cw, 200px) * 0.145), 34px) !important;
+    }
+}
+
+@media (max-width: 620px) {
+    html[data-ams-ui] .finance-page :is(.dash-kpi-card strong, .fc-kpi-copy strong, .cs-kpi-row strong) {
+        white-space: normal !important;
+    }
+}

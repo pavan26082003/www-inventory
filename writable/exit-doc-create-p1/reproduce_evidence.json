@@ -1,0 +1,17 @@
+{
+    "simulated_payload": {
+        "exit_id": 650,
+        "id": 650,
+        "document_type": "relieving_letter",
+        "title": "Reproduce only",
+        "status": "draft",
+        "local_reference": "",
+        "employee_visible": 1,
+        "notes": "should fail before insert"
+    },
+    "resolved_document_id_from_buggy_fallback": 650,
+    "error": "Exit document was not found.",
+    "docs_before": 0,
+    "docs_after": 0,
+    "mutated": false
+}

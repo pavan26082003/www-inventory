@@ -1,0 +1,372 @@
+﻿inventory_db	inventory_batches	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_batches	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_batches	item_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_batches	batch_no	varchar(140)	NO		NULL	
+inventory_db	inventory_batches	manufacturing_date	date	YES		NULL	
+inventory_db	inventory_batches	expiry_date	date	YES	MUL	NULL	
+inventory_db	inventory_batches	warranty_months	int	YES		NULL	
+inventory_db	inventory_batches	supplier_reference	varchar(160)	YES		NULL	
+inventory_db	inventory_batches	production_reference	varchar(160)	YES		NULL	
+inventory_db	inventory_batches	status	enum('active','expired','blocked','consumed','archived')	NO	MUL	active	
+inventory_db	inventory_batches	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_batches	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_batches	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_bom_versions	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_bom_versions	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_bom_versions	bom_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_bom_versions	version_no	int unsigned	NO		NULL	
+inventory_db	inventory_bom_versions	output_quantity	decimal(18,4)	NO		1.0000	
+inventory_db	inventory_bom_versions	output_uom_id	bigint unsigned	NO		NULL	
+inventory_db	inventory_bom_versions	yield_percent	decimal(7,4)	NO		100.0000	
+inventory_db	inventory_bom_versions	scrap_percent	decimal(7,4)	NO		0.0000	
+inventory_db	inventory_bom_versions	effective_from	date	YES		NULL	
+inventory_db	inventory_bom_versions	effective_to	date	YES		NULL	
+inventory_db	inventory_bom_versions	status	enum('draft','under_review','approved','superseded','inactive')	NO		draft	
+inventory_db	inventory_bom_versions	supersedes_version_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_bom_versions	notes	text	YES		NULL	
+inventory_db	inventory_bom_versions	approved_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_bom_versions	approved_at	datetime	YES		NULL	
+inventory_db	inventory_bom_versions	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_bom_versions	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_bom_versions	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_bom_versions	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_boms	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_boms	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_boms	bom_code	varchar(120)	NO		NULL	
+inventory_db	inventory_boms	bom_name	varchar(220)	NO		NULL	
+inventory_db	inventory_boms	output_item_id	bigint unsigned	NO		NULL	
+inventory_db	inventory_boms	current_approved_version_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_boms	status	enum('active','inactive','archived')	NO		active	
+inventory_db	inventory_boms	owner_module	varchar(40)	NO		inventory	
+inventory_db	inventory_boms	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_boms	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_boms	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_boms	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_categories	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_categories	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_categories	parent_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_categories	category_code	varchar(80)	NO		NULL	
+inventory_db	inventory_categories	category_name	varchar(180)	NO		NULL	
+inventory_db	inventory_categories	description	text	YES		NULL	
+inventory_db	inventory_categories	sort_order	int	NO		0	
+inventory_db	inventory_categories	status	enum('active','inactive','archived')	NO	MUL	active	
+inventory_db	inventory_categories	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_categories	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_categories	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_categories	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_categories	default_item_type	varchar(60)	YES		NULL	
+inventory_db	inventory_categories	default_template_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_categories	default_unit_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_categories	default_supply_policy	varchar(40)	YES		NULL	
+inventory_db	inventory_categories	default_is_stockable	tinyint(1)	YES		NULL	
+inventory_db	inventory_categories	default_is_purchasable	tinyint(1)	YES		NULL	
+inventory_db	inventory_categories	default_is_saleable	tinyint(1)	YES		NULL	
+inventory_db	inventory_categories	default_is_manufacturable	tinyint(1)	YES		NULL	
+inventory_db	inventory_categories	default_is_returnable	tinyint(1)	YES		NULL	
+inventory_db	inventory_categories	default_is_qc_required	tinyint(1)	YES		NULL	
+inventory_db	inventory_categories	default_hsn_code	varchar(80)	YES		NULL	
+inventory_db	inventory_categories	default_valuation_method	varchar(40)	YES		NULL	
+inventory_db	inventory_categories	numbering_prefix	varchar(40)	YES		NULL	
+inventory_db	inventory_categories	defaults_json	longtext	YES		NULL	
+inventory_db	inventory_item_attribute_values	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_item_attribute_values	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_item_attribute_values	item_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_item_attribute_values	attribute_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_item_attribute_values	attribute_value	text	YES		NULL	
+inventory_db	inventory_item_attribute_values	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_item_attribute_values	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_item_attributes	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_item_attributes	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_item_attributes	attribute_code	varchar(100)	NO		NULL	
+inventory_db	inventory_item_attributes	attribute_name	varchar(160)	NO		NULL	
+inventory_db	inventory_item_attributes	description	text	YES		NULL	
+inventory_db	inventory_item_attributes	attribute_type	enum('text','number','date','select','boolean')	NO		text	
+inventory_db	inventory_item_attributes	data_type	varchar(40)	NO		text	
+inventory_db	inventory_item_attributes	input_type	varchar(40)	NO		text	
+inventory_db	inventory_item_attributes	options_json	longtext	YES		NULL	
+inventory_db	inventory_item_attributes	is_required	tinyint(1)	NO		0	
+inventory_db	inventory_item_attributes	status	enum('active','inactive','archived')	NO	MUL	active	
+inventory_db	inventory_item_attributes	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_item_attributes	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_item_attributes	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_item_attributes	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_item_attributes	is_searchable	tinyint(1)	NO		0	
+inventory_db	inventory_item_attributes	is_filterable	tinyint(1)	NO		0	
+inventory_db	inventory_item_attributes	is_variant_dimension	tinyint(1)	NO		0	
+inventory_db	inventory_item_attributes	is_quality_spec	tinyint(1)	NO		0	
+inventory_db	inventory_item_attributes	is_unique_per_item	tinyint(1)	NO		0	
+inventory_db	inventory_item_attributes	unit_label	varchar(60)	YES		NULL	
+inventory_db	inventory_item_attributes	unit_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_item_attributes	min_value	decimal(18,6)	YES		NULL	
+inventory_db	inventory_item_attributes	max_value	decimal(18,6)	YES		NULL	
+inventory_db	inventory_item_attributes	decimal_precision	tinyint unsigned	NO		2	
+inventory_db	inventory_item_attributes	validation_regex	varchar(255)	YES		NULL	
+inventory_db	inventory_item_attributes	reference_source	varchar(120)	YES		NULL	
+inventory_db	inventory_item_attributes	sort_order	int	NO		0	
+inventory_db	inventory_item_attributes	default_value	text	YES		NULL	
+inventory_db	inventory_item_template_attributes	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_item_template_attributes	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_item_template_attributes	template_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_item_template_attributes	attribute_id	bigint unsigned	NO		NULL	
+inventory_db	inventory_item_template_attributes	is_required	tinyint(1)	NO		0	
+inventory_db	inventory_item_template_attributes	is_variant_dimension	tinyint(1)	NO		0	
+inventory_db	inventory_item_template_attributes	is_visible	tinyint(1)	NO		1	
+inventory_db	inventory_item_template_attributes	is_editable	tinyint(1)	NO		1	
+inventory_db	inventory_item_template_attributes	inheritance_mode	varchar(30)	NO		item_override	
+inventory_db	inventory_item_template_attributes	sort_order	int	NO		0	
+inventory_db	inventory_item_template_attributes	default_value	text	YES		NULL	
+inventory_db	inventory_item_template_attributes	status	enum('active','inactive')	NO		active	
+inventory_db	inventory_item_template_attributes	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_item_template_attributes	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_item_template_attributes	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_item_template_categories	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_item_template_categories	brand_id	bigint unsigned	NO		NULL	
+inventory_db	inventory_item_template_categories	template_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_item_template_categories	category_id	bigint unsigned	NO		NULL	
+inventory_db	inventory_item_template_categories	status	enum('active','inactive')	NO		active	
+inventory_db	inventory_item_template_categories	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_item_templates	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_item_templates	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_item_templates	template_code	varchar(100)	NO		NULL	
+inventory_db	inventory_item_templates	template_name	varchar(180)	NO		NULL	
+inventory_db	inventory_item_templates	description	text	YES		NULL	
+inventory_db	inventory_item_templates	default_item_type	varchar(60)	YES		NULL	
+inventory_db	inventory_item_templates	default_supply_policy	varchar(40)	YES		NULL	
+inventory_db	inventory_item_templates	default_is_stockable	tinyint(1)	YES		NULL	
+inventory_db	inventory_item_templates	default_is_purchasable	tinyint(1)	YES		NULL	
+inventory_db	inventory_item_templates	default_is_saleable	tinyint(1)	YES		NULL	
+inventory_db	inventory_item_templates	default_is_manufacturable	tinyint(1)	YES		NULL	
+inventory_db	inventory_item_templates	default_is_returnable	tinyint(1)	YES		NULL	
+inventory_db	inventory_item_templates	default_is_qc_required	tinyint(1)	YES		NULL	
+inventory_db	inventory_item_templates	status	enum('active','inactive','archived')	NO		active	
+inventory_db	inventory_item_templates	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_item_templates	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_item_templates	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_item_templates	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_item_uoms	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_item_uoms	brand_id	bigint unsigned	NO		NULL	
+inventory_db	inventory_item_uoms	item_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_item_uoms	uom_id	bigint unsigned	NO		NULL	
+inventory_db	inventory_item_uoms	usage_role	varchar(40)	NO		NULL	
+inventory_db	inventory_item_uoms	conversion_to_stock	decimal(18,8)	NO		1.00000000	
+inventory_db	inventory_item_uoms	is_default_for_role	tinyint(1)	NO		0	
+inventory_db	inventory_item_uoms	precision_scale	tinyint unsigned	NO		4	
+inventory_db	inventory_item_uoms	rounding_rule	varchar(30)	NO		round_half_up	
+inventory_db	inventory_item_uoms	barcode	varchar(180)	YES		NULL	
+inventory_db	inventory_item_uoms	pack_description	varchar(255)	YES		NULL	
+inventory_db	inventory_item_uoms	effective_from	date	YES		NULL	
+inventory_db	inventory_item_uoms	effective_to	date	YES		NULL	
+inventory_db	inventory_item_uoms	status	enum('active','inactive','archived')	NO		active	
+inventory_db	inventory_item_uoms	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_item_uoms	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_item_uoms	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_item_uoms	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_items	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_items	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_items	item_code	varchar(100)	NO		NULL	
+inventory_db	inventory_items	sku	varchar(120)	YES		NULL	
+inventory_db	inventory_items	item_name	varchar(220)	NO		NULL	
+inventory_db	inventory_items	category_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_items	unit_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_items	item_type	enum('raw_material','semi_finished','finished_goods','spare_part','consumable','packaging_material','asset_item','service_item')	NO	MUL	raw_material	
+inventory_db	inventory_items	hsn_code	varchar(80)	YES		NULL	
+inventory_db	inventory_items	barcode_value	varchar(180)	YES	MUL	NULL	
+inventory_db	inventory_items	description	text	YES		NULL	
+inventory_db	inventory_items	standard_cost	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_items	standard_selling_price	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_items	reorder_level	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_items	minimum_order_quantity	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_items	maximum_stock_level	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_items	lead_time_days	int	NO		0	
+inventory_db	inventory_items	batch_tracking_enabled	tinyint(1)	NO		0	
+inventory_db	inventory_items	serial_tracking_enabled	tinyint(1)	NO		0	
+inventory_db	inventory_items	expiry_tracking_enabled	tinyint(1)	NO		0	
+inventory_db	inventory_items	warranty_tracking_enabled	tinyint(1)	NO		0	
+inventory_db	inventory_items	is_asset_item	tinyint(1)	NO		0	
+inventory_db	inventory_items	valuation_method	enum('weighted_average','standard_cost','fifo','lifo')	NO		weighted_average	
+inventory_db	inventory_items	status	enum('draft','active','inactive','archived')	NO	MUL	active	
+inventory_db	inventory_items	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_items	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_items	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_items	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_items	template_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_items	product_family_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_items	parent_item_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_items	variant_signature	varchar(640)	YES		NULL	
+inventory_db	inventory_items	variant_label	varchar(255)	YES		NULL	
+inventory_db	inventory_items	supply_policy	varchar(40)	NO		buy	
+inventory_db	inventory_items	is_stockable	tinyint(1)	NO		1	
+inventory_db	inventory_items	is_purchasable	tinyint(1)	NO		1	
+inventory_db	inventory_items	is_saleable	tinyint(1)	NO		0	
+inventory_db	inventory_items	is_manufacturable	tinyint(1)	NO		0	
+inventory_db	inventory_items	is_returnable	tinyint(1)	NO		1	
+inventory_db	inventory_items	is_qc_required	tinyint(1)	NO		0	
+inventory_db	inventory_items	safety_stock	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_items	order_multiple	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_items	tax_category	varchar(80)	YES		NULL	
+inventory_db	inventory_items	weight_kg	decimal(18,4)	YES		NULL	
+inventory_db	inventory_items	length_cm	decimal(18,4)	YES		NULL	
+inventory_db	inventory_items	width_cm	decimal(18,4)	YES		NULL	
+inventory_db	inventory_items	height_cm	decimal(18,4)	YES		NULL	
+inventory_db	inventory_product_families	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_product_families	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_product_families	family_code	varchar(100)	NO		NULL	
+inventory_db	inventory_product_families	family_name	varchar(180)	NO		NULL	
+inventory_db	inventory_product_families	description	text	YES		NULL	
+inventory_db	inventory_product_families	default_template_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_product_families	status	enum('active','inactive','archived')	NO		active	
+inventory_db	inventory_product_families	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_product_families	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_product_families	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_product_families	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_reorder_rules	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_reorder_rules	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_reorder_rules	branch_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_reorder_rules	warehouse_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_reorder_rules	item_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_reorder_rules	minimum_qty	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_reorder_rules	reorder_level	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_reorder_rules	maximum_qty	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_reorder_rules	minimum_order_qty	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_reorder_rules	preferred_vendor_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_reorder_rules	lead_time_days	int	NO		0	
+inventory_db	inventory_reorder_rules	status	enum('active','inactive','archived')	NO	MUL	active	
+inventory_db	inventory_reorder_rules	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_reorder_rules	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_reorder_rules	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_reorder_rules	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_serial_numbers	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_serial_numbers	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_serial_numbers	item_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_serial_numbers	batch_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_serial_numbers	serial_no	varchar(180)	NO		NULL	
+inventory_db	inventory_serial_numbers	warehouse_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_serial_numbers	location_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_serial_numbers	current_status	enum('in_stock','reserved','issued','sold','damaged','returned','scrapped','archived')	NO	MUL	in_stock	
+inventory_db	inventory_serial_numbers	warranty_start_date	date	YES		NULL	
+inventory_db	inventory_serial_numbers	warranty_end_date	date	YES		NULL	
+inventory_db	inventory_serial_numbers	source_module	varchar(80)	YES		NULL	
+inventory_db	inventory_serial_numbers	reference_type	varchar(120)	YES	MUL	NULL	
+inventory_db	inventory_serial_numbers	reference_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_serial_numbers	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_serial_numbers	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_serial_numbers	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_stock_balances	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_stock_balances	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_stock_balances	branch_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_stock_balances	warehouse_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_stock_balances	location_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_stock_balances	item_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_stock_balances	batch_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_stock_balances	serial_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_balances	quantity_on_hand	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_balances	reserved_quantity	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_balances	available_quantity	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_balances	average_cost	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_balances	total_value	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_balances	last_movement_at	datetime	YES		NULL	
+inventory_db	inventory_stock_balances	status	enum('active','inactive','archived')	NO	MUL	active	
+inventory_db	inventory_stock_balances	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_stock_balances	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_stock_ledger	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_stock_ledger	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_stock_ledger	branch_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_stock_ledger	fiscal_year_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_ledger	financial_period_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_ledger	warehouse_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_stock_ledger	location_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_stock_ledger	item_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_stock_ledger	batch_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_ledger	serial_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_ledger	voucher_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_stock_ledger	voucher_item_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_ledger	movement_date	datetime	NO	MUL	NULL	
+inventory_db	inventory_stock_ledger	movement_type	enum('opening','stock_in','stock_out','transfer_in','transfer_out','adjustment_in','adjustment_out','reservation','reservation_release','physical_count_adjustment')	NO	MUL	NULL	
+inventory_db	inventory_stock_ledger	source_module	varchar(80)	YES		inventory	
+inventory_db	inventory_stock_ledger	reference_type	varchar(120)	YES	MUL	NULL	
+inventory_db	inventory_stock_ledger	reference_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_ledger	quantity_in	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_ledger	quantity_out	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_ledger	balance_after	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_ledger	unit_cost	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_ledger	total_value	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_ledger	remarks	text	YES		NULL	
+inventory_db	inventory_stock_ledger	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_ledger	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_stock_voucher_items	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_stock_voucher_items	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_stock_voucher_items	voucher_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_stock_voucher_items	item_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_stock_voucher_items	unit_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_voucher_items	batch_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_stock_voucher_items	serial_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_stock_voucher_items	from_location_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_voucher_items	to_location_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_voucher_items	quantity	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_voucher_items	unit_cost	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_voucher_items	total_value	decimal(18,4)	NO		0.0000	
+inventory_db	inventory_stock_voucher_items	remarks	text	YES		NULL	
+inventory_db	inventory_stock_voucher_items	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_stock_voucher_items	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_stock_voucher_items	transaction_qty	decimal(18,4)	YES		NULL	
+inventory_db	inventory_stock_voucher_items	transaction_uom_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_voucher_items	conversion_factor_applied	decimal(18,8)	YES		NULL	
+inventory_db	inventory_stock_vouchers	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_stock_vouchers	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_stock_vouchers	branch_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_stock_vouchers	fiscal_year_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_vouchers	financial_period_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_vouchers	voucher_no	varchar(120)	NO		NULL	
+inventory_db	inventory_stock_vouchers	voucher_type	enum('opening','stock_in','stock_out','transfer','adjustment','physical_count','reservation')	NO	MUL	NULL	
+inventory_db	inventory_stock_vouchers	voucher_date	date	NO	MUL	NULL	
+inventory_db	inventory_stock_vouchers	source_module	varchar(80)	YES		inventory	
+inventory_db	inventory_stock_vouchers	reference_type	varchar(120)	YES	MUL	NULL	
+inventory_db	inventory_stock_vouchers	reference_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_vouchers	from_warehouse_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_vouchers	to_warehouse_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_vouchers	approval_status	enum('draft','pending','approved','rejected','cancelled')	NO		draft	
+inventory_db	inventory_stock_vouchers	workflow_instance_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_vouchers	remarks	text	YES		NULL	
+inventory_db	inventory_stock_vouchers	status	enum('draft','posted','cancelled','archived')	NO	MUL	draft	
+inventory_db	inventory_stock_vouchers	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_vouchers	approved_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_vouchers	approved_at	datetime	YES		NULL	
+inventory_db	inventory_stock_vouchers	posted_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_stock_vouchers	posted_at	datetime	YES		NULL	
+inventory_db	inventory_stock_vouchers	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_stock_vouchers	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_stock_vouchers	idempotency_key	varchar(180)	YES		NULL	
+inventory_db	inventory_units	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_units	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_units	unit_name	varchar(120)	NO		NULL	
+inventory_db	inventory_units	unit_short_name	varchar(40)	NO		NULL	
+inventory_db	inventory_units	decimal_allowed	tinyint(1)	NO		0	
+inventory_db	inventory_units	base_unit_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_units	conversion_factor	decimal(18,6)	NO		1.000000	
+inventory_db	inventory_units	description	text	YES		NULL	
+inventory_db	inventory_units	status	enum('active','inactive','archived')	NO	MUL	active	
+inventory_db	inventory_units	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_units	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_units	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_units	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP
+inventory_db	inventory_warehouses	id	bigint unsigned	NO	PRI	NULL	auto_increment
+inventory_db	inventory_warehouses	brand_id	bigint unsigned	NO	MUL	NULL	
+inventory_db	inventory_warehouses	branch_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_warehouses	warehouse_code	varchar(100)	NO		NULL	
+inventory_db	inventory_warehouses	warehouse_name	varchar(180)	NO		NULL	
+inventory_db	inventory_warehouses	warehouse_type	enum('main','branch','production','transit','returns','scrap','third_party')	NO		main	
+inventory_db	inventory_warehouses	manager_user_id	bigint unsigned	YES	MUL	NULL	
+inventory_db	inventory_warehouses	email	varchar(180)	YES		NULL	
+inventory_db	inventory_warehouses	phone	varchar(60)	YES		NULL	
+inventory_db	inventory_warehouses	address_line1	varchar(255)	YES		NULL	
+inventory_db	inventory_warehouses	address_line2	varchar(255)	YES		NULL	
+inventory_db	inventory_warehouses	city	varchar(120)	YES		NULL	
+inventory_db	inventory_warehouses	state	varchar(120)	YES		NULL	
+inventory_db	inventory_warehouses	country	varchar(120)	YES		India	
+inventory_db	inventory_warehouses	pincode	varchar(30)	YES		NULL	
+inventory_db	inventory_warehouses	is_default	tinyint(1)	NO		0	
+inventory_db	inventory_warehouses	status	enum('active','inactive','archived')	NO	MUL	active	
+inventory_db	inventory_warehouses	created_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_warehouses	updated_by_user_id	bigint unsigned	YES		NULL	
+inventory_db	inventory_warehouses	created_at	datetime	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+inventory_db	inventory_warehouses	updated_at	datetime	YES		NULL	on update CURRENT_TIMESTAMP

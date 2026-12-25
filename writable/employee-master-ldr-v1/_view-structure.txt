@@ -1,0 +1,768 @@
+﻿### ORG_UNITS
+[
+    {
+        "id": "23",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "company",
+        "code": "AF-IOT",
+        "name": "Arctic Fox IoT Technologies",
+        "legacy_department_id": null,
+        "branch_id": null,
+        "head_employee_id": "1",
+        "status": "active"
+    },
+    {
+        "id": "24",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-EXEC",
+        "name": "Executive Office",
+        "legacy_department_id": null,
+        "branch_id": null,
+        "head_employee_id": "1",
+        "status": "active"
+    },
+    {
+        "id": "25",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-PE",
+        "name": "Product & Engineering",
+        "legacy_department_id": "9",
+        "branch_id": null,
+        "head_employee_id": null,
+        "status": "active"
+    },
+    {
+        "id": "26",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-OPS",
+        "name": "Operations & Supply Chain",
+        "legacy_department_id": "1",
+        "branch_id": null,
+        "head_employee_id": null,
+        "status": "active"
+    },
+    {
+        "id": "27",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-CSOL",
+        "name": "Customer Solutions",
+        "legacy_department_id": "4",
+        "branch_id": null,
+        "head_employee_id": null,
+        "status": "active"
+    },
+    {
+        "id": "28",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-CORP",
+        "name": "Corporate Services",
+        "legacy_department_id": "5",
+        "branch_id": null,
+        "head_employee_id": null,
+        "status": "active"
+    },
+    {
+        "id": "29",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-SALES",
+        "name": "Sales & Marketing",
+        "legacy_department_id": null,
+        "branch_id": null,
+        "head_employee_id": null,
+        "status": "planned"
+    },
+    {
+        "id": "17",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "ACC",
+        "name": "Accounts",
+        "legacy_department_id": "15",
+        "branch_id": "6",
+        "head_employee_id": "66",
+        "status": "active"
+    },
+    {
+        "id": "18",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "ADMIN",
+        "name": "Administration",
+        "legacy_department_id": "12",
+        "branch_id": "6",
+        "head_employee_id": "59",
+        "status": "active"
+    },
+    {
+        "id": "19",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "HR",
+        "name": "HR",
+        "legacy_department_id": "13",
+        "branch_id": "6",
+        "head_employee_id": "65",
+        "status": "active"
+    },
+    {
+        "id": "20",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "IT",
+        "name": "IT Support",
+        "legacy_department_id": "17",
+        "branch_id": "6",
+        "head_employee_id": "67",
+        "status": "active"
+    },
+    {
+        "id": "21",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "PROD",
+        "name": "Production",
+        "legacy_department_id": "14",
+        "branch_id": "7",
+        "head_employee_id": "68",
+        "status": "active"
+    },
+    {
+        "id": "22",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "WH",
+        "name": "Warehouse",
+        "legacy_department_id": "16",
+        "branch_id": "8",
+        "head_employee_id": "69",
+        "status": "active"
+    }
+]
+
+### DEPARTMENTS
+[
+    {
+        "id": "1",
+        "brand_id": "1",
+        "department_code": "PROD",
+        "department_name": "Production",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "2",
+        "brand_id": "1",
+        "department_code": "HR",
+        "department_name": "HR",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "3",
+        "brand_id": "1",
+        "department_code": "ACC",
+        "department_name": "Accounts",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "4",
+        "brand_id": "1",
+        "department_code": "WH",
+        "department_name": "Warehouse",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "5",
+        "brand_id": "1",
+        "department_code": "ADMIN",
+        "department_name": "Administration",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "6",
+        "brand_id": "1",
+        "department_code": "66",
+        "department_name": "cleanning",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "7",
+        "brand_id": "1",
+        "department_code": "TMDEMO-PROD",
+        "department_name": "TM Demo Production",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "department_code": "TMDEMO-HR",
+        "department_name": "TM Demo HR",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "department_code": "ENG",
+        "department_name": "Engineering",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "38",
+        "brand_id": "1",
+        "department_code": "DEPT-APP-E2E-20260722-093359",
+        "department_name": "E2E Appraisals ╬ô├ç├╢ APP-E2E-20260722-093359",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "39",
+        "brand_id": "1",
+        "department_code": "DEPT-PERF-APP-E2E-20260722-093359",
+        "department_name": "E2E Perf ╬ô├ç├╢ APP-E2E-20260722-093359",
+        "manager_user_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "12",
+        "brand_id": "2",
+        "department_code": "ADMIN",
+        "department_name": "Administration",
+        "manager_user_id": "59",
+        "status": "active"
+    },
+    {
+        "id": "13",
+        "brand_id": "2",
+        "department_code": "HR",
+        "department_name": "HR",
+        "manager_user_id": "65",
+        "status": "active"
+    },
+    {
+        "id": "14",
+        "brand_id": "2",
+        "department_code": "PROD",
+        "department_name": "Production",
+        "manager_user_id": "68",
+        "status": "active"
+    },
+    {
+        "id": "15",
+        "brand_id": "2",
+        "department_code": "ACC",
+        "department_name": "Accounts",
+        "manager_user_id": "66",
+        "status": "active"
+    },
+    {
+        "id": "16",
+        "brand_id": "2",
+        "department_code": "WH",
+        "department_name": "Warehouse",
+        "manager_user_id": "69",
+        "status": "active"
+    },
+    {
+        "id": "17",
+        "brand_id": "2",
+        "department_code": "IT",
+        "department_name": "IT Support",
+        "manager_user_id": "67",
+        "status": "active"
+    }
+]
+
+### DESIGNATIONS
+[
+    {
+        "id": "1",
+        "brand_id": "1",
+        "department_id": "1",
+        "designation_code": "PROD-MGR",
+        "designation_name": "Production Manager",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "2",
+        "brand_id": "1",
+        "department_id": "1",
+        "designation_code": "MCH-OP",
+        "designation_name": "Machine Operator",
+        "reports_to_designation_id": "1",
+        "status": "inactive"
+    },
+    {
+        "id": "3",
+        "brand_id": "1",
+        "department_id": "2",
+        "designation_code": "HR-MGR",
+        "designation_name": "HR Manager",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "4",
+        "brand_id": "1",
+        "department_id": "2",
+        "designation_code": "HR-EXEC",
+        "designation_name": "HR Executive",
+        "reports_to_designation_id": "3",
+        "status": "inactive"
+    },
+    {
+        "id": "5",
+        "brand_id": "1",
+        "department_id": "3",
+        "designation_code": "PAY-EXEC",
+        "designation_name": "Payroll Executive",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "6",
+        "brand_id": "1",
+        "department_id": "4",
+        "designation_code": "WH-SUP",
+        "designation_name": "Warehouse Supervisor",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "7",
+        "brand_id": "1",
+        "department_id": "5",
+        "designation_code": "ADM-EXEC",
+        "designation_name": "Admin Executive",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "department_id": "7",
+        "designation_code": "TMDEMO-MOP",
+        "designation_name": "TM Demo Machine Operator",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "department_id": "7",
+        "designation_code": "TMDEMO-PSUP",
+        "designation_name": "TM Demo Production Supervisor",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "10",
+        "brand_id": "1",
+        "department_id": "8",
+        "designation_code": "TMDEMO-HRE",
+        "designation_name": "TM Demo HR Executive",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "11",
+        "brand_id": "1",
+        "department_id": "9",
+        "designation_code": "ENG-EXE",
+        "designation_name": "Engineer",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "12",
+        "brand_id": "1",
+        "department_id": "2",
+        "designation_code": "HR-EXE",
+        "designation_name": "HR Executive",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "44",
+        "brand_id": "1",
+        "department_id": "5",
+        "designation_code": "PEOPLE-ADMINISTRATION-COORDINATOR",
+        "designation_name": "People & Administration Coordinator",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "45",
+        "brand_id": "1",
+        "department_id": "1",
+        "designation_code": "OPERATIONS-TEAM-LEAD",
+        "designation_name": "Operations Team Lead",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "46",
+        "brand_id": "1",
+        "department_id": "9",
+        "designation_code": "IOT-SOFTWARE-ENGINEER",
+        "designation_name": "IoT Software Engineer",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "47",
+        "brand_id": "1",
+        "department_id": "4",
+        "designation_code": "FIELD-EMPLOYEE",
+        "designation_name": "Field Employee",
+        "reports_to_designation_id": null,
+        "status": "inactive"
+    },
+    {
+        "id": "13",
+        "brand_id": "2",
+        "department_id": "12",
+        "designation_code": "OWNER",
+        "designation_name": "Owner \/ Admin",
+        "reports_to_designation_id": null,
+        "status": "active"
+    },
+    {
+        "id": "14",
+        "brand_id": "2",
+        "department_id": "13",
+        "designation_code": "HR-MGR",
+        "designation_name": "HR Manager",
+        "reports_to_designation_id": null,
+        "status": "active"
+    },
+    {
+        "id": "15",
+        "brand_id": "2",
+        "department_id": "14",
+        "designation_code": "PROD-MGR",
+        "designation_name": "Production Manager",
+        "reports_to_designation_id": null,
+        "status": "active"
+    },
+    {
+        "id": "16",
+        "brand_id": "2",
+        "department_id": "14",
+        "designation_code": "MCH-OP",
+        "designation_name": "Machine Operator",
+        "reports_to_designation_id": null,
+        "status": "active"
+    },
+    {
+        "id": "17",
+        "brand_id": "2",
+        "department_id": "15",
+        "designation_code": "ACC-EXE",
+        "designation_name": "Accounts Executive",
+        "reports_to_designation_id": null,
+        "status": "active"
+    },
+    {
+        "id": "18",
+        "brand_id": "2",
+        "department_id": "16",
+        "designation_code": "WH-SUP",
+        "designation_name": "Warehouse Supervisor",
+        "reports_to_designation_id": null,
+        "status": "active"
+    },
+    {
+        "id": "19",
+        "brand_id": "2",
+        "department_id": "17",
+        "designation_code": "IT-SUP",
+        "designation_name": "IT \/ Developer Support",
+        "reports_to_designation_id": null,
+        "status": "active"
+    },
+    {
+        "id": "20",
+        "brand_id": "2",
+        "department_id": "14",
+        "designation_code": "PROD-SUP",
+        "designation_name": "Production Supervisor",
+        "reports_to_designation_id": null,
+        "status": "active"
+    },
+    {
+        "id": "21",
+        "brand_id": "2",
+        "department_id": "16",
+        "designation_code": "INV-COORD",
+        "designation_name": "Inventory Coordinator",
+        "reports_to_designation_id": null,
+        "status": "active"
+    },
+    {
+        "id": "22",
+        "brand_id": "2",
+        "department_id": "16",
+        "designation_code": "WH-ASST",
+        "designation_name": "Warehouse Assistant",
+        "reports_to_designation_id": null,
+        "status": "active"
+    }
+]
+
+### POSITIONS
+[
+    {
+        "id": "8",
+        "brand_id": "1",
+        "org_unit_id": "28",
+        "designation_id": "44",
+        "position_code": "AF-CORP-PAC",
+        "position_name": "People & Administration Coordinator",
+        "approved_headcount": "1",
+        "reports_to_position_id": null,
+        "status": "active"
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "org_unit_id": "26",
+        "designation_id": "45",
+        "position_code": "AF-OPS-OTL",
+        "position_name": "Operations Team Lead",
+        "approved_headcount": "1",
+        "reports_to_position_id": null,
+        "status": "active"
+    },
+    {
+        "id": "10",
+        "brand_id": "1",
+        "org_unit_id": "25",
+        "designation_id": "46",
+        "position_code": "AF-PE-IOTSE",
+        "position_name": "IoT Software Engineer",
+        "approved_headcount": "1",
+        "reports_to_position_id": null,
+        "status": "active"
+    },
+    {
+        "id": "11",
+        "brand_id": "1",
+        "org_unit_id": "27",
+        "designation_id": "47",
+        "position_code": "AF-CSOL-FE",
+        "position_name": "Field Employee",
+        "approved_headcount": "1",
+        "reports_to_position_id": null,
+        "status": "active"
+    }
+]
+
+### SEATS
+[
+    {
+        "id": "124",
+        "brand_id": "1",
+        "position_id": "8",
+        "seat_code": "AF-CORP-PAC-S001",
+        "control_status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "125",
+        "brand_id": "1",
+        "position_id": "9",
+        "seat_code": "AF-OPS-OTL-S001",
+        "control_status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "126",
+        "brand_id": "1",
+        "position_id": "10",
+        "seat_code": "AF-PE-IOTSE-S001",
+        "control_status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "127",
+        "brand_id": "1",
+        "position_id": "11",
+        "seat_code": "AF-CSOL-FE-S001",
+        "control_status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    }
+]
+
+### ASSIGNMENTS
+[
+    {
+        "id": "6",
+        "brand_id": "1",
+        "employee_id": "90",
+        "position_id": "8",
+        "seat_id": "124",
+        "assignment_type": "legacy_migration",
+        "is_primary": "1",
+        "status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "7",
+        "brand_id": "1",
+        "employee_id": "92",
+        "position_id": "9",
+        "seat_id": "125",
+        "assignment_type": "legacy_migration",
+        "is_primary": "1",
+        "status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "employee_id": "93",
+        "position_id": "10",
+        "seat_id": "126",
+        "assignment_type": "legacy_migration",
+        "is_primary": "1",
+        "status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "employee_id": "94",
+        "position_id": "11",
+        "seat_id": "127",
+        "assignment_type": "legacy_migration",
+        "is_primary": "1",
+        "status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    }
+]
+
+### WORKFORCE_AUTHORITY
+[
+    {
+        "brand_id": "1",
+        "authority_source": "legacy_headcount",
+        "activated_at": "2026-07-24 06:33:34",
+        "activated_by_user_id": "1",
+        "activation_reason": "WRV1 harness temporary activate",
+        "rolled_back_at": "2026-07-24 06:33:34",
+        "rolled_back_by_user_id": "1",
+        "rollback_reason": "WRV1 harness rollback",
+        "updated_by_user_id": "1",
+        "created_at": "2026-07-24 06:29:36",
+        "updated_at": "2026-07-24 06:33:34"
+    }
+]
+
+### WORKFORCE_EXCEPTIONS
+[]
+
+### WORKFORCE_EXCEPTION_COLS
+[
+    {
+        "COLUMN_NAME": "id",
+        "COLUMN_TYPE": "bigint unsigned",
+        "IS_NULLABLE": "NO",
+        "COLUMN_DEFAULT": null
+    },
+    {
+        "COLUMN_NAME": "brand_id",
+        "COLUMN_TYPE": "bigint unsigned",
+        "IS_NULLABLE": "NO",
+        "COLUMN_DEFAULT": null
+    },
+    {
+        "COLUMN_NAME": "employee_id",
+        "COLUMN_TYPE": "bigint unsigned",
+        "IS_NULLABLE": "NO",
+        "COLUMN_DEFAULT": null
+    },
+    {
+        "COLUMN_NAME": "exception_type",
+        "COLUMN_TYPE": "varchar(60)",
+        "IS_NULLABLE": "NO",
+        "COLUMN_DEFAULT": "unmapped_employee"
+    },
+    {
+        "COLUMN_NAME": "reason",
+        "COLUMN_TYPE": "text",
+        "IS_NULLABLE": "NO",
+        "COLUMN_DEFAULT": null
+    },
+    {
+        "COLUMN_NAME": "status",
+        "COLUMN_TYPE": "enum('active','revoked')",
+        "IS_NULLABLE": "NO",
+        "COLUMN_DEFAULT": "active"
+    },
+    {
+        "COLUMN_NAME": "created_by_user_id",
+        "COLUMN_TYPE": "bigint unsigned",
+        "IS_NULLABLE": "YES",
+        "COLUMN_DEFAULT": null
+    },
+    {
+        "COLUMN_NAME": "revoked_by_user_id",
+        "COLUMN_TYPE": "bigint unsigned",
+        "IS_NULLABLE": "YES",
+        "COLUMN_DEFAULT": null
+    },
+    {
+        "COLUMN_NAME": "revoked_at",
+        "COLUMN_TYPE": "datetime",
+        "IS_NULLABLE": "YES",
+        "COLUMN_DEFAULT": null
+    },
+    {
+        "COLUMN_NAME": "created_at",
+        "COLUMN_TYPE": "datetime",
+        "IS_NULLABLE": "NO",
+        "COLUMN_DEFAULT": "CURRENT_TIMESTAMP"
+    },
+    {
+        "COLUMN_NAME": "updated_at",
+        "COLUMN_TYPE": "datetime",
+        "IS_NULLABLE": "YES",
+        "COLUMN_DEFAULT": null
+    }
+]
+

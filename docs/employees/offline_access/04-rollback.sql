@@ -1,0 +1,4 @@
+-- Manual rollback ONLY after stopping invitation/import writes and exporting both tables.
+-- Do not execute in routine deployment: dropping these tables destroys audit history.
+-- DROP TABLE hrms_db.hrms_employee_import_batches;
+-- DROP TABLE hrms_db.hrms_employee_invitations;

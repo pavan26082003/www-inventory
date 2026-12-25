@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * Private biometric face encryption key (Option B / file-replace deploys).
+ *
+ * Copy to: app/Config/HRMS_AttendanceFaceKey.local.php
+ * Do NOT commit the real key file. Do NOT put this under Assets/Controllers.
+ *
+ * Generate a key (run once):
+ *   php -r "echo base64_encode(random_bytes(32)), PHP_EOL;"
+ *
+ * Upload the .local.php once to the server. Keep the same key forever unless
+ * you intentionally re-enroll all faces.
+ */
+
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath((string) $_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
+return array(
+    // Exactly 32 raw bytes, base64-encoded:
+    'key_base64' => '',
+);

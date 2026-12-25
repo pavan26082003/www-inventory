@@ -1,0 +1,12 @@
+# Application source is loaded from disk by the framework and is never served
+# over HTTP. This mirrors the framework's own system/.htaccess.
+#
+# Required because this deployment uses the project root as DocumentRoot rather
+# than a public/ directory, so without this rule every file under app/ is
+# reachable by an anonymous request.
+<IfModule authz_core_module>
+	Require all denied
+</IfModule>
+<IfModule !authz_core_module>
+	Deny from all
+</IfModule>

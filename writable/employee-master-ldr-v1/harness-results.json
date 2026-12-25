@@ -1,0 +1,527 @@
+{
+    "pass": 40,
+    "fail": 0,
+    "results": [
+        {
+            "name": "A. clean department AF-PE-ENG exists under AF-PE as active",
+            "ok": true,
+            "detail": {
+                "id": 30,
+                "code": "AF-PE-ENG",
+                "name": "Engineering",
+                "status": "active",
+                "unit_type": "department",
+                "parent_code": "AF-PE"
+            }
+        },
+        {
+            "name": "A. clean department AF-OPS-PROD exists under AF-OPS as active",
+            "ok": true,
+            "detail": {
+                "id": 31,
+                "code": "AF-OPS-PROD",
+                "name": "Production",
+                "status": "active",
+                "unit_type": "department",
+                "parent_code": "AF-OPS"
+            }
+        },
+        {
+            "name": "A. clean department AF-OPS-WH exists under AF-OPS as active",
+            "ok": true,
+            "detail": {
+                "id": 32,
+                "code": "AF-OPS-WH",
+                "name": "Warehouse",
+                "status": "active",
+                "unit_type": "department",
+                "parent_code": "AF-OPS"
+            }
+        },
+        {
+            "name": "A. clean department AF-CORP-HR exists under AF-CORP as active",
+            "ok": true,
+            "detail": {
+                "id": 33,
+                "code": "AF-CORP-HR",
+                "name": "Human Resources",
+                "status": "active",
+                "unit_type": "department",
+                "parent_code": "AF-CORP"
+            }
+        },
+        {
+            "name": "A. clean department AF-CORP-FIN exists under AF-CORP as active",
+            "ok": true,
+            "detail": {
+                "id": 34,
+                "code": "AF-CORP-FIN",
+                "name": "Finance & Accounts",
+                "status": "active",
+                "unit_type": "department",
+                "parent_code": "AF-CORP"
+            }
+        },
+        {
+            "name": "A. clean department AF-CORP-ADM exists under AF-CORP as active",
+            "ok": true,
+            "detail": {
+                "id": 35,
+                "code": "AF-CORP-ADM",
+                "name": "Administration",
+                "status": "active",
+                "unit_type": "department",
+                "parent_code": "AF-CORP"
+            }
+        },
+        {
+            "name": "A. clean department AF-CORP-FAC exists under AF-CORP as planned",
+            "ok": true,
+            "detail": {
+                "id": 36,
+                "code": "AF-CORP-FAC",
+                "name": "Facilities & Administration",
+                "status": "planned",
+                "unit_type": "department",
+                "parent_code": "AF-CORP"
+            }
+        },
+        {
+            "name": "A. exactly one company root",
+            "ok": true,
+            "detail": 1
+        },
+        {
+            "name": "A. no duplicate active unit under the same parent",
+            "ok": true,
+            "detail": []
+        },
+        {
+            "name": "B. no assigned employee mirrors a retired legacy master",
+            "ok": true,
+            "detail": []
+        },
+        {
+            "name": "B. every compatibility mirror is derived from its authoritative assignment",
+            "ok": true,
+            "detail": []
+        },
+        {
+            "name": "B. retired legacy departments are not selectable",
+            "ok": true,
+            "detail": []
+        },
+        {
+            "name": "B. historical legacy departments are preserved, not deleted",
+            "ok": true,
+            "detail": [
+                {
+                    "c": 11
+                }
+            ]
+        },
+        {
+            "name": "C. readiness KPI totals reconcile",
+            "ok": true,
+            "detail": {
+                "approved_active_employees": 5,
+                "verified_active_identities": 5,
+                "authoritative_assignments": 4,
+                "ready_employees": 4,
+                "organization_mapping_required": 0,
+                "position_seat_required": 0,
+                "manual_review": 1,
+                "identity_conflicts": 0,
+                "quarantined_demo_test": 6,
+                "historical_records": 11,
+                "non_employee_accounts": 1,
+                "vacant_approved_seats": 0,
+                "total_records": 23,
+                "reconciles": true,
+                "classification_counts": {
+                    "READY": 4,
+                    "ORGANIZATION_MAPPING_REQUIRED": 0,
+                    "ORGANIZATION_REVIEW": 0,
+                    "POSITION_SEAT_REQUIRED": 0,
+                    "SEAT_REVIEW": 0,
+                    "MANUAL_REVIEW": 1,
+                    "IDENTITY_ISSUE": 0,
+                    "ASSIGNMENT_CONFLICT": 0,
+                    "IDENTITY_CONFLICT": 0,
+                    "DEMO_TEST": 6,
+                    "HISTORICAL": 11,
+                    "NON_EMPLOYEE": 1
+                },
+                "active_employees": 5,
+                "verified_identities": 5,
+                "assigned_employees": 4,
+                "review_required": 1,
+                "demo_test": 6
+            }
+        },
+        {
+            "name": "C. approved active workforce excludes demo\/test and historical records",
+            "ok": true,
+            "detail": {
+                "approved": 5,
+                "demo": 6,
+                "historical": 11
+            }
+        },
+        {
+            "name": "C. ready employees equals authoritative assignments",
+            "ok": true,
+            "detail": {
+                "ready": 4,
+                "assigned": 4
+            }
+        },
+        {
+            "name": "C. brand admin is classified explicitly and excluded from workforce",
+            "ok": true,
+            "detail": 1
+        },
+        {
+            "name": "C. filter counts reconcile with the record total",
+            "ok": true,
+            "detail": {
+                "filters": 23,
+                "records": 23
+            }
+        },
+        {
+            "name": "C. default table scope is active workforce",
+            "ok": true,
+            "detail": "active_workforce"
+        },
+        {
+            "name": "C. scenario 10 \u2014 historical legacy department is labelled",
+            "ok": true,
+            "detail": null
+        },
+        {
+            "name": "C. scenario 9 \u2014 ambiguous employee stays in manual review",
+            "ok": true,
+            "detail": null
+        },
+        {
+            "name": "C. recruitment blockers are reported without switching authority",
+            "ok": true,
+            "detail": [
+                {
+                    "code": "ACTIVE_DEMO_RECORDS",
+                    "message": "6 active demo\/test employee record(s) are still enabled in this brand."
+                },
+                {
+                    "code": "MANUAL_REVIEW_PENDING",
+                    "message": "1 employee(s) are waiting on an owner decision."
+                },
+                {
+                    "code": "AUTHORITY_NOT_SWITCHED",
+                    "message": "Workforce authority is still \"legacy_headcount\". Recruitment continues to use hrms_headcount_plans until the owner approves the switch."
+                }
+            ]
+        },
+        {
+            "name": "D1. valid real employee assignment succeeds",
+            "ok": true,
+            "detail": {
+                "success": true,
+                "assignment_id": 10,
+                "assignment": {
+                    "id": 10,
+                    "brand_id": 1,
+                    "employee_id": 41,
+                    "position_id": 12,
+                    "seat_id": 128,
+                    "assignment_type": "hire",
+                    "is_primary": 1,
+                    "effective_from": "2026-07-25",
+                    "effective_to": null,
+                    "status": "active",
+                    "reason": "LDR harness positive control",
+                    "source_type": null,
+                    "source_id": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-25 08:33:28",
+                    "updated_at": null
+                },
+                "legacy_sync": {
+                    "synced": false,
+                    "reason": "No unambiguous legacy mapping fields on position."
+                },
+                "message": "Employee assigned to position seat."
+            }
+        },
+        {
+            "name": "D2. duplicate seat occupancy is refused",
+            "ok": true,
+            "detail": {
+                "success": false,
+                "message": "Seat already has an active primary employee assignment."
+            }
+        },
+        {
+            "name": "D3. second active primary assignment is refused",
+            "ok": true,
+            "detail": {
+                "success": false,
+                "message": "Employee already has an active primary seat assignment."
+            }
+        },
+        {
+            "name": "D4. cross-brand assignment is refused",
+            "ok": true,
+            "detail": {
+                "success": false,
+                "message": "Employee must belong to the current brand."
+            }
+        },
+        {
+            "name": "D5. inactive employee assignment is refused",
+            "ok": true,
+            "detail": {
+                "success": false,
+                "message": "Only active employees can hold an approved seat."
+            }
+        },
+        {
+            "name": "D6. unverified identity assignment is refused",
+            "ok": true,
+            "detail": {
+                "success": false,
+                "message": "Employee must have a verified eFactor\/ERP identity before assignment."
+            }
+        },
+        {
+            "name": "D7. assignment to an inactive position is refused",
+            "ok": true,
+            "detail": {
+                "success": false,
+                "message": "Position is not active and cannot receive an assignment."
+            }
+        },
+        {
+            "name": "D8. assignment to a frozen seat is refused",
+            "ok": true,
+            "detail": {
+                "success": false,
+                "message": "Seat is not available for assignment (control status)."
+            }
+        },
+        {
+            "name": "E. dry run succeeds and writes nothing",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "E. rerun is idempotent (all units reuse)",
+            "ok": true,
+            "detail": [
+                {
+                    "code": "AF-PE-ENG",
+                    "name": "Engineering",
+                    "parent_code": "AF-PE",
+                    "status": "active",
+                    "sort_order": 10,
+                    "legacy_source": "Engineering (dept 9)",
+                    "action": "reuse",
+                    "existing_id": 30
+                },
+                {
+                    "code": "AF-OPS-PROD",
+                    "name": "Production",
+                    "parent_code": "AF-OPS",
+                    "status": "active",
+                    "sort_order": 10,
+                    "legacy_source": "Production (dept 1)",
+                    "action": "reuse",
+                    "existing_id": 31
+                },
+                {
+                    "code": "AF-OPS-WH",
+                    "name": "Warehouse",
+                    "parent_code": "AF-OPS",
+                    "status": "active",
+                    "sort_order": 20,
+                    "legacy_source": "Warehouse (dept 4)",
+                    "action": "reuse",
+                    "existing_id": 32
+                },
+                {
+                    "code": "AF-CORP-HR",
+                    "name": "Human Resources",
+                    "parent_code": "AF-CORP",
+                    "status": "active",
+                    "sort_order": 10,
+                    "legacy_source": "HR (dept 2)",
+                    "action": "reuse",
+                    "existing_id": 33
+                },
+                {
+                    "code": "AF-CORP-FIN",
+                    "name": "Finance & Accounts",
+                    "parent_code": "AF-CORP",
+                    "status": "active",
+                    "sort_order": 20,
+                    "legacy_source": "Accounts (dept 3)",
+                    "action": "reuse",
+                    "existing_id": 34
+                },
+                {
+                    "code": "AF-CORP-ADM",
+                    "name": "Administration",
+                    "parent_code": "AF-CORP",
+                    "status": "active",
+                    "sort_order": 30,
+                    "legacy_source": "Administration (dept 5)",
+                    "action": "reuse",
+                    "existing_id": 35
+                },
+                {
+                    "code": "AF-CORP-FAC",
+                    "name": "Facilities & Administration",
+                    "parent_code": "AF-CORP",
+                    "status": "planned",
+                    "sort_order": 40,
+                    "legacy_source": "cleanning (dept 6) - test\/typo row only, no active employees",
+                    "action": "reuse",
+                    "existing_id": 36
+                }
+            ]
+        },
+        {
+            "name": "E. reconciliation is stable across a dry run",
+            "ok": true,
+            "detail": [
+                {
+                    "org_units_total": 14,
+                    "org_units_active": 12,
+                    "org_units_planned": 2,
+                    "departments_active": 4,
+                    "departments_retired": 11,
+                    "designations_active": 4,
+                    "positions_active": 4,
+                    "seats_active": 4,
+                    "assignments_active_primary": 4,
+                    "employees_active": 11,
+                    "employees_active_mirroring_retired_masters": 7,
+                    "vacant_active_seats": 0,
+                    "workforce_exceptions_active": 7,
+                    "workforce_authority": "legacy_headcount",
+                    "headcount_plans": 1
+                },
+                {
+                    "org_units_total": 14,
+                    "org_units_active": 12,
+                    "org_units_planned": 2,
+                    "departments_active": 4,
+                    "departments_retired": 11,
+                    "designations_active": 4,
+                    "positions_active": 4,
+                    "seats_active": 4,
+                    "assignments_active_primary": 4,
+                    "employees_active": 11,
+                    "employees_active_mirroring_retired_masters": 7,
+                    "vacant_active_seats": 0,
+                    "workforce_exceptions_active": 7,
+                    "workforce_authority": "legacy_headcount",
+                    "headcount_plans": 1
+                }
+            ]
+        },
+        {
+            "name": "E. Metronix (brand 2) org units untouched",
+            "ok": true,
+            "detail": {
+                "c": 6
+            }
+        },
+        {
+            "name": "E. Metronix departments untouched",
+            "ok": true,
+            "detail": {
+                "c": 6
+            }
+        },
+        {
+            "name": "E. recruitment workforce authority unchanged",
+            "ok": true,
+            "detail": {
+                "authority_source": "legacy_headcount"
+            }
+        },
+        {
+            "name": "E. recruitment headcount plans preserved",
+            "ok": true,
+            "detail": {
+                "c": 1
+            }
+        },
+        {
+            "name": "F. Positions & Workforce page renders readiness KPIs",
+            "ok": true,
+            "detail": {
+                "approved_active_employees": 5,
+                "verified_active_identities": 5,
+                "authoritative_assignments": 4,
+                "ready_employees": 4,
+                "organization_mapping_required": 0,
+                "position_seat_required": 0,
+                "manual_review": 1,
+                "identity_conflicts": 0,
+                "quarantined_demo_test": 6,
+                "historical_records": 11,
+                "non_employee_accounts": 1,
+                "vacant_approved_seats": 0,
+                "total_records": 23,
+                "reconciles": true,
+                "classification_counts": {
+                    "READY": 4,
+                    "ORGANIZATION_MAPPING_REQUIRED": 0,
+                    "ORGANIZATION_REVIEW": 0,
+                    "POSITION_SEAT_REQUIRED": 0,
+                    "SEAT_REVIEW": 0,
+                    "MANUAL_REVIEW": 1,
+                    "IDENTITY_ISSUE": 0,
+                    "ASSIGNMENT_CONFLICT": 0,
+                    "IDENTITY_CONFLICT": 0,
+                    "DEMO_TEST": 6,
+                    "HISTORICAL": 11,
+                    "NON_EMPLOYEE": 1
+                },
+                "active_employees": 5,
+                "verified_identities": 5,
+                "assigned_employees": 4,
+                "review_required": 1,
+                "demo_test": 6
+            }
+        },
+        {
+            "name": "F. Positions & Workforce page exposes readiness filters",
+            "ok": true,
+            "detail": 8
+        },
+        {
+            "name": "F. Organization tree contains the new clean departments",
+            "ok": true,
+            "detail": [
+                "AF-IOT",
+                "AF-PE-ENG",
+                "AF-EXEC",
+                "AF-CORP-HR",
+                "AF-OPS-PROD",
+                "AF-CORP-FIN",
+                "AF-PE",
+                "AF-OPS-WH",
+                "AF-CORP-ADM",
+                "AF-OPS",
+                "AF-CSOL",
+                "AF-CORP-FAC",
+                "AF-CORP",
+                "AF-SALES"
+            ]
+        }
+    ]
+}

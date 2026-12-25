@@ -1,0 +1,13 @@
+﻿ROLLBACK
+=======
+1) Data: restore demo grants from archive table or SQL backup:
+   INSERT INTO erp_db.erp_user_module_access
+   SELECT * FROM erp_db._erp_user_module_access_demo_deleted_20261027 ON DUPLICATE KEY UPDATE id=id;
+
+   OR: mysql -uroot erp_db < writable/erp_access_cleanup_20261027/backups/erp_access_related_before.sql
+
+2) Code: replace these files from your prior snapshot / git:
+   - app/Services/ERP/ErpFactorUserProvisionService.php
+   - app/Models/HRMS/HRMSEmployeeModel.php
+
+Do NOT load the Downloads server SQL dump into local erp_user_module_access.

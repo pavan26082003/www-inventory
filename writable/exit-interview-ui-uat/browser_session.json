@@ -1,0 +1,18 @@
+{
+    "prefix": "EXIT-INTERVIEW-UI-UAT-20260811-115446-",
+    "email": "exit_interview_ui_uat_20260811_115446_hr@example.test",
+    "password": "ExitInterviewUi!3c0626906fcf",
+    "factor_user_id": 9334,
+    "external_user_id": 9334,
+    "hrms_user_id": 1934,
+    "brand_id": 1,
+    "case_number": "EXIT-2026-000650",
+    "case_id": 650,
+    "urls": {
+        "signin": "http:\/\/localhost\/index.php\/signin",
+        "authenticate": "http:\/\/localhost\/index.php\/signin\/authenticate",
+        "hrms_admin": "http:\/\/localhost\/index.php\/hrms\/admin?user_id=9334&appuser=EXIT-INTERVIEW-UI-UAT-20260811-115446-%20HR&hrms_brand_id=1",
+        "exit_dashboard": "http:\/\/localhost\/index.php\/hrms\/admin#exit-case-inbox"
+    },
+    "created_at": "2026-08-11T11:54:46+00:00"
+}

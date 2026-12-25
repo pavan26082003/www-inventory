@@ -1,0 +1,309 @@
+/* DMS Secure PDF Viewer
+   Replaces the browser's native PDF plugin so document restrictions
+   (download, print, copy, watermark) are enforced by DMS, not the browser. */
+
+.dms-spdf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  background: #2b3040;
+  color: #e8ecf5;
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.dms-spdf__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: #1c2130;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+
+.dms-spdf__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .06);
+  color: #e8ecf5;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.dms-spdf__btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .28);
+}
+
+.dms-spdf__btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.dms-spdf__btn--primary {
+  background: #4c6ef5;
+  border-color: #4c6ef5;
+  color: #fff;
+}
+
+.dms-spdf__btn--primary:hover:not(:disabled) {
+  background: #4263e0;
+  border-color: #4263e0;
+}
+
+.dms-spdf__pageinfo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #b9c2d6;
+  white-space: nowrap;
+}
+
+.dms-spdf__pageinput {
+  width: 46px;
+  padding: 4px 6px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, .25);
+  color: #e8ecf5;
+  font: inherit;
+  font-size: 12px;
+  text-align: center;
+}
+
+.dms-spdf__zoom {
+  min-width: 52px;
+  text-align: center;
+  font-size: 12px;
+  color: #b9c2d6;
+}
+
+.dms-spdf__spacer { flex: 1 1 auto; }
+
+.dms-spdf__badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #3b2f10;
+  color: #ffd166;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dms-spdf__scroll {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 18px 12px 28px;
+  background: #2b3040;
+  scroll-behavior: smooth;
+}
+
+.dms-spdf__page {
+  position: relative;
+  margin: 0 auto 18px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .38);
+  overflow: hidden;
+}
+
+.dms-spdf__page canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Canvas rendering means there is no selectable text layer to copy from. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.dms-spdf__page-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #8c96ad;
+  font-size: 12px;
+}
+
+.dms-spdf__page-no {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .45);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: .04em;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.dms-spdf__signed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: #c5cddc;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+.dms-spdf__esign-badge {
+  position: absolute;
+  right: 22px;
+  bottom: 34px;
+  z-index: 4;
+  min-width: 140px;
+  max-width: min(240px, 58%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #1a2332;
+  pointer-events: none;
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  text-align: left;
+}
+
+.dms-spdf__esign-by {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: none;
+  color: #6b7280;
+  line-height: 1.2;
+}
+
+.dms-spdf__esign-name {
+  margin-top: 3px;
+  font-family: "Sora", "Plus Jakarta Sans", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+  color: #111827;
+  border-bottom: 1px solid rgba(17, 24, 39, .22);
+  padding-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dms-spdf__esign-digital {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #8b95a7;
+  line-height: 1;
+}
+
+.dms-spdf__esign-icon {
+  flex: 0 0 auto;
+  color: #8b95a7;
+  opacity: .9;
+}
+
+.dms-spdf__watermark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-content: space-around;
+  justify-items: center;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.dms-spdf__watermark span {
+  color: rgba(20, 24, 35, .12);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: rotate(-28deg);
+  white-space: nowrap;
+}
+
+.dms-spdf__status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 200px;
+  color: #b9c2d6;
+  font-size: 13px;
+  text-align: center;
+  padding: 24px;
+}
+
+.dms-spdf__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, .25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: dms-spdf-spin .7s linear infinite;
+}
+
+@keyframes dms-spdf-spin { to { transform: rotate(360deg); } }
+
+/* Inside the in-app preview stage the viewer fills the remaining flex space. */
+.dms-preview-frame-wrap--secure > .dms-spdf,
+.dms-preview-frame-wrap--secure > [data-dms-secure-pdf] {
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 10px;
+}
+
+/* Standalone tab wrapper */
+.dms-spdf-standalone {
+  margin: 0;
+  height: 100vh;
+  background: #1c2130;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.dms-spdf-standalone .dms-spdf { height: 100vh; }
+
+/* A view-only document must never reach the printer through the page itself. */
+.dms-spdf--noprint { }
+
+@media print {
+  .dms-spdf--noprint { display: none !important; }
+  .dms-spdf-standalone.is-noprint > * { display: none !important; }
+  .dms-spdf-standalone.is-noprint::after {
+    content: "Printing is disabled for this view-only document.";
+    display: block;
+    padding: 40px;
+    font-size: 16px;
+  }
+}

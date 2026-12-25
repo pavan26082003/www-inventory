@@ -1,0 +1,97 @@
+<div class="hrms-page employees-movements-page" data-apply-url="http://localhost/index.php/hrms/admin/employees/movements/apply">
+  <div class="page-header-row">
+    <div>
+      <h2 class="page-title">Employee Movements</h2>
+      <p class="page-subtitle">Exit Management and Onboarding remain separate domains. Appraisal action requests are not auto-processed here. Manager change is not available until Organization/Position reporting lines exist.</p>
+    </div>
+    <div class="page-actions">
+      <a href="#employee-list" data-route="employee-list" class="btn btn-secondary">Employee Directory</a>
+      <a href="#talent-exit-management" data-route="talent-exit-management" class="btn btn-secondary">Exit Management (separate)</a>
+      <a href="#talent-onboarding" data-route="talent-onboarding" class="btn btn-secondary">Onboarding (separate)</a>
+    </div>
+  </div>
+
+      <div class="notice-banner" role="note">
+      Not available yet:
+              <strong>manager change</strong>            — reporting lines will be owned by Organization/Position architecture. No fake success is returned.
+    </div>
+  
+  <form id="employeeMovementForm" class="movement-form">
+    <div class="form-grid">
+      <label>Employee ID
+        <input type="number" name="employee_id" min="1" required>
+      </label>
+      <label>Movement type
+        <select name="movement_type" required>
+          <option value="">Select…</option>
+                      <option value="promotion">promotion</option>
+                      <option value="transfer">transfer</option>
+                      <option value="position_change">position change</option>
+                      <option value="employment_status_change">employment status change</option>
+                      <option value="temporary_assignment">temporary assignment</option>
+                  </select>
+      </label>
+      <label>Branch ID <input type="number" name="branch_id" min="0"></label>
+      <label>Department ID <input type="number" name="department_id" min="0"></label>
+      <label>Designation ID <input type="number" name="designation_id" min="0"></label>
+      <label>Employment stage
+        <select name="employment_stage">
+          <option value="">(unchanged)</option>
+          <option value="probation">probation</option>
+          <option value="confirmed">confirmed</option>
+          <option value="contract_active">contract_active</option>
+          <option value="notice_period">notice_period</option>
+        </select>
+      </label>
+      <label>Status
+        <select name="status">
+          <option value="">(unchanged)</option>
+          <option value="active">active</option>
+          <option value="inactive">inactive</option>
+          <option value="blocked">blocked</option>
+          <option value="resigned">resigned</option>
+        </select>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Apply movement</button>
+    </div>
+  </form>
+  <div class="status-line" id="movementStatus" aria-live="polite"></div>
+</div>
+<style>
+.employees-movements-page .page-header-row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.employees-movements-page .page-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.employees-movements-page .notice-banner{padding:.75rem 1rem;margin-bottom:1rem;border-radius:8px;border:1px solid var(--ems-border, rgba(0,0,0,.12))}
+.employees-movements-page .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin-bottom:1rem}
+.employees-movements-page label{display:flex;flex-direction:column;gap:.35rem}
+.employees-movements-page .status-line{margin-top:1rem}
+</style>
+<script>
+(function () {
+  var root = document.querySelector('.employees-movements-page');
+  var form = document.getElementById('employeeMovementForm');
+  var status = document.getElementById('movementStatus');
+  if (!root || !form) return;
+  var url = root.getAttribute('data-apply-url');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!url) return;
+    var fd = new FormData(form);
+    var body = {};
+    fd.forEach(function (v, k) { if (String(v).trim() !== '') body[k] = v; });
+    if (status) status.textContent = 'Applying…';
+    fetch(url, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        var msg = (res.j && (res.j.message || (res.j.data && res.j.data.message))) || (res.ok ? 'Movement applied.' : 'Movement failed.');
+        if (status) status.textContent = msg;
+      })
+      .catch(function () { if (status) status.textContent = 'Movement request failed.'; });
+  });
+})();
+</script>

@@ -1,0 +1,16 @@
+﻿id	user_id	brand_id	branch_id	module_key	access_status	access_level
+15	207	BR26W3Z5V8AD	BH26E6Y2K6KY	production	active	operator
+16	207	BR26W3Z5V8AD	BH26E6Y2K6KY	inventory	active	operator
+25	1002	BR26W3Z5V8AD	BH26NDX76FG5	hrms	active	viewer
+54	280	BR26W3Z5V8AD	BH26NDX76FG5	hrms	active	viewer
+58	9103	BR26W3Z5V8AD	BH26NDX76FG5	hrms	active	viewer
+61	9105	BR26W3Z5V8AD	BH26NDX76FG5	hrms	active	viewer
+63	9107	BR26W3Z5V8AD	BH26NDX76FG5	hrms	active	viewer
+65	9108	BR26W3Z5V8AD	BH2694RPE5FP	hrms	active	viewer
+66	9109	BR26W3Z5V8AD	BH2694RPE5FP	hrms	active	viewer
+73	353	BR26W3Z5V8AD	BH26NDX76FG5	hrms	active	viewer
+74	352	BR26W3Z5V8AD	BH26NDX76FG5	hrms	active	viewer
+75	351	BR26W3Z5V8AD	BH26NDX76FG5	hrms	active	viewer
+11023	9108	BR26W3Z5V8AD	BH26NDX76FG5	inventory	active	viewer
+11071	74	BR26W3Z5V8AD	BH26NDX76FG5	inventory	active	viewer
+11076	2	BR26W3Z5V8AD	BH26DLHS95Z5	hrms	active	manager

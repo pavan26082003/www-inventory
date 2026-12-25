@@ -1,0 +1,661 @@
+/*
+ * Inventory premium visual system
+ * A presentation-only layer shared by every Inventory page. It deliberately
+ * consumes the existing --inv-* tokens so Appearance accent choices and dark
+ * mode continue to work without page-specific colour forks.
+ */
+
+body.inv-premium-ui {
+    --inv-premium-radius: 20px;
+    --inv-premium-card-radius: 16px;
+    --inv-premium-control-radius: 11px;
+    --inv-premium-shadow: 0 12px 32px rgba(27, 37, 65, 0.07);
+    --inv-premium-shadow-hover: 0 18px 38px rgba(27, 37, 65, 0.11);
+    --inv-premium-canvas: #edf0f7;
+    --inv-premium-content: #f7f8fc;
+    --inv-premium-grid: rgba(52, 64, 84, 0.035);
+    background:
+        radial-gradient(circle at 8% 4%, var(--inv-primary-soft), transparent 22rem),
+        radial-gradient(circle at 94% 98%, color-mix(in srgb, var(--inv-primary-soft) 52%, transparent), transparent 28rem),
+        var(--inv-premium-canvas);
+}
+
+html[data-theme="dark"] body.inv-premium-ui {
+    --inv-premium-canvas: #090d16;
+    --inv-premium-content: #0f1522;
+    --inv-premium-grid: rgba(203, 213, 225, 0.025);
+    --inv-premium-shadow: 0 18px 42px rgba(0, 0, 0, 0.25);
+    --inv-premium-shadow-hover: 0 22px 48px rgba(0, 0, 0, 0.36);
+    background:
+        radial-gradient(circle at 8% 4%, var(--inv-primary-soft), transparent 25rem),
+        radial-gradient(circle at 94% 98%, color-mix(in srgb, var(--inv-primary-soft) 40%, transparent), transparent 28rem),
+        var(--inv-premium-canvas);
+}
+
+/* Application frame ----------------------------------------------------- */
+body.inv-premium-ui .inv-shell {
+    background: var(--inv-surface);
+    border: 1px solid color-mix(in srgb, var(--inv-border) 78%, transparent);
+    box-shadow: var(--inv-premium-shadow-hover);
+    overflow: hidden;
+}
+
+body.inv-premium-ui .inv-sidebar {
+    background:
+        linear-gradient(180deg, color-mix(in srgb, var(--inv-sidebar) 94%, var(--inv-primary-soft)), var(--inv-sidebar)) !important;
+    border-right: 1px solid color-mix(in srgb, var(--inv-border) 80%, transparent);
+    box-shadow: none;
+}
+
+body.inv-premium-ui .inv-brand {
+    padding: 25px 20px 17px;
+    margin: 0 0 7px;
+}
+
+body.inv-premium-ui .inv-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, var(--inv-primary), var(--inv-primary-hover));
+    color: var(--inv-on-primary);
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--inv-primary) 22%, transparent);
+}
+
+body.inv-premium-ui .inv-brand-text strong {
+    font-size: 17px;
+    letter-spacing: -0.035em;
+}
+
+body.inv-premium-ui .inv-brand-text span {
+    margin-top: 5px;
+    font-size: 11px;
+    letter-spacing: .015em;
+}
+
+body.inv-premium-ui .inv-nav {
+    padding: 5px 12px 14px;
+    gap: 3px;
+}
+
+body.inv-premium-ui .inv-nav-link,
+body.inv-premium-ui .inv-nav-group-toggle {
+    min-height: 43px;
+    padding: 0 12px;
+    border-radius: 11px;
+    font-size: 13px;
+    color: var(--inv-text-soft);
+}
+
+body.inv-premium-ui .inv-nav-link:hover,
+body.inv-premium-ui .inv-nav-group-toggle:hover,
+body.inv-premium-ui .inv-nav-sublink:hover {
+    background: color-mix(in srgb, var(--inv-primary-soft) 72%, var(--inv-surface));
+    color: var(--inv-primary);
+}
+
+body.inv-premium-ui .inv-nav-link.is-active,
+body.inv-premium-ui .inv-nav-sublink.is-active,
+html[data-theme="dark"] body.inv-premium-ui .inv-nav-link.is-active,
+html[data-theme="dark"] body.inv-premium-ui .inv-nav-sublink.is-active {
+    color: var(--inv-on-primary) !important;
+    background: linear-gradient(135deg, var(--inv-primary), var(--inv-primary-hover)) !important;
+    box-shadow: 0 9px 18px color-mix(in srgb, var(--inv-primary) 21%, transparent);
+}
+
+body.inv-premium-ui .inv-nav-link.is-active svg,
+body.inv-premium-ui .inv-nav-sublink.is-active svg,
+html[data-theme="dark"] body.inv-premium-ui .inv-nav-link.is-active svg,
+html[data-theme="dark"] body.inv-premium-ui .inv-nav-sublink.is-active svg {
+    color: var(--inv-on-primary) !important;
+}
+
+body.inv-premium-ui .inv-nav-group {
+    margin-top: 7px;
+}
+
+body.inv-premium-ui .inv-nav-submenu {
+    margin: 3px 0 2px 20px;
+    padding: 4px 0 4px 12px;
+    border-left: 1px solid color-mix(in srgb, var(--inv-border) 85%, transparent);
+}
+
+body.inv-premium-ui .inv-nav-sublink {
+    min-height: 34px;
+    padding: 7px 10px;
+    font-size: 12px;
+    border-radius: 9px;
+}
+
+body.inv-premium-ui .inv-nav-sublink::before {
+    left: -15px;
+    width: 4px;
+    height: 4px;
+}
+
+body.inv-premium-ui .inv-sidebar-footer {
+    margin: 0 12px;
+    padding: 14px 8px 16px;
+    border-top: 1px solid color-mix(in srgb, var(--inv-border) 70%, transparent);
+    color: var(--inv-muted-2);
+}
+
+body.inv-premium-ui .inv-workspace {
+    background: var(--inv-premium-content);
+}
+
+body.inv-premium-ui .inv-topbar {
+    height: 74px;
+    flex-basis: 74px;
+    padding: 0 26px;
+    gap: 18px;
+    background: color-mix(in srgb, var(--inv-surface) 94%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--inv-border) 78%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+body.inv-premium-ui .inv-topbar-left {
+    display: flex !important;
+    flex: 0 1 350px;
+}
+
+body.inv-premium-ui .inv-topbar h1 {
+    font-size: 18px;
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+}
+
+body.inv-premium-ui .inv-topbar p {
+    display: block;
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11.5px;
+}
+
+body.inv-premium-ui .inv-topbar-right {
+    gap: 9px;
+}
+
+body.inv-premium-ui .inv-search-pill {
+    height: 42px;
+    width: min(390px, 31vw);
+    margin-left: auto;
+    margin-right: 0;
+    padding: 0 13px;
+    border-color: color-mix(in srgb, var(--inv-border) 90%, transparent);
+    border-radius: var(--inv-premium-control-radius);
+    background: color-mix(in srgb, var(--inv-surface-soft) 76%, var(--inv-surface));
+}
+
+body.inv-premium-ui .inv-date-pill,
+body.inv-premium-ui .inv-mode-pill,
+body.inv-premium-ui .inv-icon-btn {
+    height: 42px;
+    border-radius: var(--inv-premium-control-radius);
+    border-color: color-mix(in srgb, var(--inv-border) 88%, transparent);
+    background: var(--inv-surface);
+}
+
+body.inv-premium-ui .inv-icon-btn,
+body.inv-premium-ui .inv-mode-pill {
+    width: 42px;
+}
+
+body.inv-premium-ui .inv-profile {
+    width: auto;
+    min-width: 0;
+    height: 42px;
+    margin-left: 0;
+    padding: 4px 10px 4px 5px;
+    border: 1px solid color-mix(in srgb, var(--inv-border) 88%, transparent);
+    border-radius: var(--inv-premium-control-radius);
+    background: var(--inv-surface);
+    box-shadow: none;
+}
+
+body.inv-premium-ui .inv-profile-avatar {
+    width: 31px;
+    height: 31px;
+    border: 0;
+    background: var(--inv-primary-soft);
+    color: var(--inv-primary);
+}
+
+body.inv-premium-ui .inv-main {
+    padding: clamp(18px, 2.1vw, 30px);
+    background-color: var(--inv-premium-content);
+    background-image: linear-gradient(var(--inv-premium-grid) 1px, transparent 1px), linear-gradient(90deg, var(--inv-premium-grid) 1px, transparent 1px);
+    background-size: 34px 34px;
+}
+
+body.inv-premium-ui .inv-page-content {
+    width: min(1600px, 100%);
+    margin: 0 auto;
+}
+
+/* Shared page components ------------------------------------------------ */
+body.inv-premium-ui .inv-page-content :is([class$="-page"], [class*="-page "]) {
+    gap: 18px;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-head"], [class*="-head "]):not(.inv-topbar):not(.inv-card-head):not(.dash-card-head) {
+    gap: 14px;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-card"], [class*="-card "]):not([class*="-card-head"]):not([class*="-card-body"]):not([class*="-card-title"]):not([class*="-card-subtitle"]) {
+    background: color-mix(in srgb, var(--inv-surface) 97%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--inv-border) 82%, transparent) !important;
+    border-radius: var(--inv-premium-card-radius) !important;
+    box-shadow: var(--inv-premium-shadow);
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-card-head"], [class*="-card-head "]) {
+    min-height: 58px;
+    padding: 15px 18px !important;
+    border-bottom-color: color-mix(in srgb, var(--inv-border) 74%, transparent) !important;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-card-title"], [class*="-card-title "]) {
+    font-size: 15px;
+    letter-spacing: -0.02em;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-card-subtitle"], [class*="-card-subtitle "]) {
+    color: var(--inv-muted);
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-panel"], [class*="-panel "]):not([class*="-panel-head"]) {
+    border-color: color-mix(in srgb, var(--inv-border) 82%, transparent);
+    border-radius: var(--inv-premium-card-radius);
+    box-shadow: var(--inv-premium-shadow);
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-toolbar"], [class*="-toolbar "]) {
+    padding: 11px 14px !important;
+    border-color: color-mix(in srgb, var(--inv-border) 76%, transparent) !important;
+    background: color-mix(in srgb, var(--inv-surface-soft) 66%, var(--inv-surface)) !important;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-table-wrap"], [class*="-table-wrap "], [class$="-table-region"], [class*="-table-region "]) {
+    border: 1px solid color-mix(in srgb, var(--inv-border) 82%, transparent) !important;
+    border-radius: 13px !important;
+    background: var(--inv-surface) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+body.inv-premium-ui .inv-page-content table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+body.inv-premium-ui .inv-page-content table thead th,
+body.inv-premium-ui .inv-page-content table tr:first-child > th {
+    background: color-mix(in srgb, var(--inv-surface-soft) 82%, var(--inv-surface)) !important;
+    color: var(--inv-muted) !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: .045em !important;
+    text-transform: uppercase;
+}
+
+body.inv-premium-ui .inv-page-content table :is(th, td) {
+    border-color: color-mix(in srgb, var(--inv-border) 68%, transparent) !important;
+}
+
+body.inv-premium-ui .inv-page-content table tbody tr {
+    transition: background .16s ease, box-shadow .16s ease;
+}
+
+body.inv-premium-ui .inv-page-content table tbody tr:hover {
+    background: color-mix(in srgb, var(--inv-primary-soft) 46%, var(--inv-surface)) !important;
+}
+
+body.inv-premium-ui .inv-page-content :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    border-color: color-mix(in srgb, var(--inv-control-border) 85%, transparent) !important;
+    border-radius: var(--inv-premium-control-radius) !important;
+    background: color-mix(in srgb, var(--inv-surface) 94%, var(--inv-surface-soft)) !important;
+    color: var(--inv-text) !important;
+    box-shadow: inset 0 1px 1px rgba(16, 24, 40, .015);
+}
+
+body.inv-premium-ui .inv-page-content :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    border-color: var(--inv-primary) !important;
+    box-shadow: 0 0 0 3px var(--inv-primary-soft) !important;
+}
+
+body.inv-premium-ui .inv-page-content :is(button[class*="-btn"], a[class*="-btn"], .inv-btn, .dash-btn) {
+    min-height: 36px;
+    border-radius: var(--inv-premium-control-radius) !important;
+    border-color: color-mix(in srgb, var(--inv-control-border) 88%, transparent) !important;
+    font-weight: 650 !important;
+    letter-spacing: -.01em;
+    transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+body.inv-premium-ui .inv-page-content :is(button[class*="-btn"], a[class*="-btn"], .inv-btn, .dash-btn):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 14px rgba(16, 24, 40, .07);
+}
+
+body.inv-premium-ui .inv-page-content :is([class*="-btn-primary"], [class*="-btn"].primary, .inv-btn-primary, .dash-btn.primary) {
+    background: linear-gradient(135deg, var(--inv-primary), var(--inv-primary-hover)) !important;
+    border-color: transparent !important;
+    color: var(--inv-on-primary) !important;
+    box-shadow: 0 8px 17px color-mix(in srgb, var(--inv-primary) 22%, transparent);
+}
+
+body.inv-premium-ui .inv-page-content :is([class*="-btn-danger"], [class*="-btn"].danger) {
+    background: var(--inv-red) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+}
+
+body.inv-premium-ui .inv-page-content :is([class*="-btn-success"], [class*="-btn"].success) {
+    background: var(--inv-emerald) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+}
+
+body.inv-premium-ui .inv-page-content :is([class*="-chip"], [class*="-badge"], [class*="-status"]) {
+    border-radius: 999px;
+    font-weight: 650;
+    letter-spacing: 0;
+}
+
+/* Dashboard: mirrors the calm, high-information hierarchy in the references. */
+body.inv-premium-ui .inv-dash-page { gap: 18px; }
+
+body.inv-premium-ui .dash-head {
+    padding: 2px 2px 4px;
+}
+
+body.inv-premium-ui .dash-mark {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 13px;
+    color: var(--inv-on-primary);
+    background: linear-gradient(135deg, var(--inv-primary), var(--inv-primary-hover));
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--inv-primary) 22%, transparent);
+}
+
+body.inv-premium-ui .dash-title-row h2 {
+    font-size: 23px;
+    letter-spacing: -.045em;
+}
+
+body.inv-premium-ui .dash-chip {
+    min-height: 28px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--inv-surface) 75%, var(--inv-surface-soft));
+}
+
+body.inv-premium-ui .dash-kpis { gap: 14px; }
+
+body.inv-premium-ui .dash-kpi {
+    min-height: 132px;
+    padding: 17px;
+    border: 1px solid color-mix(in srgb, var(--inv-border) 82%, transparent);
+    border-top: 3px solid var(--dash-tone, var(--inv-primary));
+    border-radius: var(--inv-premium-card-radius);
+    box-shadow: var(--inv-premium-shadow);
+}
+
+body.inv-premium-ui .dash-kpi::before { display: none; }
+body.inv-premium-ui .dash-kpi-value { font-size: 30px; letter-spacing: -.045em; }
+body.inv-premium-ui .dash-kpi-label { font-size: 10px; letter-spacing: .075em; }
+body.inv-premium-ui .dash-icon { border-radius: 11px; }
+
+body.inv-premium-ui .dash-card {
+    border-radius: var(--inv-premium-card-radius);
+    box-shadow: var(--inv-premium-shadow);
+}
+
+body.inv-premium-ui .dash-card-head {
+    min-height: 64px;
+    padding: 16px 18px;
+}
+
+body.inv-premium-ui .dash-card-body { padding: 18px; }
+body.inv-premium-ui .dash-action-card { border-radius: 13px; }
+body.inv-premium-ui .dash-list-item:hover,
+body.inv-premium-ui .dash-activity-item:hover { background: var(--inv-primary-soft); }
+
+/* Modals and right-side work drawers. */
+body.inv-premium-ui :is([class$="-drawer"], [class*="-drawer "], [class$="-modal"], [class*="-modal "]):not([class*="-drawer-body"]):not([class*="-drawer-head"]):not([class*="-drawer-foot"]):not([class*="-drawer-overlay"]):not([class*="-modal-body"]):not([class*="-modal-head"]):not([class*="-modal-foot"]):not([class*="-modal-backdrop"]) {
+    border-color: color-mix(in srgb, var(--inv-border) 82%, transparent) !important;
+    background: var(--inv-surface) !important;
+    box-shadow: var(--inv-shadow-lg) !important;
+}
+
+body.inv-premium-ui :is([class$="-drawer-head"], [class*="-drawer-head "], [class$="-modal-head"], [class*="-modal-head "]) {
+    padding: 17px 19px !important;
+    border-bottom-color: color-mix(in srgb, var(--inv-border) 72%, transparent) !important;
+}
+
+body.inv-premium-ui :is([class$="-drawer-foot"], [class*="-drawer-foot "], [class$="-modal-foot"], [class*="-modal-foot "]) {
+    padding: 14px 19px !important;
+    border-top-color: color-mix(in srgb, var(--inv-border) 72%, transparent) !important;
+}
+
+/* Interaction/accessibility and responsive frame ----------------------- */
+body.inv-premium-ui :is(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid var(--inv-primary-soft);
+    outline-offset: 2px;
+}
+
+@media (min-width: 981px) {
+    body.inv-premium-ui .inv-shell {
+        width: calc(100vw - 36px);
+        height: calc(100vh - 36px);
+        margin: 18px auto;
+        border-radius: var(--inv-premium-radius);
+    }
+}
+
+@media (max-width: 1180px) {
+    body.inv-premium-ui .inv-topbar-left { flex-basis: 260px; }
+    body.inv-premium-ui .inv-date-pill { display: none; }
+    body.inv-premium-ui .inv-search-pill { width: min(320px, 33vw); }
+}
+
+@media (max-width: 860px) {
+    body.inv-premium-ui .inv-main {
+        padding: 14px;
+        background-size: 26px 26px;
+    }
+
+    body.inv-premium-ui .inv-topbar-left {
+        display: contents !important;
+    }
+
+    body.inv-premium-ui .inv-sidebar {
+        border-radius: 0 20px 20px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.inv-premium-ui *,
+    body.inv-premium-ui *::before,
+    body.inv-premium-ui *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* Compact operational density ------------------------------------------------
+ * The first premium pass used a deliberately spacious canvas. Inventory is a
+ * high-information workspace, so this refinement keeps the polish but removes
+ * the decorative air around the work itself. */
+body.inv-premium-ui {
+    --inv-premium-radius: 15px;
+    --inv-premium-card-radius: 13px;
+    --inv-premium-control-radius: 9px;
+    --inv-premium-shadow: 0 7px 18px rgba(27, 37, 65, 0.055);
+    --inv-premium-shadow-hover: 0 12px 26px rgba(27, 37, 65, 0.09);
+    --inv-sidebar-width: 252px;
+}
+
+body.inv-premium-ui .inv-brand {
+    padding: 19px 16px 12px;
+    margin-bottom: 3px;
+}
+
+body.inv-premium-ui .inv-brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+}
+
+body.inv-premium-ui .inv-brand-text strong { font-size: 16px; }
+body.inv-premium-ui .inv-brand-text span { margin-top: 3px; font-size: 10.5px; }
+
+body.inv-premium-ui .inv-nav {
+    padding: 4px 8px 10px;
+    gap: 1px;
+}
+
+body.inv-premium-ui .inv-nav-group { margin-top: 4px; }
+
+body.inv-premium-ui .inv-nav-link,
+body.inv-premium-ui .inv-nav-group-toggle {
+    min-height: 39px;
+    padding: 0 10px;
+    border-radius: 9px;
+    font-size: 12.5px;
+}
+
+body.inv-premium-ui .inv-nav-link span,
+body.inv-premium-ui .inv-nav-group-toggle span { gap: 9px; }
+
+body.inv-premium-ui .inv-nav-submenu {
+    margin: 2px 0 1px 17px;
+    padding: 2px 0 2px 10px;
+}
+
+body.inv-premium-ui .inv-nav-sublink {
+    min-height: 31px;
+    padding: 6px 8px;
+    margin: 1px 0;
+    font-size: 11.5px;
+}
+
+body.inv-premium-ui .inv-sidebar-footer {
+    padding: 10px 7px 12px;
+    margin: 0 9px;
+}
+
+body.inv-premium-ui .inv-topbar {
+    height: 66px;
+    flex-basis: 66px;
+    padding: 0 20px;
+    gap: 14px;
+}
+
+body.inv-premium-ui .inv-topbar h1 { font-size: 17px; }
+body.inv-premium-ui .inv-topbar p { font-size: 11px; }
+
+body.inv-premium-ui .inv-search-pill,
+body.inv-premium-ui .inv-date-pill,
+body.inv-premium-ui .inv-mode-pill,
+body.inv-premium-ui .inv-icon-btn,
+body.inv-premium-ui .inv-profile {
+    height: 38px;
+}
+
+body.inv-premium-ui .inv-icon-btn,
+body.inv-premium-ui .inv-mode-pill { width: 38px; }
+body.inv-premium-ui .inv-search-pill { padding: 0 11px; }
+body.inv-premium-ui .inv-profile-avatar { width: 28px; height: 28px; }
+
+body.inv-premium-ui .inv-main {
+    padding: clamp(12px, 1.35vw, 20px);
+    background-color: var(--inv-premium-content);
+    background-image: none;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-page"], [class*="-page "]) {
+    gap: 12px;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-card-head"], [class*="-card-head "]) {
+    min-height: 52px;
+    padding: 12px 14px !important;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-toolbar"], [class*="-toolbar "]) {
+    padding: 9px 11px !important;
+}
+
+body.inv-premium-ui .inv-page-content :is(button[class*="-btn"], a[class*="-btn"], .inv-btn, .dash-btn) {
+    min-height: 33px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+body.inv-premium-ui .inv-dash-page { gap: 12px; }
+body.inv-premium-ui .dash-head { padding: 0 1px; }
+body.inv-premium-ui .dash-title-row h2 { font-size: 21px; }
+body.inv-premium-ui .dash-kpis { gap: 10px; }
+body.inv-premium-ui .dash-kpi { min-height: 116px; padding: 13px; }
+body.inv-premium-ui .dash-kpi-value { margin-top: 9px; font-size: 27px; }
+body.inv-premium-ui .dash-kpi-hint { margin-top: 7px; }
+body.inv-premium-ui .dash-kpi-trend { margin-top: 5px; }
+body.inv-premium-ui .dash-grid-main,
+body.inv-premium-ui .dash-grid-bottom { gap: 10px; }
+body.inv-premium-ui .dash-card-head { min-height: 54px; padding: 13px 15px; }
+body.inv-premium-ui .dash-card-body { padding: 14px; }
+body.inv-premium-ui .dash-list-item { padding: 10px 14px; }
+body.inv-premium-ui .dash-activity-item { padding: 10px 14px; }
+
+@media (min-width: 981px) {
+    body.inv-premium-ui .inv-shell {
+        width: calc(100vw - 16px);
+        height: calc(100vh - 16px);
+        margin: 8px auto;
+    }
+}
+
+@media (max-width: 860px) {
+    body.inv-premium-ui { --inv-sidebar-width: 292px; }
+    body.inv-premium-ui .inv-main { padding: 11px; }
+}
+
+/* Edge-to-edge workspace: the module itself owns no outer breathing room. */
+body.inv-premium-ui .inv-main {
+    padding: 0;
+}
+
+body.inv-premium-ui .inv-page-content {
+    margin: 0;
+    max-width: none;
+}
+
+@media (min-width: 981px) {
+    body.inv-premium-ui .inv-shell {
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        border-width: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 860px) {
+    body.inv-premium-ui .inv-main { padding: 0; }
+}
+
+/* Keep the shell flush, but give operational pages a deliberate reading edge. */
+body.inv-premium-ui .inv-main {
+    padding: 16px 18px 22px;
+}
+
+@media (max-width: 860px) {
+    body.inv-premium-ui .inv-main {
+        padding: 12px;
+    }
+}

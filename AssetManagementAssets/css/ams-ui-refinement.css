@@ -1,0 +1,887 @@
+/**
+ * AMS restrained UI refinement
+ *
+ * This file intentionally does not redefine page-root display modes, grid
+ * templates, placement, ordering, sticky rails, or workflow visibility.
+ * It refines the supplied compositions in place.
+ */
+
+:root {
+  --background:#f7f8fa;
+  --surface:#ffffff;
+  --text-primary:#202124;
+  --text-secondary:#5f6368;
+  --border:#dadce0;
+  --ams-bg:var(--background);
+  --ams-surface:var(--surface);
+  --ams-surface-2:#f1f3f4;
+  --ams-text:var(--text-primary);
+  --ams-muted:var(--text-secondary);
+  --ams-border:var(--border);
+  --ams-primary:#8be81a;
+  --ams-primary-hover:#1765cc;
+  --ams-primary-soft:#e8f0fe;
+  --ams-on-primary:#ffffff;
+  --ams-shadow:0 1px 2px rgba(32,33,36,.06);
+  --ams-shadow-2:0 2px 8px rgba(32,33,36,.08);
+  --ams-dialog-shadow:0 12px 32px rgba(32,33,36,.18);
+  --ams-font:'Outfit',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --module-hrms:var(--ams-primary);
+  --module-procurement:var(--ams-primary);
+  --module-dms:var(--ams-primary);
+  --module-physical:var(--ams-primary);
+  --module-finance:var(--ams-primary);
+}
+
+[data-ams-theme=dark] {
+  --background:#0f172a;
+  --surface:#121826;
+  --text-primary:#f1f5f9;
+  --text-secondary:#94a3b8;
+  --border:#334155;
+  --ams-bg:var(--background);
+  --ams-surface:var(--surface);
+  --ams-surface-2:#1e293b;
+  --ams-text:var(--text-primary);
+  --ams-muted:var(--text-secondary);
+  --ams-border:var(--border);
+  --ams-primary:#7eb0ff;
+  --ams-primary-hover:#9ac1ff;
+  --ams-primary-soft:#172c4d;
+  --ams-on-primary:#0f172a;
+  --ams-shadow:0 1px 2px rgba(0,0,0,.18);
+  --ams-shadow-2:0 2px 8px rgba(0,0,0,.24);
+  --ams-dialog-shadow:0 12px 32px rgba(0,0,0,.48);
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family:var(--ams-font);
+}
+
+body {
+  font-weight:400;
+  letter-spacing:0;
+}
+
+/* Stable shell ----------------------------------------------------------- */
+
+.ams-sidebar {
+  background:var(--ams-surface);
+  box-shadow:none;
+}
+
+.ams-sidebar-head {
+  border-color:var(--ams-border);
+}
+
+.ams-brand {
+  border-radius:var(--ams-radius-control);
+}
+
+.ams-logo,
+.ams-logo img,
+.ams-workspace-pill,
+.ams-user,
+.ams-icon-btn,
+.ams-sidebar-close,
+.ams-sidebar-collapse {
+  border-radius:var(--ams-radius-control);
+  box-shadow:none;
+}
+
+.ams-logo {
+  background:var(--ams-primary);
+}
+
+.ams-brand-copy strong,
+.ams-user-copy strong,
+.ams-workspace-pill strong {
+  font-weight:600;
+}
+
+.ams-brand-copy small,
+.ams-user-copy small,
+.ams-workspace-pill small {
+  color:var(--ams-muted);
+}
+
+.ams-nav {
+  scrollbar-color:var(--ams-border) transparent;
+}
+
+.ams-nav-section + .ams-nav-section {
+  border-top-color:var(--ams-border);
+}
+
+.ams-nav-section-label {
+  color:var(--ams-muted);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.08em;
+}
+
+.ams-nav button {
+  min-height:38px;
+  border-radius:var(--ams-radius-control);
+  color:var(--ams-muted);
+  font-size:13px;
+  font-weight:500;
+  transition:background-color 140ms ease,color 140ms ease;
+}
+
+.ams-nav button:active {
+  transform:none;
+}
+
+.ams-nav button:hover {
+  background:var(--ams-surface-2);
+  color:var(--ams-text);
+}
+
+.ams-nav button.active {
+  background:var(--ams-primary-soft);
+  color:var(--ams-primary);
+  font-weight:600;
+}
+
+.ams-nav button::before {
+  width:2px;
+  border-radius:0;
+}
+
+.ams-topbar {
+  background:var(--ams-surface);
+  border-color:var(--ams-border);
+  backdrop-filter:none!important;
+}
+
+.ams-breadcrumb span {
+  color:var(--ams-muted);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.07em;
+}
+
+.ams-breadcrumb strong {
+  color:var(--ams-text);
+  font-size:14px;
+  font-weight:600;
+}
+
+.ams-view-badge {
+  height:24px;
+  border-radius:var(--ams-radius-chip);
+  background:var(--ams-surface-2);
+  font-weight:500;
+}
+
+/* Page hierarchy --------------------------------------------------------- */
+
+#ams-content {
+  color:var(--ams-text);
+}
+
+.ams-page-head,
+.ams-page-header {
+  margin-bottom:18px;
+}
+
+.ams-page-head h1,
+.ams-page-header h1,
+.ams-ad-head h1,
+.ams-dash-welcome h1 {
+  color:var(--ams-text);
+  font-size:22px;
+  font-weight:600;
+  letter-spacing:-.018em;
+}
+
+.ams-page-head p,
+.ams-page-header p,
+.ams-ad-head p,
+.ams-dash-welcome p,
+.ams-card header p,
+.ams-section-head p {
+  color:var(--ams-muted);
+  font-size:13px;
+  line-height:1.5;
+}
+
+.ams-eyebrow,
+.ams-ad-eyebrow {
+  color:var(--ams-muted);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+
+h2,
+h3,
+.ams-card h2,
+.ams-section-head h2,
+.ams-ad-panel-head h2 {
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+
+/* Buttons, fields and focus --------------------------------------------- */
+
+.ams-btn,
+.ams-icon-btn,
+.ams-filterbar input,
+.ams-filterbar select,
+.ams-filterbar-wide input,
+.ams-filterbar-wide select,
+.ams-form-grid input,
+.ams-form-grid select,
+.ams-form-grid textarea,
+.ams-field input,
+.ams-field select,
+.ams-field textarea,
+input,
+select,
+textarea {
+  border-radius:var(--ams-radius-control);
+}
+
+.ams-btn {
+  min-height:36px;
+  border-width:1px;
+  box-shadow:none;
+  font-size:13px;
+  font-weight:500;
+}
+
+.ams-btn:hover:not(:disabled),
+.ams-icon-btn:hover:not(:disabled) {
+  box-shadow:none;
+  transform:none;
+}
+
+.ams-btn-primary {
+  background:var(--ams-primary);
+  border-color:var(--ams-primary);
+  color:var(--ams-on-primary);
+}
+
+.ams-btn-secondary {
+  background:var(--ams-surface);
+  border-color:var(--ams-border);
+  color:var(--ams-text);
+}
+
+.ams-btn-secondary:hover:not(:disabled) {
+  border-color:color-mix(in srgb,var(--ams-text) 22%,var(--ams-border));
+}
+
+.ams-btn-ghost {
+  color:var(--ams-muted);
+}
+
+input,
+select,
+textarea {
+  border-color:var(--ams-border);
+  background:var(--ams-surface);
+  color:var(--ams-text);
+  box-shadow:none;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color:color-mix(in srgb,var(--ams-text) 24%,var(--ams-border));
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline:2px solid color-mix(in srgb,var(--ams-primary) 58%,transparent);
+  outline-offset:1px;
+  box-shadow:none;
+}
+
+label,
+.ams-field > span,
+.ams-form-grid label:not(.ams-toggle) {
+  color:var(--ams-muted);
+  font-size:12px;
+  font-weight:500;
+}
+
+/* Surfaces --------------------------------------------------------------- */
+
+.ams-card,
+.ams-table-card,
+.ams-lookup-card,
+.ams-lookup-result,
+.ams-detail-sheet,
+.ams-section,
+.ams-ad-panel,
+.ams-ad-kpi,
+.ams-stat-card,
+.ams-kpi,
+.ams-panel,
+.ams-workbench,
+.ams-ent-workbench,
+.ams-prc-panel,
+.ams-prc-card,
+.ams-prc-steps,
+.ams-prc-toolbar,
+.ams-prc-select-bar,
+.ams-prc-purchase-card,
+.ams-prc-dialog-card,
+.ams-prc-case-card,
+.ams-prc-vendor-card,
+.ams-prc-quote-card,
+.ams-settings-card,
+.ams-mc-panel,
+.ams-inc-register,
+.ams-dsp-register,
+.ams-audit-panel,
+.ams-transfer-register,
+.ams-rr-panel {
+  border:1px solid var(--ams-border);
+  border-radius:var(--ams-radius-card);
+  background:var(--ams-surface);
+  box-shadow:none;
+}
+
+.ams-card,
+.ams-section {
+  padding:16px;
+}
+
+.ams-card > header,
+.ams-section-head,
+.ams-ad-panel-head,
+.ams-panel-header,
+.ams-ent-workbench-head,
+.ams-inc-register-head,
+.ams-dsp-register-head {
+  border-color:var(--ams-border);
+}
+
+.ams-card > header,
+.ams-section-head {
+  margin-bottom:12px;
+}
+
+.ams-list-item,
+.ams-report-row,
+.ams-summary-row,
+.ams-activity-row {
+  border-color:var(--ams-border);
+}
+
+.ams-list-item:hover,
+.ams-report-row:hover,
+.ams-summary-row:hover,
+.ams-activity-row:hover {
+  background:var(--ams-surface-2);
+}
+
+/* KPI regions remain in their original grids ----------------------------- */
+
+.ams-kpi-grid,
+.ams-stat-row,
+.ams-ad-kpi-grid,
+.ams-ent-kpis,
+.ams-prc-kpis,
+.ams-tracking-kpis,
+.ams-transfer-kpis,
+.ams-inc-kpis,
+.ams-dsp-kpis,
+.ams-audit-kpis,
+.ams-mc-summary {
+  gap:10px;
+}
+
+.ams-kpi-grid article,
+.ams-stat-row article,
+.ams-ad-kpi,
+.ams-kpi,
+.ams-stat-card,
+.ams-ent-kpis article,
+.ams-prc-kpis article,
+.ams-tracking-kpis article,
+.ams-transfer-kpis article,
+.ams-inc-kpis article,
+.ams-dsp-kpis article,
+.ams-audit-kpis article,
+.ams-mc-summary-card {
+  border:1px solid var(--ams-border);
+  border-radius:var(--ams-radius-card);
+  background:var(--ams-surface);
+  box-shadow:none;
+}
+
+.ams-kpi-grid article,
+.ams-stat-row article,
+.ams-ad-kpi {
+  padding:14px 16px;
+}
+
+.ams-kpi-grid span,
+.ams-stat-row span,
+.ams-stat-card span,
+.ams-ad-kpi small,
+.ams-kpi small {
+  color:var(--ams-muted);
+  font-size:11px;
+  font-weight:500;
+}
+
+.ams-kpi-grid strong,
+.ams-stat-row strong,
+.ams-stat-card strong,
+.ams-ad-kpi strong,
+.ams-kpi strong {
+  color:var(--ams-text);
+  font-weight:500;
+  letter-spacing:-.02em;
+}
+
+.ams-ad-kpi-icon,
+.ams-kpi-icon,
+.ams-stat-icon {
+  border-radius:var(--ams-radius-control);
+  background:var(--ams-primary-soft);
+  color:var(--ams-primary);
+}
+
+/* Filters and tables ----------------------------------------------------- */
+
+.ams-filterbar,
+.ams-filterbar-wide,
+.ams-table-toolbar,
+.ams-toolbar,
+.ams-mc-toolbar,
+.ams-prc-toolbar-v2 {
+  gap:8px;
+}
+
+.ams-filterbar-wide,
+.ams-table-toolbar,
+.ams-toolbar,
+.ams-mc-toolbar,
+.ams-prc-toolbar-v2 {
+  border-color:var(--ams-border);
+  border-radius:var(--ams-radius-card);
+  background:var(--ams-surface);
+  box-shadow:none;
+}
+
+.ams-table-card,
+.ams-table-wrap,
+.ams-table-scroll {
+  max-width:100%;
+}
+
+.ams-table-wrap,
+.ams-table-scroll {
+  overflow-x:auto;
+  scrollbar-color:var(--ams-border) transparent;
+}
+
+table {
+  color:var(--ams-text);
+}
+
+th {
+  height:42px;
+  padding:0 14px;
+  background:var(--ams-surface-2);
+  border-color:var(--ams-border);
+  color:var(--ams-muted);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.025em;
+}
+
+td {
+  padding:12px 14px;
+  border-color:var(--ams-border);
+  font-size:13px;
+}
+
+tbody tr {
+  transition:background-color 120ms ease;
+}
+
+tbody tr:hover {
+  background:color-mix(in srgb,var(--ams-primary) 4%,var(--ams-surface));
+}
+
+.ams-empty,
+.ams-table-empty,
+.ams-state {
+  color:var(--ams-muted);
+}
+
+/* Status and navigation controls ---------------------------------------- */
+
+.ams-chip,
+.ams-badge,
+.ams-status,
+.ams-status-chip,
+.ams-pill,
+.ams-view-badge {
+  border-radius:var(--ams-radius-chip);
+  box-shadow:none;
+  font-weight:500;
+  letter-spacing:0;
+}
+
+.ams-tabs,
+.ams-tablist,
+.ams-segmented,
+.ams-prc-tabs,
+.ams-governance-tabs,
+.ams-transfer-register-tabs,
+.ams-rr-tabs,
+.ams-settings-nav {
+  border-color:var(--ams-border);
+  border-radius:var(--ams-radius-control);
+  background:var(--ams-surface-2);
+  box-shadow:none;
+}
+
+.ams-tabs button,
+.ams-tablist button,
+.ams-segmented button,
+.ams-prc-tabs button,
+.ams-governance-tabs button,
+.ams-transfer-register-tabs button,
+.ams-rr-tabs button,
+.ams-settings-nav button {
+  border-radius:var(--ams-radius-control);
+  font-weight:500;
+  box-shadow:none;
+}
+
+.ams-tabs button.active,
+.ams-tabs button.is-active,
+.ams-tablist button.active,
+.ams-tablist button.is-active,
+.ams-segmented button.active,
+.ams-prc-tabs button.active,
+.ams-governance-tabs button.active,
+.ams-transfer-register-tabs button.is-active,
+.ams-rr-tabs button.active,
+.ams-settings-nav button.active {
+  background:var(--ams-surface);
+  color:var(--ams-primary);
+  box-shadow:inset 0 -2px 0 var(--ams-primary);
+}
+
+/* Workflow tiles retain existing placement ------------------------------ */
+
+.ams-action-tile,
+.ams-track-tile,
+.ams-asset-chip,
+.ams-profile-item,
+.ams-nature-card,
+.ams-reg-source,
+.ams-transfer-mode-card,
+.ams-prc-action,
+.ams-prc-option,
+.ams-transfer-mode,
+.ams-settings-card,
+.ams-integration-card,
+.ams-context-card {
+  border-radius:var(--ams-radius-card);
+  border-color:var(--ams-border);
+  background:var(--ams-surface);
+  box-shadow:none;
+}
+
+.ams-action-tile:hover,
+.ams-track-tile:hover,
+.ams-asset-chip:hover,
+.ams-nature-card:hover,
+.ams-reg-source:hover,
+.ams-prc-action:hover,
+.ams-prc-option:hover,
+.ams-transfer-mode:hover,
+.ams-transfer-mode-card:hover,
+.ams-prc-purchase-card:hover,
+.ams-prc-case-card:hover,
+.ams-prc-vendor-card:hover,
+.ams-prc-quote-card:hover {
+  border-color:var(--ams-primary);
+  background:color-mix(in srgb,var(--ams-primary) 4%,var(--ams-surface));
+  box-shadow:none;
+  transform:none;
+}
+
+.ams-action-tile svg,
+.ams-track-tile svg,
+.ams-asset-chip svg,
+.ams-reg-source svg,
+.ams-prc-action svg,
+.ams-prc-option svg {
+  color:var(--ams-primary);
+}
+
+.ams-dot,
+.ams-dot.blue,
+.ams-dot.green,
+.ams-dot.orange,
+.ams-dot.purple,
+.ams-dot.red {
+  width:3px;
+  height:24px;
+  border-radius:0;
+  background:var(--ams-primary);
+}
+
+.ams-section-profile,
+.ams-section-assets,
+.ams-section-actions,
+.ams-section-tracking,
+.ams-section-exit {
+  border-left:1px solid var(--ams-border);
+}
+
+.ams-step,
+.ams-flow-step,
+.ams-exit-step,
+.ams-process-step {
+  border-radius:var(--ams-radius-card);
+  border-color:var(--ams-border);
+  background:var(--ams-surface-2);
+  box-shadow:none;
+}
+
+.ams-step.active,
+.ams-step.is-active,
+.ams-flow-step.active,
+.ams-flow-step.is-active,
+.ams-exit-step.active,
+.ams-process-step.active {
+  border-color:var(--ams-primary);
+  background:var(--ams-primary-soft);
+}
+
+/* Module workspaces ------------------------------------------------------ */
+
+.ams-ad-panel-head,
+.ams-ent-workbench-head,
+.ams-prc-panel-head,
+.ams-mc-panel-head,
+.ams-inc-register-head,
+.ams-dsp-register-head,
+.ams-audit-panel-head,
+.ams-transfer-register-head {
+  padding:14px 16px;
+  border-bottom:1px solid var(--ams-border);
+}
+
+.ams-prc-flow-context,
+.ams-mc-notice,
+.ams-inc-notice,
+.ams-dsp-notice,
+.ams-exit-integration,
+.ams-banner,
+.ams-alert {
+  border-radius:var(--ams-radius-control);
+  border-color:var(--ams-border);
+  border-left:3px solid var(--ams-primary);
+  background:color-mix(in srgb,var(--ams-primary) 4%,var(--ams-surface));
+  box-shadow:none;
+}
+
+.ams-wf-finance-handoff {
+  background:var(--ams-primary-soft)!important;
+}
+
+.ams-skeleton::after,
+.ams-ad-skeleton::after {
+  background:var(--ams-surface-2)!important;
+  animation:none!important;
+  transform:none!important;
+}
+
+.ams-prc-type-switch,
+.ams-prc-flow-switch,
+.ams-prc-case-picker,
+.ams-prc-switches,
+.ams-reg-tabs,
+.ams-rr-tabs {
+  border-color:var(--ams-border);
+  border-radius:var(--ams-radius-control);
+  box-shadow:none;
+}
+
+.ams-prc-type-switch button,
+.ams-prc-flow-switch button,
+.ams-reg-tabs button {
+  border-radius:var(--ams-radius-control);
+  box-shadow:none;
+}
+
+.ams-prc-type-switch button.active,
+.ams-prc-flow-switch button.active,
+.ams-reg-tabs button.active,
+.ams-reg-tabs button.is-active {
+  background:var(--ams-primary-soft);
+  color:var(--ams-primary);
+}
+
+/* Dialogs, drawers and feedback ----------------------------------------- */
+
+.ams-dialog,
+.ams-prc-dialog,
+.ams-exit-dialog,
+.ams-inc-drawer,
+.ams-dsp-drawer,
+.ams-governance-drawer,
+.ams-inc-preview,
+.ams-dsp-preview,
+.ams-drawer,
+.ams-sheet,
+.ams-modal,
+.ams-popover,
+.ams-notification-panel,
+.ams-user-panel {
+  border:1px solid var(--ams-border);
+  border-radius:var(--ams-radius-card);
+  background:var(--ams-surface);
+  box-shadow:var(--ams-dialog-shadow);
+}
+
+.ams-dialog > form > header,
+.ams-drawer header,
+.ams-sheet header,
+.ams-modal header {
+  border-color:var(--ams-border);
+}
+
+.ams-dialog h2,
+.ams-drawer h2,
+.ams-sheet h2,
+.ams-modal h2 {
+  font-size:18px;
+  font-weight:600;
+}
+
+.ams-form-actions,
+.ams-dialog-actions,
+.ams-drawer-actions,
+.ams-modal-actions {
+  border-color:var(--ams-border);
+}
+
+.ams-toast {
+  border:1px solid var(--ams-border);
+  border-radius:var(--ams-radius-card);
+  background:var(--ams-text);
+  color:var(--ams-surface);
+  box-shadow:var(--ams-shadow-2);
+}
+
+.ams-unavailable-card,
+.ams-access-card,
+.ams-state-card {
+  border:1px solid var(--ams-border);
+  border-left:3px solid var(--ams-primary);
+  border-radius:0 var(--ams-radius-card) var(--ams-radius-card) 0;
+  background:var(--ams-surface);
+  box-shadow:none;
+  text-align:left;
+}
+
+/* Enforce the established radius scale without changing layout ---------- */
+
+.ams-resolved-asset,
+.ams-toggle,
+.ams-toast,
+.ams-lookup-tabs,
+.ams-lookup-input input,
+.ams-qr-reader,
+.ams-section,
+.ams-profile-item,
+.ams-asset-chip,
+.ams-action-tile,
+.ams-track-tile,
+.ams-notification-panel,
+.ams-user-panel {
+  border-radius:var(--ams-radius-card);
+}
+
+.ams-toggle > span {
+  border-radius:var(--ams-radius-control);
+}
+
+/* Responsive refinements preserve original breakpoints and order -------- */
+
+@media (max-width:900px) {
+  #ams-content {
+    padding:18px;
+  }
+
+  .ams-page-head,
+  .ams-page-header {
+    gap:14px;
+  }
+
+  .ams-sidebar {
+    border-radius:var(--ams-radius-card) var(--ams-radius-card) 0 0!important;
+  }
+
+  .ams-sidebar.open,
+  .ams-topbar-popover {
+    box-shadow:var(--ams-dialog-shadow)!important;
+  }
+
+  .ams-topbar-popover {
+    border-radius:var(--ams-radius-card)!important;
+    backdrop-filter:none!important;
+  }
+}
+
+@media (max-width:640px) {
+  #ams-content {
+    padding:14px 12px;
+  }
+
+  .ams-page-head h1,
+  .ams-page-header h1,
+  .ams-ad-head h1,
+  .ams-dash-welcome h1 {
+    font-size:20px;
+  }
+
+  .ams-card,
+  .ams-section {
+    padding:14px;
+  }
+
+  th {
+    padding:0 12px;
+  }
+
+  td {
+    padding:11px 12px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+  }
+}

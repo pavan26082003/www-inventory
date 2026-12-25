@@ -1,0 +1,881 @@
+{
+    "run_id": "INV-CLEANSLATE-20260730-51414661",
+    "brand_id": 1,
+    "mode": "execute",
+    "inventory_delete_order": [
+        {
+            "table": "inventory_delivery_proofs",
+            "brand1_rows": 0,
+            "sql": "DELETE FROM `inventory_delivery_proofs` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_outbound_exceptions",
+            "brand1_rows": 0,
+            "sql": "DELETE FROM `inventory_outbound_exceptions` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_outbound_return_lines",
+            "brand1_rows": 0,
+            "sql": "DELETE FROM `inventory_outbound_return_lines` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_outbound_returns",
+            "brand1_rows": 0,
+            "sql": "DELETE FROM `inventory_outbound_returns` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_gate_passes",
+            "brand1_rows": 11,
+            "sql": "DELETE FROM `inventory_gate_passes` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_outbound_package_items",
+            "brand1_rows": 0,
+            "sql": "DELETE FROM `inventory_outbound_package_items` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_outbound_packages",
+            "brand1_rows": 0,
+            "sql": "DELETE FROM `inventory_outbound_packages` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_outbound_reservation_allocations",
+            "brand1_rows": 2,
+            "sql": "DELETE FROM `inventory_outbound_reservation_allocations` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_outbound_events",
+            "brand1_rows": 6,
+            "sql": "DELETE FROM `inventory_outbound_events` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_outbound_dispatch_lines",
+            "brand1_rows": 2,
+            "sql": "DELETE FROM `inventory_outbound_dispatch_lines` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_outbound_dispatches",
+            "brand1_rows": 3,
+            "sql": "DELETE FROM `inventory_outbound_dispatches` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_inbound_receiving_lines",
+            "brand1_rows": 69,
+            "sql": "DELETE FROM `inventory_inbound_receiving_lines` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_inbound_deliveries",
+            "brand1_rows": 49,
+            "sql": "DELETE FROM `inventory_inbound_deliveries` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_request_supply_components",
+            "brand1_rows": 0,
+            "sql": "DELETE FROM `inventory_request_supply_components` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_request_supply_plan_lines",
+            "brand1_rows": 13,
+            "sql": "DELETE FROM `inventory_request_supply_plan_lines` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_request_supply_plans",
+            "brand1_rows": 7,
+            "sql": "DELETE FROM `inventory_request_supply_plans` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_reservation_items",
+            "brand1_rows": 4,
+            "sql": "DELETE FROM `inventory_reservation_items` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_reservations",
+            "brand1_rows": 9,
+            "sql": "DELETE FROM `inventory_reservations` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_stock_voucher_items",
+            "brand1_rows": 105,
+            "sql": "DELETE FROM `inventory_stock_voucher_items` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_stock_vouchers",
+            "brand1_rows": 98,
+            "sql": "DELETE FROM `inventory_stock_vouchers` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_stock_ledger",
+            "brand1_rows": 112,
+            "sql": "DELETE FROM `inventory_stock_ledger` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_stock_balances",
+            "brand1_rows": 27,
+            "sql": "DELETE FROM `inventory_stock_balances` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_batches",
+            "brand1_rows": 3,
+            "sql": "DELETE FROM `inventory_batches` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_serial_numbers",
+            "brand1_rows": 3,
+            "sql": "DELETE FROM `inventory_serial_numbers` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_adjustment_items",
+            "brand1_rows": 1,
+            "sql": "DELETE FROM `inventory_adjustment_items` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_adjustments",
+            "brand1_rows": 1,
+            "sql": "DELETE FROM `inventory_adjustments` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_transfer_items",
+            "brand1_rows": 2,
+            "sql": "DELETE FROM `inventory_transfer_items` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_transfers",
+            "brand1_rows": 1,
+            "sql": "DELETE FROM `inventory_transfers` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_physical_count_items",
+            "brand1_rows": 2,
+            "sql": "DELETE FROM `inventory_physical_count_items` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_physical_counts",
+            "brand1_rows": 1,
+            "sql": "DELETE FROM `inventory_physical_counts` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_opening_stock_items",
+            "brand1_rows": 12,
+            "sql": "DELETE FROM `inventory_opening_stock_items` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_opening_stock",
+            "brand1_rows": 3,
+            "sql": "DELETE FROM `inventory_opening_stock` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_bom_version_lines",
+            "brand1_rows": 15,
+            "sql": "DELETE FROM `inventory_bom_version_lines` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_bom_versions",
+            "brand1_rows": 3,
+            "sql": "DELETE FROM `inventory_bom_versions` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_boms",
+            "brand1_rows": 3,
+            "sql": "DELETE FROM `inventory_boms` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_item_attribute_values",
+            "brand1_rows": 161,
+            "sql": "DELETE FROM `inventory_item_attribute_values` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_item_uoms",
+            "brand1_rows": 72,
+            "sql": "DELETE FROM `inventory_item_uoms` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_item_attribute_options",
+            "brand1_rows": 3,
+            "sql": "DELETE FROM `inventory_item_attribute_options` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_barcode_tags",
+            "brand1_rows": 3,
+            "sql": "DELETE FROM `inventory_barcode_tags` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_rfid_tags",
+            "brand1_rows": 1,
+            "sql": "DELETE FROM `inventory_rfid_tags` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_reorder_rules",
+            "brand1_rows": 4,
+            "sql": "DELETE FROM `inventory_reorder_rules` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_purchase_suggestions",
+            "brand1_rows": 3,
+            "sql": "DELETE FROM `inventory_purchase_suggestions` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_item_import_maps",
+            "brand1_rows": 1,
+            "sql": "DELETE FROM `inventory_item_import_maps` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_item_import_jobs",
+            "brand1_rows": 0,
+            "sql": "DELETE FROM `inventory_item_import_jobs` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_items",
+            "brand1_rows": 71,
+            "sql": "DELETE FROM `inventory_items` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_family_attribute_values",
+            "brand1_rows": 0,
+            "sql": "DELETE FROM `inventory_family_attribute_values` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_product_families",
+            "brand1_rows": 8,
+            "sql": "DELETE FROM `inventory_product_families` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_item_template_attributes",
+            "brand1_rows": 10,
+            "sql": "DELETE FROM `inventory_item_template_attributes` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_item_template_categories",
+            "brand1_rows": 9,
+            "sql": "DELETE FROM `inventory_item_template_categories` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_item_templates",
+            "brand1_rows": 3,
+            "sql": "DELETE FROM `inventory_item_templates` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_item_attributes",
+            "brand1_rows": 13,
+            "sql": "DELETE FROM `inventory_item_attributes` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_categories",
+            "brand1_rows": 26,
+            "sql": "DELETE FROM `inventory_categories` WHERE brand_id=1"
+        },
+        {
+            "table": "inventory_audit_logs",
+            "brand1_rows": 195,
+            "sql": "DELETE FROM `inventory_audit_logs` WHERE brand_id=1"
+        }
+    ],
+    "erp_safe_request_ids": [
+        4,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        165,
+        166,
+        172,
+        173,
+        174
+    ],
+    "erp_blocked_request_ids": [
+        1,
+        2,
+        15,
+        16,
+        18,
+        19,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        129,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164
+    ],
+    "erp_blocked_detail": {
+        "53": [
+            "proc_pm_purchase_orders.erp_inventory_request_id",
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "56": [
+            "proc_pm_purchase_orders.erp_inventory_request_id",
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "110": [
+            "proc_pm_purchase_orders.erp_inventory_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "2": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "16": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "19": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "34": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "35": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "36": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "37": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "38": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "39": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "40": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "41": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "42": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "43": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "44": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "45": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "46": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "47": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "48": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "49": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "50": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "51": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "54": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "55": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "57": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "58": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "59": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "60": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "61": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "62": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "63": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "64": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "65": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "66": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "67": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "68": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "69": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "70": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "71": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "72": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "73": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "74": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "75": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "76": [
+            "proc_pm_purchase_returns.erp_request_id",
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "77": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "78": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "79": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "80": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "81": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "82": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "83": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "84": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "85": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "86": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "87": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "88": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "89": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "90": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "91": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "92": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "93": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "94": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "95": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "96": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "97": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "98": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "99": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "100": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "101": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "102": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "103": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "104": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "105": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "106": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "107": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "117": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "119": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "121": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "123": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "132": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "133": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "134": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "135": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "136": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "137": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "138": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "139": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "140": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "141": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "142": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "143": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "144": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "145": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "146": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "147": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "148": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "149": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "150": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "151": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "152": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "153": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "154": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "155": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "156": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "157": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "158": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "159": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "160": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "161": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "162": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "163": [
+            "proc_pm_purchase_returns.erp_request_id"
+        ],
+        "21": [
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "22": [
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "23": [
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id"
+        ],
+        "26": [
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "27": [
+            "proc_pm_purchase_returns.inventory_replacement_erp_request_id",
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "1": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "15": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "18": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "25": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "108": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "109": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "111": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "112": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "113": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "114": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "115": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "116": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "118": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "120": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "122": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "129": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ],
+        "164": [
+            "proc_pm_sourcing_requests.erp_request_id"
+        ]
+    },
+    "preserve_inventory": [
+        "inventory_settings",
+        "inventory_warehouses",
+        "inventory_warehouse_locations",
+        "inventory_units"
+    ],
+    "non_inventory_requests_before": 8,
+    "notes": [
+        "Blocked inventory-scoped erp_requests are NOT deleted because procurement_db hard-references them.",
+        "Procurement-owned PRNs/POs/sourcing rows are not modified.",
+        "Warehouses, locations, units, settings preserved."
+    ]
+}

@@ -1,0 +1,423 @@
+/**
+ * AMS Motion System — enterprise, calm, GPU-friendly.
+ * Tokens + shared motion only. No workflow/business logic.
+ */
+:root{
+  --motion-instant:80ms;
+  --motion-fast:120ms;
+  --motion-base:180ms;
+  --motion-slow:280ms;
+  --ease-standard:cubic-bezier(.2,0,0,1);
+  --ease-enter:cubic-bezier(0,0,.2,1);
+  --ease-exit:cubic-bezier(.4,0,1,1);
+  --ams-sidebar-collapsed:72px;
+  --transition:var(--motion-fast) var(--ease-standard);
+}
+
+/* Theme surfaces transition without first-paint flash (inline theme script already set). */
+html[data-ams-theme] body,
+html[data-ams-theme] .ams-app,
+html[data-ams-theme] .ams-sidebar,
+html[data-ams-theme] .ams-shell,
+html[data-ams-theme] .ams-topbar,
+html[data-ams-theme] #ams-content{
+  transition:
+    background-color var(--motion-base) var(--ease-standard),
+    border-color var(--motion-base) var(--ease-standard),
+    color var(--motion-base) var(--ease-standard);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Page enter (content only)                                                  */
+/* -------------------------------------------------------------------------- */
+#ams-content.ams-page-enter > *{
+  animation:ams-page-enter var(--motion-base) var(--ease-enter) both;
+}
+@keyframes ams-page-enter{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* -------------------------------------------------------------------------- */
+/* Sidebar — ChatGPT-like desktop rail + mobile drawer                        */
+/* -------------------------------------------------------------------------- */
+.ams-sidebar-scrim{
+  transition:opacity var(--motion-base) var(--ease-standard),visibility var(--motion-base) var(--ease-standard)!important;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+@media (max-width:1024px){
+  .ams-sidebar-scrim{
+    display:block!important;
+  }
+}
+.ams-sidebar.open ~ .ams-sidebar-scrim,
+.ams-app.ams-nav-open .ams-sidebar-scrim,
+html.ams-nav-open .ams-sidebar-scrim,
+body.ams-nav-open .ams-sidebar-scrim{
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+
+/* Lock body scroll while mobile drawer is open */
+html.ams-nav-open,
+body.ams-nav-open{
+  overflow:hidden!important;
+  overscroll-behavior:none;
+}
+
+@media (max-width:1024px){
+  .ams-sidebar{
+    transition:transform var(--motion-base) var(--ease-standard)!important;
+  }
+}
+
+.ams-governance-drawer{
+  transition:
+    transform 220ms var(--ease-enter,cubic-bezier(0,0,.2,1)),
+    opacity 200ms var(--ease-standard,cubic-bezier(.2,0,0,1))!important;
+}
+.ams-governance-drawer:not(.open){
+  opacity:0;
+  transition:
+    transform 160ms var(--ease-exit,cubic-bezier(.4,0,1,1)),
+    opacity 140ms var(--ease-exit,cubic-bezier(.4,0,1,1))!important;
+}
+.ams-governance-drawer.open{
+  opacity:1;
+}
+.ams-drawer-scrim:not([hidden]){
+  animation:ams-backdrop-in 200ms var(--ease-enter,cubic-bezier(0,0,.2,1)) both;
+}
+.ams-progress-cell progress::-webkit-progress-value,
+.ams-progress-cell progress::-moz-progress-bar{
+  transition:width var(--motion-slow,280ms) var(--ease-standard,cubic-bezier(.2,0,0,1));
+}
+.ams-prc-steps button{
+  transition:
+    background-color var(--motion-fast,120ms) var(--ease-standard,cubic-bezier(.2,0,0,1)),
+    color var(--motion-fast,120ms) var(--ease-standard,cubic-bezier(.2,0,0,1))!important;
+}
+.ams-prc-steps button.is-active,
+.ams-prc-steps button.active{
+  transition:
+    background-color var(--motion-base,180ms) var(--ease-standard,cubic-bezier(.2,0,0,1)),
+    color var(--motion-base,180ms) var(--ease-standard,cubic-bezier(.2,0,0,1)),
+    box-shadow var(--motion-base,180ms) var(--ease-standard,cubic-bezier(.2,0,0,1))!important;
+}
+.ams-status,
+.ams-chip,
+[class*="ams-"][class*="-status"],
+[data-status]{
+  transition:
+    background-color var(--motion-base,180ms) var(--ease-standard,cubic-bezier(.2,0,0,1)),
+    color var(--motion-base,180ms) var(--ease-standard,cubic-bezier(.2,0,0,1)),
+    border-color var(--motion-base,180ms) var(--ease-standard,cubic-bezier(.2,0,0,1))!important;
+}
+
+@media (min-width:1025px){
+  .ams-app{
+    transition:none;
+  }
+  .ams-sidebar{
+    transition:
+      flex var(--motion-base) var(--ease-standard),
+      flex-basis var(--motion-base) var(--ease-standard),
+      width var(--motion-base) var(--ease-standard),
+      min-width var(--motion-base) var(--ease-standard),
+      max-width var(--motion-base) var(--ease-standard),
+      transform var(--motion-base) var(--ease-standard),
+      opacity var(--motion-fast) var(--ease-standard)!important;
+  }
+  .ams-brand-copy,
+  .ams-nav-text,
+  .ams-nav-section-label{
+    transition:opacity var(--motion-fast) var(--ease-standard),max-width var(--motion-base) var(--ease-standard)!important;
+    max-width:180px;
+    opacity:1;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  /* Icon rail collapse (ChatGPT-style): keep icons, fade labels (overrides v6.1 full-hide). */
+  .ams-app.ams-sidebar-collapsed .ams-sidebar{
+    flex:0 0 var(--ams-sidebar-collapsed)!important;
+    flex-basis:var(--ams-sidebar-collapsed)!important;
+    width:var(--ams-sidebar-collapsed)!important;
+    min-width:var(--ams-sidebar-collapsed)!important;
+    max-width:var(--ams-sidebar-collapsed)!important;
+    transform:none!important;
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    border-right:1px solid var(--ams-shell-divider)!important;
+  }
+  .ams-app.ams-sidebar-collapsed .ams-brand-copy,
+  .ams-app.ams-sidebar-collapsed .ams-nav-text,
+  .ams-app.ams-sidebar-collapsed .ams-nav-section-label{
+    display:block!important;
+    opacity:0!important;
+    max-width:0!important;
+    width:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    pointer-events:none;
+  }
+  .ams-app.ams-sidebar-collapsed .ams-menu{display:none!important}
+  .ams-app.ams-sidebar-collapsed .ams-brand{
+    display:none!important;
+  }
+  .ams-app.ams-sidebar-collapsed .ams-logo{
+    display:none!important;
+  }
+  .ams-app.ams-sidebar-collapsed .ams-sidebar-head{
+    justify-content:center!important;
+    padding-inline:8px!important;
+  }
+  .ams-app.ams-sidebar-collapsed .ams-nav{
+    padding:6px 8px 18px!important;
+  }
+  .ams-app.ams-sidebar-collapsed .ams-nav button{
+    justify-content:center!important;
+    padding:0!important;
+    width:48px!important;
+    margin-inline:auto!important;
+  }
+  .ams-app.ams-sidebar-collapsed .ams-sidebar-collapse{
+    position:static!important;
+    margin:8px auto 12px!important;
+  }
+}
+
+/* Active nav indicator */
+.ams-nav button{
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard)!important;
+}
+.ams-nav button:before{
+  transition:background-color var(--motion-base) var(--ease-standard),transform var(--motion-base) var(--ease-standard)!important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Buttons                                                                    */
+/* -------------------------------------------------------------------------- */
+.ams-btn{
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard),
+    opacity var(--motion-fast) var(--ease-standard),
+    transform var(--motion-instant) var(--ease-standard)!important;
+}
+.ams-btn:active:not(:disabled){transform:scale(.98)}
+.ams-btn.is-busy{pointer-events:none;opacity:.88}
+.ams-btn .ams-btn-spinner{
+  width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;
+  border-radius:50%;display:inline-block;vertical-align:middle;
+  animation:ams-spin .7s linear infinite;flex:0 0 auto;
+}
+.ams-icon-btn{
+  transition:background-color var(--motion-fast) var(--ease-standard),color var(--motion-fast) var(--ease-standard),transform var(--motion-instant) var(--ease-standard)!important;
+}
+.ams-icon-btn:active{transform:scale(.98)}
+
+/* Interactive cards / tiles only */
+.ams-action-tile,
+.ams-prc-case-card,
+.ams-prc-purchase-card,
+[data-page-jump].ams-ad-action,
+#ams-dashboard-root[data-ams-role="admin"] .ams-ad-actions .ams-btn{
+  transition:
+    transform var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard)!important;
+}
+.ams-action-tile:hover,
+.ams-prc-case-card:hover,
+.ams-prc-purchase-card:hover{
+  transform:translateY(-1px);
+  box-shadow:var(--ams-shadow-2);
+}
+.ams-action-tile:active,
+.ams-prc-case-card:active,
+.ams-prc-purchase-card:active{transform:scale(.99)}
+
+/* -------------------------------------------------------------------------- */
+/* Tables                                                                     */
+/* -------------------------------------------------------------------------- */
+.ams-table-wrap tbody tr,
+.ams-ent-table-wrap tbody tr,
+.ams-tracking-table tbody tr{
+  transition:background-color var(--motion-fast) var(--ease-standard)!important;
+}
+tr.ams-row-enter{
+  animation:ams-row-highlight 900ms var(--ease-standard) both;
+}
+tr.ams-row-exit{
+  animation:ams-row-exit var(--motion-slow) var(--ease-exit) both;
+}
+@keyframes ams-row-highlight{
+  0%{background-color:var(--ams-primary-soft)}
+  100%{background-color:transparent}
+}
+@keyframes ams-row-exit{
+  to{opacity:0;transform:translateY(-2px)}
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dialogs / drawers                                                          */
+/* -------------------------------------------------------------------------- */
+.ams-dialog,
+.ams-topbar-popover{
+  transition:
+    opacity var(--motion-base) var(--ease-standard),
+    transform var(--motion-base) var(--ease-standard),
+    visibility var(--motion-base) var(--ease-standard)!important;
+}
+.ams-dialog:not([open]){
+  opacity:0;
+  transform:scale(.98);
+}
+.ams-dialog[open]{
+  opacity:1;
+  transform:scale(1);
+  animation:ams-dialog-in 180ms var(--ease-enter) both;
+}
+.ams-dialog::backdrop{
+  background:var(--ams-overlay);
+  opacity:0;
+  transition:opacity var(--motion-base) var(--ease-standard);
+}
+.ams-dialog[open]::backdrop{opacity:1;animation:ams-backdrop-in 180ms var(--ease-enter) both}
+@keyframes ams-dialog-in{
+  from{opacity:0;transform:scale(.98)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes ams-backdrop-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+.ams-topbar-popover[hidden]{
+  display:block!important;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(-4px);
+}
+.ams-topbar-popover:not([hidden]){
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Toasts                                                                     */
+/* -------------------------------------------------------------------------- */
+.ams-toast{
+  animation:ams-toast-in var(--motion-base) var(--ease-enter) both;
+}
+.ams-toast.is-leaving{
+  animation:ams-toast-out var(--motion-fast) var(--ease-exit) both;
+}
+@keyframes ams-toast-in{
+  from{opacity:0;transform:translateX(8px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes ams-toast-out{
+  from{opacity:1;transform:translateX(0)}
+  to{opacity:0;transform:translateX(4px)}
+}
+
+/* -------------------------------------------------------------------------- */
+/* Notification badge                                                         */
+/* -------------------------------------------------------------------------- */
+.ams-notification-badge.ams-badge-pop{
+  animation:ams-badge-pop 320ms var(--ease-standard) both;
+}
+@keyframes ams-badge-pop{
+  0%{transform:scale(.8)}
+  60%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+/* -------------------------------------------------------------------------- */
+/* Status chips / workflow emphasis                                           */
+/* -------------------------------------------------------------------------- */
+.ams-chip,
+.ams-route-chip,
+.ams-ad-status{
+  transition:background-color var(--motion-base) var(--ease-standard),color var(--motion-base) var(--ease-standard),border-color var(--motion-base) var(--ease-standard)!important;
+}
+.ams-step-check.is-complete,
+.ams-prc-steps button.active svg{
+  animation:ams-check-in var(--motion-base) var(--ease-enter) both;
+}
+@keyframes ams-check-in{
+  from{transform:scale(.85);opacity:.7}
+  to{transform:scale(1);opacity:1}
+}
+
+/* Attention once */
+.ams-attention-flash{
+  animation:ams-attention-once 700ms var(--ease-standard) both;
+}
+@keyframes ams-attention-once{
+  0%{box-shadow:inset 0 0 0 1px var(--ams-warning)}
+  100%{box-shadow:inset 0 0 0 0 transparent}
+}
+
+/* Empty states */
+.ams-empty,
+.ams-ad-empty,
+.ams-notification-empty{
+  animation:ams-empty-in var(--motion-slow) var(--ease-enter) both;
+}
+@keyframes ams-empty-in{
+  from{opacity:0;transform:scale(.96)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* -------------------------------------------------------------------------- */
+/* Skeletons                                                                  */
+/* -------------------------------------------------------------------------- */
+.ams-skeleton,
+.ams-ad-skeleton{
+  position:relative;overflow:hidden;
+  background:var(--ams-surface-2);
+  border-radius:var(--ams-radius-control);
+  min-height:48px;
+}
+.ams-skeleton::after,
+.ams-ad-skeleton::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:translateX(-100%);
+  animation:ams-shimmer 1.2s var(--ease-standard) infinite;
+}
+[data-ams-theme=dark] .ams-skeleton::after,
+[data-ams-theme=dark] .ams-ad-skeleton::after{
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);
+}
+@keyframes ams-shimmer{
+  to{transform:translateX(100%)}
+}
+@keyframes ams-spin{to{transform:rotate(360deg)}}
+
+/* -------------------------------------------------------------------------- */
+/* Reduced motion (mandatory)                                                 */
+/* -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}

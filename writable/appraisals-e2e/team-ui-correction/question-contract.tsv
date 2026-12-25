@@ -1,0 +1,4 @@
+section_name	section_id	qid	text	type	audience	required	emp_ans	emp_rating	mgr_ans	mgr_rating	evidence
+Production / Field Output	null	19	Enter planned output / route target, actual achieved, varian	kra	employee	1	yes	10			1
+Attendance & Field Exceptions	null	20	Explain delays, field issues, material/tool issues, travel i	text	employee	0	yes				1
+Manager Feedback	null	21	Rate quality, rework control, safety discipline, and route/t	rating_5	manager	1	yes				0

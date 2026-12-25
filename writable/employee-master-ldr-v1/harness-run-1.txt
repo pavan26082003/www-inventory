@@ -1,0 +1,43 @@
+﻿PASS A. clean department AF-PE-ENG exists under AF-PE as active
+PASS A. clean department AF-OPS-PROD exists under AF-OPS as active
+PASS A. clean department AF-OPS-WH exists under AF-OPS as active
+PASS A. clean department AF-CORP-HR exists under AF-CORP as active
+PASS A. clean department AF-CORP-FIN exists under AF-CORP as active
+PASS A. clean department AF-CORP-ADM exists under AF-CORP as active
+PASS A. clean department AF-CORP-FAC exists under AF-CORP as planned
+PASS A. exactly one company root
+PASS A. no duplicate active unit under the same parent
+PASS B. no assigned employee mirrors a retired legacy master
+PASS B. every compatibility mirror is derived from its authoritative assignment
+PASS B. retired legacy departments are not selectable
+PASS B. historical legacy departments are preserved, not deleted
+PASS C. readiness KPI totals reconcile
+PASS C. approved active workforce excludes demo/test and historical records
+PASS C. ready employees equals authoritative assignments
+PASS C. brand admin is classified explicitly and excluded from workforce
+PASS C. filter counts reconcile with the record total
+PASS C. default table scope is active workforce
+PASS C. scenario 10 ΓÇö historical legacy department is labelled
+PASS C. scenario 9 ΓÇö ambiguous employee stays in manual review
+PASS C. recruitment blockers are reported without switching authority
+PASS D1. valid real employee assignment succeeds
+PASS D2. duplicate seat occupancy is refused
+PASS D3. second active primary assignment is refused
+PASS D4. cross-brand assignment is refused
+PASS D5. inactive employee assignment is refused
+PASS D6. unverified identity assignment is refused
+PASS D7. assignment to an inactive position is refused
+PASS D8. assignment to a frozen seat is refused
+PASS E. dry run succeeds and writes nothing
+PASS E. rerun is idempotent (all units reuse)
+PASS E. reconciliation is stable across a dry run
+PASS E. Metronix (brand 2) org units untouched
+PASS E. Metronix departments untouched
+PASS E. recruitment workforce authority unchanged
+PASS E. recruitment headcount plans preserved
+PASS F. Positions & Workforce page renders readiness KPIs
+PASS F. Positions & Workforce page exposes readiness filters
+PASS F. Organization tree contains the new clean departments
+
+----------------------------------------
+PASS: 40  FAIL: 0

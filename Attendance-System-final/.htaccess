@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Keep direct files working.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Clean API URLs: /api/v1/attendance -> /api/v1/attendance.php
+RewriteRule ^api/v1/([A-Za-z0-9_-]+)$ api/v1/$1.php [L,QSA]
+
+# Frontend shortcuts.
+RewriteRule ^$ login.php [L]

@@ -1,0 +1,107 @@
+{
+    "run_id": "APP-E2E-20260722-093359",
+    "brand_id": 1,
+    "generated_at": "2026-07-22T04:20:51+00:00",
+    "categories": {
+        "A": "E2E / APP-E2E tagged",
+        "B": "DEMO",
+        "C": "TEST",
+        "D": "SAMPLE",
+        "E": "Other appraisal-tagged",
+        "F": "Production / unmarked"
+    },
+    "summary": {
+        "cycles_total": 5,
+        "templates_total": 5,
+        "cycles_by_category": {
+            "A": 4,
+            "B": 0,
+            "C": 0,
+            "D": 1,
+            "E": 0,
+            "F": 0
+        },
+        "templates_by_category": {
+            "A": 1,
+            "B": 0,
+            "C": 0,
+            "D": 1,
+            "E": 3,
+            "F": 0
+        }
+    },
+    "cycles": [
+        {
+            "id": 12,
+            "cycle_code": "E2E-PERF-870e916a",
+            "cycle_name": "E2E Perf Draft APP-E2E-20260722-093359",
+            "status": "draft",
+            "category": "A"
+        },
+        {
+            "id": 11,
+            "cycle_code": "E2E-APP-20260722-093359",
+            "cycle_name": "E2E Annual Appraisal 2026 \u2014 APP-E2E-20260722-093359",
+            "status": "results_published",
+            "category": "A"
+        },
+        {
+            "id": 4,
+            "cycle_code": "APP-CYC-ENT-E2E-TEST2",
+            "cycle_name": "New Test",
+            "status": "draft",
+            "category": "A"
+        },
+        {
+            "id": 3,
+            "cycle_code": "APP-SAMPLE-APPROVAL-DESK",
+            "cycle_name": "Sample Approval Desk Cycle",
+            "status": "calibration",
+            "category": "D"
+        },
+        {
+            "id": 2,
+            "cycle_code": "APP-CYC-ENT-E2E-TEST",
+            "cycle_name": "Enterprise E2E Appraisal Test Cycle",
+            "status": "results_published",
+            "category": "A"
+        }
+    ],
+    "templates": [
+        {
+            "id": 10,
+            "template_code": "TPL-APP-E2E-20260722-093359",
+            "template_name": "E2E Template APP-E2E-20260722-093359",
+            "status": "active",
+            "category": "A"
+        },
+        {
+            "id": 8,
+            "template_code": "APP-TPL-APPROVAL-SAMPLE",
+            "template_name": "Sample Approval Desk Template",
+            "status": "active",
+            "category": "D"
+        },
+        {
+            "id": 7,
+            "template_code": "APP-ENT-MANAGER-LEAD-V1",
+            "template_name": "Enterprise Manager / Lead Review",
+            "status": "active",
+            "category": "E"
+        },
+        {
+            "id": 6,
+            "template_code": "APP-ENT-PRODUCTION-FIELD-V1",
+            "template_name": "Enterprise Production / Field Staff Review",
+            "status": "active",
+            "category": "E"
+        },
+        {
+            "id": 5,
+            "template_code": "APP-ENT-GENERAL-STAFF-V1",
+            "template_name": "Enterprise General Staff Review",
+            "status": "active",
+            "category": "E"
+        }
+    ]
+}

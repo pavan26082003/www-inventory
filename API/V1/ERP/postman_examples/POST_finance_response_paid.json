@@ -1,0 +1,80 @@
+{
+  "schema_version": "erp.universal.response.v1",
+  "identity": {
+    "erp_request_no": "ERP-REQ-20260702-0001",
+    "correlation_id": "ERP-CORR-20260702-0001"
+  },
+  "routing": {
+    "source_module": "finance",
+    "target_module": "procurement",
+    "response_key": "finance.procurement.payment.completed"
+  },
+  "result": {
+    "success": true,
+    "request_status": "completed",
+    "approval_status": "approved",
+    "payment_status": "paid",
+    "document_status": "attached",
+    "message": "Payment completed successfully"
+  },
+  "module_result": {
+    "local_records": [
+      {
+        "module": "finance",
+        "reference_type": "finance_request",
+        "reference_id": 1,
+        "reference_no": "FIN-REQ-001",
+        "link_type": "target"
+      },
+      {
+        "module": "finance",
+        "reference_type": "payment_voucher",
+        "reference_id": 45,
+        "reference_no": "PAY-20260702-001",
+        "link_type": "payment_voucher"
+      },
+      {
+        "module": "finance",
+        "reference_type": "payment_receipt",
+        "reference_id": 8,
+        "reference_no": "RCP-20260702-0001",
+        "link_type": "receipt"
+      }
+    ]
+  },
+  "amount_summary": {
+    "currency": "INR",
+    "subtotal_amount": 150000,
+    "tax_amount": 27000,
+    "total_amount": 177000,
+    "paid_amount": 177000,
+    "balance_amount": 0
+  },
+  "payment": {
+    "payment_required": true,
+    "payment_status": "paid",
+    "payment_request_no": "BP-20260702-0001",
+    "receipt_no": "RCP-20260702-0001",
+    "utr_no": "UTR938383838",
+    "bank_reference_no": "BNK78292829",
+    "paid_at": "2026-07-02 12:05:00"
+  },
+  "documents": [
+    {
+      "document_type": "payment_receipt",
+      "document_no": "RCP-20260702-0001",
+      "file_path": "uploads/finance/receipts/RCP-20260702-0001.pdf",
+      "mime_type": "application/pdf"
+    }
+  ],
+  "next_action": {
+    "next_module": "procurement",
+    "next_status": "payment_completed",
+    "action_required": false
+  },
+  "metadata": {
+    "processed_by_module": "finance",
+    "processed_by_user_id": 177,
+    "processed_at": "2026-07-02 12:05:00"
+  }
+}

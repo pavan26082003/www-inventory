@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HRMS Test Data &amp; Format Guide</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #1a1a1a;
+    margin: 0;
+  }
+  h1 {
+    font-size: 20pt;
+    margin: 0 0 6px;
+    color: #0f3d5c;
+    border-bottom: 3px solid #0f3d5c;
+    padding-bottom: 8px;
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: #0f3d5c;
+    margin: 22px 0 8px;
+    page-break-after: avoid;
+    border-left: 4px solid #2a7ab0;
+    padding-left: 8px;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #17486a;
+    margin: 14px 0 6px;
+    page-break-after: avoid;
+  }
+  p, li { margin: 4px 0; }
+  .meta {
+    background: #f0f6fa;
+    border: 1px solid #c5d9e8;
+    padding: 10px 12px;
+    margin: 10px 0 16px;
+    font-size: 9.5pt;
+  }
+  .meta strong { color: #0f3d5c; }
+  .note {
+    background: #fff8e8;
+    border-left: 4px solid #d4a017;
+    padding: 8px 10px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+  }
+  .danger {
+    background: #fdecea;
+    border-left: 4px solid #c0392b;
+    padding: 8px 10px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+  }
+  .ok {
+    background: #eaf7ee;
+    border-left: 4px solid #1e8449;
+    padding: 8px 10px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 12px;
+    font-size: 9pt;
+    page-break-inside: auto;
+  }
+  th, td {
+    border: 1px solid #b8c9d6;
+    padding: 5px 6px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #0f3d5c;
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f7fafc; }
+  code, .mono {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.5pt;
+    background: #eef3f7;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    background: #1e2a32;
+    color: #e8f0f5;
+    padding: 10px 12px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-radius: 4px;
+    page-break-inside: avoid;
+  }
+  .toc a { color: #0f3d5c; text-decoration: none; }
+  .toc li { margin: 3px 0; }
+  .badge {
+    display: inline-block;
+    background: #2a7ab0;
+    color: #fff;
+    font-size: 8pt;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 4px;
+  }
+  .badge.req { background: #c0392b; }
+  .badge.opt { background: #7f8c8d; }
+  ul.compact li { margin: 2px 0; }
+  .footer-note {
+    margin-top: 24px;
+    font-size: 8.5pt;
+    color: #555;
+    border-top: 1px solid #ccc;
+    padding-top: 8px;
+  }
+  .section { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>HRMS Test Data &amp; Format Guide</h1>
+<p><strong>Purpose:</strong> Give Testing a clear checklist of what real data to prepare, exact formats, required fields, and sample rows so HRMS modules can be tested end-to-end.</p>
+
+<div class="meta">
+  <strong>Product:</strong> eFactor HRMS &nbsp;|&nbsp;
+  <strong>Audience:</strong> QA / UAT data prep &nbsp;|&nbsp;
+  <strong>Generated:</strong> 7 Oct 2026<br/>
+  <strong>Scope:</strong> Organization → Employees → Attendance → Leave → Payroll → Recruitment/Onboarding → Exit → Appraisals<br/>
+  <strong>Rule:</strong> Seed data in dependency order. Dates = <code>YYYY-MM-DD</code>. Times = <code>HH:MM</code> (24h). Emails for fake candidates: use <code>@example.invalid</code>.
+</div>
+
+<h2>0. How to use this document</h2>
+<ol>
+  <li>Create org masters first (Branch → Department → Designation).</li>
+  <li>Create/import employees with joining dates on or before the test month.</li>
+  <li>Add attendance / leave / salary before payroll.</li>
+  <li>Run recruitment and exit on separate employees where possible.</li>
+  <li>Match CSV <strong>headers exactly</strong> (case and spelling).</li>
+</ol>
+
+<div class="ok">
+  <strong>Minimal brand pack:</strong> 2 branches, 2 departments, 2 designations, 3 employees (EMP-1001…1003), 1 day attendance CSV, 1 leave + 1 correction, salary for all 3, 1 recruitment happy path, 1 exit, 1 appraisal cycle.
+</div>
+
+<div class="section">
+<h2>1. Dependency order (must follow)</h2>
+<pre>Brand (session brand_id)
+  → Branch (active)
+    → Department (under branch)
+      → Designation (under department) [+ headcount plan for hiring]
+        → Employee (branch + dept + designation + joining_date)
+          → Shift / attendance profile
+          → Attendance punches &amp; leave
+          → Salary structure → monthly attendance summary → Payroll
+          → Exit case (max one active per employee)
+          → Appraisal assignment
+
+Parallel: Workforce plan → Hiring request → Job → Candidate → Application
+         → Pre-offer verified → Offer accepted → Onboarding → Employee</pre>
+</div>
+
+<h2>2. Global format rules</h2>
+<table>
+  <tr><th>Item</th><th>Format / rule</th><th>Example</th></tr>
+  <tr><td>Date</td><td><code>YYYY-MM-DD</code></td><td>2026-10-01</td></tr>
+  <tr><td>Time</td><td><code>HH:MM</code> 24-hour</td><td>09:05</td></tr>
+  <tr><td>Email</td><td>valid email if provided</td><td>anita.sharma@acme.in</td></tr>
+  <tr><td>Phone / mobile</td><td>digits; country norms flexible</td><td>9876543210</td></tr>
+  <tr><td>Codes</td><td>stable unique per brand</td><td>BLR-HQ, EMP-1001, ENG, SE</td></tr>
+  <tr><td>Status masters</td><td>usually <code>active</code> / <code>inactive</code></td><td>active</td></tr>
+  <tr><td>CSV encoding</td><td>UTF-8, comma-separated, header row 1</td><td>.csv or .xlsx</td></tr>
+  <tr><td>Brand scope</td><td>All HRMS rows belong to logged-in brand</td><td>brand_id = 1</td></tr>
+</table>
+
+<!-- ===================== ORG ===================== -->
+<h2>3. Organization structure</h2>
+<p><span class="badge">Master</span> Needed before any employee or hiring data.</p>
+
+<h3>3.1 Required fields</h3>
+<table>
+  <tr><th>Entity</th><th>Field</th><th>Req</th><th>Format</th><th>Example</th><th>Notes</th></tr>
+  <tr><td>Branch</td><td>branch_name</td><td><span class="badge req">Y</span></td><td>text</td><td>Bengaluru HQ</td><td>Must be active</td></tr>
+  <tr><td>Branch</td><td>branch_code</td><td><span class="badge req">Y</span></td><td>unique/brand</td><td>BLR-HQ</td><td>Best key for employee import match</td></tr>
+  <tr><td>Department</td><td>department_name</td><td><span class="badge req">Y</span></td><td>text</td><td>Engineering</td><td></td></tr>
+  <tr><td>Department</td><td>branch_id / branch</td><td><span class="badge req">Y</span></td><td>id or code</td><td>BLR-HQ</td><td>Must belong to branch</td></tr>
+  <tr><td>Department</td><td>department_code</td><td><span class="badge opt">O</span></td><td>text</td><td>ENG</td><td>Auto if empty</td></tr>
+  <tr><td>Designation</td><td>designation_name</td><td><span class="badge req">Y</span></td><td>text</td><td>Software Engineer</td><td></td></tr>
+  <tr><td>Designation</td><td>department_id / department</td><td><span class="badge req">Y</span></td><td>id or code</td><td>ENG</td><td>Must belong to department</td></tr>
+  <tr><td>Designation</td><td>designation_code</td><td><span class="badge opt">O</span></td><td>text</td><td>SE</td><td></td></tr>
+  <tr><td>Designation</td><td>approved_headcount</td><td><span class="badge opt">O</span></td><td>int 0–100000</td><td>8</td><td>Often required in UI</td></tr>
+</table>
+
+<h3>3.2 Sample org pack</h3>
+<table>
+  <tr><th>Type</th><th>Code</th><th>Name</th><th>Parent</th><th>Status</th></tr>
+  <tr><td>Branch</td><td>BLR-HQ</td><td>Bengaluru HQ</td><td>Brand</td><td>active</td></tr>
+  <tr><td>Branch</td><td>MUM-OPS</td><td>Mumbai Ops</td><td>Brand</td><td>active</td></tr>
+  <tr><td>Department</td><td>ENG</td><td>Engineering</td><td>BLR-HQ</td><td>active</td></tr>
+  <tr><td>Department</td><td>FIN</td><td>Finance</td><td>MUM-OPS</td><td>active</td></tr>
+  <tr><td>Designation</td><td>SE</td><td>Software Engineer</td><td>ENG</td><td>active</td></tr>
+  <tr><td>Designation</td><td>ACC</td><td>Accountant</td><td>FIN</td><td>active</td></tr>
+</table>
+
+<div class="danger"><strong>Common mistakes:</strong> Employee before branch exists; designation under wrong department; using inactive org units; ambiguous names without codes.</div>
+
+<!-- ===================== EMPLOYEES ===================== -->
+<h2>4. Employees (core)</h2>
+<p><span class="badge">Master + Import</span> Core record for attendance, payroll, exit, appraisals.</p>
+
+<h3>4.1 Required / important fields (create)</h3>
+<table>
+  <tr><th>Field</th><th>Req</th><th>Format</th><th>Example</th><th>Notes</th></tr>
+  <tr><td>first_name</td><td><span class="badge req">Y</span></td><td>text</td><td>Anita</td><td>Required</td></tr>
+  <tr><td>last_name</td><td><span class="badge opt">O</span></td><td>text</td><td>Sharma</td><td></td></tr>
+  <tr><td>branch_id / branch</td><td><span class="badge req">Y</span></td><td>id / code / name</td><td>BLR-HQ</td><td>Active branch</td></tr>
+  <tr><td>department_id / department</td><td><span class="badge req">Y</span></td><td>id / code / name</td><td>ENG</td><td>Under that branch</td></tr>
+  <tr><td>designation_id / designation</td><td><span class="badge req">Y</span></td><td>id / code / name</td><td>SE</td><td>Under that department</td></tr>
+  <tr><td>joining_date</td><td><span class="badge req">Y</span></td><td>YYYY-MM-DD</td><td>2026-01-15</td><td>Must be ≤ attendance/payroll dates</td></tr>
+  <tr><td>employee_code</td><td><span class="badge opt">O</span></td><td>≤50 chars, unique</td><td>EMP-1001</td><td>Auto if empty: EMP-YYYY-####</td></tr>
+  <tr><td>work_email</td><td><span class="badge opt">O</span></td><td>email</td><td>anita.sharma@acme.in</td><td>Validated if set</td></tr>
+  <tr><td>mobile</td><td><span class="badge opt">O</span></td><td>string</td><td>9876543210</td><td></td></tr>
+  <tr><td>employment_type</td><td><span class="badge opt">O</span></td><td>enum</td><td>full_time</td><td>full_time | part_time | contract | intern | consultant</td></tr>
+  <tr><td>status</td><td><span class="badge opt">O</span></td><td>enum</td><td>active</td><td>create/import: active | inactive</td></tr>
+  <tr><td>reporting_manager_id</td><td><span class="badge opt">O</span></td><td>employee id</td><td>101</td><td>No self / cycle</td></tr>
+</table>
+
+<p><strong>Lifecycle enums (do not invent values):</strong><br/>
+<code>employment_stage</code> = onboarding | intern | trainee | probation | confirmed | contract_active | notice_period | exited<br/>
+Prefer Exit module for resigned/exited transitions.</p>
+
+<h3>4.2 Sample employees (give this pack to Testing)</h3>
+<table>
+  <tr><th>employee_code</th><th>first_name</th><th>last_name</th><th>joining_date</th><th>employment_type</th><th>branch</th><th>department</th><th>designation</th><th>work_email</th><th>mobile</th><th>status</th></tr>
+  <tr><td>EMP-1001</td><td>Anita</td><td>Sharma</td><td>2026-01-15</td><td>full_time</td><td>BLR-HQ</td><td>ENG</td><td>SE</td><td>anita.sharma@acme.in</td><td>9876543210</td><td>active</td></tr>
+  <tr><td>EMP-1002</td><td>Rohit</td><td>Menon</td><td>2026-02-01</td><td>contract</td><td>MUM-OPS</td><td>FIN</td><td>ACC</td><td>rohit.menon@acme.in</td><td>9876501234</td><td>active</td></tr>
+  <tr><td>EMP-1003</td><td>Priya</td><td>Nair</td><td>2026-03-10</td><td>intern</td><td>BLR-HQ</td><td>ENG</td><td>SE</td><td>priya.nair@acme.in</td><td>9988776655</td><td>active</td></tr>
+</table>
+
+<h3>4.3 Employee import CSV (exact headers)</h3>
+<p>Download template from HRMS: <code>hrms/admin/employees/import/template</code> → <code>employee_import_template.csv</code></p>
+<pre>employee_code,first_name,last_name,work_email,mobile,joining_date,employment_type,branch,department,designation,status
+EMP-1001,Anita,Sharma,anita.sharma@acme.in,9876543210,2026-01-15,full_time,BLR-HQ,ENG,SE,active
+EMP-1002,Rohit,Menon,rohit.menon@acme.in,9876501234,2026-02-01,contract,MUM-OPS,FIN,ACC,active
+EMP-1003,Priya,Nair,priya.nair@acme.in,9988776655,2026-03-10,intern,BLR-HQ,ENG,SE,active</pre>
+
+<table>
+  <tr><th>Rule</th><th>Detail</th></tr>
+  <tr><td>Mandatory columns</td><td>employee_code, first_name, joining_date, branch, department, designation</td></tr>
+  <tr><td>Org match</td><td>branch / department / designation by <strong>code OR name</strong> (case-insensitive); dept under branch; designation under dept</td></tr>
+  <tr><td>File limits</td><td>.csv or .xlsx, max 5 MB, max 5000 rows</td></tr>
+  <tr><td>Dates</td><td>YYYY-MM-DD (Excel serial dates 20000–90000 also accepted)</td></tr>
+  <tr><td>Import behavior</td><td>Preview → Commit; does <strong>not</strong> create login/identity</td></tr>
+</table>
+
+<div class="danger">
+  <strong>Do not use Export CSV as Import.</strong> Export columns differ
+  (<code>employee_code,name,employment_status,employment_type,branch,department,designation,joining_date,identity_status,hrms_access</code>).
+</div>
+
+<!-- ===================== ATTENDANCE ===================== -->
+<h2>5. Attendance</h2>
+<p><span class="badge">Transaction + CSV</span> Daily presence, punches, corrections, GPS self-attendance.</p>
+
+<h3>5.1 Allowed daily statuses</h3>
+<p><code>present</code> · <code>late</code> · <code>absent</code> · <code>half_day</code> · <code>on_leave</code> · <code>week_off</code> · <code>holiday</code> · <code>work_from_home</code> · <code>missed_punch</code></p>
+
+<h3>5.2 Manual / CSV fields</h3>
+<table>
+  <tr><th>Field</th><th>Req</th><th>Format</th><th>Example</th><th>Notes</th></tr>
+  <tr><td>user_id <em>or</em> employee_code</td><td><span class="badge req">Y</span></td><td>int / text</td><td>EMP-1001</td><td>One of the two required</td></tr>
+  <tr><td>attendance_date</td><td><span class="badge req">Y</span></td><td>YYYY-MM-DD</td><td>2026-10-01</td><td></td></tr>
+  <tr><td>status</td><td><span class="badge req">Y</span></td><td>enum above</td><td>present</td><td>Invalid → coerced to present</td></tr>
+  <tr><td>check_in_time</td><td>conditional</td><td>HH:MM</td><td>09:05</td><td>Both in+out for present/late/half_day/WFH</td></tr>
+  <tr><td>check_out_time</td><td>conditional</td><td>HH:MM</td><td>18:10</td><td>None for absent/leave/week_off/holiday</td></tr>
+  <tr><td>reason</td><td><span class="badge req">Y</span></td><td>≥5 chars</td><td>Manual entry for missed punch</td><td>Required always for manual entry</td></tr>
+  <tr><td>shift_id</td><td><span class="badge opt">O</span></td><td>int</td><td>1</td><td></td></tr>
+  <tr><td>notes</td><td><span class="badge opt">O</span></td><td>text</td><td>Office</td><td>Does not replace reason</td></tr>
+</table>
+
+<h3>5.3 Manual attendance sample CSV (exact headers)</h3>
+<p>Template: <code>hrms/admin/attendance/manual/sample-template</code> → <code>manual-attendance-sample.csv</code></p>
+<pre>user_id,employee_code,attendance_date,status,check_in_time,check_out_time,shift_id,reason,notes
+,EMP-1001,2026-10-01,present,09:05,18:10,1,Manual entry for device miss,Office
+,EMP-1002,2026-10-01,absent,,,1,Approved manual absence,HR approved
+,EMP-1003,2026-10-02,missed_punch,09:00,,1,Single punch recovered from register,</pre>
+
+<h3>5.4 Attendance correction (sample)</h3>
+<table>
+  <tr><th>Field</th><th>Example</th><th>Notes</th></tr>
+  <tr><td>employee / user_id</td><td>EMP-1001</td><td></td></tr>
+  <tr><td>attendance_date</td><td>2026-10-01</td><td>Current or previous month only</td></tr>
+  <tr><td>correction_type</td><td>both</td><td>check_in | check_out | both | status | shift | full_day</td></tr>
+  <tr><td>reason</td><td>Forgot to punch out</td><td>≥5 characters</td></tr>
+  <tr><td>Workflow</td><td>pending → approved</td><td>Approve in <strong>Attendance Workbench</strong>, not generic Request Center</td></tr>
+</table>
+
+<div class="note"><strong>GPS self-attendance:</strong> action check_in/check_out; valid lat/long (not 0,0); accuracy within policy (default ≤150m); live photo JPEG/PNG/WebP ≤4MB usually required.</div>
+
+<div class="danger"><strong>Common mistakes:</strong> Import when daily row already exists; reason &lt; 5 chars; present without both times; editing a locked payroll month; approving leave/OT from wrong screen.</div>
+
+<!-- ===================== LEAVE ===================== -->
+<h2>6. Leave &amp; related requests</h2>
+<p><span class="badge">Transaction</span> No CSV import. Balances debit on Workbench approval.</p>
+
+<table>
+  <tr><th>Field</th><th>Req</th><th>Format</th><th>Example</th></tr>
+  <tr><td>request_type</td><td><span class="badge req">Y</span></td><td>leave</td><td>leave</td></tr>
+  <tr><td>description / reason</td><td><span class="badge req">Y</span></td><td>text</td><td>Family function</td></tr>
+  <tr><td>from_date</td><td><span class="badge req">Y</span></td><td>YYYY-MM-DD</td><td>2026-10-10</td></tr>
+  <tr><td>to_date</td><td><span class="badge opt">O</span></td><td>YYYY-MM-DD</td><td>2026-10-11</td><td>Defaults to from_date; same calendar year</td></tr>
+  <tr><td>leave_type</td><td><span class="badge req">Y</span></td><td>enum</td><td>casual_leave | sick_leave | earned_leave | unpaid_leave</td></tr>
+  <tr><td>leave_session</td><td><span class="badge opt">O</span></td><td>enum</td><td>full_day | first_half | second_half</td></tr>
+</table>
+
+<pre>{
+  "request_type": "leave",
+  "description": "Family function",
+  "from_date": "2026-10-10",
+  "to_date": "2026-10-11",
+  "leave_type": "casual_leave",
+  "leave_session": "full_day"
+}</pre>
+
+<p><strong>Related samples:</strong></p>
+<ul class="compact">
+  <li><strong>Overtime:</strong> overtime_date=2026-10-08, overtime_type=hourly, requested_overtime_hours=2</li>
+  <li><strong>WFH:</strong> from_date=2026-10-12 (enables self-attendance eligibility when approved)</li>
+</ul>
+
+<div class="danger">Same calendar year for leave range. Approve leave/OT/corrections in Attendance Workbench when that path is required.</div>
+
+<!-- ===================== PAYROLL ===================== -->
+<h2>7. Payroll</h2>
+<p><span class="badge">Transaction</span> Needs salary + clean attendance month.</p>
+
+<h3>7.1 Gates before generate</h3>
+<table>
+  <tr><th>Gate</th><th>Requirement</th></tr>
+  <tr><td>Employees</td><td>Active (or exited in that month)</td></tr>
+  <tr><td>Salary structure</td><td>Active row, <code>monthly_gross</code> &gt; 0, covers the month (<code>effective_from</code>)</td></tr>
+  <tr><td>Attendance</td><td>Monthly summaries ready; <strong>zero unresolved blockers</strong> (pending corrections / leave / OT)</td></tr>
+  <tr><td>Bank (payout tests)</td><td>Employee bank details / payroll bank account as configured</td></tr>
+</table>
+
+<h3>7.2 Salary structure sample data</h3>
+<table>
+  <tr><th>employee_code</th><th>monthly_ctc</th><th>monthly_gross</th><th>basic</th><th>hra</th><th>effective_from</th><th>status</th><th>pf_enabled</th></tr>
+  <tr><td>EMP-1001</td><td>30000.00</td><td>26600.00</td><td>12000.00</td><td>6000.00</td><td>2026-04-01</td><td>active</td><td>1</td></tr>
+  <tr><td>EMP-1002</td><td>32000.00</td><td>28400.00</td><td>12800.00</td><td>6400.00</td><td>2026-04-01</td><td>active</td><td>1</td></tr>
+  <tr><td>EMP-1003</td><td>18000.00</td><td>16000.00</td><td>8000.00</td><td>4000.00</td><td>2026-04-01</td><td>active</td><td>0</td></tr>
+</table>
+
+<div class="note">Demo seed file (env IDs differ — remap): <code>Databases/performance_pms_v2/DEV_PMS_Sample_Salary_Seed.sql</code>. There is no payroll-run CSV import.</div>
+
+<div class="danger"><strong>Common mistakes:</strong> Missing monthly_gross; pending leave/corrections blocking draft; expecting PMS setup SQL to create salaries automatically.</div>
+
+<!-- ===================== RECRUITMENT ===================== -->
+<h2>8. Recruitment &amp; onboarding</h2>
+<p><span class="badge">Workflow</span> No candidate CSV import. Use UI / careers apply.</p>
+
+<h3>8.1 Happy-path data pack</h3>
+<table>
+  <tr><th>Stage</th><th>What to prepare</th><th>Sample</th></tr>
+  <tr><td>1. Workforce plan</td><td>department_id, designation_id, planned_headcount</td><td>ENG / SE, planned=5, active</td></tr>
+  <tr><td>2. Hiring request</td><td>request_title, dept, designation, vacancies≥1, reason</td><td>Backend hire, vacancies=1, hiring_type=new_position</td></tr>
+  <tr><td>3. Job opening</td><td>job_title, dept, designation, openings≥1, status=open</td><td>JOB-2026-001 Backend Engineer</td></tr>
+  <tr><td>4. Candidate</td><td>display name + email <em>or</em> mobile</td><td>Kavya Iyer / kavya.iyer@example.invalid / 9000011122</td></tr>
+  <tr><td>5. Application</td><td>job must be open; track <strong>application_status</strong></td><td>applied → … → <strong>selected</strong></td></tr>
+  <tr><td>6. Pre-offer</td><td>docs verified</td><td>id_proof, pan, address_proof → case status <strong>verified</strong></td></tr>
+  <tr><td>7. Offer</td><td>offered_ctc&gt;0, joining_date, expires_on, reporting manager, letter</td><td>CTC 450000, join 2026-11-01, status <strong>accepted</strong></td></tr>
+  <tr><td>8. Onboarding</td><td>accepted offer + placement</td><td>complete locked tasks: efactor_register, efactor_verify, create_employee</td></tr>
+</table>
+
+<h3>8.2 Key enums</h3>
+<table>
+  <tr><th>Entity</th><th>Allowed values (examples)</th></tr>
+  <tr><td>hiring_type</td><td>new_position | replacement | temporary | internship</td></tr>
+  <tr><td>job status</td><td>draft | open | paused | closed | cancelled</td></tr>
+  <tr><td>application_status</td><td>applied … selected … hired / rejected — <strong>test this, not candidate_status alone</strong></td></tr>
+  <tr><td>offer status</td><td>draft → sent → accepted</td></tr>
+  <tr><td>onboarding status</td><td>in_progress … completed</td></tr>
+</table>
+
+<div class="danger">
+  Offer without application_status=<strong>selected</strong> / pre-offer not verified will fail.
+  Do not mix Recruitment V1 and V2 tables. Use disposable emails for automation.
+</div>
+
+<!-- ===================== EXIT ===================== -->
+<h2>9. Exit / separation</h2>
+<p><span class="badge">Workflow</span> One active exit case per employee.</p>
+
+<table>
+  <tr><th>Field</th><th>Req</th><th>Format</th><th>Example</th></tr>
+  <tr><td>user_id / employee</td><td><span class="badge req">Y</span></td><td>active employee</td><td>EMP-1002</td></tr>
+  <tr><td>reason</td><td><span class="badge req">Y</span></td><td>text</td><td>Better opportunity</td></tr>
+  <tr><td>requested_last_working_date</td><td><span class="badge req">Y</span></td><td>YYYY-MM-DD</td><td>2026-11-30</td></tr>
+  <tr><td>exit_type</td><td><span class="badge req">Y</span></td><td>enum</td><td>resignation | management_separation | termination | mutual_separation | retirement | contract_completion | internship_completion | absconding | death_in_service</td></tr>
+  <tr><td>rehire_eligibility</td><td><span class="badge opt">O</span></td><td>enum</td><td>eligible | not_eligible | review_required</td></tr>
+</table>
+
+<table>
+  <tr><th>employee_code</th><th>exit_type</th><th>LWD</th><th>rehire</th><th>reason</th></tr>
+  <tr><td>EMP-1002</td><td>resignation</td><td>2026-11-30</td><td>review_required</td><td>Better opportunity</td></tr>
+  <tr><td>EMP-1003</td><td>internship_completion</td><td>2026-12-31</td><td>eligible</td><td>Internship ended</td></tr>
+</table>
+
+<div class="note">Request Center exit_request alone does not finish exit — Exit module creates/owns the case and checklist / settlement.</div>
+
+<!-- ===================== APPRAISALS ===================== -->
+<h2>10. Appraisals / performance</h2>
+<p><span class="badge">Workflow</span> Template → Cycle → Assignments → Reviews → Publish.</p>
+
+<table>
+  <tr><th>Field</th><th>Req</th><th>Example</th><th>Notes</th></tr>
+  <tr><td>cycle_name</td><td><span class="badge req">Y</span></td><td>Annual FY2026</td><td></td></tr>
+  <tr><td>review_period_start / end</td><td><span class="badge req">Y</span></td><td>2025-04-01 / 2026-03-31</td><td>YYYY-MM-DD</td></tr>
+  <tr><td>template_id</td><td><span class="badge req">Y</span></td><td>active template</td><td>Must exist before cycle</td></tr>
+  <tr><td>reviewers</td><td><span class="badge req">Y</span></td><td>manager ≠ self</td><td>Every eligible employee needs a reviewer</td></tr>
+</table>
+
+<table>
+  <tr><th>cycle_code</th><th>template</th><th>period</th><th>employees in scope</th></tr>
+  <tr><td>FY2026</td><td>Corporate Annual</td><td>2025-04-01 – 2026-03-31</td><td>EMP-1001, EMP-1002</td></tr>
+  <tr><td>Q1-2026</td><td>Mid-year check-in</td><td>2026-01-01 – 2026-03-31</td><td>ENG only</td></tr>
+</table>
+
+<p>Evidence uploads (optional): PDF / images / Office / CSV / TXT, ≤15 MB.</p>
+
+<!-- ===================== REQUESTS / DOCS ===================== -->
+<h2>11. Request types &amp; documents (cross-cutting)</h2>
+<p><strong>Request types seen in system:</strong>
+<code>leave</code>, <code>overtime</code>, <code>attendance_correction</code>, <code>work_from_home</code>, <code>hiring_request</code>, <code>exit_request</code>, <code>hr_case_request</code>, <code>grievance_request</code>, <code>complaint_request</code>, <code>payroll_query</code>, <code>document_request</code>, <code>profile_update</code>, <code>other</code></p>
+
+<p><strong>Document layers to prepare for UAT:</strong></p>
+<ul class="compact">
+  <li>Employee KYC types (ID / PAN / address — number + dates + files as configured)</li>
+  <li>Recruitment pre-offer documents</li>
+  <li>Onboarding checklist uploads</li>
+  <li>Appraisal evidence per question</li>
+</ul>
+
+<!-- ===================== CHECKLIST ===================== -->
+<h2>12. Testing data checklist (print &amp; tick)</h2>
+<table>
+  <tr><th>#</th><th>Deliverable</th><th>Format</th><th>Count (min)</th><th>Done</th></tr>
+  <tr><td>1</td><td>Branches</td><td>code + name + active</td><td>2</td><td>☐</td></tr>
+  <tr><td>2</td><td>Departments</td><td>under branch</td><td>2</td><td>☐</td></tr>
+  <tr><td>3</td><td>Designations</td><td>under department</td><td>2</td><td>☐</td></tr>
+  <tr><td>4</td><td>Employees</td><td>import CSV or UI</td><td>3</td><td>☐</td></tr>
+  <tr><td>5</td><td>Shifts / profiles</td><td>assigned to employees</td><td>1 shift</td><td>☐</td></tr>
+  <tr><td>6</td><td>Manual attendance CSV</td><td>exact headers §5.3</td><td>1 day × 3 emp</td><td>☐</td></tr>
+  <tr><td>7</td><td>Leave + correction</td><td>UI requests</td><td>1 each</td><td>☐</td></tr>
+  <tr><td>8</td><td>Salary structures</td><td>monthly_gross &gt; 0</td><td>3</td><td>☐</td></tr>
+  <tr><td>9</td><td>Payroll month ready</td><td>no pending blockers</td><td>1 month</td><td>☐</td></tr>
+  <tr><td>10</td><td>Recruitment path</td><td>plan→job→selected→offer accepted→employee</td><td>1</td><td>☐</td></tr>
+  <tr><td>11</td><td>Exit case</td><td>LWD + exit_type + reason</td><td>1</td><td>☐</td></tr>
+  <tr><td>12</td><td>Appraisal cycle</td><td>template + reviewers</td><td>1</td><td>☐</td></tr>
+</table>
+
+<h2>13. Ready-to-copy sample files</h2>
+<h3>13.1 employee_import_template.csv</h3>
+<pre>employee_code,first_name,last_name,work_email,mobile,joining_date,employment_type,branch,department,designation,status
+EMP-1001,Anita,Sharma,anita.sharma@acme.in,9876543210,2026-01-15,full_time,BLR-HQ,ENG,SE,active
+EMP-1002,Rohit,Menon,rohit.menon@acme.in,9876501234,2026-02-01,contract,MUM-OPS,FIN,ACC,active
+EMP-1003,Priya,Nair,priya.nair@acme.in,9988776655,2026-03-10,intern,BLR-HQ,ENG,SE,active</pre>
+
+<h3>13.2 manual-attendance-sample.csv</h3>
+<pre>user_id,employee_code,attendance_date,status,check_in_time,check_out_time,shift_id,reason,notes
+,EMP-1001,2026-10-01,present,09:05,18:10,1,Manual entry for device miss,Office
+,EMP-1002,2026-10-01,absent,,,1,Approved manual absence,HR approved
+,EMP-1003,2026-10-02,missed_punch,09:00,,1,Single punch recovered from register,</pre>
+
+<div class="footer-note">
+  This guide is for HRMS UAT data preparation. Field rules reflect current eFactor HRMS module behavior
+  (EmployeeBulkTransferService, Attendance manual import, Payroll blockers, Recruitment offer/onboarding path, Exit, Appraisals).
+  Replace sample company names/emails with client real data, keeping the same columns and enums.
+</div>
+
+</body>
+</html>

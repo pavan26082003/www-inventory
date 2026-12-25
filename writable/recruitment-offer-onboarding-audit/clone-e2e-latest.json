@@ -1,0 +1,172 @@
+{
+    "generated_at": "2026-07-28T06:33:54+00:00",
+    "database": "codex_recruitment_offer_20260728_120229",
+    "prefix": "CODXRO_20260728_063352_2c976e",
+    "counts": {
+        "PASS": 12,
+        "FAIL": 0,
+        "NOT_RUN": 2
+    },
+    "baseline": {
+        "hrms_recruitment_candidates": 16,
+        "hrms_recruitment_jobs": 14,
+        "hrms_recruitment_applications": 17,
+        "hrms_recruitment_selection_decisions": 0,
+        "hrms_offer_letter_templates": 3,
+        "hrms_recruitment_offers": 8,
+        "hrms_recruitment_offer_versions": 0,
+        "hrms_recruitment_handoffs": 0,
+        "hrms_onboarding_records": 7,
+        "hrms_onboarding_tasks": 82,
+        "hrms_onboarding_document_checklist": 16,
+        "hrms_onboarding_document_versions": 0,
+        "hrms_onboarding_acknowledgements": 2,
+        "hrms_onboarding_asset_handovers": 0,
+        "hrms_talent_activity_timeline": 234
+    },
+    "after_cleanup": {
+        "hrms_recruitment_candidates": 16,
+        "hrms_recruitment_jobs": 14,
+        "hrms_recruitment_applications": 17,
+        "hrms_recruitment_selection_decisions": 0,
+        "hrms_offer_letter_templates": 3,
+        "hrms_recruitment_offers": 8,
+        "hrms_recruitment_offer_versions": 0,
+        "hrms_recruitment_handoffs": 0,
+        "hrms_onboarding_records": 7,
+        "hrms_onboarding_tasks": 82,
+        "hrms_onboarding_document_checklist": 16,
+        "hrms_onboarding_document_versions": 0,
+        "hrms_onboarding_acknowledgements": 2,
+        "hrms_onboarding_asset_handovers": 0,
+        "hrms_talent_activity_timeline": 234
+    },
+    "results": [
+        {
+            "case": "OFFER_DRAFT_LEGACY_AUTHORITY",
+            "status": "PASS",
+            "message": "Offer draft used the configured legacy workforce dimensions without inventing a seat.",
+            "evidence": {
+                "offer_id": 14
+            }
+        },
+        {
+            "case": "DUPLICATE_ACTIVE_OFFER",
+            "status": "PASS",
+            "message": "A second active offer for the application was rejected.",
+            "evidence": []
+        },
+        {
+            "case": "OFFER_CROSS_BRAND_UPDATE",
+            "status": "PASS",
+            "message": "The second brand could not update the offer.",
+            "evidence": []
+        },
+        {
+            "case": "MATERIAL_EDIT_REAPPROVAL",
+            "status": "PASS",
+            "message": "Material edit reset approval and removed the approved snapshot.",
+            "evidence": []
+        },
+        {
+            "case": "IMMUTABLE_OFFER_DOCUMENT",
+            "status": "PASS",
+            "message": "Approved HTML, immutable version row, and actual PDF were generated and hash-aligned.",
+            "evidence": {
+                "version_id": 1
+            }
+        },
+        {
+            "case": "SMTP_DELIVERY_SUCCESS",
+            "status": "NOT_RUN",
+            "message": "No configured mail sandbox was available; the fixture did not send external email. Secure-response behavior was exercised with a fixture-only token in the disposable clone.",
+            "evidence": []
+        },
+        {
+            "case": "SECURE_OFFER_RESPONSE",
+            "status": "PASS",
+            "message": "The expiring token accepted once and refused reuse.",
+            "evidence": []
+        },
+        {
+            "case": "AUTHORITATIVE_ONBOARDING_IDEMPOTENCY",
+            "status": "PASS",
+            "message": "Repeated onboarding start returned the same canonical case.",
+            "evidence": {
+                "onboarding_id": 12
+            }
+        },
+        {
+            "case": "SECURE_LOCAL_DOCUMENT_GATE",
+            "status": "PASS",
+            "message": "Local upload remained blocking until explicit HR verification, then passed.",
+            "evidence": []
+        },
+        {
+            "case": "EFACTOR_UNKNOWN_IDENTITY_BLOCK",
+            "status": "PASS",
+            "message": "A nonexistent eFactor identity could not be linked.",
+            "evidence": []
+        },
+        {
+            "case": "CENTRAL_READINESS_BLOCKERS",
+            "status": "PASS",
+            "message": "Central readiness returned the exact mandatory identity blocker.",
+            "evidence": []
+        },
+        {
+            "case": "LEGACY_EMPLOYEE_CONVERSION_BYPASS",
+            "status": "PASS",
+            "message": "The retired generic conversion model path is fail-closed.",
+            "evidence": []
+        },
+        {
+            "case": "EMPLOYEE_MASTER_CONVERSION_SUCCESS",
+            "status": "NOT_RUN",
+            "message": "A safe isolated eFactor + ERP database pair was not configured; no external identity or ERP records were mutated. The unknown-identity failure path and Employee Master handoff source contract were validated.",
+            "evidence": []
+        },
+        {
+            "case": "FIXTURE_CLEANUP",
+            "status": "PASS",
+            "message": "All fixture-owned table counts returned to baseline and owned files were removed.",
+            "evidence": {
+                "cleanup_error": "",
+                "baseline": {
+                    "hrms_recruitment_candidates": 16,
+                    "hrms_recruitment_jobs": 14,
+                    "hrms_recruitment_applications": 17,
+                    "hrms_recruitment_selection_decisions": 0,
+                    "hrms_offer_letter_templates": 3,
+                    "hrms_recruitment_offers": 8,
+                    "hrms_recruitment_offer_versions": 0,
+                    "hrms_recruitment_handoffs": 0,
+                    "hrms_onboarding_records": 7,
+                    "hrms_onboarding_tasks": 82,
+                    "hrms_onboarding_document_checklist": 16,
+                    "hrms_onboarding_document_versions": 0,
+                    "hrms_onboarding_acknowledgements": 2,
+                    "hrms_onboarding_asset_handovers": 0,
+                    "hrms_talent_activity_timeline": 234
+                },
+                "after": {
+                    "hrms_recruitment_candidates": 16,
+                    "hrms_recruitment_jobs": 14,
+                    "hrms_recruitment_applications": 17,
+                    "hrms_recruitment_selection_decisions": 0,
+                    "hrms_offer_letter_templates": 3,
+                    "hrms_recruitment_offers": 8,
+                    "hrms_recruitment_offer_versions": 0,
+                    "hrms_recruitment_handoffs": 0,
+                    "hrms_onboarding_records": 7,
+                    "hrms_onboarding_tasks": 82,
+                    "hrms_onboarding_document_checklist": 16,
+                    "hrms_onboarding_document_versions": 0,
+                    "hrms_onboarding_acknowledgements": 2,
+                    "hrms_onboarding_asset_handovers": 0,
+                    "hrms_talent_activity_timeline": 234
+                }
+            }
+        }
+    ]
+}

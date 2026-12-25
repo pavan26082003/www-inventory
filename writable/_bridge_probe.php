@@ -1,0 +1,42 @@
+<?php
+require dirname(__DIR__) . '/tests/appraisals/e2e/bootstrap.php';
+$h = Config\HRMS_Database::connect();
+$f = new mysqli('127.0.0.1', 'root', 'mysql', 'factor_db2', 3306);
+$e = new mysqli('127.0.0.1', 'root', 'mysql', 'erp_db', 3306);
+$base = 'http://localhost/index.php';
+$email = 'exit_ui_bridge_probe@example.test';
+$pass = 'ProbePass!23';
+$hash = password_hash($pass, PASSWORD_BCRYPT);
+$f->query("DELETE FROM users WHERE email='".$f->real_escape_string($email)."'");
+$f->query("INSERT INTO users (first_name,last_name,user_type,user_type_1,email,password,status,disable_login,deleted,phone,created_at) VALUES ('Probe','User','User','staff','".$f->real_escape_string($email)."','".$f->real_escape_string($hash)."','active',0,0,'1',NOW())");
+$fid = (int)$f->insert_id;
+echo "factor_id=$fid\n";
+$e->query("DELETE FROM erp_user_module_access WHERE user_id=$fid");
+$e->query("DELETE FROM erp_users WHERE id=$fid");
+$e->query("INSERT INTO erp_users (id,external_user_id,identity_source,display_name,first_name,last_name,email,user_type,status,created_at) VALUES ($fid,$fid,'probe','Probe','P','U','".$e->real_escape_string($email)."','employee','active',NOW())");
+$e->query("INSERT INTO erp_user_module_access (user_id,brand_id,module_key,access_status,access_level,created_at) VALUES ($fid,1,'hrms','active','admin',NOW())");
+$h->query("DELETE FROM hrms_users WHERE work_email='".$h->real_escape_string($email)."' OR external_user_id=$fid");
+$h->query("INSERT INTO hrms_users (brand_id,external_user_id,employee_code,first_name,last_name,display_name,work_email,personal_email,user_type,can_login,joining_date,employment_type,employment_stage,status,created_at) VALUES (1,$fid,'PROBE-UI','Probe','User','Probe User','".$h->real_escape_string($email)."','".$h->real_escape_string($email)."','employee',1,CURDATE(),'full_time','confirmed','active',NOW())");
+$hid=(int)$h->insert_id;
+$row=$h->query("SELECT id,external_user_id,can_login,status,brand_id FROM hrms_users WHERE id=$hid")->fetch_assoc();
+echo "hrms=".json_encode($row)."\n";
+$b=$h->query("SELECT id,status FROM hrms_brands WHERE id=1")->fetch_assoc();
+echo "brand=".json_encode($b)."\n";
+$model=new App\Models\HRMS\HRMSBaseModel();
+$found=$model->getHrmsUserByExternalId($fid,'',1);
+echo "model_find=".json_encode($found)."\n";
+
+$cj=sys_get_temp_dir().'/probe_cj.txt'; @unlink($cj);
+$ch=curl_init($base.'/signin'); curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>1,CURLOPT_COOKIEJAR=>$cj,CURLOPT_COOKIEFILE=>$cj]); curl_exec($ch); curl_close($ch);
+$ch=curl_init($base.'/signin/authenticate'); curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>1,CURLOPT_COOKIEJAR=>$cj,CURLOPT_COOKIEFILE=>$cj,CURLOPT_POST=>1,CURLOPT_POSTFIELDS=>http_build_query(['email'=>$email,'password'=>$pass,'user_type'=>'User']),CURLOPT_FOLLOWLOCATION=>1]); $auth=curl_exec($ch); $authUrl=curl_getinfo($ch,CURLINFO_EFFECTIVE_URL); curl_close($ch);
+echo "auth_url=$authUrl\n";
+$ch=curl_init($base.'/hrms/admin?user_id='.$fid.'&appuser=Probe&hrms_brand_id=1'); curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>1,CURLOPT_COOKIEJAR=>$cj,CURLOPT_COOKIEFILE=>$cj,CURLOPT_FOLLOWLOCATION=>1]); $body=curl_exec($ch); $url=curl_getinfo($ch,CURLINFO_EFFECTIVE_URL); curl_close($ch);
+echo "hrms_url=$url\n";
+echo "denied=".(strpos($body,'access denied')!==false?'YES':'NO')."\n";
+echo "has_nav=".(strpos($body,'data-route')!==false?'YES':'NO')."\n";
+echo substr(strip_tags($body),0,300)."\n";
+// cleanup
+$h->query("DELETE FROM hrms_users WHERE id=$hid");
+$e->query("DELETE FROM erp_user_module_access WHERE user_id=$fid");
+$e->query("DELETE FROM erp_users WHERE id=$fid");
+$f->query("DELETE FROM users WHERE id=$fid");

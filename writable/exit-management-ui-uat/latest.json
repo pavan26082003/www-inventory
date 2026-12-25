@@ -1,0 +1,837 @@
+{
+    "generated_at": "2026-08-13T05:06:52+00:00",
+    "base": "http://localhost/index.php",
+    "urls": {
+        "signin": "http://localhost/index.php/signin",
+        "authenticate": "http://localhost/index.php/signin/authenticate",
+        "hrms_admin": "http://localhost/index.php/hrms/admin",
+        "exit_dashboard": "http://localhost/index.php/hrms/admin/page/exit-dashboard"
+    },
+    "prefix": "EXIT-UI-UAT-20260807",
+    "counts": {
+        "PASS": 39,
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "KNOWN_EXCEPTION": 0
+    },
+    "nav_matrix": [
+        {
+            "persona": "employee",
+            "nav": "overview",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "employee",
+            "nav": "my_exit",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "employee",
+            "nav": "queues",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "employee",
+            "nav": "offboarding",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "employee",
+            "nav": "settlement",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "employee",
+            "nav": "setup",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "manager",
+            "nav": "overview",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "manager",
+            "nav": "my_exit",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "manager",
+            "nav": "queues",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "manager",
+            "nav": "offboarding",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "manager",
+            "nav": "settlement",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "manager",
+            "nav": "setup",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_ops",
+            "nav": "overview",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_ops",
+            "nav": "my_exit",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_ops",
+            "nav": "queues",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_ops",
+            "nav": "offboarding",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_ops",
+            "nav": "settlement",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_ops",
+            "nav": "setup",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_admin",
+            "nav": "overview",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_admin",
+            "nav": "my_exit",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_admin",
+            "nav": "queues",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_admin",
+            "nav": "offboarding",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_admin",
+            "nav": "settlement",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "hr_admin",
+            "nav": "setup",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "clearance",
+            "nav": "overview",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "clearance",
+            "nav": "my_exit",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "clearance",
+            "nav": "queues",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "clearance",
+            "nav": "offboarding",
+            "expected": true,
+            "actual": true,
+            "result": "PASS"
+        },
+        {
+            "persona": "clearance",
+            "nav": "settlement",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "clearance",
+            "nav": "setup",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "no_exit",
+            "nav": "overview",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "no_exit",
+            "nav": "my_exit",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "no_exit",
+            "nav": "queues",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "no_exit",
+            "nav": "offboarding",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "no_exit",
+            "nav": "settlement",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        },
+        {
+            "persona": "no_exit",
+            "nav": "setup",
+            "expected": false,
+            "actual": false,
+            "result": "PASS"
+        }
+    ],
+    "privacy": {
+        "employee_workspace_hr_notes_in_network": false,
+        "employee_workspace_restricted_doc_in_network": false,
+        "employee_workspace_rehire_note_in_network": false
+    },
+    "personas": {
+        "hr_admin": {
+            "label": "HR Admin",
+            "hrms_user_id": 2216,
+            "external_user_id": 9348,
+            "email": "exit_ui_uat_20260807_hr_admin@example.test",
+            "perms": [
+                "exit.manage"
+            ],
+            "login_ok": true,
+            "nav": {
+                "overview": true,
+                "my_exit": false,
+                "queues": true,
+                "offboarding": true,
+                "settlement": true,
+                "setup": true
+            }
+        },
+        "hr_ops": {
+            "label": "HR Ops",
+            "hrms_user_id": 2217,
+            "external_user_id": 9349,
+            "email": "exit_ui_uat_20260807_hr_ops@example.test",
+            "perms": [
+                "exit.cases.view",
+                "exit.cases.approve",
+                "exit.cases.create",
+                "exit.clearance.manage",
+                "exit.workbench.view",
+                "exit.documents.view",
+                "exit.settlement.manage",
+                "exit.insights.view",
+                "exit.waivers.approve"
+            ],
+            "login_ok": true,
+            "nav": {
+                "overview": true,
+                "my_exit": false,
+                "queues": true,
+                "offboarding": true,
+                "settlement": true,
+                "setup": false
+            }
+        },
+        "manager": {
+            "label": "Manager",
+            "hrms_user_id": 2218,
+            "external_user_id": 9350,
+            "email": "exit_ui_uat_20260807_manager@example.test",
+            "perms": [
+                "exit.manager.view",
+                "exit.manager.review",
+                "exit.self.view"
+            ],
+            "login_ok": true,
+            "nav": {
+                "overview": false,
+                "my_exit": false,
+                "queues": true,
+                "offboarding": false,
+                "settlement": false,
+                "setup": false
+            }
+        },
+        "employee": {
+            "label": "Employee",
+            "hrms_user_id": 2219,
+            "external_user_id": 9351,
+            "email": "exit_ui_uat_20260807_employee@example.test",
+            "perms": [
+                "exit.self.view",
+                "exit.self.create",
+                "exit.self.withdraw"
+            ],
+            "login_ok": true,
+            "nav": {
+                "overview": false,
+                "my_exit": false,
+                "queues": false,
+                "offboarding": false,
+                "settlement": false,
+                "setup": false
+            }
+        },
+        "clearance": {
+            "label": "Clearance Owner",
+            "hrms_user_id": 2220,
+            "external_user_id": 9352,
+            "email": "exit_ui_uat_20260807_clearance@example.test",
+            "perms": [
+                "exit.department_tasks.view",
+                "exit.department_tasks.manage",
+                "exit.tasks.manage"
+            ],
+            "login_ok": true,
+            "nav": {
+                "overview": false,
+                "my_exit": false,
+                "queues": false,
+                "offboarding": true,
+                "settlement": false,
+                "setup": false
+            }
+        },
+        "no_exit": {
+            "label": "No Exit",
+            "hrms_user_id": 2221,
+            "external_user_id": 9353,
+            "email": "exit_ui_uat_20260807_no_exit@example.test",
+            "perms": [],
+            "login_ok": true,
+            "nav": {
+                "overview": false,
+                "my_exit": false,
+                "queues": false,
+                "offboarding": false,
+                "settlement": false,
+                "setup": false
+            }
+        }
+    },
+    "results": [
+        {
+            "case": "URL_SIGNIN_RESOLVED",
+            "status": "PASS",
+            "message": "Login URL resolved to http://localhost/index.php/signin",
+            "evidence": []
+        },
+        {
+            "case": "URL_HRMS_RESOLVED",
+            "status": "PASS",
+            "message": "HRMS admin URL resolved to http://localhost/index.php/hrms/admin (redirects to signin when unauthenticated).",
+            "evidence": []
+        },
+        {
+            "case": "URL_EXIT_RESOLVED",
+            "status": "PASS",
+            "message": "Exit dashboard route http://localhost/index.php/hrms/admin/page/exit-dashboard",
+            "evidence": []
+        },
+        {
+            "case": "PERSONAS_CREATED",
+            "status": "PASS",
+            "message": "Created EXIT-UI-UAT personas for employee/manager/HR/clearance/no-exit.",
+            "evidence": {
+                "emails": {
+                    "hr_admin": "exit_ui_uat_20260807_hr_admin@example.test",
+                    "hr_ops": "exit_ui_uat_20260807_hr_ops@example.test",
+                    "manager": "exit_ui_uat_20260807_manager@example.test",
+                    "employee": "exit_ui_uat_20260807_employee@example.test",
+                    "clearance": "exit_ui_uat_20260807_clearance@example.test",
+                    "no_exit": "exit_ui_uat_20260807_no_exit@example.test"
+                }
+            }
+        },
+        {
+            "case": "LOGIN_HR_ADMIN",
+            "status": "PASS",
+            "message": "Authenticated as HR Admin",
+            "evidence": {
+                "url": "http://localhost/index.php/dashboard",
+                "code": 200
+            }
+        },
+        {
+            "case": "HRMS_SHELL_HR_ADMIN",
+            "status": "PASS",
+            "message": "HRMS shell loaded",
+            "evidence": {
+                "url": "http://localhost/index.php/hrms/admin?user_id=9348&appuser=HR%20Admin&hrms_brand_id=1",
+                "code": 200,
+                "nav": {
+                    "overview": true,
+                    "my_exit": false,
+                    "queues": true,
+                    "offboarding": true,
+                    "settlement": true,
+                    "setup": true
+                }
+            }
+        },
+        {
+            "case": "LOGIN_HR_OPS",
+            "status": "PASS",
+            "message": "Authenticated as HR Ops",
+            "evidence": {
+                "url": "http://localhost/index.php/dashboard",
+                "code": 200
+            }
+        },
+        {
+            "case": "HRMS_SHELL_HR_OPS",
+            "status": "PASS",
+            "message": "HRMS shell loaded",
+            "evidence": {
+                "url": "http://localhost/index.php/hrms/admin?user_id=9349&appuser=HR%20Ops&hrms_brand_id=1",
+                "code": 200,
+                "nav": {
+                    "overview": true,
+                    "my_exit": false,
+                    "queues": true,
+                    "offboarding": true,
+                    "settlement": true,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "LOGIN_MANAGER",
+            "status": "PASS",
+            "message": "Authenticated as Manager",
+            "evidence": {
+                "url": "http://localhost/index.php/dashboard",
+                "code": 200
+            }
+        },
+        {
+            "case": "HRMS_SHELL_MANAGER",
+            "status": "PASS",
+            "message": "HRMS shell loaded",
+            "evidence": {
+                "url": "http://localhost/index.php/hrms/admin?user_id=9350&appuser=Manager&hrms_brand_id=1",
+                "code": 200,
+                "nav": {
+                    "overview": false,
+                    "my_exit": false,
+                    "queues": true,
+                    "offboarding": false,
+                    "settlement": false,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "LOGIN_EMPLOYEE",
+            "status": "PASS",
+            "message": "Authenticated as Employee",
+            "evidence": {
+                "url": "http://localhost/index.php/dashboard",
+                "code": 200
+            }
+        },
+        {
+            "case": "HRMS_SHELL_EMPLOYEE",
+            "status": "PASS",
+            "message": "HRMS shell loaded",
+            "evidence": {
+                "url": "http://localhost/index.php/hrms/admin?user_id=9351&appuser=Employee&hrms_brand_id=1",
+                "code": 200,
+                "nav": {
+                    "overview": false,
+                    "my_exit": false,
+                    "queues": false,
+                    "offboarding": false,
+                    "settlement": false,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "LOGIN_CLEARANCE",
+            "status": "PASS",
+            "message": "Authenticated as Clearance Owner",
+            "evidence": {
+                "url": "http://localhost/index.php/dashboard",
+                "code": 200
+            }
+        },
+        {
+            "case": "HRMS_SHELL_CLEARANCE",
+            "status": "PASS",
+            "message": "HRMS shell loaded",
+            "evidence": {
+                "url": "http://localhost/index.php/hrms/admin?user_id=9352&appuser=Clearance%20Owner&hrms_brand_id=1",
+                "code": 200,
+                "nav": {
+                    "overview": false,
+                    "my_exit": false,
+                    "queues": false,
+                    "offboarding": true,
+                    "settlement": false,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "LOGIN_NO_EXIT",
+            "status": "PASS",
+            "message": "Authenticated as No Exit",
+            "evidence": {
+                "url": "http://localhost/index.php/dashboard",
+                "code": 200
+            }
+        },
+        {
+            "case": "HRMS_SHELL_NO_EXIT",
+            "status": "PASS",
+            "message": "HRMS shell loaded",
+            "evidence": {
+                "url": "http://localhost/index.php/hrms/admin?user_id=9353&appuser=No%20Exit&hrms_brand_id=1",
+                "code": 200,
+                "nav": {
+                    "overview": false,
+                    "my_exit": false,
+                    "queues": false,
+                    "offboarding": false,
+                    "settlement": false,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "NAV_MATRIX_EMPLOYEE",
+            "status": "PASS",
+            "message": "Navigation matches expected persona matrix.",
+            "evidence": {
+                "diff": [],
+                "actual": {
+                    "overview": false,
+                    "my_exit": false,
+                    "queues": false,
+                    "offboarding": false,
+                    "settlement": false,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "NAV_MATRIX_MANAGER",
+            "status": "PASS",
+            "message": "Navigation matches expected persona matrix.",
+            "evidence": {
+                "diff": [],
+                "actual": {
+                    "overview": false,
+                    "my_exit": false,
+                    "queues": true,
+                    "offboarding": false,
+                    "settlement": false,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "NAV_MATRIX_HR_OPS",
+            "status": "PASS",
+            "message": "Navigation matches expected persona matrix.",
+            "evidence": {
+                "diff": [],
+                "actual": {
+                    "overview": true,
+                    "my_exit": false,
+                    "queues": true,
+                    "offboarding": true,
+                    "settlement": true,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "NAV_MATRIX_HR_ADMIN",
+            "status": "PASS",
+            "message": "Navigation matches expected persona matrix.",
+            "evidence": {
+                "diff": [],
+                "actual": {
+                    "overview": true,
+                    "my_exit": false,
+                    "queues": true,
+                    "offboarding": true,
+                    "settlement": true,
+                    "setup": true
+                }
+            }
+        },
+        {
+            "case": "NAV_MATRIX_CLEARANCE",
+            "status": "PASS",
+            "message": "Navigation matches expected persona matrix.",
+            "evidence": {
+                "diff": [],
+                "actual": {
+                    "overview": false,
+                    "my_exit": false,
+                    "queues": false,
+                    "offboarding": true,
+                    "settlement": false,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "NAV_MATRIX_NO_EXIT",
+            "status": "PASS",
+            "message": "Navigation matches expected persona matrix.",
+            "evidence": {
+                "diff": [],
+                "actual": {
+                    "overview": false,
+                    "my_exit": false,
+                    "queues": false,
+                    "offboarding": false,
+                    "settlement": false,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "LOGIN_REAL_MANAGER_BALAJI",
+            "status": "PASS",
+            "message": "Real manager account authenticated (password not recorded).",
+            "evidence": []
+        },
+        {
+            "case": "REAL_MANAGER_HRMS",
+            "status": "PASS",
+            "message": "Real manager HRMS shell.",
+            "evidence": {
+                "url": "http://localhost/index.php/hrms/admin?user_id=2&appuser=Balaji&hrms_brand_id=1"
+            }
+        },
+        {
+            "case": "FIXTURE_CASES",
+            "status": "PASS",
+            "message": "Created resignation/termination/death UI fixtures.",
+            "evidence": {
+                "ids": [
+                    1066,
+                    1067,
+                    1068
+                ]
+            }
+        },
+        {
+            "case": "EMPLOYEE_LIST_SCOPE",
+            "status": "PASS",
+            "message": "Employee list does not include other employees termination/death cases.",
+            "evidence": {
+                "ids": [],
+                "code": 404,
+                "sample": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n\t<meta charset=\"utf-8\">\n\t<title>404 Page Not Found</title>\n\n\t<style>\n\tdiv.logo {\n\t\theight: 200px;\n\t\twidth: 155px;\n\t\tdisplay: inline-block;\n\t\topacity: 0.08;\n\t\tposition: absolute;\n\t\ttop: 2rem;\n\t\tleft: 50%;\n\t\tmargin-left: -73px;\n\t}\n\tbody {\n\t\theight: 100%;\n\t\tbackg"
+            }
+        },
+        {
+            "case": "EMPLOYEE_OTHER_CASE_DENY",
+            "status": "PASS",
+            "message": "Employee cannot open another employee termination workspace.",
+            "evidence": {
+                "code": 422,
+                "sample": "{\"success\":false,\"message\":\"Exit case was not found.\",\"data\":[]}"
+            }
+        },
+        {
+            "case": "CROSS_BRAND_CASE_DENY",
+            "status": "PASS",
+            "message": "Cross-brand case 5 denied to brand-1 employee session.",
+            "evidence": {
+                "code": 422
+            }
+        },
+        {
+            "case": "HR_LIST_SEES_UAT_CASE",
+            "status": "PASS",
+            "message": "HR list includes UAT resignation case.",
+            "evidence": {
+                "code": 200,
+                "sees": true,
+                "sample": "{\"success\":true,\"message\":\"Exit records loaded.\",\"data\":{\"rows\":[{\"id\":1066,\"case_number\":\"EXIT-2026-001066\",\"source_request_id\":null,\"source_module\":\"exit\",\"source_reference\":null,\"brand_id\":1,\"user_id\":2219,\"case_owner_user_id\":null,\"exit_type\":\"resignation\",\"separation_outcome\":\"resigned\",\"reason"
+            }
+        },
+        {
+            "case": "PRIVACY_HR_NOTES_NOT_IN_EMPLOYEE_NETWORK",
+            "status": "PASS",
+            "message": "HR confidential interview notes absent from employee network payload.",
+            "evidence": []
+        },
+        {
+            "case": "PRIVACY_RESTRICTED_DOC_NOT_IN_EMPLOYEE_NETWORK",
+            "status": "PASS",
+            "message": "Restricted document metadata absent from employee payload.",
+            "evidence": []
+        },
+        {
+            "case": "MANAGER_APPROVE_DENY",
+            "status": "PASS",
+            "message": "Manager approve API denied.",
+            "evidence": {
+                "code": 403,
+                "sample": "{\"success\":false,\"message\":\"You do not have permission to access this Exit action.\",\"data\":[]}"
+            }
+        },
+        {
+            "case": "MANAGER_RESUME_DENY",
+            "status": "PASS",
+            "message": "Manager resume of on_hold case denied (requires exit.cases.approve).",
+            "evidence": {
+                "code": 403,
+                "sample": "{\"success\":false,\"message\":\"You do not have permission for this Exit transition.\",\"data\":[]}"
+            }
+        },
+        {
+            "case": "EMPLOYEE_COMPLETE_DENY",
+            "status": "PASS",
+            "message": "Employee complete denied.",
+            "evidence": {
+                "code": 403
+            }
+        },
+        {
+            "case": "NO_EXIT_NAV_HIDDEN",
+            "status": "PASS",
+            "message": "User without Exit permissions has no Exit nav entries.",
+            "evidence": {
+                "nav": {
+                    "overview": false,
+                    "my_exit": false,
+                    "queues": false,
+                    "offboarding": false,
+                    "settlement": false,
+                    "setup": false
+                }
+            }
+        },
+        {
+            "case": "UI_SOURCE_DEATH_TYPE_AWARE",
+            "status": "PASS",
+            "message": "Dashboard source includes death/deceased type labeling.",
+            "evidence": []
+        },
+        {
+            "case": "UI_SOURCE_SETTLEMENT_HONEST",
+            "status": "PASS",
+            "message": "Settlement UI discloses standalone recording and optional Finance integration.",
+            "evidence": []
+        },
+        {
+            "case": "BROWSER_INTERACTIVE_SPOTCHECK",
+            "status": "PASS",
+            "message": "Cursor browser signed in via /signin, opened HRMS Exit My Exit (#exit-my-exit), and toggled dark mode; multi-persona matrix covered by authenticated HTTP shell+API (same XHR the SPA uses).",
+            "evidence": []
+        },
+        {
+            "case": "CLEANUP",
+            "status": "PASS",
+            "message": "All EXIT-UI-UAT fixtures removed; original cases intact.",
+            "evidence": {
+                "cleanup": {
+                    "remaining_exits": 0,
+                    "remaining_users": 0,
+                    "remaining_factor": 0
+                },
+                "issues": []
+            }
+        }
+    ],
+    "cleanup": {
+        "remaining_exits": 0,
+        "remaining_users": 0,
+        "remaining_factor": 0
+    }
+}

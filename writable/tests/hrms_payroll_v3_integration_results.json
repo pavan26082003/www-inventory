@@ -1,0 +1,303 @@
+{
+    "marker": "HRMS_PAYROLL_V3_TEST_20261121",
+    "brand": "BR26W3Z5V8AD",
+    "month": "2026-10-01",
+    "pass": 48,
+    "fail": 0,
+    "results": [
+        {
+            "name": "Local database is hrms_db",
+            "ok": true,
+            "detail": "hrms_db"
+        },
+        {
+            "name": "Host looks local (not production)",
+            "ok": true,
+            "detail": "DESKTOP-RS4BIDG"
+        },
+        {
+            "name": "Host is not marked production",
+            "ok": true,
+            "detail": "DESKTOP-RS4BIDG"
+        },
+        {
+            "name": "Factor DB connected",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Backup snapshot written",
+            "ok": true,
+            "detail": "C:\\Program Files\\Ampps\\www\\writable\/backups\/HRMS_PAYROLL_V3_TEST_20261121_backup_20261121_122838.json"
+        },
+        {
+            "name": "Found test employees",
+            "ok": true,
+            "detail": "count=8"
+        },
+        {
+            "name": "Normal employee has Factor bank account",
+            "ok": true,
+            "detail": "factor_user=1002"
+        },
+        {
+            "name": "Multi-brand employee has Factor bank account",
+            "ok": true,
+            "detail": "factor_user=2"
+        },
+        {
+            "name": "Attendance fixtures created for workforce",
+            "ok": true,
+            "detail": "50\/50"
+        },
+        {
+            "name": "Bank pick uses Factor primary, not first account",
+            "ok": true,
+            "detail": "{\"id\":20,\"payroll_primary\":1,\"label\":\"Primary\"}"
+        },
+        {
+            "name": "Bank pick honors explicit salary selection",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Bank pick returns empty when destination missing",
+            "ok": true,
+            "detail": "[]"
+        },
+        {
+            "name": "Bank pick does not fall back when explicit id invalid",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Scenario 2: missing salary marked blocked",
+            "ok": true,
+            "detail": "{\"overall\":\"blocked\",\"draft\":\"blocked\",\"finalize\":\"blocked\",\"payment\":\"needs_attention\",\"payslip\":\"needs_attention\",\"blockers\":[{\"code\":\"salary_missing\",\"message\":\"Salary structure missing\",\"link\":\"employee-setup-salary\"},{\"code\":\"attendance_evidence\",\"message\":\"Attendance evidence missing for 24 day(s)\",\"link\":\"attendance-workbench\"}],\"warnings\":[{\"code\":\"bank_missing\",\"message\":\"Payroll bank destination missing\",\"link\":\"employee-setup-bank\"}],\"reasons\":[\"Salary structure missing\",\"Attendance evidence missing for 24 day(s)\",\"Payroll bank destination missing\"]}"
+        },
+        {
+            "name": "Scenario 2: reason mentions salary",
+            "ok": true,
+            "detail": "[\"Salary structure missing\",\"Attendance evidence missing for 24 day(s)\",\"Payroll bank destination missing\"]"
+        },
+        {
+            "name": "Scenario 1: normal employee has salary",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Scenario 1: normal employee attendance ready",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Readiness summary counts unique attention employees",
+            "ok": true,
+            "detail": "{\"employees_total\":49,\"employees_ready\":0,\"employees_needs_attention\":0,\"employees_blocked\":49,\"employees_requiring_attention\":49,\"employees_without_salary\":1,\"employees_without_attendance\":49,\"employees_without_bank\":49}"
+        },
+        {
+            "name": "Missing salary employee counted once in without_salary",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Scenario 4: adjustment upsert is idempotent",
+            "ok": true,
+            "detail": "first=60 second=60"
+        },
+        {
+            "name": "Scenario 4: only one adjustment row exists",
+            "ok": true,
+            "detail": "count=1"
+        },
+        {
+            "name": "Scenario 5: brand A destination stored",
+            "ok": true,
+            "detail": "{\"bank_account_id\":\"1\",\"brand_id\":\"BR26W3Z5V8AD\",\"is_active\":\"1\"}"
+        },
+        {
+            "name": "Scenario 5: brand B destination stored independently",
+            "ok": true,
+            "detail": "{\"bank_account_id\":\"1\",\"brand_id\":\"BR_TEST_SECOND_BRAND\",\"is_active\":\"1\"}"
+        },
+        {
+            "name": "Scenario 5: changing B does not clear A",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Draft future salary structure created",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Active salary remains effective for October",
+            "ok": true,
+            "detail": "{\"id\":\"172\",\"status\":\"active\",\"monthly_gross\":\"50000.00\"}"
+        },
+        {
+            "name": "UI prerequisites expose without_salary",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "can_calculate false while salary missing",
+            "ok": true,
+            "detail": "missing_salary=1"
+        },
+        {
+            "name": "LOP employee resolved in eligible set",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Scenario 3: LOP days applied",
+            "ok": true,
+            "detail": "{\"earned_gross\":40000,\"gross_earnings_total\":40384.62,\"lop_deduction\":3076.92,\"overtime_amount\":384.62,\"net_payable\":35307.7}"
+        },
+        {
+            "name": "Scenario 3: overtime amount present when minutes approved",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Scenario 3: employer PF not in employee deductions path",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "PF employee and employer both calculated when enabled",
+            "ok": true,
+            "detail": "emp=1800 er=1800"
+        },
+        {
+            "name": "Employer PF is separate from employee PF",
+            "ok": true,
+            "detail": "employer cost is not an employee net deduction field"
+        },
+        {
+            "name": "Scenario 4: bonus appears in calculation",
+            "ok": true,
+            "detail": "bonus_total=5000"
+        },
+        {
+            "name": "Scenario 4: recalculation does not double bonus",
+            "ok": true,
+            "detail": "first=5000 second=5000"
+        },
+        {
+            "name": "Scenario 1: net payable computed",
+            "ok": true,
+            "detail": "net=48000"
+        },
+        {
+            "name": "Scenario 1: gross distinct from net",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Modified PHP files avoid 8.0-only syntax (?-> \/ match)",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Adjustment save route registered",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Workspace has This Month control",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Workspace has History control",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Workspace Settings button removed",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Cleanup removed fixture salaries",
+            "ok": true,
+            "detail": "left=0"
+        },
+        {
+            "name": "Cleanup removed fixture adjustments",
+            "ok": true,
+            "detail": "left=0"
+        },
+        {
+            "name": "Cleanup removed fixture attendance",
+            "ok": true,
+            "detail": "left=0"
+        },
+        {
+            "name": "Cleanup removed disposable second-brand destinations",
+            "ok": true,
+            "detail": "left=0"
+        },
+        {
+            "name": "Pre-existing September run retained",
+            "ok": true,
+            "detail": "{\"id\":\"15\",\"status\":\"calculated\"}"
+        }
+    ],
+    "backup": "C:\\Program Files\\Ampps\\www\\writable\/backups\/HRMS_PAYROLL_V3_TEST_20261121_backup_20261121_122838.json",
+    "cleanup": {
+        "salaries": 50,
+        "attendance": 50,
+        "adjustments": 1,
+        "statutory": 4,
+        "destinations": 3
+    },
+    "before_counts": {
+        "salary_structures": 0,
+        "monthly_summaries": 0,
+        "adjustments": 0,
+        "runs": 1,
+        "run_items": 0,
+        "destinations": 1
+    },
+    "employees": {
+        "normal": {
+            "id": "3",
+            "employee_code": "EMP002",
+            "display_name": "Harish Kumar",
+            "factor_user_id": "1002"
+        },
+        "missing_salary": {
+            "id": "4",
+            "employee_code": "EMP003",
+            "display_name": "Rahul Kumar",
+            "factor_user_id": "9103"
+        },
+        "lop_ot": {
+            "id": "5",
+            "employee_code": "EMP004",
+            "display_name": "Neha Reddy",
+            "factor_user_id": "74"
+        },
+        "bonus": {
+            "id": "7",
+            "employee_code": "EMP006",
+            "display_name": "Meena Iyer",
+            "factor_user_id": "9104"
+        },
+        "multi_brand": {
+            "id": "41",
+            "employee_code": "EMP0077",
+            "display_name": "Balaji Kumar",
+            "factor_user_id": "2"
+        }
+    },
+    "unverified": [
+        "Browser E2E light\/dark modes",
+        "Full generatePayrollDraft \u2192 finalize \u2192 payment \u2192 payslip lifecycle (attendance evidence policy may still block prepareMonthlyAttendanceForPayroll without daily rows)",
+        "Employee payslip self-service access restrictions in browser",
+        "Live Factor HTTP bankList authorization for cross-brand rejection"
+    ]
+}

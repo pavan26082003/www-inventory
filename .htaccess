@@ -1,0 +1,27 @@
+# Deny file types that are never web content anywhere in this deployment.
+#
+# This root is the CodeIgniter project directory rather than a public/ folder,
+# so internal audit reports (*.md) and debug logs (*.log) sitting beside
+# index.php were downloadable by anonymous request. Neither extension is served
+# as content by any module, so denying them recursively is safe.
+#
+# Deliberately NOT denied here: .zip and .pdf. Modules serve legitimate
+# attachments from /files/..., and a recursive rule would break those. The
+# stray deployment archives currently in this directory should be moved out of
+# the web root instead - see the deployment section of the release report.
+# Apache CGI/FastCGI drops Authorization unless it is copied into the
+# request environment. This does not change routing.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{HTTP:Authorization} .
+	RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+<FilesMatch "(?i)\.(md|log)$">
+	<IfModule authz_core_module>
+		Require all denied
+	</IfModule>
+	<IfModule !authz_core_module>
+		Deny from all
+	</IfModule>
+</FilesMatch>

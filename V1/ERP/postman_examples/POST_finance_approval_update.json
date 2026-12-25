@@ -1,0 +1,9 @@
+{
+  "module": "finance",
+  "approval_status": "approved",
+  "approved_by_user_id": 177,
+  "approved_by_name": "Praful Shah",
+  "approved_at": "2026-07-02 11:45:00",
+  "approved_amount": 177000,
+  "remarks": "Approved for voucher posting and payment processing"
+}

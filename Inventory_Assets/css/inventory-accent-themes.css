@@ -1,0 +1,146 @@
+/*
+ * Inventory accent themes
+ * Global accent-token layer. Light/dark mode remains controlled separately by data-theme.
+ */
+html {
+    --inv-primary: #5352ED;
+    --inv-primary-hover: #4443C2;
+    --inv-primary-soft: rgba(83, 82, 237, 0.12);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="default"] {
+    --inv-primary: #344054;
+    --inv-primary-hover: #1f2937;
+    --inv-primary-soft: #eef2f7;
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="lavender"] {
+    --inv-primary: #706FD3;
+    --inv-primary-hover: #5C5BAD;
+    --inv-primary-soft: rgba(112, 111, 211, 0.12);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="red"] {
+    --inv-primary: #FF5252;
+    --inv-primary-hover: #D14343;
+    --inv-primary-soft: rgba(255, 82, 82, 0.12);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="indigo"] {
+    --inv-primary: #575FCF;
+    --inv-primary-hover: #474EAA;
+    --inv-primary-soft: rgba(87, 95, 207, 0.12);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="midnight"] {
+    --inv-primary: #1E272E;
+    --inv-primary-hover: #192026;
+    --inv-primary-soft: rgba(30, 39, 46, 0.12);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="coral"] {
+    --inv-primary: #FC5C65;
+    --inv-primary-hover: #CF4B53;
+    --inv-primary-soft: rgba(252, 92, 101, 0.12);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="apricot"] {
+    --inv-primary: #FEA47F;
+    --inv-primary-hover: #D08668;
+    --inv-primary-soft: rgba(254, 164, 127, 0.14);
+    --inv-on-primary: #1E272E;
+    --inv-primary-contrast: #1E272E;
+}
+html[data-inventory-accent="charcoal"] {
+    --inv-primary: #2F3542;
+    --inv-primary-hover: #272B36;
+    --inv-primary-soft: rgba(47, 53, 66, 0.12);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="royal"] {
+    --inv-primary: #5352ED;
+    --inv-primary-hover: #4443C2;
+    --inv-primary-soft: rgba(83, 82, 237, 0.12);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="slate"] {
+    --inv-primary: #747D8C;
+    --inv-primary-hover: #5F6673;
+    --inv-primary-soft: rgba(116, 125, 140, 0.14);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="teal"] {
+    --inv-primary: #38ADA9;
+    --inv-primary-hover: #2E8E8B;
+    --inv-primary-soft: rgba(56, 173, 169, 0.13);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="violet"] {
+    --inv-primary: #8E23CE;
+    --inv-primary-hover: #741DA9;
+    --inv-primary-soft: rgba(142, 35, 206, 0.12);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+html[data-inventory-accent="rose"] {
+    --inv-primary: #DD3290;
+    --inv-primary-hover: #B52976;
+    --inv-primary-soft: rgba(221, 50, 144, 0.12);
+    --inv-on-primary: #FFFFFF;
+    --inv-primary-contrast: #FFFFFF;
+}
+
+html[data-theme="dark"][data-inventory-accent="default"] {
+    --inv-primary: #e5e7eb;
+    --inv-primary-hover: #f9fafb;
+    --inv-primary-soft: rgba(255, 255, 255, 0.08);
+    --inv-on-primary: #111827;
+    --inv-primary-contrast: #111827;
+}
+html[data-theme="dark"][data-inventory-accent="lavender"] { --inv-primary-soft: rgba(112, 111, 211, 0.22); }
+html[data-theme="dark"][data-inventory-accent="red"] { --inv-primary-soft: rgba(255, 82, 82, 0.22); }
+html[data-theme="dark"][data-inventory-accent="indigo"] { --inv-primary-soft: rgba(87, 95, 207, 0.22); }
+html[data-theme="dark"][data-inventory-accent="midnight"] { --inv-primary-soft: rgba(30, 39, 46, 0.34); }
+html[data-theme="dark"][data-inventory-accent="coral"] { --inv-primary-soft: rgba(252, 92, 101, 0.22); }
+html[data-theme="dark"][data-inventory-accent="apricot"] { --inv-primary-soft: rgba(254, 164, 127, 0.24); }
+html[data-theme="dark"][data-inventory-accent="charcoal"] { --inv-primary-soft: rgba(47, 53, 66, 0.34); }
+html[data-theme="dark"][data-inventory-accent="royal"] { --inv-primary-soft: rgba(83, 82, 237, 0.22); }
+html[data-theme="dark"][data-inventory-accent="slate"] { --inv-primary-soft: rgba(116, 125, 140, 0.24); }
+html[data-theme="dark"][data-inventory-accent="teal"] { --inv-primary-soft: rgba(56, 173, 169, 0.22); }
+html[data-theme="dark"][data-inventory-accent="violet"] { --inv-primary-soft: rgba(142, 35, 206, 0.22); }
+html[data-theme="dark"][data-inventory-accent="rose"] { --inv-primary-soft: rgba(221, 50, 144, 0.22); }
+
+/* Settings picker visuals. Swatch colors live globally, never in page-local CSS/JS. */
+.inv-theme-option[data-inventory-accent-choice="default"] .inv-theme-swatch { background: #344054; }
+.inv-theme-option[data-inventory-accent-choice="lavender"] .inv-theme-swatch { background: #706FD3; }
+.inv-theme-option[data-inventory-accent-choice="red"] .inv-theme-swatch { background: #FF5252; }
+.inv-theme-option[data-inventory-accent-choice="indigo"] .inv-theme-swatch { background: #575FCF; }
+.inv-theme-option[data-inventory-accent-choice="midnight"] .inv-theme-swatch { background: #1E272E; }
+.inv-theme-option[data-inventory-accent-choice="coral"] .inv-theme-swatch { background: #FC5C65; }
+.inv-theme-option[data-inventory-accent-choice="apricot"] .inv-theme-swatch { background: #FEA47F; }
+.inv-theme-option[data-inventory-accent-choice="charcoal"] .inv-theme-swatch { background: #2F3542; }
+.inv-theme-option[data-inventory-accent-choice="royal"] .inv-theme-swatch { background: #5352ED; }
+.inv-theme-option[data-inventory-accent-choice="slate"] .inv-theme-swatch { background: #747D8C; }
+.inv-theme-option[data-inventory-accent-choice="teal"] .inv-theme-swatch { background: #38ADA9; }
+.inv-theme-option[data-inventory-accent-choice="violet"] .inv-theme-swatch { background: #8E23CE; }
+.inv-theme-option[data-inventory-accent-choice="rose"] .inv-theme-swatch { background: #DD3290; }
+
+/* Scroll thumb follows the Inventory accent. Native arrow buttons stay hidden. */
+html,
+html[data-theme="light"],
+html[data-theme="dark"] {
+    --erp-scroll-accent: var(--inv-primary);
+    --erp-scroll-accent-hover: var(--inv-primary-hover);
+    --erp-scroll-rail: color-mix(in srgb, var(--inv-border) 45%, transparent);
+}

@@ -1,0 +1,171 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-postman-hrms-existing",
+    "name": "HRMS Attendance — Existing Employees (Visual Test)",
+    "description": "Mock Attendance HTTP API contract for visual testing against EXISTING HRMS employees (Harish Kumar, Meena Iyer, Neha Reddy, Rahul Kumar) on 2026-08-25.\n\nPrefix: POSTMAN_HRMS_EXISTING_\n\nUse with:\n1) Local mock: php -S 127.0.0.1:8766 tests/hrms/postman_existing_mock_server.php\n2) Or Postman Mock Server (static responses; limited query filtering).\n\nSet HRMS env:\nATTENDANCE_API_BASE_URL=http://127.0.0.1:8766\n\nDo not commit real tokens.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8766"
+    },
+    {
+      "key": "brand_id",
+      "value": "1"
+    },
+    {
+      "key": "branch_id",
+      "value": "1"
+    },
+    {
+      "key": "date",
+      "value": "2026-08-25"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/attendance/health",
+        "description": "Attendance service health check used by HRMS external-health."
+      },
+      "response": [
+        {
+          "name": "Healthy",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/attendance/health"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"service\": \"attendance\",\n  \"status\": \"healthy\",\n  \"message\": \"POSTMAN_HRMS_EXISTING mock healthy\",\n  \"data\": {\n    \"service\": \"attendance\",\n    \"status\": \"healthy\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Attendance Events",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/attendance/events?brand_id={{brand_id}}&branch_id={{branch_id}}&date={{date}}&limit=500",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "attendance", "events"],
+          "query": [
+            { "key": "brand_id", "value": "{{brand_id}}" },
+            { "key": "branch_id", "value": "{{branch_id}}" },
+            { "key": "date", "value": "{{date}}" },
+            { "key": "from", "value": "", "disabled": true },
+            { "key": "to", "value": "", "disabled": true },
+            { "key": "factor_user_id", "value": "", "disabled": true },
+            { "key": "after_id", "value": "", "disabled": true },
+            { "key": "limit", "value": "500" }
+          ]
+        },
+        "description": "Returns raw punches for existing HRMS employees. HRMS maps factor_user_id → hrms_users.id."
+      },
+      "response": [
+        {
+          "name": "Existing employees events (2026-08-25)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/attendance/events?brand_id=1&branch_id=1&date=2026-08-25&limit=500",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "attendance", "events"],
+              "query": [
+                { "key": "brand_id", "value": "1" },
+                { "key": "branch_id", "value": "1" },
+                { "key": "date", "value": "2026-08-25" },
+                { "key": "limit", "value": "500" }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"data\": {\n    \"events\": [\n      {\n        \"event_id\": 200001,\n        \"event_uid\": \"POSTMAN_HRMS_EXISTING_001\",\n        \"factor_user_id\": 1002,\n        \"factor_brand_id\": \"1\",\n        \"factor_branch_id\": 1,\n        \"device_uid\": \"POSTMAN-MOCK-DEVICE-01\",\n        \"device_user_code\": \"EMP002\",\n        \"event_at\": \"2026-08-25T09:04:00+05:30\",\n        \"event_type\": \"check_in\",\n        \"verification_method\": \"fingerprint\",\n        \"confidence\": 99.2,\n        \"latitude\": null,\n        \"longitude\": null,\n        \"location_name\": \"Postman Mock Attendance Device\"\n      },\n      {\n        \"event_id\": 200002,\n        \"event_uid\": \"POSTMAN_HRMS_EXISTING_002\",\n        \"factor_user_id\": 1002,\n        \"factor_brand_id\": \"1\",\n        \"factor_branch_id\": 1,\n        \"device_uid\": \"POSTMAN-MOCK-DEVICE-01\",\n        \"device_user_code\": \"EMP002\",\n        \"event_at\": \"2026-08-25T18:15:00+05:30\",\n        \"event_type\": \"check_out\",\n        \"verification_method\": \"fingerprint\",\n        \"confidence\": 99.1,\n        \"latitude\": null,\n        \"longitude\": null,\n        \"location_name\": \"Postman Mock Attendance Device\"\n      },\n      {\n        \"event_id\": 200003,\n        \"event_uid\": \"POSTMAN_HRMS_EXISTING_003\",\n        \"factor_user_id\": 9104,\n        \"factor_brand_id\": \"1\",\n        \"factor_branch_id\": 1,\n        \"device_uid\": \"POSTMAN-MOCK-DEVICE-01\",\n        \"device_user_code\": \"EMP006\",\n        \"event_at\": \"2026-08-25T09:18:00+05:30\",\n        \"event_type\": \"check_in\",\n        \"verification_method\": \"fingerprint\",\n        \"confidence\": 98.8,\n        \"latitude\": null,\n        \"longitude\": null,\n        \"location_name\": \"Postman Mock Attendance Device\"\n      },\n      {\n        \"event_id\": 200004,\n        \"event_uid\": \"POSTMAN_HRMS_EXISTING_004\",\n        \"factor_user_id\": 9104,\n        \"factor_brand_id\": \"1\",\n        \"factor_branch_id\": 1,\n        \"device_uid\": \"POSTMAN-MOCK-DEVICE-01\",\n        \"device_user_code\": \"EMP006\",\n        \"event_at\": \"2026-08-25T18:05:00+05:30\",\n        \"event_type\": \"check_out\",\n        \"verification_method\": \"fingerprint\",\n        \"confidence\": 98.7,\n        \"latitude\": null,\n        \"longitude\": null,\n        \"location_name\": \"Postman Mock Attendance Device\"\n      },\n      {\n        \"event_id\": 200005,\n        \"event_uid\": \"POSTMAN_HRMS_EXISTING_005\",\n        \"factor_user_id\": 74,\n        \"factor_brand_id\": \"1\",\n        \"factor_branch_id\": 1,\n        \"device_uid\": \"POSTMAN-MOCK-DEVICE-01\",\n        \"device_user_code\": \"EMP004\",\n        \"event_at\": \"2026-08-25T08:57:00+05:30\",\n        \"event_type\": \"check_in\",\n        \"verification_method\": \"fingerprint\",\n        \"confidence\": 99.5,\n        \"latitude\": null,\n        \"longitude\": null,\n        \"location_name\": \"Postman Mock Attendance Device\"\n      },\n      {\n        \"event_id\": 200006,\n        \"event_uid\": \"POSTMAN_HRMS_EXISTING_006\",\n        \"factor_user_id\": 74,\n        \"factor_brand_id\": \"1\",\n        \"factor_branch_id\": 1,\n        \"device_uid\": \"POSTMAN-MOCK-DEVICE-01\",\n        \"device_user_code\": \"EMP004\",\n        \"event_at\": \"2026-08-25T18:42:00+05:30\",\n        \"event_type\": \"check_out\",\n        \"verification_method\": \"fingerprint\",\n        \"confidence\": 99.4,\n        \"latitude\": null,\n        \"longitude\": null,\n        \"location_name\": \"Postman Mock Attendance Device\"\n      },\n      {\n        \"event_id\": 200007,\n        \"event_uid\": \"POSTMAN_HRMS_EXISTING_007\",\n        \"factor_user_id\": 9103,\n        \"factor_brand_id\": \"1\",\n        \"factor_branch_id\": 1,\n        \"device_uid\": \"POSTMAN-MOCK-DEVICE-01\",\n        \"device_user_code\": \"EMP003\",\n        \"event_at\": \"2026-08-25T09:30:00+05:30\",\n        \"event_type\": \"check_in\",\n        \"verification_method\": \"fingerprint\",\n        \"confidence\": 97.9,\n        \"latitude\": null,\n        \"longitude\": null,\n        \"location_name\": \"Postman Mock Attendance Device\"\n      }\n    ]\n  },\n  \"pagination\": {\n    \"next_cursor\": 200007,\n    \"has_more\": false,\n    \"limit\": 500\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Acknowledge Events",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"events\": [\n    {\n      \"event_id\": 200001,\n      \"event_uid\": \"POSTMAN_HRMS_EXISTING_001\",\n      \"status\": \"processed\",\n      \"message\": \"Imported into HRMS\"\n    },\n    {\n      \"event_id\": 200007,\n      \"event_uid\": \"POSTMAN_HRMS_EXISTING_007\",\n      \"status\": \"processed\",\n      \"message\": \"Imported into HRMS\"\n    }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/attendance/events/acknowledge",
+        "description": "HRMS posts processing outcomes (processed / unmatched / failed / skipped)."
+      },
+      "response": [
+        {
+          "name": "Ack accepted",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"events\": [\n    {\n      \"event_uid\": \"POSTMAN_HRMS_EXISTING_001\",\n      \"status\": \"processed\"\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/attendance/events/acknowledge"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Acknowledgements accepted\",\n  \"data\": {\n    \"count\": 1\n  }\n}"
+        }
+      ]
+    }
+  ]
+}

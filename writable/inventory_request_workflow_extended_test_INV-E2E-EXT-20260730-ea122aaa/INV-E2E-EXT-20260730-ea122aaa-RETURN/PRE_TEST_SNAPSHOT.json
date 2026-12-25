@@ -1,0 +1,47 @@
+{
+    "run_id": "INV-E2E-EXT-20260730-ea122aaa-RETURN",
+    "captured_at": "2026-07-30T03:33:33-05:00",
+    "item": {
+        "id": "26",
+        "item_code": "TST-ITM-0001",
+        "sku": "TST-BX-ECO-0001",
+        "item_name": "Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box",
+        "unit_id": "1",
+        "is_stockable": "1",
+        "status": "active",
+        "brand_id": "1"
+    },
+    "warehouse_id": 1,
+    "location_id": 1,
+    "item_balance": {
+        "rows": [],
+        "row_ids": [],
+        "quantity_on_hand": 0,
+        "reserved_quantity": 0,
+        "available_quantity": 0
+    },
+    "brand_counts": {
+        "erp_requests": 162,
+        "erp_request_items": 102,
+        "erp_request_events": 306,
+        "erp_request_comments": 23,
+        "erp_request_module_links": 112,
+        "supply_plans": 7,
+        "supply_plan_lines": 13,
+        "reservations": 9,
+        "reservation_items": 4,
+        "outbound_dispatches": 3,
+        "outbound_lines": 2,
+        "outbound_allocations": 2,
+        "outbound_packages": 0,
+        "outbound_events": 6,
+        "outbound_returns": 0,
+        "outbound_return_lines": 0,
+        "gate_passes": 11,
+        "delivery_proofs": 0,
+        "stock_vouchers": 98,
+        "stock_voucher_items": 105,
+        "stock_ledger": 112,
+        "stock_balances_item": 0
+    }
+}

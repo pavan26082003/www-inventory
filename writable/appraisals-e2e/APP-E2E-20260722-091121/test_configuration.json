@@ -1,0 +1,7 @@
+{
+  "run_id": "APP-E2E-20260722-091121",
+  "cleanup_mode_default": "KEEP_TEST_RUN",
+  "brand_id": 1,
+  "base_url": "http://localhost/",
+  "database": "hrms_db"
+}

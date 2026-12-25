@@ -1,0 +1,122 @@
+{
+    "counts": {
+        "PASS": 19,
+        "FAIL": 0
+    },
+    "results": [
+        {
+            "case": "REAL_CASE_FOUND",
+            "status": "PASS",
+            "message": "EXIT-2026-000650 snapshot",
+            "evidence": []
+        },
+        {
+            "case": "FINANCE_OPTIONAL_UNAVAILABLE",
+            "status": "PASS",
+            "message": "Finance probe honest unavailable",
+            "evidence": []
+        },
+        {
+            "case": "READINESS_BUSINESS_BLOCKERS",
+            "status": "PASS",
+            "message": "Final settlement is not settled (or marked no payment due). Open Settlement \u2192 Record outcome. | Asset clearance is pending. Open Clearance \u2192 Complete Asset confirmation (manual items or mark no company assets). | Attendance\/Leave confirmation is incomplete. Open Clearance \u2192 Complete Attendance\/Leave confirmation. | Required Exit document obligation is not satisfied. Open Documents \u2192 Generate\/upload\/record required document (local metadata, DMS when connected, or mark not required).",
+            "evidence": []
+        },
+        {
+            "case": "NEG_DRAFT_SETTLEMENT_BLOCKS",
+            "status": "PASS",
+            "message": "Draft settlement still blocks readiness",
+            "evidence": []
+        },
+        {
+            "case": "NEG_APPROVED_NOT_SETTLED",
+            "status": "PASS",
+            "message": "Approved-but-not-settled still blocks",
+            "evidence": []
+        },
+        {
+            "case": "NEG_SETTLED_EDIT_DENIED",
+            "status": "PASS",
+            "message": "Settled worksheet immutable",
+            "evidence": []
+        },
+        {
+            "case": "NEG_ASSET_PENDING",
+            "status": "PASS",
+            "message": "Asset clearance pending blocks",
+            "evidence": []
+        },
+        {
+            "case": "NEG_ASSET_NA_WITHOUT_REASON",
+            "status": "PASS",
+            "message": "not_applicable requires reason",
+            "evidence": []
+        },
+        {
+            "case": "NEG_ATTENDANCE_PENDING",
+            "status": "PASS",
+            "message": "Attendance confirmation pending blocks",
+            "evidence": []
+        },
+        {
+            "case": "NEG_WRONG_BRAND",
+            "status": "PASS",
+            "message": "Wrong brand denied",
+            "evidence": []
+        },
+        {
+            "case": "NEG_WRONG_LINE",
+            "status": "PASS",
+            "message": "Wrong settlement line denied",
+            "evidence": []
+        },
+        {
+            "case": "STANDALONE_TOTALS",
+            "status": "PASS",
+            "message": "{\"gross_earnings\":42500,\"total_deductions\":2000,\"net_settlement\":40500}",
+            "evidence": []
+        },
+        {
+            "case": "STANDALONE_SETTLEMENT_SATISFIED",
+            "status": "PASS",
+            "message": "Settlement gate passed via standalone settled worksheet",
+            "evidence": []
+        },
+        {
+            "case": "STANDALONE_ASSET_SATISFIED",
+            "status": "PASS",
+            "message": "Asset gate passed via manual confirmation",
+            "evidence": []
+        },
+        {
+            "case": "STANDALONE_ATTENDANCE_SATISFIED",
+            "status": "PASS",
+            "message": "Attendance gate passed via manual confirmation",
+            "evidence": []
+        },
+        {
+            "case": "ADAPTER_ABSENCE_NOT_SOLE_BLOCKER",
+            "status": "PASS",
+            "message": "Business domains satisfied without adapters",
+            "evidence": []
+        },
+        {
+            "case": "INTEGRATED_OWNER_STATUS_RESPECTED",
+            "status": "PASS",
+            "message": "Integrated owner statuses satisfy readiness domains",
+            "evidence": []
+        },
+        {
+            "case": "REAL_CASE_UNCHANGED",
+            "status": "PASS",
+            "message": "hash match",
+            "evidence": []
+        },
+        {
+            "case": "SYNTHETIC_CLEANUP",
+            "status": "PASS",
+            "message": "left exits=0 users=0",
+            "evidence": []
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+PMS ↔ Payroll Hardening Test Report
+Date: 2026-09-29T08:49:43+00:00
+Passed: 25
+Failed: 0
+
+PASS | approval_mode terms logic present
+PASS | no dual-value hard reject
+PASS | compensationReadiness present
+PASS | salary MISSING semantics
+PASS | buildApprovedIncrementSummary present
+PASS | promotion_increment execution supported
+PASS | API compensation_readiness enrich
+PASS | Workbench approval method UI
+PASS | Workbench readiness panel
+PASS | Setup Salary action
+PASS | Popup notify helper
+PASS | Legacy uses pvAlert/openAuthorizedDecision
+PASS | Salary structure preselect
+PASS | DEV salary seed exists
+PASS | Bank setup doc exists
+PASS | Case A: 15% of 30000 => 4500 — {"percent":15,"amount":4500,"proposed":34500}
+PASS | Case B: 4500 of 30000 => 15% — {"percent":15,"amount":4500,"proposed":34500}
+PASS | Case C/G prep: Mohit salary query works — active_nonzero_rows=0
+PASS | Case C after seed: Mohit has non-zero CTC or remains missing intentionally — monthly_ctc=30000
+PASS | Case G: existing Naveen salary not wiped — monthly_ctc=43500
+PASS | Case D/F bank audit: Mohit factor bank checked — bank_rows=0
+PASS | PHP lint model — No syntax errors detected in c:/Program Files/Ampps/www/app/Models/HRMS/Performance/PerformanceModel.php
+PASS | PHP lint API
+PASS | JS syntax legacy+workbench-detail — OK
+PASS | Decision does not auto-apply salary (execution separate)
+
+Confirmation: Recording an authorized Workbench decision does not call applyApprovedSalaryIncrement.
+Salary mutation happens only in markOutcomeComplete / explicit execution.
+Bank accounts remain sourced from factor_db2.user_bank_accounts (see DEV_PMS_Bank_Account_Setup.md).

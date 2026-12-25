@@ -1,0 +1,197 @@
+/* HRMS theme tokens for public (logged-out) pages.
+   Mirrors section 2 of hrms.css (light + dark --ems-* tokens) WITHOUT the app-shell rules, so public pages share the exact HRMS theme.
+   Pair with hrms-dark-palettes.css. If hrms.css tokens change, regenerate this file from lines 75-268. */
+:root,
+html[data-theme="light"],
+body[data-theme="light"] {
+  /* Layout */
+  --sidebar-w: 280px;
+  --ems-navbar-h: 78px;
+  --ems-navbar-mobile-h: 72px;
+
+  /* Inventory-like neutral light theme */
+  --ems-body-bg: #f3f6fa;
+  --ems-shell-bg: #f3f6fa;
+  --ems-main-bg: #f3f6fa;
+
+  --ems-surface: #ffffff;
+  --ems-surface-soft: #f8fafc;
+  --ems-control-bg: #ffffff;
+  --ems-control-hover-bg: #f8fafc;
+  --ems-sidebar-hover-bg: #f6f8fb;
+  --ems-placeholder-note-bg: #f8fafc;
+
+  /* Text */
+  --ems-text: #101828;
+  --ems-text-deep: #101828;
+  --ems-text-navy: #101828;
+  --ems-text-soft: #344054;
+  --ems-text-control: #344054;
+  --ems-text-muted: #667085;
+  --ems-muted: #667085;
+  --ems-muted-2: #98a2b3;
+  --ems-muted-3: #344054;
+  --ems-muted-4: #667085;
+  --ems-muted-5: #98a2b3;
+  --ems-muted-6: #98a2b3;
+  --ems-placeholder-note-text: #667085;
+
+  /* Borders */
+  --ems-border: #d9dee8;
+  --ems-border-soft: #d9dee8;
+  --ems-border-card: #d9dee8;
+  --ems-border-light: #eef2f7;
+  --ems-border-control: #c8d0dc;
+  --ems-border-control-hover: #b8c1ce;
+  --ems-border-focus: rgba(37, 99, 235, 0.28);
+
+  /* Brand / primary */
+  --ems-primary: #344054;
+  --ems-primary-dark: #1f2937;
+  --ems-primary-soft: #eef2f7;
+  --ems-primary-gradient: linear-gradient(135deg, #344054, #1f2937);
+  --ems-on-primary: #ffffff;
+  --ems-pro-gradient: linear-gradient(145deg, #344054, #1f2937);
+
+  /* Status colors from Inventory */
+  --ems-blue: #2563eb;
+  --ems-cyan: #0891b2;
+  --ems-green: #059669;
+  --ems-emerald: #059669;
+  --ems-red: #dc2626;
+  --ems-danger-dot: #dc2626;
+  --ems-orange: #d97706;
+  --ems-yellow: #d97706;
+  --ems-purple: #7c3aed;
+  --ems-pink: #ec4899;
+
+  /* Soft status backgrounds */
+  --ems-blue-soft: #eff6ff;
+  --ems-cyan-soft: #ecfeff;
+  --ems-green-soft: #ecfdf5;
+  --ems-emerald-soft: #ecfdf5;
+  --ems-red-soft: #fef2f2;
+  --ems-orange-soft: #fffbeb;
+  --ems-yellow-soft: #fffbeb;
+  --ems-purple-soft: #f5f3ff;
+  --ems-slate-soft: #f2f4f7;
+
+  /* Shadows */
+  --ems-shadow-sidebar: 10px 0 24px rgba(16, 24, 40, 0.04);
+  --ems-shadow-sidebar-mobile: 18px 0 46px rgba(15, 23, 42, 0.18);
+  --ems-shadow-navbar: none;
+  --ems-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --ems-shadow-card-hover: 0 12px 32px rgba(16, 24, 40, 0.08);
+  --ems-shadow-active: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --ems-shadow-active-child: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --ems-shadow-focus: 0 0 0 3px #eff6ff;
+  --ems-shadow-pro: 0 12px 32px rgba(16, 24, 40, 0.10);
+
+  /* Overlay + radius */
+  --ems-backdrop-bg: rgba(15, 23, 42, 0.42);
+  --ems-radius-xl: 8px;
+  --ems-radius-lg: 8px;
+  --ems-radius-md: 8px;
+  --ems-radius-sm: 6px;
+  --ems-radius-chip: 5px;
+
+  /* Aliases used by injected pages */
+  --surface: var(--ems-surface);
+  --surface-soft: var(--ems-surface-soft);
+  --text: var(--ems-text);
+  --muted: var(--ems-muted);
+  --muted-2: var(--ems-muted-2);
+  --border: var(--ems-border);
+  --primary: var(--ems-primary);
+  --primary-dark: var(--ems-primary-dark);
+  --primary-soft: var(--ems-primary-soft);
+  --blue: var(--ems-blue);
+  --cyan: var(--ems-cyan);
+  --green: var(--ems-green);
+  --emerald: var(--ems-emerald);
+  --red: var(--ems-red);
+  --orange: var(--ems-orange);
+  --yellow: var(--ems-yellow);
+  --purple: var(--ems-purple);
+  --pink: var(--ems-pink);
+  --shadow-card: var(--ems-shadow-card);
+  --radius-xl: var(--ems-radius-xl);
+  --radius-lg: var(--ems-radius-lg);
+  --radius-md: var(--ems-radius-md);
+}
+
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  --ems-body-bg: #0c111d;
+  --ems-shell-bg: #0c111d;
+  --ems-main-bg: #0c111d;
+
+  --ems-surface: #111827;
+  --ems-surface-soft: #172033;
+  --ems-control-bg: #111827;
+  --ems-control-hover-bg: #172033;
+  --ems-sidebar-hover-bg: #172033;
+  --ems-placeholder-note-bg: #172033;
+
+  --ems-text: #f9fafb;
+  --ems-text-deep: #f9fafb;
+  --ems-text-navy: #f9fafb;
+  --ems-text-soft: #e5e7eb;
+  --ems-text-control: #e5e7eb;
+  --ems-text-muted: #a3aab8;
+  --ems-muted: #a3aab8;
+  --ems-muted-2: #747f92;
+  --ems-muted-3: #e5e7eb;
+  --ems-muted-4: #a3aab8;
+  --ems-muted-5: #747f92;
+  --ems-muted-6: #747f92;
+  --ems-placeholder-note-text: #a3aab8;
+
+  --ems-border: #273244;
+  --ems-border-soft: #273244;
+  --ems-border-card: #273244;
+  --ems-border-light: #273244;
+  --ems-border-control: #344155;
+  --ems-border-control-hover: #40506a;
+  --ems-border-focus: rgba(37, 99, 235, 0.38);
+
+  --ems-primary: #e5e7eb;
+  --ems-primary-dark: #f9fafb;
+  --ems-primary-soft: rgba(255, 255, 255, 0.08);
+  --ems-primary-gradient: linear-gradient(135deg, #ffffff, #e5e7eb);
+  --ems-on-primary: #111827;
+  --ems-pro-gradient: linear-gradient(145deg, #2563eb, #1f2937);
+
+  --ems-blue: #60a5fa;
+  --ems-cyan: #22d3ee;
+  --ems-green: #34d399;
+  --ems-emerald: #34d399;
+  --ems-red: #fb7185;
+  --ems-danger-dot: #fb7185;
+  --ems-orange: #fbbf24;
+  --ems-yellow: #fbbf24;
+  --ems-purple: #a78bfa;
+  --ems-pink: #f472b6;
+
+  --ems-blue-soft: rgba(37, 99, 235, 0.14);
+  --ems-cyan-soft: rgba(8, 145, 178, 0.14);
+  --ems-green-soft: rgba(5, 150, 105, 0.14);
+  --ems-emerald-soft: rgba(5, 150, 105, 0.14);
+  --ems-red-soft: rgba(220, 38, 38, 0.14);
+  --ems-orange-soft: rgba(217, 119, 6, 0.14);
+  --ems-yellow-soft: rgba(217, 119, 6, 0.14);
+  --ems-purple-soft: rgba(124, 58, 237, 0.14);
+  --ems-slate-soft: rgba(148, 163, 184, 0.12);
+
+  --ems-shadow-sidebar: 10px 0 24px rgba(0, 0, 0, 0.28);
+  --ems-shadow-sidebar-mobile: 18px 0 46px rgba(0, 0, 0, 0.42);
+  --ems-shadow-navbar: none;
+  --ems-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --ems-shadow-card-hover: 0 18px 45px rgba(0, 0, 0, 0.28);
+  --ems-shadow-active: none;
+  --ems-shadow-active-child: none;
+  --ems-shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  --ems-shadow-pro: 0 18px 45px rgba(0, 0, 0, 0.28);
+
+  --ems-backdrop-bg: rgba(2, 6, 23, 0.58);
+}

@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HRMS Attendance — Exact Postman HTTP Requests &amp; Responses</title>
+<style>
+  @page { size: A4; margin: 12mm 11mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.4; color: #111; margin: 0; padding: 16px 18px 24px; }
+  h1 { font-size: 16pt; margin: 0 0 6px; color: #0f172a; }
+  h2 { font-size: 12.5pt; margin: 18px 0 8px; padding-bottom: 3px; border-bottom: 2px solid #0f766e; color: #0f766e; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 6px; color: #134e4a; page-break-after: avoid; }
+  h4 { font-size: 10pt; margin: 10px 0 4px; }
+  p, li { margin: 3px 0; }
+  .meta { color: #475569; font-size: 9pt; margin-bottom: 10px; }
+  .cover { border: 1px solid #cbd5e1; background: #f8fafc; padding: 14px 14px; border-radius: 6px; margin-bottom: 12px; }
+  .ok, .warn, .danger, .info { border: 1px solid #cbd5e1; padding: 8px 10px; border-radius: 5px; margin: 8px 0; page-break-inside: avoid; }
+  .ok { border-left: 4px solid #059669; background: #ecfdf5; }
+  .warn { border-left: 4px solid #d97706; background: #fffbeb; }
+  .danger { border-left: 4px solid #dc2626; background: #fef2f2; }
+  .info { border-left: 4px solid #2563eb; background: #eff6ff; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 6px 0 10px; }
+  th, td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #0f766e; color: #fff; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.3pt; background: #e2e8f0; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 7.8pt; background: #0f172a; color: #e2e8f0; padding: 8px 10px; border-radius: 5px; white-space: pre-wrap; page-break-inside: avoid; margin: 5px 0 9px; }
+  .api { border: 1px solid #cbd5e1; border-radius: 6px; padding: 9px 11px; margin: 12px 0 16px; page-break-inside: avoid; }
+  .badge { display: inline-block; font-size: 8pt; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-right: 4px; }
+  .b-ok { background: #d1fae5; color: #065f46; }
+  .b-miss { background: #fee2e2; color: #991b1b; }
+  .b-cam { background: #fae8ff; color: #86198f; }
+  .b-auth { background: #fef3c7; color: #92400e; }
+  .b-stage { background: #e0e7ff; color: #3730a3; }
+  footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid #cbd5e1; font-size: 8.3pt; color: #64748b; }
+  .toc li { margin: 2px 0; }
+  .label { font-weight: 700; margin-top: 7px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>HRMS Attendance — Exact Postman HTTP Requests &amp; Responses</h1>
+  <p class="meta">Generated from live source inspection · 2026-11-10 · Documentation only (no code changes) · A4</p>
+  <p><strong>Base host used in examples:</strong> <code>https://efactor.tech/index.php/</code></p>
+  <p><strong>Placeholders (never replace with real secrets in shared PDFs):</strong></p>
+  <table>
+    <tr><th>Placeholder</th><th>Meaning</th></tr>
+    <tr><td><code>{{brand_id}}</code></td><td>Factor company key, e.g. <code>BRXXXXXXXX</code></td></tr>
+    <tr><td><code>{{branch_id}}</code></td><td>Factor branch key, e.g. <code>BHXXXXXXXX</code></td></tr>
+    <tr><td><code>{{hrms_employee_id}}</code></td><td>HRMS <code>hrms_users.id</code> (integer)</td></tr>
+    <tr><td><code>{{api_token}}</code></td><td>Inbound integration token from server local config (not committed)</td></tr>
+    <tr><td><code>{{ci_session}}</code></td><td>Browser session cookie after HRMS admin login</td></tr>
+  </table>
+</div>
+
+<div class="danger">
+  <strong>CRITICAL FINDING — External Integration Routes Are NOT Registered</strong><br>
+  Controller exists: <code>API/V1/HRMS/AttendanceIntegrationApiController.php</code><br>
+  Auth helper exists: <code>app/Services/HRMS/Attendance/AttendanceIntegrationAuth.php</code><br>
+  Config exists: <code>app/Config/HRMS_AttendanceIntegration.php</code> + local file <code>HRMS_AttendanceService.local.php</code><br>
+  Postman collection assumes: <code>/api/v1/hrms/attendance/integration/*</code><br>
+  <strong>Verified in <code>app/Config/HRMS_Routes.php</code> + <code>Routes.php</code>: those integration URLs are NOT registered.</strong><br>
+  Calling them today returns <strong>404</strong>. Documented below as <span class="badge b-miss">NOT READY FOR POSTMAN — ROUTE MISSING</span> with proposed contracts only.
+</div>
+
+<div class="ok">
+  <strong>What IS registered and callable today (session/admin paths):</strong>
+  <ul>
+    <li><code>/hrms/admin/attendance/db-health</code> and employee register/status/face/photo under <code>/hrms/admin/attendance/employees/(:num)/...</code></li>
+    <li>Face Attendance Test: <code>/hrms/admin/attendance/face-test/*</code> (local/staging flag required)</li>
+    <li>Daily/Monthly JSON: <code>/hrms/admin/attendance/daily-data</code>, <code>/hrms/admin/attendance/monthly-data</code> (+ <code>/api/v1/hrms/attendance/daily|monthly</code>)</li>
+    <li>Employee list: <code>/hrms/admin/employees-data</code></li>
+  </ul>
+</div>
+
+<h2>0. Authentication (exact)</h2>
+
+<h3>A. External Attendance Integration APIs (intended)</h3>
+<div class="info">
+  <p><strong>Auth type in Postman:</strong> API Key <em>or</em> Bearer Token (no session cookie).</p>
+  <p><strong>Accepted headers (any one):</strong></p>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td><code>X-HRMS-Attendance-Integration-Token</code></td><td><code>{{api_token}}</code> (preferred)</td></tr>
+    <tr><td><code>X-HRMS-Attendance-Token</code></td><td><code>{{api_token}}</code> (legacy alias)</td></tr>
+    <tr><td><code>Authorization</code></td><td><code>Bearer {{api_token}}</code></td></tr>
+  </table>
+  <p><strong>Where the token is configured on the server:</strong></p>
+  <ul>
+    <li>File: <code>app/Config/HRMS_AttendanceService.local.php</code> (server-local; not application code to commit)</li>
+    <li>Reader: <code>Config\HRMS_AttendanceIntegration</code></li>
+    <li>Keys: <code>inbound_token</code> (preferred for inbound clients). If empty, falls back to <code>token</code>.</li>
+    <li>Optional: <code>allowed_brands</code> (Factor brand allow-list). Empty = any valid Factor brand key still validated per request.</li>
+    <li>Optional: <code>scopes</code> array. Empty = all scopes allowed. Otherwise must include required scope or <code>*</code>.</li>
+  </ul>
+  <p><strong>Scopes used by controller:</strong> <code>health.read</code>, <code>employees.read</code>, <code>registration.write</code>, <code>face.read</code>, <code>face.write</code>, <code>face.verify</code>, <code>punches.write</code>, <code>punches.read</code>, <code>reports.read</code></p>
+  <p><strong>Session cookie required?</strong> No.</p>
+  <p><strong>CSRF required?</strong> No (service-token path; constructor disables interactive login requirement).</p>
+  <p><strong>If token empty on server:</strong> HTTP 503 <code>Attendance integration token is not configured.</code></p>
+  <p><strong>How to test in Postman:</strong> Authorization → API Key → Key = <code>X-HRMS-Attendance-Integration-Token</code>, Value = your local inbound token. Never paste production secrets into shared collections.</p>
+  <p class="danger" style="margin-top:8px"><strong>Blocker:</strong> Even with a correct token, these URLs currently 404 until routes are registered.</p>
+</div>
+
+<h3>B. HRMS Admin / Face-Test APIs (registered)</h3>
+<div class="info">
+  <p><strong>Auth type in Postman:</strong> Session Cookie (logged-in Factor/HRMS administrator or authorized HRMS actor).</p>
+  <table>
+    <tr><th>Item</th><th>Exact value / note</th></tr>
+    <tr><td>Cookie name</td><td><code>ci_session</code> (<code>Config\App::$sessionCookieName</code>)</td></tr>
+    <tr><td>How to obtain</td><td>Log into the main site / HRMS in a browser as an authorized user, then copy the <code>ci_session</code> cookie into Postman Cookies for <code>efactor.tech</code></td></tr>
+    <tr><td>Login sufficient?</td><td>Must resolve an authorized HRMS context (<code>can_login</code> + Factor HRMS grant). Cookie alone for anonymous visitor is not enough.</td></tr>
+    <tr><td>Global CSRF</td><td><code>Config\App::$csrf_protection = false</code>. Most attendance JSON routes are <strong>not</strong> in the CSRF before-filter list.</td></tr>
+    <tr><td>CSRF still forced on</td><td>Unrelated paths like some branch/company-setup/PMS routes — not the attendance employee/face/daily endpoints below.</td></tr>
+    <tr><td>Extra Face-Test gate</td><td><code>HRMSFaceTest::enabled()</code> must be true (local/staging). Requests must be AJAX (<code>X-Requested-With: XMLHttpRequest</code>).</td></tr>
+    <tr><td>Permissions</td><td>Directory view/update and/or <code>attendance.face.enroll</code>, <code>attendance.daily</code>, <code>attendance.monthly</code>, etc., depending on endpoint.</td></tr>
+  </table>
+  <p><strong>Postman setup:</strong> Cookies → add <code>ci_session=&lt;your session&gt;</code>. For Face-Test POST also add header <code>X-Requested-With: XMLHttpRequest</code>.</p>
+</div>
+
+<h2>1. Route readiness matrix (requested APIs)</h2>
+<table>
+  <tr><th>#</th><th>Need</th><th>Registered working URL?</th><th>Status</th></tr>
+  <tr><td>1</td><td>Get all employees</td><td>Yes: <code>GET /hrms/admin/employees-data</code> (session). Integration list route missing.</td><td><span class="badge b-ok">ADMIN OK</span> <span class="badge b-miss">INTEGRATION MISSING</span></td></tr>
+  <tr><td>2</td><td>Get employee by ID</td><td>Admin details page/data via employees module. Integration <code>.../employees/(:num)</code> missing.</td><td><span class="badge b-ok">ADMIN PARTIAL</span> <span class="badge b-miss">INTEGRATION MISSING</span></td></tr>
+  <tr><td>3</td><td>Register/sync to Attendance</td><td>Yes: <code>POST /hrms/admin/attendance/employees/{id}/register</code></td><td><span class="badge b-ok">ROUTE REGISTERED</span></td></tr>
+  <tr><td>4</td><td>Registration status</td><td>Yes: <code>GET /hrms/admin/attendance/employees/{id}/status</code></td><td><span class="badge b-ok">ROUTE REGISTERED</span></td></tr>
+  <tr><td>5</td><td>Face enrollment status</td><td>Yes: <code>GET /hrms/admin/attendance/employees/{id}/face</code></td><td><span class="badge b-ok">ROUTE REGISTERED</span></td></tr>
+  <tr><td>6–8</td><td>Register / replace / revoke face</td><td>Yes: POST/DELETE admin face routes</td><td><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-cam">REQUIRES CAMERA DESCRIPTORS</span></td></tr>
+  <tr><td>9</td><td>Verify/recognize face</td><td>Yes (staging): <code>POST /hrms/admin/attendance/face-test/verify</code>. Integration verify missing.</td><td><span class="badge b-stage">STAGING FACE-TEST</span> <span class="badge b-miss">INTEGRATION MISSING</span></td></tr>
+  <tr><td>10–11</td><td>Check In / Check Out</td><td>Yes (staging): <code>POST /hrms/admin/attendance/face-test/punch</code>. Integration punches missing.</td><td><span class="badge b-stage">STAGING FACE-TEST</span> <span class="badge b-miss">INTEGRATION MISSING</span></td></tr>
+  <tr><td>12</td><td>Punch history</td><td>Integration GET punches missing. Admin face-logs UI exists separately.</td><td><span class="badge b-miss">INTEGRATION MISSING</span></td></tr>
+  <tr><td>13–14</td><td>Daily / Monthly</td><td>Yes: admin daily-data / monthly-data (session)</td><td><span class="badge b-ok">ROUTE REGISTERED</span></td></tr>
+  <tr><td>15</td><td>Attendance DB health</td><td>Yes: <code>GET /hrms/admin/attendance/db-health</code></td><td><span class="badge b-ok">ROUTE REGISTERED</span></td></tr>
+</table>
+
+<!-- ===================== WORKING ADMIN APIS ===================== -->
+<h2>2. Working registered APIs (Postman-ready contracts)</h2>
+
+<div class="api" id="api01">
+  <h3>API 01 — Attendance database health check</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-ok">CONTROLLER EXISTS</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>GET</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/db-health</pre>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>No Auth (use Cookies). Requires logged-in HRMS administrator with <code>users.manage</code> / <code>attendance.manage</code> / <code>attendance.settings.manage</code> / <code>*</code>. CSRF not required. Cookie: <code>ci_session</code>.</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <p><strong>NONE</strong> (brand comes from authenticated HRMS session context).</p>
+  <div class="label">BODY TAB:</div>
+  <p><strong>NO REQUEST BODY</strong></p>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200):</div>
+  <pre>{
+  "success": true,
+  "message": "Attendance database connection checked.",
+  "data": {
+    "configured": true,
+    "connected": true,
+    "schema_ready": true,
+    "tables": {
+      "users": true,
+      "face_data": true,
+      "attendance_events": true,
+      "hrms_face_enrollment_audit": true
+    },
+    "missing_columns": []
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 401/403 (plain text body from requireHrmsAjaxLogin when not authorized)
+HTTP 403 JSON: { "success": false, "message": "Attendance integration diagnostics require administrator permissions.", "data": {} }
+HTTP 503 JSON: { "success": false, "message": "Attendance database integration is not configured.", "data": { "configured": false, "connected": false, "integration_state": "database_not_configured" } }
+HTTP 503 JSON: { "success": false, "message": "Attendance database connection failed. Check server configuration and database privileges.", "data": {} }</pre>
+  <div class="label">HOW TO TEST IN POSTMAN:</div>
+  <ol>
+    <li>Select GET.</li>
+    <li>Paste URL above.</li>
+    <li>Cookies → set <code>ci_session</code> from an authorized HRMS browser login.</li>
+    <li>Headers → Accept application/json.</li>
+    <li>Params → none.</li>
+    <li>Body → none.</li>
+    <li>Send.</li>
+    <li>Compare JSON to expected success/error.</li>
+  </ol>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> — Live HTTP send not executed in this documentation pass (read-only). Contract from <code>AttendanceEmployeeApiController::health</code>.</p>
+</div>
+
+<div class="api" id="api02">
+  <h3>API 02 — Get all employees (HRMS Employee Directory JSON)</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> — this is the registered session equivalent of “list employees”. External integration list is missing.</p>
+  <div class="label">HTTP METHOD:</div>
+  <p>GET</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/employees-data</pre>
+  <p>Also aliased as: <code>https://efactor.tech/index.php/api/v1/hrms/employees/list</code></p>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Session Cookie <code>ci_session</code>. Requires authorized HRMS login with employee directory view permission. CSRF not required for GET.</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <table>
+    <tr><th>KEY</th><th>VALUE</th><th>Required?</th></tr>
+    <tr><td>q / search filters</td><td>as used by Employee List UI</td><td>Optional — page payload driven</td></tr>
+  </table>
+  <p>Brand/branch come from the authenticated HRMS session, not numeric legacy IDs.</p>
+  <div class="label">BODY TAB:</div>
+  <p><strong>NO REQUEST BODY</strong></p>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200 shape):</div>
+  <pre>{
+  "success": true,
+  "message": "Employee list loaded.",
+  "data": {
+    /* page payload for employee-list: employees/rows, filters, permissions, etc. */
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 401/403 — not logged in / no HRMS access
+HTTP 403 — missing directory view permission</pre>
+  <div class="label">HOW TO TEST IN POSTMAN:</div>
+  <ol>
+    <li>GET the URL.</li>
+    <li>Attach <code>ci_session</code>.</li>
+    <li>Send and confirm <code>success: true</code>.</li>
+  </ol>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> — Contract from <code>HRMSEmployeesApiController::employees_data</code> → <code>jsonPagePayload("employee-list")</code>.</p>
+</div>
+
+<div class="api" id="api03">
+  <h3>API 03 — Check Attendance registration status</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>GET</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/status</pre>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Session Cookie. Directory view permission (or self). CSRF not required.</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <p><strong>NONE</strong> (employee id is path param; brand from session).</p>
+  <div class="label">BODY TAB:</div>
+  <p><strong>NO REQUEST BODY</strong></p>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200):</div>
+  <pre>{
+  "success": true,
+  "message": "Attendance registration status loaded.",
+  "data": {
+    "status": "registered",
+    "registered": true,
+    "attendance_user_id": 73,
+    "attendance_status": "active",
+    "face_enrolled": true,
+    "has_photo": false,
+    "legacy_photo_present": false,
+    "face_id": 12,
+    "enrolled_at": "2026-11-01 10:15:00",
+    "enrollment_status": "enrolled"
+  }
+}</pre>
+  <p>If not registered:</p>
+  <pre>{
+  "success": true,
+  "message": "Attendance registration status loaded.",
+  "data": {
+    "status": "not_registered",
+    "registered": false,
+    "face_enrolled": false,
+    "has_photo": false
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 403 — permission / branch / department scope
+HTTP 404 — employee not in current company
+HTTP 409/422/503 — mapping / enrollment / DB configuration failures (see failed() mapping)</pre>
+  <div class="label">HOW TO TEST IN POSTMAN:</div>
+  <ol>
+    <li>GET with real <code>{{hrms_employee_id}}</code>.</li>
+    <li>Cookie session.</li>
+    <li>Send.</li>
+  </ol>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+</div>
+
+<div class="api" id="api04">
+  <h3>API 04 — Register / sync employee to Attendance</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>POST</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/register</pre>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Session Cookie. Directory create/update permission required. Cannot register yourself. CSRF not required on this path under current Filters config.</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <p><strong>NONE</strong></p>
+  <div class="label">BODY TAB:</div>
+  <p><strong>NO REQUEST BODY</strong> (employee + brand taken from path + session). Postman Body → none.</p>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200):</div>
+  <pre>{
+  "success": true,
+  "message": "Employee registered or synchronized in the Attendance database.",
+  "data": {
+    "status": "registered",
+    "registered": true,
+    "attendance_user_id": 73,
+    "attendance_status": "active",
+    "face_enrolled": false,
+    "has_photo": false,
+    "legacy_photo_present": false
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 403 — missing directory write permission / wrong branch-department scope
+HTTP 404 — employee not found in company
+HTTP 409 — identity reconciliation / mapping conflict
+HTTP 503 — attendance DB not configured / connection failed</pre>
+  <div class="label">HOW TO TEST IN POSTMAN:</div>
+  <ol>
+    <li>POST URL with employee id.</li>
+    <li>Cookie only.</li>
+    <li>No body.</li>
+    <li>Send (use staging data).</li>
+  </ol>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-stage">REQUIRES STAGING DATA</span> — do not write against live production casually.</p>
+</div>
+
+<div class="api" id="api05">
+  <h3>API 05 — Get employee face-enrollment status</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>GET</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/face</pre>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Session Cookie. Directory view. CSRF not required.</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <p><strong>NONE</strong></p>
+  <div class="label">BODY TAB:</div>
+  <p><strong>NO REQUEST BODY</strong></p>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200):</div>
+  <pre>{
+  "success": true,
+  "message": "Face enrollment status loaded.",
+  "data": {
+    "face_enrolled": true,
+    "face_id": 12,
+    "enrolled_at": "2026-11-01 10:15:00",
+    "enrollment_status": "enrolled"
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 403 / 404 — auth / employee missing
+HTTP 422 — "Register the HRMS employee in Attendance before enrolling a face." (DomainException)</pre>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+</div>
+
+<div class="api" id="api06">
+  <h3>API 06 — Register employee face (enroll)</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-cam">REQUIRES CAMERA</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>POST</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/face</pre>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Session Cookie. Requires directory update <em>or</em> <code>attendance.face.enroll</code> / <code>attendance.workbench.manage</code>. Branch must match employee branch when actor is branch-scoped.</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Content-Type</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <p><strong>NONE</strong></p>
+  <div class="label">BODY TAB:</div>
+  <p>Body → raw → JSON</p>
+  <pre>{
+  "consent_confirmed": true,
+  "replace": false,
+  "samples": [
+    [ /* SAMPLE_1: exactly 128 float numbers from authorized camera capture */ ],
+    [ /* SAMPLE_2: exactly 128 float numbers */ ],
+    [ /* SAMPLE_3: exactly 128 float numbers */ ]
+  ]
+}</pre>
+  <div class="info">
+    <strong>Face enrollment rules from <code>AttendanceFaceEnrollment::enroll</code>:</strong>
+    <ul>
+      <li>Employee ID type: HRMS <code>hrms_users.id</code> in URL path.</li>
+      <li>Brand/branch: authenticated session brand; employee must already be registered in Attendance for that brand/branch.</li>
+      <li>Consent field: <code>consent_confirmed</code> must be JSON boolean <code>true</code>.</li>
+      <li>Required samples: exactly <strong>3</strong>.</li>
+      <li>Descriptor length: each sample exactly <strong>128</strong> floats; finite; abs(value) ≤ 10; non-near-zero norm.</li>
+      <li>Samples must be consistent (pairwise similarity ≥ 96.0).</li>
+      <li>Replacement flag: <code>replace: true</code> required if already enrolled; otherwise 422 “already enrolled”.</li>
+      <li>Max body size: 32768 bytes.</li>
+      <li>Descriptors are encrypted server-side; responses never echo biometric vectors.</li>
+      <li>Valid input is captured via the authorized HRMS camera enrollment UI (face-api / browser capture). Do not invent vectors in Postman.</li>
+    </ul>
+  </div>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200):</div>
+  <pre>{
+  "success": true,
+  "message": "Employee face enrolled successfully.",
+  "data": {
+    "face_enrolled": true,
+    "face_id": 12,
+    "enrolled_at": "2026-11-10 12:00:00",
+    "enrollment_status": "enrolled"
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 403 — permission / branch
+HTTP 413 — payload too large
+HTTP 422 — consent missing; not exactly 3 samples; invalid descriptor; inconsistent samples; already enrolled; not registered; duplicate biometric in brand
+HTTP 503 — DB / encryption / migration issues</pre>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-cam">REQUIRES CAMERA</span> — Postman cannot invent valid descriptors.</p>
+</div>
+
+<div class="api" id="api07">
+  <h3>API 07 — Replace face enrollment</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-cam">REQUIRES CAMERA</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>POST (same URL as enroll)</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/face</pre>
+  <div class="label">BODY TAB:</div>
+  <p>Body → raw → JSON — same as enroll with <code>"replace": true</code></p>
+  <pre>{
+  "consent_confirmed": true,
+  "replace": true,
+  "samples": [
+    [ /* 128 floats */ ],
+    [ /* 128 floats */ ],
+    [ /* 128 floats */ ]
+  ]
+}</pre>
+  <div class="label">EXPECTED SUCCESS RESPONSE:</div>
+  <pre>{
+  "success": true,
+  "message": "Employee face enrolled successfully.",
+  "data": {
+    "face_enrolled": true,
+    "face_id": 15,
+    "enrolled_at": "2026-11-10 12:30:00",
+    "enrollment_status": "enrolled"
+  }
+}</pre>
+  <p>Note: Admin controller always returns message “Employee face enrolled successfully.” even on replace. Integration controller (when routed) would return “Employee face replaced successfully.” when <code>replace</code> is set.</p>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-cam">REQUIRES CAMERA</span></p>
+</div>
+
+<div class="api" id="api08">
+  <h3>API 08 — Delete / revoke face enrollment</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>DELETE</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/employees/{{hrms_employee_id}}/face</pre>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Session Cookie + face write permissions (same as enroll).</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Content-Type</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <p><strong>NONE</strong></p>
+  <div class="label">BODY TAB:</div>
+  <p>Body → raw → JSON</p>
+  <pre>{
+  "confirm": true,
+  "reason": "Employee left branch; revoke biometric access now."
+}</pre>
+  <p>Reason must be 8–250 characters.</p>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200):</div>
+  <pre>{
+  "success": true,
+  "message": "Biometric enrollment revoked.",
+  "data": {
+    "face_enrolled": false,
+    "face_id": null,
+    "enrolled_at": null,
+    "enrollment_status": "not_enrolled"
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 422 — confirm missing/false; reason too short; no active enrollment
+HTTP 403 / 404 / 503 — auth / missing employee / DB</pre>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-stage">REQUIRES STAGING DATA</span></p>
+</div>
+
+<div class="api" id="api09">
+  <h3>API 09 — Verify / recognize employee face (Face Attendance Test)</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-stage">REQUIRES LOCAL/STAGING FLAG</span> <span class="badge b-cam">REQUIRES CAMERA</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>POST</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/face-test/verify</pre>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Session Cookie. Permissions: <code>attendance.face.enroll</code> / <code>attendance.settings.manage</code> / <code>*</code>. Must select one authorized branch in session. <code>HRMSFaceTest::enabled()</code> must be true. Must be AJAX.</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Content-Type</td><td>application/json</td></tr>
+    <tr><td>X-Requested-With</td><td>XMLHttpRequest</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <p><strong>NONE</strong></p>
+  <div class="label">BODY TAB:</div>
+  <p>Body → raw → JSON</p>
+  <pre>{
+  "consent_for_test": true,
+  "descriptor": [ /* exactly 128 floats from live camera capture */ ]
+}</pre>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200 — matched):</div>
+  <pre>{
+  "success": true,
+  "message": "Face match completed.",
+  "data": {
+    "matched": true,
+    "status": "matched_test_only",
+    "attendance_user_id": 73,
+    "hrms_employee_id": 3222,
+    "employee_name": "Example Employee",
+    "employee_code": "EMP-001",
+    "branch_id": "BHXXXXXXXX",
+    "face_distance": 0.42,
+    "candidates_compared": 12
+  }
+}</pre>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200 — no match):</div>
+  <pre>{
+  "success": true,
+  "message": "No unambiguous employee match was found.",
+  "data": {
+    "matched": false,
+    "status": "unrecognized",
+    "candidates_compared": 12
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 403 — Face Attendance Test disabled outside local/staging; missing permission; invalid non-AJAX; no single branch
+HTTP 413 — body too large
+HTTP 422 — consent/descriptor invalid
+HTTP 429 — too many recognition attempts
+HTTP 503 — Attendance DB issues</pre>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-stage">REQUIRES STAGING DATA</span> <span class="badge b-cam">REQUIRES CAMERA</span></p>
+</div>
+
+<div class="api" id="api10">
+  <h3>API 10 — Submit attendance Check In (Face Attendance Test)</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-stage">STAGING</span> <span class="badge b-cam">REQUIRES CAMERA</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>POST</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/face-test/punch</pre>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Same as Face-Test verify (session + AJAX + staging flag + branch).</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Content-Type</td><td>application/json</td></tr>
+    <tr><td>X-Requested-With</td><td>XMLHttpRequest</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <p><strong>NONE</strong> (brand/branch from session)</p>
+  <div class="label">BODY TAB:</div>
+  <p>Body → raw → JSON</p>
+  <pre>{
+  "consent_for_test": true,
+  "punch_type": "check_in",
+  "descriptor": [ /* exactly 128 floats — server re-verifies before saving */ ]
+}</pre>
+  <div class="warn">
+    <strong>Server re-verifies face before recording.</strong> Client cannot supply employee identity alone. No <code>recognized=true</code> shortcut. Face-Test punch path uses <code>AttendanceFacePunchService::record</code> (no external <code>event_id</code>/<code>device_uid</code> fields on this staging endpoint).
+  </div>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200):</div>
+  <pre>{
+  "success": true,
+  "message": "Check In saved and Daily Attendance updated.",
+  "data": {
+    "matched": true,
+    "status": "matched_test_only",
+    "attendance_user_id": 73,
+    "hrms_employee_id": 3222,
+    "employee_name": "Example Employee",
+    "employee_code": "EMP-001",
+    "branch_id": "BHXXXXXXXX",
+    "face_distance": 0.42,
+    "candidates_compared": 12,
+    "attendance_punch": {
+      "saved": true,
+      "created": true,
+      "event_id": 1001,
+      "event_type": "check_in",
+      "event_at": "2026-11-10 09:01:00",
+      "attendance_date": "2026-11-10",
+      "daily_updated": true,
+      "daily": {},
+      "message": "Check In saved and Daily Attendance updated."
+    }
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 403 — disabled / non-AJAX / permission
+HTTP 422 — no match; invalid punch_type; consent missing
+HTTP 429 — rate limit
+HTTP 503 — save/sync failure</pre>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> — Do not run write tests against live production attendance.</p>
+</div>
+
+<div class="api" id="api11">
+  <h3>API 11 — Submit attendance Check Out (Face Attendance Test)</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-stage">STAGING</span> <span class="badge b-cam">REQUIRES CAMERA</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>POST</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/face-test/punch</pre>
+  <div class="label">BODY TAB:</div>
+  <pre>{
+  "consent_for_test": true,
+  "punch_type": "check_out",
+  "descriptor": [ /* exactly 128 floats */ ]
+}</pre>
+  <div class="label">EXPECTED SUCCESS RESPONSE:</div>
+  <pre>{
+  "success": true,
+  "message": "Check Out saved and Daily Attendance updated.",
+  "data": {
+    "matched": true,
+    "status": "matched_test_only",
+    "hrms_employee_id": 3222,
+    "attendance_punch": {
+      "saved": true,
+      "created": true,
+      "event_type": "check_out",
+      "daily_updated": true,
+      "message": "Check Out saved and Daily Attendance updated."
+    }
+  }
+}</pre>
+  <div class="label">Duplicate punch behavior (Face-Test path):</div>
+  <p>If the same action was already saved for the day window handled by <code>record()</code>, response can return <code>created: false</code> with message “… was already saved; Daily Attendance was refreshed.”</p>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+</div>
+
+<div class="api" id="api12">
+  <h3>API 12 — Get Daily Attendance</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>GET</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/daily-data?date=2026-11-10&amp;limit=100</pre>
+  <p>Alias: <code>https://efactor.tech/index.php/api/v1/hrms/attendance/daily?date=2026-11-10</code></p>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Session Cookie. Permission <code>attendance.daily</code> view. CSRF not required.</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <table>
+    <tr><th>KEY</th><th>VALUE</th><th>Required?</th></tr>
+    <tr><td>date</td><td>2026-11-10</td><td>Optional (defaults to today)</td></tr>
+    <tr><td>limit</td><td>100</td><td>Optional</td></tr>
+    <tr><td>auto_sync</td><td>1</td><td>Optional (default 1)</td></tr>
+    <tr><td>force_sync / sync</td><td>1</td><td>Optional</td></tr>
+    <tr><td>branch / department / search filters</td><td>UI filter keys via collectFiltersFromGet</td><td>Optional</td></tr>
+  </table>
+  <div class="label">BODY TAB:</div>
+  <p><strong>NO REQUEST BODY</strong></p>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200 — structural):</div>
+  <pre>{
+  "success": true,
+  "message": "Daily attendance loaded.",
+  "data": {
+    "rows": [ /* daily attendance rows */ ],
+    "filtered_employee_count": 0,
+    "total_employees": 0,
+    "stats": {},
+    "sync": {
+      "attempted": false,
+      "skipped": true,
+      "success": true,
+      "warning": null,
+      "message": null,
+      "summary": null
+    }
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 401/403 — login / permission
+HTTP 500 — { "success": false, "message": "Unable to load daily attendance.", "data": { "stage": "...", "error_id": "...", "rows": [] } }</pre>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+</div>
+
+<div class="api" id="api13">
+  <h3>API 13 — Get Monthly Attendance</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>GET</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/monthly-data?month=2026-11&amp;limit=500</pre>
+  <p>Alias: <code>https://efactor.tech/index.php/api/v1/hrms/attendance/monthly?month=2026-11</code></p>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Session Cookie. Permission <code>attendance.monthly</code> view.</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS TAB:</div>
+  <table>
+    <tr><th>KEY</th><th>VALUE</th><th>Required?</th></tr>
+    <tr><td>month</td><td>2026-11</td><td>Optional (defaults to current month start)</td></tr>
+    <tr><td>limit</td><td>500</td><td>Optional</td></tr>
+    <tr><td>employee_id</td><td>3222</td><td>Optional — detail mode for one employee</td></tr>
+    <tr><td>force_sync / sync</td><td>1</td><td>Optional</td></tr>
+  </table>
+  <div class="warn">Do not treat shell/page <code>user_id</code> (Factor login id) as an HRMS employee id. Detail mode uses explicit <code>employee_id</code>.</div>
+  <div class="label">BODY TAB:</div>
+  <p><strong>NO REQUEST BODY</strong></p>
+  <div class="label">EXPECTED SUCCESS RESPONSE (HTTP 200 — structural):</div>
+  <pre>{
+  "success": true,
+  "message": "Monthly attendance loaded.",
+  "data": {
+    "rows": [ /* monthly rows */ ],
+    "heatmap": [ ],
+    "sync_warning": null
+  }
+}</pre>
+  <div class="label">EXPECTED ERROR RESPONSES:</div>
+  <pre>HTTP 401/403 — login / permission
+HTTP 404 — employee not found (detail mode)
+HTTP 500 — unable to load monthly attendance</pre>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span></p>
+</div>
+
+<div class="api" id="api14">
+  <h3>API 14 — Face Attendance Test health</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-stage">STAGING</span></p>
+  <div class="label">HTTP METHOD:</div>
+  <p>GET</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/face-test/health</pre>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS / BODY:</div>
+  <p><strong>NONE</strong> / <strong>NO REQUEST BODY</strong></p>
+  <div class="label">EXPECTED SUCCESS RESPONSE:</div>
+  <pre>{
+  "success": true,
+  "message": "Face Attendance is available.",
+  "data": {
+    "ready": true,
+    "write_enabled": true
+  }
+}</pre>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> <span class="badge b-stage">REQUIRES LOCAL/STAGING</span></p>
+</div>
+
+<div class="api" id="api15">
+  <h3>API 15 — Outbound Attendance filter API health (HRMS → external)</h3>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> — different from inbound integration health</p>
+  <div class="label">HTTP METHOD:</div>
+  <p>GET</p>
+  <div class="label">COMPLETE REQUEST URL:</div>
+  <pre>https://efactor.tech/index.php/hrms/admin/attendance/external-health</pre>
+  <p>Alias: <code>/api/v1/hrms/attendance/external-health</code></p>
+  <div class="label">POSTMAN AUTHORIZATION TAB:</div>
+  <p>Session Cookie (HRMS admin attendance permissions). Uses outbound <code>token</code> from local Attendance service config server-side — you do not put that outbound token in Postman headers for this call.</p>
+  <div class="label">HEADERS:</div>
+  <table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>Accept</td><td>application/json</td></tr>
+    <tr><td>Cookie</td><td>ci_session={{ci_session}}</td></tr>
+  </table>
+  <div class="label">PARAMS / BODY:</div>
+  <p><strong>NONE</strong> / <strong>NO REQUEST BODY</strong></p>
+  <div class="label">EXPECTED SUCCESS RESPONSE (structural):</div>
+  <pre>{
+  "success": true,
+  "message": "Attendance API is available.",
+  "data": { /* outbound health payload from AttendanceApiClient */ }
+}</pre>
+  <div class="label">TEST STATUS:</div>
+  <p><span class="badge b-ok">ROUTE REGISTERED</span> — depends on outbound Attendance service configuration.</p>
+</div>
+
+<!-- ===================== MISSING INTEGRATION ===================== -->
+<h2>3. External Integration APIs — NOT READY FOR POSTMAN (ROUTE MISSING)</h2>
+<div class="danger">
+  <strong>NOT READY FOR POSTMAN — ROUTE MISSING</strong><br>
+  Controller methods exist and define the contracts below, but <code>HRMS_Routes.php</code> does not register
+  <code>/api/v1/hrms/attendance/integration/*</code>. Expected HTTP result today: <strong>404 Not Found</strong>.<br>
+  Proposed URLs are for future registration only. Do not treat them as working.
+</div>
+
+<div class="api">
+  <h3>PROPOSED INT-01 — Integration health</h3>
+  <p><span class="badge b-miss">CONTROLLER EXISTS BUT ROUTE MISSING</span> <span class="badge b-auth">AUTHENTICATION NOT USABLE UNTIL ROUTED</span></p>
+  <div class="label">Proposed URL (not functioning):</div>
+  <pre>GET https://efactor.tech/index.php/api/v1/hrms/attendance/integration/health?brand_id={{brand_id}}&amp;branch_id={{branch_id}}</pre>
+  <div class="label">Auth (intended):</div>
+  <p>API Key header <code>X-HRMS-Attendance-Integration-Token: {{api_token}}</code> · Scope <code>health.read</code> · branch optional</p>
+  <div class="label">Expected success JSON (from controller when routed):</div>
+  <pre>{
+  "success": true,
+  "message": "Attendance integration healthy.",
+  "data": {
+    "configured": true,
+    "connected": true,
+    "schema_ready": true,
+    "tables": {
+      "users": true,
+      "face_data": true,
+      "attendance_events": true,
+      "attendance_sessions": true
+    },
+    "brand_id": "BRXXXXXXXX",
+    "branch_id": "BHXXXXXXXX",
+    "auth": "integration_token",
+    "liveness_detection": false
+  }
+}</pre>
+  <div class="label">Expected auth errors:</div>
+  <pre>401 Missing/Invalid Attendance integration token
+403 scope / brand allow-list
+422 brand_id missing/invalid Factor key
+503 token not configured / Attendance DB not configured</pre>
+</div>
+
+<div class="api">
+  <h3>PROPOSED INT-02 — Get all employees (integration)</h3>
+  <p><span class="badge b-miss">CONTROLLER EXISTS BUT ROUTE MISSING</span></p>
+  <pre>GET https://efactor.tech/index.php/api/v1/hrms/attendance/integration/employees?brand_id={{brand_id}}&amp;branch_id={{branch_id}}&amp;page=1&amp;per_page=50&amp;status=active</pre>
+  <p>Optional: <code>q</code>. Scope: <code>employees.read</code>. Branch optional for auth (filter when provided).</p>
+  <pre>{
+  "success": true,
+  "message": "Employees loaded.",
+  "data": {
+    "brand_id": "BRXXXXXXXX",
+    "branch_id": "BHXXXXXXXX",
+    "page": 1,
+    "per_page": 50,
+    "total": 1,
+    "employees": [
+      {
+        "hrms_employee_id": 3222,
+        "employee_code": "EMP-001",
+        "display_name": "Example Employee",
+        "branch_id": "BHXXXXXXXX",
+        "department_name": "Operations",
+        "designation_name": "Operator",
+        "status": "active",
+        "attendance": {
+          "registered": true,
+          "attendance_user_id": 73,
+          "face_enrolled": true,
+          "stable_attendance_code": "HRMS-3222"
+        }
+      }
+    ]
+  }
+}</pre>
+</div>
+
+<div class="api">
+  <h3>PROPOSED INT-03 — Get employee by ID</h3>
+  <p><span class="badge b-miss">CONTROLLER EXISTS BUT ROUTE MISSING</span></p>
+  <pre>GET https://efactor.tech/index.php/api/v1/hrms/attendance/integration/employees/{{hrms_employee_id}}?brand_id={{brand_id}}&amp;branch_id={{branch_id}}</pre>
+</div>
+
+<div class="api">
+  <h3>PROPOSED INT-04 — Register employee</h3>
+  <p><span class="badge b-miss">CONTROLLER EXISTS BUT ROUTE MISSING</span></p>
+  <pre>POST https://efactor.tech/index.php/api/v1/hrms/attendance/integration/employees/{{hrms_employee_id}}/register</pre>
+  <p>Headers: token + Content-Type application/json. Scope <code>registration.write</code>. Branch required.</p>
+  <pre>{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}"
+}</pre>
+</div>
+
+<div class="api">
+  <h3>PROPOSED INT-05 — Registration status</h3>
+  <p><span class="badge b-miss">CONTROLLER EXISTS BUT ROUTE MISSING</span></p>
+  <pre>GET .../integration/employees/{{hrms_employee_id}}/status?brand_id={{brand_id}}&amp;branch_id={{branch_id}}</pre>
+</div>
+
+<div class="api">
+  <h3>PROPOSED INT-06 — Face metadata / enroll / replace / revoke</h3>
+  <p><span class="badge b-miss">CONTROLLER EXISTS BUT ROUTE MISSING</span></p>
+  <pre>GET    .../integration/employees/{{hrms_employee_id}}/face?brand_id={{brand_id}}&amp;branch_id={{branch_id}}
+POST   .../integration/employees/{{hrms_employee_id}}/face
+DELETE .../integration/employees/{{hrms_employee_id}}/face</pre>
+  <p>POST body (same field names as admin enroll):</p>
+  <pre>{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}",
+  "consent_confirmed": true,
+  "replace": false,
+  "samples": [ [/*128*/], [/*128*/], [/*128*/] ]
+}</pre>
+  <p>DELETE body:</p>
+  <pre>{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}",
+  "confirm": true,
+  "reason": "Device replaced; revoke old biometric enrollment."
+}</pre>
+</div>
+
+<div class="api">
+  <h3>PROPOSED INT-07 — Verify face</h3>
+  <p><span class="badge b-miss">CONTROLLER EXISTS BUT ROUTE MISSING</span></p>
+  <pre>POST https://efactor.tech/index.php/api/v1/hrms/attendance/integration/verify</pre>
+  <pre>{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}",
+  "consent_confirmed": true,
+  "descriptor": [ /* 128 floats */ ]
+}</pre>
+  <p>Response adds <code>liveness_detection: false</code> and <code>matching_mode: "server_side_descriptor"</code>.</p>
+</div>
+
+<div class="api">
+  <h3>PROPOSED INT-08 — Check In / Check Out / Duplicate punch (integration)</h3>
+  <p><span class="badge b-miss">CONTROLLER EXISTS BUT ROUTE MISSING</span></p>
+  <pre>POST https://efactor.tech/index.php/api/v1/hrms/attendance/integration/punches</pre>
+  <div class="label">Check In body (fields supported by controller):</div>
+  <pre>{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}",
+  "punch_type": "check_in",
+  "consent_confirmed": true,
+  "event_id": "DEVICE-EVT-20261110-090100",
+  "event_at": "2026-11-10 09:01:00",
+  "device_uid": "gate-cam-01",
+  "descriptor": [ /* required 128 floats — server re-verifies */ ],
+  "hrms_employee_id": 3222
+}</pre>
+  <p>Notes from source:</p>
+  <ul>
+    <li><code>punch_type</code> or <code>event_type</code>: only <code>check_in</code> / <code>check_out</code>.</li>
+    <li><code>descriptor</code> required. <code>recognized=true</code> alone is rejected.</li>
+    <li>Optional <code>hrms_employee_id</code> may only confirm the server match; mismatch → 409.</li>
+    <li><code>event_id</code> required for idempotency (1–120 chars: letters, numbers, . _ : -). Duplicate same <code>event_id</code> → HTTP 200 with <code>duplicate: true</code>.</li>
+    <li>New punch → HTTP 201.</li>
+    <li>Server always re-runs <code>AttendanceFaceTestService::verify</code> before <code>recordTrusted</code>.</li>
+    <li>Liveness detection is not implemented (<code>liveness_detection: false</code>).</li>
+  </ul>
+  <div class="label">Check Out body:</div>
+  <pre>{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}",
+  "punch_type": "check_out",
+  "consent_confirmed": true,
+  "event_id": "DEVICE-EVT-20261110-180500",
+  "event_at": "2026-11-10 18:05:00",
+  "device_uid": "gate-cam-01",
+  "descriptor": [ /* 128 floats */ ]
+}</pre>
+  <div class="label">Duplicate punch test:</div>
+  <p>Send the same Check In body twice. First call (when routed) → 201 <code>created: true</code>. Second → 200 <code>duplicate: true</code>, message about duplicate event_id.</p>
+</div>
+
+<div class="api">
+  <h3>PROPOSED INT-09 — Get punch history</h3>
+  <p><span class="badge b-miss">CONTROLLER EXISTS BUT ROUTE MISSING</span></p>
+  <pre>GET https://efactor.tech/index.php/api/v1/hrms/attendance/integration/punches?brand_id={{brand_id}}&amp;branch_id={{branch_id}}&amp;date=2026-11-10&amp;hrms_employee_id={{hrms_employee_id}}</pre>
+  <p>Scope <code>punches.read</code>. Branch required. <code>date</code> YYYY-MM-DD. Optional employee filter.</p>
+  <pre>{
+  "success": true,
+  "message": "Raw attendance punches loaded.",
+  "data": {
+    "brand_id": "BRXXXXXXXX",
+    "branch_id": "BHXXXXXXXX",
+    "date": "2026-11-10",
+    "count": 1,
+    "events": [
+      {
+        "attendance_event_id": 1001,
+        "event_id": "DEVICE-EVT-20261110-090100",
+        "source_event_uid": "HRMS-INT-DEVICE-EVT-20261110-090100",
+        "hrms_employee_id": 3222,
+        "attendance_user_id": 73,
+        "employee_code": "HRMS-3222",
+        "event_type": "check_in",
+        "event_at": "2026-11-10 09:01:00",
+        "event_date": "2026-11-10",
+        "verification_method": "face",
+        "confidence": null,
+        "event_status": "accepted",
+        "hrms_import_status": "processed"
+      }
+    ]
+  }
+}</pre>
+</div>
+
+<div class="api">
+  <h3>PROPOSED INT-10 / INT-11 — Integration Daily / Monthly</h3>
+  <p><span class="badge b-miss">CONTROLLER EXISTS BUT ROUTE MISSING</span></p>
+  <pre>GET .../integration/daily?brand_id={{brand_id}}&amp;branch_id={{branch_id}}&amp;date=2026-11-10
+GET .../integration/monthly?brand_id={{brand_id}}&amp;branch_id={{branch_id}}&amp;month=2026-11</pre>
+  <p>Scope <code>reports.read</code>. Branch required.</p>
+</div>
+
+<h2>4. Missing routes &amp; blockers (summary)</h2>
+<table>
+  <tr><th>Item</th><th>Status</th></tr>
+  <tr><td>AttendanceIntegrationApiController methods</td><td>Implemented in PHP</td></tr>
+  <tr><td>Routes under <code>/api/v1/hrms/attendance/integration/*</code></td><td><strong>NOT REGISTERED</strong> → Postman gets 404</td></tr>
+  <tr><td>Inbound token config file</td><td>Present locally as <code>HRMS_AttendanceService.local.php</code> (keys only; secrets not documented)</td></tr>
+  <tr><td>If inbound_token empty and token empty</td><td>503 “Attendance integration token is not configured.” (once routed)</td></tr>
+  <tr><td>Liveness detection</td><td>Not implemented</td></tr>
+  <tr><td>Client <code>recognized=true</code> as identity proof</td><td>Explicitly rejected</td></tr>
+  <tr><td>Numeric legacy brand/branch IDs like <code>"1"</code></td><td>Not accepted — Factor <code>BR…</code> / <code>BH…</code> keys required</td></tr>
+  <tr><td>This task</td><td>Documentation only — no PHP/JS/route/config changes made</td></tr>
+</table>
+
+<h2>5. Recommended Postman test order (what works today)</h2>
+<ol>
+  <li>Browser-login → copy <code>ci_session</code>.</li>
+  <li>API 01 db-health.</li>
+  <li>API 02 employees-data → pick <code>{{hrms_employee_id}}</code>.</li>
+  <li>API 03 status → API 04 register → API 05 face status.</li>
+  <li>Face enroll/replace/revoke only with real camera descriptors from HRMS UI.</li>
+  <li>Daily-data / monthly-data for reporting.</li>
+  <li>Face-test verify/punch only on staging with <code>HRMSFaceTest</code> enabled.</li>
+  <li>Do not rely on integration URLs until routes are added.</li>
+</ol>
+
+<footer>
+  Source inspected: HRMS_Routes.php, AttendanceIntegrationApiController.php, AttendanceIntegrationAuth.php, AttendanceEmployeeApiController.php, HRMSAttendanceApiController.php, HRMSFaceAttendanceTestController.php, AttendanceFaceEnrollment.php, AttendanceFaceTestService.php, AttendanceFacePunchService.php, HRMS_AttendanceIntegration.php, Filters.php, App.php, Postman collection under tests/postman/.<br>
+  Output: HRMS_Attendance_Postman_Exact_HTTP_Requests_Responses.pdf · Read-only documentation pass · 2026-11-10
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,2192 @@
+﻿### ORG_UNITS_ALL
+[
+    {
+        "id": "5",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "ACC",
+        "name": "Accounts",
+        "legacy_department_id": "3",
+        "branch_id": "3",
+        "head_employee_id": "5",
+        "status": "inactive",
+        "sort_order": "3"
+    },
+    {
+        "id": "6",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "ADMIN",
+        "name": "Administration",
+        "legacy_department_id": null,
+        "branch_id": "1",
+        "head_employee_id": "1",
+        "status": "inactive",
+        "sort_order": "5"
+    },
+    {
+        "id": "7",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "66",
+        "name": "cleanning",
+        "legacy_department_id": "6",
+        "branch_id": "1",
+        "head_employee_id": "41",
+        "status": "inactive",
+        "sort_order": "6"
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "DEPT-APP-E2E-20260722-093359",
+        "name": "E2E Appraisals ╬ô├ç├╢ APP-E2E-20260722-093359",
+        "legacy_department_id": "38",
+        "branch_id": null,
+        "head_employee_id": "3",
+        "status": "inactive",
+        "sort_order": "38"
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "DEPT-PERF-APP-E2E-20260722-093359",
+        "name": "E2E Perf ╬ô├ç├╢ APP-E2E-20260722-093359",
+        "legacy_department_id": "39",
+        "branch_id": null,
+        "head_employee_id": "3",
+        "status": "inactive",
+        "sort_order": "39"
+    },
+    {
+        "id": "10",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "ENG",
+        "name": "Engineering",
+        "legacy_department_id": null,
+        "branch_id": "1",
+        "head_employee_id": null,
+        "status": "inactive",
+        "sort_order": "9"
+    },
+    {
+        "id": "11",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "HR",
+        "name": "HR",
+        "legacy_department_id": "2",
+        "branch_id": "1",
+        "head_employee_id": "2",
+        "status": "inactive",
+        "sort_order": "2"
+    },
+    {
+        "id": "12",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "PROD",
+        "name": "Production",
+        "legacy_department_id": null,
+        "branch_id": "1",
+        "head_employee_id": "3",
+        "status": "inactive",
+        "sort_order": "1"
+    },
+    {
+        "id": "13",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "TMDEMO-HR",
+        "name": "TM Demo HR",
+        "legacy_department_id": "8",
+        "branch_id": "4",
+        "head_employee_id": null,
+        "status": "inactive",
+        "sort_order": "8"
+    },
+    {
+        "id": "14",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "TMDEMO-PROD",
+        "name": "TM Demo Production",
+        "legacy_department_id": "7",
+        "branch_id": "4",
+        "head_employee_id": null,
+        "status": "inactive",
+        "sort_order": "7"
+    },
+    {
+        "id": "15",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "WH",
+        "name": "Warehouse",
+        "legacy_department_id": null,
+        "branch_id": "2",
+        "head_employee_id": null,
+        "status": "inactive",
+        "sort_order": "4"
+    },
+    {
+        "id": "23",
+        "brand_id": "1",
+        "parent_id": null,
+        "unit_type": "company",
+        "code": "AF-IOT",
+        "name": "Arctic Fox IoT Technologies",
+        "legacy_department_id": null,
+        "branch_id": null,
+        "head_employee_id": "1",
+        "status": "active",
+        "sort_order": "0"
+    },
+    {
+        "id": "24",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-EXEC",
+        "name": "Executive Office",
+        "legacy_department_id": null,
+        "branch_id": null,
+        "head_employee_id": "1",
+        "status": "active",
+        "sort_order": "10"
+    },
+    {
+        "id": "25",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-PE",
+        "name": "Product & Engineering",
+        "legacy_department_id": "9",
+        "branch_id": null,
+        "head_employee_id": null,
+        "status": "active",
+        "sort_order": "20"
+    },
+    {
+        "id": "26",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-OPS",
+        "name": "Operations & Supply Chain",
+        "legacy_department_id": "1",
+        "branch_id": null,
+        "head_employee_id": null,
+        "status": "active",
+        "sort_order": "30"
+    },
+    {
+        "id": "27",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-CSOL",
+        "name": "Customer Solutions",
+        "legacy_department_id": "4",
+        "branch_id": null,
+        "head_employee_id": null,
+        "status": "active",
+        "sort_order": "40"
+    },
+    {
+        "id": "28",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-CORP",
+        "name": "Corporate Services",
+        "legacy_department_id": "5",
+        "branch_id": null,
+        "head_employee_id": null,
+        "status": "active",
+        "sort_order": "50"
+    },
+    {
+        "id": "29",
+        "brand_id": "1",
+        "parent_id": "23",
+        "unit_type": "division",
+        "code": "AF-SALES",
+        "name": "Sales & Marketing",
+        "legacy_department_id": null,
+        "branch_id": null,
+        "head_employee_id": null,
+        "status": "planned",
+        "sort_order": "60"
+    },
+    {
+        "id": "17",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "ACC",
+        "name": "Accounts",
+        "legacy_department_id": "15",
+        "branch_id": "6",
+        "head_employee_id": "66",
+        "status": "active",
+        "sort_order": "15"
+    },
+    {
+        "id": "18",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "ADMIN",
+        "name": "Administration",
+        "legacy_department_id": "12",
+        "branch_id": "6",
+        "head_employee_id": "59",
+        "status": "active",
+        "sort_order": "12"
+    },
+    {
+        "id": "19",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "HR",
+        "name": "HR",
+        "legacy_department_id": "13",
+        "branch_id": "6",
+        "head_employee_id": "65",
+        "status": "active",
+        "sort_order": "13"
+    },
+    {
+        "id": "20",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "IT",
+        "name": "IT Support",
+        "legacy_department_id": "17",
+        "branch_id": "6",
+        "head_employee_id": "67",
+        "status": "active",
+        "sort_order": "17"
+    },
+    {
+        "id": "21",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "PROD",
+        "name": "Production",
+        "legacy_department_id": "14",
+        "branch_id": "7",
+        "head_employee_id": "68",
+        "status": "active",
+        "sort_order": "14"
+    },
+    {
+        "id": "22",
+        "brand_id": "2",
+        "parent_id": null,
+        "unit_type": "department",
+        "code": "WH",
+        "name": "Warehouse",
+        "legacy_department_id": "16",
+        "branch_id": "8",
+        "head_employee_id": "69",
+        "status": "active",
+        "sort_order": "16"
+    }
+]
+
+### DEPT_REFERENCES
+[
+    {
+        "department_id": "1",
+        "brand_id": "1",
+        "department_name": "Production",
+        "status": "active",
+        "users_ref": "10",
+        "org_unit_ref": "1",
+        "desig_ref": "3"
+    },
+    {
+        "department_id": "2",
+        "brand_id": "1",
+        "department_name": "HR",
+        "status": "active",
+        "users_ref": "1",
+        "org_unit_ref": "1",
+        "desig_ref": "3"
+    },
+    {
+        "department_id": "3",
+        "brand_id": "1",
+        "department_name": "Accounts",
+        "status": "active",
+        "users_ref": "1",
+        "org_unit_ref": "1",
+        "desig_ref": "1"
+    },
+    {
+        "department_id": "4",
+        "brand_id": "1",
+        "department_name": "Warehouse",
+        "status": "active",
+        "users_ref": "1",
+        "org_unit_ref": "1",
+        "desig_ref": "2"
+    },
+    {
+        "department_id": "5",
+        "brand_id": "1",
+        "department_name": "Administration",
+        "status": "active",
+        "users_ref": "3",
+        "org_unit_ref": "1",
+        "desig_ref": "2"
+    },
+    {
+        "department_id": "6",
+        "brand_id": "1",
+        "department_name": "cleanning",
+        "status": "active",
+        "users_ref": "1",
+        "org_unit_ref": "1",
+        "desig_ref": "0"
+    },
+    {
+        "department_id": "7",
+        "brand_id": "1",
+        "department_name": "TM Demo Production",
+        "status": "active",
+        "users_ref": "3",
+        "org_unit_ref": "1",
+        "desig_ref": "2"
+    },
+    {
+        "department_id": "8",
+        "brand_id": "1",
+        "department_name": "TM Demo HR",
+        "status": "active",
+        "users_ref": "0",
+        "org_unit_ref": "1",
+        "desig_ref": "1"
+    },
+    {
+        "department_id": "9",
+        "brand_id": "1",
+        "department_name": "Engineering",
+        "status": "active",
+        "users_ref": "2",
+        "org_unit_ref": "1",
+        "desig_ref": "2"
+    },
+    {
+        "department_id": "38",
+        "brand_id": "1",
+        "department_name": "E2E Appraisals ╬ô├ç├╢ APP-E2E-20260722-093359",
+        "status": "active",
+        "users_ref": "0",
+        "org_unit_ref": "1",
+        "desig_ref": "0"
+    },
+    {
+        "department_id": "39",
+        "brand_id": "1",
+        "department_name": "E2E Perf ╬ô├ç├╢ APP-E2E-20260722-093359",
+        "status": "active",
+        "users_ref": "0",
+        "org_unit_ref": "1",
+        "desig_ref": "0"
+    },
+    {
+        "department_id": "12",
+        "brand_id": "2",
+        "department_name": "Administration",
+        "status": "active",
+        "users_ref": "1",
+        "org_unit_ref": "1",
+        "desig_ref": "1"
+    },
+    {
+        "department_id": "13",
+        "brand_id": "2",
+        "department_name": "HR",
+        "status": "active",
+        "users_ref": "1",
+        "org_unit_ref": "1",
+        "desig_ref": "1"
+    },
+    {
+        "department_id": "14",
+        "brand_id": "2",
+        "department_name": "Production",
+        "status": "active",
+        "users_ref": "1",
+        "org_unit_ref": "1",
+        "desig_ref": "3"
+    },
+    {
+        "department_id": "15",
+        "brand_id": "2",
+        "department_name": "Accounts",
+        "status": "active",
+        "users_ref": "1",
+        "org_unit_ref": "1",
+        "desig_ref": "1"
+    },
+    {
+        "department_id": "16",
+        "brand_id": "2",
+        "department_name": "Warehouse",
+        "status": "active",
+        "users_ref": "1",
+        "org_unit_ref": "1",
+        "desig_ref": "3"
+    },
+    {
+        "department_id": "17",
+        "brand_id": "2",
+        "department_name": "IT Support",
+        "status": "active",
+        "users_ref": "1",
+        "org_unit_ref": "1",
+        "desig_ref": "1"
+    }
+]
+
+### ORG_UNIT_POSITION_REFS
+[
+    {
+        "id": "5",
+        "brand_id": "1",
+        "code": "ACC",
+        "status": "inactive",
+        "positions": "0"
+    },
+    {
+        "id": "6",
+        "brand_id": "1",
+        "code": "ADMIN",
+        "status": "inactive",
+        "positions": "0"
+    },
+    {
+        "id": "7",
+        "brand_id": "1",
+        "code": "66",
+        "status": "inactive",
+        "positions": "0"
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "code": "DEPT-APP-E2E-20260722-093359",
+        "status": "inactive",
+        "positions": "0"
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "code": "DEPT-PERF-APP-E2E-20260722-093359",
+        "status": "inactive",
+        "positions": "0"
+    },
+    {
+        "id": "10",
+        "brand_id": "1",
+        "code": "ENG",
+        "status": "inactive",
+        "positions": "0"
+    },
+    {
+        "id": "11",
+        "brand_id": "1",
+        "code": "HR",
+        "status": "inactive",
+        "positions": "1"
+    },
+    {
+        "id": "12",
+        "brand_id": "1",
+        "code": "PROD",
+        "status": "inactive",
+        "positions": "0"
+    },
+    {
+        "id": "13",
+        "brand_id": "1",
+        "code": "TMDEMO-HR",
+        "status": "inactive",
+        "positions": "0"
+    },
+    {
+        "id": "14",
+        "brand_id": "1",
+        "code": "TMDEMO-PROD",
+        "status": "inactive",
+        "positions": "0"
+    },
+    {
+        "id": "15",
+        "brand_id": "1",
+        "code": "WH",
+        "status": "inactive",
+        "positions": "0"
+    },
+    {
+        "id": "23",
+        "brand_id": "1",
+        "code": "AF-IOT",
+        "status": "active",
+        "positions": "0"
+    },
+    {
+        "id": "24",
+        "brand_id": "1",
+        "code": "AF-EXEC",
+        "status": "active",
+        "positions": "0"
+    },
+    {
+        "id": "25",
+        "brand_id": "1",
+        "code": "AF-PE",
+        "status": "active",
+        "positions": "1"
+    },
+    {
+        "id": "26",
+        "brand_id": "1",
+        "code": "AF-OPS",
+        "status": "active",
+        "positions": "1"
+    },
+    {
+        "id": "27",
+        "brand_id": "1",
+        "code": "AF-CSOL",
+        "status": "active",
+        "positions": "1"
+    },
+    {
+        "id": "28",
+        "brand_id": "1",
+        "code": "AF-CORP",
+        "status": "active",
+        "positions": "1"
+    },
+    {
+        "id": "29",
+        "brand_id": "1",
+        "code": "AF-SALES",
+        "status": "planned",
+        "positions": "0"
+    },
+    {
+        "id": "17",
+        "brand_id": "2",
+        "code": "ACC",
+        "status": "active",
+        "positions": "0"
+    },
+    {
+        "id": "18",
+        "brand_id": "2",
+        "code": "ADMIN",
+        "status": "active",
+        "positions": "0"
+    },
+    {
+        "id": "19",
+        "brand_id": "2",
+        "code": "HR",
+        "status": "active",
+        "positions": "0"
+    },
+    {
+        "id": "20",
+        "brand_id": "2",
+        "code": "IT",
+        "status": "active",
+        "positions": "0"
+    },
+    {
+        "id": "21",
+        "brand_id": "2",
+        "code": "PROD",
+        "status": "active",
+        "positions": "0"
+    },
+    {
+        "id": "22",
+        "brand_id": "2",
+        "code": "WH",
+        "status": "active",
+        "positions": "0"
+    }
+]
+
+### TABLES_WITH_DEPARTMENT_ID
+[
+    {
+        "TABLE_NAME": "backup_demo_hrms_daily_attendance",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "backup_demo_hrms_daily_attendance",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_appraisal_assignments",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_appraisal_assignments",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_appraisal_leaderboard_snapshots",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_appraisal_leaderboard_snapshots",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_daily_attendance",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_daily_attendance",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_designations",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_job_assignments",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_job_assignments",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_exit_checklist_requirements",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_field_assignments",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_headcount_plans",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_headcount_plans",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_hiring_requests",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_hiring_requests",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_monthly_attendance_summaries",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_monthly_attendance_summaries",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_onboarding_document_requirements",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_onboarding_document_requirements",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_onboarding_task_requirements",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_onboarding_task_requirements",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_calendar_events",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_rule_sets",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_rule_sets",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_adjustments",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_adjustments",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_run_items",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_run_items",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_positions",
+        "COLUMN_NAME": "org_unit_id"
+    },
+    {
+        "TABLE_NAME": "hrms_positions",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_recruitment_jobs",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_recruitment_jobs",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_requests",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_users",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_users",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_v_attendance_corrections",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_v_attendance_corrections",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_v_daily_attendance",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_v_daily_attendance",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_v_manual_attendance_items",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_v_manual_attendance_items",
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "TABLE_NAME": "hrms_v_monthly_attendance_summaries",
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "TABLE_NAME": "hrms_v_monthly_attendance_summaries",
+        "COLUMN_NAME": "designation_id"
+    }
+]
+
+### FK_ON_ORG_TABLES
+[
+    {
+        "TABLE_NAME": "hrms_attendance_correction_notes",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_attendance_correction_notes_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_attendance_corrections",
+        "COLUMN_NAME": "requested_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_attendance_corrections_requested_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_attendance_corrections",
+        "COLUMN_NAME": "reviewed_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_attendance_corrections_reviewed_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_attendance_corrections",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_attendance_corrections_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_attendance_punches",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_attendance_punches_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_attendance_punches",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_attendance_punches_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_attendance_report_exports",
+        "COLUMN_NAME": "generated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_attendance_report_exports_generated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_audit_logs",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_audit_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_brand_settings",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_brand_settings_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_brand_settings",
+        "COLUMN_NAME": "updated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_brand_settings_updated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_daily_attendance",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_daily_attendance_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_daily_attendance",
+        "COLUMN_NAME": "department_id",
+        "CONSTRAINT_NAME": "fk_hrms_daily_attendance_department",
+        "REFERENCED_TABLE_NAME": "hrms_departments",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_daily_attendance",
+        "COLUMN_NAME": "designation_id",
+        "CONSTRAINT_NAME": "fk_hrms_daily_attendance_designation",
+        "REFERENCED_TABLE_NAME": "hrms_designations",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_daily_attendance",
+        "COLUMN_NAME": "updated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_daily_attendance_updated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_daily_attendance",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_daily_attendance_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_departments",
+        "COLUMN_NAME": "manager_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_departments_manager_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_designations",
+        "COLUMN_NAME": "department_id",
+        "CONSTRAINT_NAME": "fk_hrms_designations_department",
+        "REFERENCED_TABLE_NAME": "hrms_departments",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_designations",
+        "COLUMN_NAME": "reports_to_designation_id",
+        "CONSTRAINT_NAME": "fk_hrms_designations_reports_to",
+        "REFERENCED_TABLE_NAME": "hrms_designations",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_attendance_profiles",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_emp_att_profiles_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_attendance_profiles",
+        "COLUMN_NAME": "updated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_emp_att_profiles_updated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_attendance_profiles",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_emp_att_profiles_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_position_assignments",
+        "COLUMN_NAME": "employee_id",
+        "CONSTRAINT_NAME": "fk_hrms_epa_employee",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_position_assignments",
+        "COLUMN_NAME": "position_id",
+        "CONSTRAINT_NAME": "fk_hrms_epa_position",
+        "REFERENCED_TABLE_NAME": "hrms_positions",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_position_assignments",
+        "COLUMN_NAME": "seat_id",
+        "CONSTRAINT_NAME": "fk_hrms_epa_seat",
+        "REFERENCED_TABLE_NAME": "hrms_position_seats",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_salary_components",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_emp_salary_comp_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_salary_structures",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_emp_salary_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_salary_structures",
+        "COLUMN_NAME": "updated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_emp_salary_updated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_employee_salary_structures",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_emp_salary_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_external_attendance_imports",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_ext_att_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_manual_attendance_batches",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_manual_attendance_batches_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_manual_attendance_items",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_manual_attendance_items_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_manual_attendance_items",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_manual_attendance_items_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_monthly_attendance_summaries",
+        "COLUMN_NAME": "calculated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_monthly_attendance_calculated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_monthly_attendance_summaries",
+        "COLUMN_NAME": "department_id",
+        "CONSTRAINT_NAME": "fk_hrms_monthly_attendance_department",
+        "REFERENCED_TABLE_NAME": "hrms_departments",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_monthly_attendance_summaries",
+        "COLUMN_NAME": "designation_id",
+        "CONSTRAINT_NAME": "fk_hrms_monthly_attendance_designation",
+        "REFERENCED_TABLE_NAME": "hrms_designations",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_monthly_attendance_summaries",
+        "COLUMN_NAME": "locked_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_monthly_attendance_locked_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_monthly_attendance_summaries",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_monthly_attendance_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_calendar_events",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_calendar_events_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_calendar_events",
+        "COLUMN_NAME": "department_id",
+        "CONSTRAINT_NAME": "fk_hrms_calendar_events_department",
+        "REFERENCED_TABLE_NAME": "hrms_departments",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_calendar_events",
+        "COLUMN_NAME": "updated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_calendar_events_updated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_rule_audit_logs",
+        "COLUMN_NAME": "changed_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_rule_audit_changed_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_rule_sets",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_rule_sets_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_rule_sets",
+        "COLUMN_NAME": "department_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_rule_sets_department",
+        "REFERENCED_TABLE_NAME": "hrms_departments",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_rule_sets",
+        "COLUMN_NAME": "designation_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_rule_sets_designation",
+        "REFERENCED_TABLE_NAME": "hrms_designations",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_rule_sets",
+        "COLUMN_NAME": "updated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_rule_sets_updated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_rule_sets",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_rule_sets_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_rules",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_rules_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_rules",
+        "COLUMN_NAME": "updated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_rules_updated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_units",
+        "COLUMN_NAME": "head_employee_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_units_head",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_units",
+        "COLUMN_NAME": "legacy_department_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_units_legacy_dept",
+        "REFERENCED_TABLE_NAME": "hrms_departments",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_org_units",
+        "COLUMN_NAME": "parent_id",
+        "CONSTRAINT_NAME": "fk_hrms_org_units_parent",
+        "REFERENCED_TABLE_NAME": "hrms_org_units",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_audit_logs",
+        "COLUMN_NAME": "changed_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_audit_changed_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_erp_export_items",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_erp_export_item_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_erp_exports",
+        "COLUMN_NAME": "sent_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_erp_export_sent_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_run_item_components",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_comp_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_run_items",
+        "COLUMN_NAME": "department_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_item_department",
+        "REFERENCED_TABLE_NAME": "hrms_departments",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_run_items",
+        "COLUMN_NAME": "designation_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_item_designation",
+        "REFERENCED_TABLE_NAME": "hrms_designations",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_run_items",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_item_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_runs",
+        "COLUMN_NAME": "approved_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_runs_approved_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_runs",
+        "COLUMN_NAME": "calculated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_runs_calculated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_runs",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_runs_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_runs",
+        "COLUMN_NAME": "locked_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_runs_locked_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_statutory_settings",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_stat_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payroll_statutory_settings",
+        "COLUMN_NAME": "updated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payroll_stat_updated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payslips",
+        "COLUMN_NAME": "generated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payslip_generated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payslips",
+        "COLUMN_NAME": "released_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payslip_released_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_payslips",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_payslip_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_position_seats",
+        "COLUMN_NAME": "position_id",
+        "CONSTRAINT_NAME": "fk_hrms_position_seats_position",
+        "REFERENCED_TABLE_NAME": "hrms_positions",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_positions",
+        "COLUMN_NAME": "designation_id",
+        "CONSTRAINT_NAME": "fk_hrms_positions_designation",
+        "REFERENCED_TABLE_NAME": "hrms_designations",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_positions",
+        "COLUMN_NAME": "org_unit_id",
+        "CONSTRAINT_NAME": "fk_hrms_positions_org_unit",
+        "REFERENCED_TABLE_NAME": "hrms_org_units",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_positions",
+        "COLUMN_NAME": "reports_to_position_id",
+        "CONSTRAINT_NAME": "fk_hrms_positions_reports_to",
+        "REFERENCED_TABLE_NAME": "hrms_positions",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_salary_templates",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_salary_templates_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_salary_templates",
+        "COLUMN_NAME": "updated_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_salary_templates_updated_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_user_roles",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_user_roles_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_user_settings",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_user_settings_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_user_shift_assignments",
+        "COLUMN_NAME": "created_by_user_id",
+        "CONSTRAINT_NAME": "fk_hrms_user_shift_created_by",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_user_shift_assignments",
+        "COLUMN_NAME": "user_id",
+        "CONSTRAINT_NAME": "fk_hrms_user_shift_user",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_users",
+        "COLUMN_NAME": "department_id",
+        "CONSTRAINT_NAME": "fk_hrms_users_department",
+        "REFERENCED_TABLE_NAME": "hrms_departments",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_users",
+        "COLUMN_NAME": "designation_id",
+        "CONSTRAINT_NAME": "fk_hrms_users_designation",
+        "REFERENCED_TABLE_NAME": "hrms_designations",
+        "REFERENCED_COLUMN_NAME": "id"
+    },
+    {
+        "TABLE_NAME": "hrms_workforce_exceptions",
+        "COLUMN_NAME": "employee_id",
+        "CONSTRAINT_NAME": "fk_hrms_wf_exc_employee",
+        "REFERENCED_TABLE_NAME": "hrms_users",
+        "REFERENCED_COLUMN_NAME": "id"
+    }
+]
+
+### ACTIVE_EMPLOYEES_IDENTITY
+[
+    {
+        "id": "3",
+        "brand_id": "1",
+        "employee_code": "EMP002",
+        "display_name": "Harish Kumar",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "1002",
+        "factor_verified_at": "2026-06-10 11:38:10",
+        "external_user_id": "1002",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "4",
+        "brand_id": "1",
+        "employee_code": "EMP003",
+        "display_name": "Rahul Kumar",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "9103",
+        "factor_verified_at": "2026-07-04 17:03:38",
+        "external_user_id": "9103",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "5",
+        "brand_id": "1",
+        "employee_code": "EMP004",
+        "display_name": "Neha Reddy",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "74",
+        "factor_verified_at": "2026-05-29 16:30:43",
+        "external_user_id": "74",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "7",
+        "brand_id": "1",
+        "employee_code": "EMP006",
+        "display_name": "Meena Iyer",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "9104",
+        "factor_verified_at": "2026-07-04 17:03:38",
+        "external_user_id": "9104",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "employee_code": "EMP007",
+        "display_name": "Arjun Naik",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "9105",
+        "factor_verified_at": "2026-07-04 17:03:38",
+        "external_user_id": "9105",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "employee_code": "555",
+        "display_name": "Shiva Sai Thota",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "9106",
+        "factor_verified_at": "2026-07-04 17:03:38",
+        "external_user_id": "9106",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "41",
+        "brand_id": "1",
+        "employee_code": "EMP0077",
+        "display_name": "Balaji Kumar",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "2",
+        "factor_verified_at": "2026-06-10 11:38:10",
+        "external_user_id": "2",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "51",
+        "brand_id": "1",
+        "employee_code": "TM-DEMO-SYNC-001",
+        "display_name": "Naveen Worker",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "9107",
+        "factor_verified_at": "2026-07-04 17:03:38",
+        "external_user_id": "9107",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "53",
+        "brand_id": "1",
+        "employee_code": "TM-DEMO-EXIT-001",
+        "display_name": "Anita Joseph",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "9102",
+        "factor_verified_at": "2026-01-01 10:00:00",
+        "external_user_id": "9102",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "54",
+        "brand_id": "1",
+        "employee_code": "TMDEMO-SYNC-001",
+        "display_name": "Anil Kumar",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "9108",
+        "factor_verified_at": "2026-07-04 17:03:38",
+        "external_user_id": "9108",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "55",
+        "brand_id": "1",
+        "employee_code": "TMDEMO-EXIT-001",
+        "display_name": "Meena Rao",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "9109",
+        "factor_verified_at": "2026-07-04 17:03:38",
+        "external_user_id": "9109",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "90",
+        "brand_id": "1",
+        "employee_code": "EMP0184",
+        "display_name": "Violet Evergarden",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "184",
+        "factor_verified_at": "2026-06-27 01:59:33",
+        "external_user_id": "184",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "91",
+        "brand_id": "1",
+        "employee_code": "EMP-2026-0001",
+        "display_name": "Test EMP",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "280",
+        "factor_verified_at": "2026-06-27 01:56:10",
+        "external_user_id": "280",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "92",
+        "brand_id": "1",
+        "employee_code": "EMP-2026-0002",
+        "display_name": "Hari kumar",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "219",
+        "factor_verified_at": "2026-06-27 10:33:34",
+        "external_user_id": "219",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "93",
+        "brand_id": "1",
+        "employee_code": "EMP-2026-0003",
+        "display_name": "Kiran",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "217",
+        "factor_verified_at": "2026-06-27 05:44:14",
+        "external_user_id": "217",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "94",
+        "brand_id": "1",
+        "employee_code": "EMP-2026-0004",
+        "display_name": "Levi Ackerman",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "240",
+        "factor_verified_at": "2026-07-08 05:22:41",
+        "external_user_id": "240",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "65",
+        "brand_id": "2",
+        "employee_code": "MET-EMP-0339",
+        "display_name": "Keerthi Mupavarapu",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "339",
+        "factor_verified_at": "2026-06-12 10:55:54",
+        "external_user_id": "339",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "66",
+        "brand_id": "2",
+        "employee_code": "MET-EMP-0340",
+        "display_name": "Iswari Muthu",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "340",
+        "factor_verified_at": "2026-06-12 10:55:54",
+        "external_user_id": "340",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "67",
+        "brand_id": "2",
+        "employee_code": "MET-EMP-0344",
+        "display_name": "Swapna Chikky",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "344",
+        "factor_verified_at": "2026-06-12 10:55:54",
+        "external_user_id": "344",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "68",
+        "brand_id": "2",
+        "employee_code": "MET-EMP-0347",
+        "display_name": "Shruthi Achampeta",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "347",
+        "factor_verified_at": "2026-06-12 10:55:54",
+        "external_user_id": "347",
+        "main_user_sync_status": "synced"
+    },
+    {
+        "id": "69",
+        "brand_id": "2",
+        "employee_code": "MET-EMP-0351",
+        "display_name": "Adithya Panugatla",
+        "user_type": "employee",
+        "status": "active",
+        "factor_user_id": "351",
+        "factor_verified_at": "2026-06-12 10:55:54",
+        "external_user_id": "351",
+        "main_user_sync_status": "synced"
+    }
+]
+
+### POSITIONS_ALL
+[
+    {
+        "id": "5",
+        "brand_id": "1",
+        "org_unit_id": "11",
+        "designation_id": "12",
+        "position_code": "HR-HR-EXE",
+        "position_name": "HR Executive ╬ô├ç├╢ HR",
+        "approved_headcount": "5",
+        "status": "inactive"
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "org_unit_id": "28",
+        "designation_id": "44",
+        "position_code": "AF-CORP-PAC",
+        "position_name": "People & Administration Coordinator",
+        "approved_headcount": "1",
+        "status": "active"
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "org_unit_id": "26",
+        "designation_id": "45",
+        "position_code": "AF-OPS-OTL",
+        "position_name": "Operations Team Lead",
+        "approved_headcount": "1",
+        "status": "active"
+    },
+    {
+        "id": "10",
+        "brand_id": "1",
+        "org_unit_id": "25",
+        "designation_id": "46",
+        "position_code": "AF-PE-IOTSE",
+        "position_name": "IoT Software Engineer",
+        "approved_headcount": "1",
+        "status": "active"
+    },
+    {
+        "id": "11",
+        "brand_id": "1",
+        "org_unit_id": "27",
+        "designation_id": "47",
+        "position_code": "AF-CSOL-FE",
+        "position_name": "Field Employee",
+        "approved_headcount": "1",
+        "status": "active"
+    }
+]
+
+### SEATS_ALL
+[
+    {
+        "id": "7",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S001",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S003",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S005",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "10",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S007",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "11",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S009",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "113",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S006",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "114",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S008",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "115",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S010",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "116",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S012",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "117",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S014",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "118",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S016",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "119",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S018",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "120",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S020",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "121",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S022",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "122",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S024",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "123",
+        "brand_id": "1",
+        "position_id": "5",
+        "seat_code": "HR-HR-EXE-S026",
+        "control_status": "abolished",
+        "effective_from": "2026-07-24",
+        "effective_to": "2026-07-24"
+    },
+    {
+        "id": "124",
+        "brand_id": "1",
+        "position_id": "8",
+        "seat_code": "AF-CORP-PAC-S001",
+        "control_status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "125",
+        "brand_id": "1",
+        "position_id": "9",
+        "seat_code": "AF-OPS-OTL-S001",
+        "control_status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "126",
+        "brand_id": "1",
+        "position_id": "10",
+        "seat_code": "AF-PE-IOTSE-S001",
+        "control_status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "127",
+        "brand_id": "1",
+        "position_id": "11",
+        "seat_code": "AF-CSOL-FE-S001",
+        "control_status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    }
+]
+
+### ASSIGNMENTS_ACTIVE
+[
+    {
+        "id": "6",
+        "brand_id": "1",
+        "employee_id": "90",
+        "position_id": "8",
+        "seat_id": "124",
+        "assignment_type": "legacy_migration",
+        "is_primary": "1",
+        "status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "7",
+        "brand_id": "1",
+        "employee_id": "92",
+        "position_id": "9",
+        "seat_id": "125",
+        "assignment_type": "legacy_migration",
+        "is_primary": "1",
+        "status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "employee_id": "93",
+        "position_id": "10",
+        "seat_id": "126",
+        "assignment_type": "legacy_migration",
+        "is_primary": "1",
+        "status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "employee_id": "94",
+        "position_id": "11",
+        "seat_id": "127",
+        "assignment_type": "legacy_migration",
+        "is_primary": "1",
+        "status": "active",
+        "effective_from": "2026-07-24",
+        "effective_to": null
+    }
+]
+
+### HEADCOUNT_PLANS
+[
+    {
+        "id": "1",
+        "brand_id": "1",
+        "branch_id": "1",
+        "department_id": "2",
+        "designation_id": "12",
+        "employment_type": "full_time",
+        "required_headcount": "5",
+        "minimum_headcount": "3",
+        "planned_headcount": "5",
+        "effective_from": "2026-07-10",
+        "effective_to": null,
+        "reason": null,
+        "notes": null,
+        "status": "active",
+        "created_by_user_id": "1",
+        "updated_by_user_id": "1",
+        "created_at": "2026-07-10 04:24:33",
+        "updated_at": "2026-07-10 04:24:33"
+    }
+]
+
+### AUDIT_LOG_RECENT_ORG
+[
+    {
+        "id": "648",
+        "brand_id": "1",
+        "action_key": "employee.position_assigned",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "9",
+        "created_at": "2026-07-24 12:13:55"
+    },
+    {
+        "id": "647",
+        "brand_id": "1",
+        "action_key": "employee.position_assigned",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "8",
+        "created_at": "2026-07-24 12:13:55"
+    },
+    {
+        "id": "646",
+        "brand_id": "1",
+        "action_key": "employee.position_assigned",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "7",
+        "created_at": "2026-07-24 12:13:55"
+    },
+    {
+        "id": "645",
+        "brand_id": "1",
+        "action_key": "employee.position_assigned",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "6",
+        "created_at": "2026-07-24 12:13:55"
+    },
+    {
+        "id": "644",
+        "brand_id": "1",
+        "action_key": "employee.position_assignment_ended",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "5",
+        "created_at": "2026-07-24 06:33:35"
+    },
+    {
+        "id": "643",
+        "brand_id": "1",
+        "action_key": "employee.position_assignment_ended",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "4",
+        "created_at": "2026-07-24 06:33:35"
+    },
+    {
+        "id": "600",
+        "brand_id": "1",
+        "action_key": "employee.position_assigned",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "5",
+        "created_at": "2026-07-24 06:33:33"
+    },
+    {
+        "id": "597",
+        "brand_id": "1",
+        "action_key": "employee.position_assigned",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "4",
+        "created_at": "2026-07-24 06:33:33"
+    },
+    {
+        "id": "569",
+        "brand_id": "1",
+        "action_key": "employee.position_assigned",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "3",
+        "created_at": "2026-07-24 06:29:36"
+    },
+    {
+        "id": "568",
+        "brand_id": "1",
+        "action_key": "employee.position_assigned",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "2",
+        "created_at": "2026-07-24 06:29:36"
+    },
+    {
+        "id": "316",
+        "brand_id": "1",
+        "action_key": "employee.position_assigned",
+        "module_key": "employees.assignments",
+        "record_table": "hrms_employee_position_assignments",
+        "record_id": "1",
+        "created_at": "2026-07-24 06:10:22"
+    },
+    {
+        "id": "284",
+        "brand_id": "1",
+        "action_key": "employee.updated",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "318",
+        "created_at": "2026-07-24 00:37:41"
+    },
+    {
+        "id": "283",
+        "brand_id": "1",
+        "action_key": "employee.lifecycle.updated",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "318",
+        "created_at": "2026-07-24 00:37:41"
+    },
+    {
+        "id": "282",
+        "brand_id": "1",
+        "action_key": "employee.updated",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "318",
+        "created_at": "2026-07-24 00:37:41"
+    },
+    {
+        "id": "281",
+        "brand_id": "1",
+        "action_key": "employee.updated",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "318",
+        "created_at": "2026-07-24 00:37:41"
+    },
+    {
+        "id": "280",
+        "brand_id": "1",
+        "action_key": "employee.created",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "318",
+        "created_at": "2026-07-24 00:37:40"
+    },
+    {
+        "id": "279",
+        "brand_id": "1",
+        "action_key": "employee.created",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "318",
+        "created_at": "2026-07-24 00:37:40"
+    },
+    {
+        "id": "278",
+        "brand_id": "1",
+        "action_key": "employee.updated",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "317",
+        "created_at": "2026-07-24 00:36:11"
+    },
+    {
+        "id": "277",
+        "brand_id": "1",
+        "action_key": "employee.lifecycle.updated",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "317",
+        "created_at": "2026-07-24 00:36:11"
+    },
+    {
+        "id": "276",
+        "brand_id": "1",
+        "action_key": "employee.updated",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "317",
+        "created_at": "2026-07-24 00:36:09"
+    },
+    {
+        "id": "275",
+        "brand_id": "1",
+        "action_key": "employee.lifecycle.updated",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "317",
+        "created_at": "2026-07-24 00:36:09"
+    },
+    {
+        "id": "274",
+        "brand_id": "1",
+        "action_key": "employee.updated",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "317",
+        "created_at": "2026-07-24 00:36:09"
+    },
+    {
+        "id": "273",
+        "brand_id": "1",
+        "action_key": "employee.updated",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "317",
+        "created_at": "2026-07-24 00:36:09"
+    },
+    {
+        "id": "272",
+        "brand_id": "1",
+        "action_key": "employee.created",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "317",
+        "created_at": "2026-07-24 00:36:09"
+    },
+    {
+        "id": "271",
+        "brand_id": "1",
+        "action_key": "employee.created",
+        "module_key": "employees",
+        "record_table": "hrms_users",
+        "record_id": "317",
+        "created_at": "2026-07-24 00:36:09"
+    }
+]
+

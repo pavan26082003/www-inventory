@@ -1,0 +1,421 @@
+/* Item Masters Premium — HRMS-aligned design, scoped to Item Masters only. */
+#inventoryItemMastersWorkspace{
+  --imp-radius:8px;
+  --imp-radius-sm:6px;
+  --imp-card:var(--inv-surface);
+  --imp-border:var(--inv-border);
+  --imp-soft:var(--inv-surface-soft);
+  --imp-muted:var(--inv-muted);
+  --imp-text:var(--inv-text);
+  --imp-primary:var(--inv-primary);
+  --imp-primary-soft:var(--inv-primary-soft);
+  --imp-line:var(--inv-border);
+  --imp-shadow:var(--inv-shadow-sm);
+  color:var(--inv-text);
+  gap:12px;
+}
+
+/* Header mirrors the clean HRMS page hero rather than a dashboard banner. */
+#inventoryItemMastersWorkspace .sim-head{
+  min-height:106px!important;
+  padding:20px 22px!important;
+  border-radius:var(--imp-radius)!important;
+  box-shadow:none!important;
+}
+#inventoryItemMastersWorkspace .sim-heading{gap:14px!important}
+#inventoryItemMastersWorkspace .sim-heading-icon{
+  width:48px!important;height:48px!important;flex-basis:48px!important;
+  border-radius:10px!important;
+}
+#inventoryItemMastersWorkspace .sim-heading-icon svg{width:23px!important;height:23px!important}
+#inventoryItemMastersWorkspace .sim-kicker{font-size:10.5px!important;letter-spacing:.08em!important;color:var(--imp-muted)!important}
+#inventoryItemMastersWorkspace .sim-head h1{font-size:24px!important;font-weight:650!important;letter-spacing:-.025em!important;margin-top:3px!important}
+#inventoryItemMastersWorkspace .sim-head p{font-size:12.5px!important;max-width:620px!important;margin-top:5px!important}
+#inventoryItemMastersWorkspace .sim-actions{gap:8px!important}
+#inventoryItemMastersWorkspace .sim-btn{
+  min-height:39px!important;padding:9px 14px!important;border-radius:8px!important;
+  font-size:12.5px!important;font-weight:600!important;background:var(--imp-card)!important;
+}
+#inventoryItemMastersWorkspace .sim-btn:hover{background:var(--imp-soft)!important}
+#inventoryItemMastersWorkspace .sim-btn.primary{background:var(--imp-primary)!important;border-color:var(--imp-primary)!important;color:#fff!important}
+
+/* Main KPI cards: HRMS metric-card proportions and mini bar visual. */
+#inventoryItemMastersWorkspace .ms-metrics{gap:12px!important}
+#inventoryItemMastersWorkspace .ms-metric{
+  position:relative;min-height:83px!important;padding:15px 17px!important;gap:12px!important;
+  border-radius:var(--imp-radius)!important;overflow:hidden;
+}
+#inventoryItemMastersWorkspace .ms-metric-icon{width:38px!important;height:38px!important;border-radius:9px!important}
+#inventoryItemMastersWorkspace .ms-metric-icon svg{width:19px!important;height:19px!important}
+#inventoryItemMastersWorkspace .ms-metric>div:not(.ms-mini-bars){min-width:0;padding-right:58px}
+#inventoryItemMastersWorkspace .ms-metric div span{font-size:11.5px!important;color:var(--imp-muted)!important}
+#inventoryItemMastersWorkspace .ms-metric strong{font-size:25px!important;font-weight:650!important;letter-spacing:-.025em!important;margin-top:3px!important}
+#inventoryItemMastersWorkspace .ms-mini-bars{
+  position:absolute;right:16px;bottom:17px;height:34px;width:58px;display:flex;align-items:flex-end;justify-content:flex-end;gap:3px;
+}
+#inventoryItemMastersWorkspace .ms-mini-bars i{display:block;width:5px;border-radius:4px 4px 1px 1px;background:var(--imp-primary);opacity:.9}
+#inventoryItemMastersWorkspace .ms-metric-green .ms-mini-bars i{background:var(--inv-emerald,#14a36f)}
+#inventoryItemMastersWorkspace .ms-metric-orange .ms-mini-bars i{background:var(--inv-orange,var(--inv-amber,#db8612))}
+#inventoryItemMastersWorkspace .ms-metric-purple .ms-mini-bars i{background:var(--inv-violet,var(--imp-primary))}
+
+/* Operational shortcuts echo HRMS performance action cards. */
+#inventoryItemMastersWorkspace .im-shortcuts{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;
+}
+#inventoryItemMastersWorkspace .im-shortcut{
+  position:relative;display:flex;align-items:center;gap:11px;min-width:0;min-height:68px;padding:12px 14px;
+  border:1px solid var(--imp-border);border-radius:var(--imp-radius);background:var(--imp-card);color:var(--imp-text);
+  text-align:left;font:inherit;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease;
+}
+#inventoryItemMastersWorkspace .im-shortcut:hover{border-color:var(--inv-border-strong,var(--imp-primary));background:var(--imp-soft);transform:translateY(-1px)}
+#inventoryItemMastersWorkspace .im-shortcut-icon{flex:none;width:35px;height:35px;border-radius:9px;display:grid;place-items:center;background:var(--imp-primary-soft);color:var(--imp-primary)}
+#inventoryItemMastersWorkspace .im-shortcut-icon svg{width:17px;height:17px}
+#inventoryItemMastersWorkspace .im-shortcut.warn .im-shortcut-icon{background:var(--inv-amber-soft,#fff4df);color:var(--inv-amber,#c97700)}
+#inventoryItemMastersWorkspace .im-shortcut.orange .im-shortcut-icon{background:var(--inv-orange-soft,var(--inv-amber-soft,#fff4df));color:var(--inv-orange,var(--inv-amber,#c97700))}
+#inventoryItemMastersWorkspace .im-shortcut.blue .im-shortcut-icon{background:var(--inv-blue-soft,var(--imp-primary-soft));color:var(--inv-blue,var(--imp-primary))}
+#inventoryItemMastersWorkspace .im-shortcut-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+#inventoryItemMastersWorkspace .im-shortcut-copy strong{font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemMastersWorkspace .im-shortcut-copy span{font-size:11px;color:var(--imp-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemMastersWorkspace .im-shortcut-arrow{position:absolute;right:12px;top:12px;color:var(--imp-text);opacity:.75}
+#inventoryItemMastersWorkspace .im-shortcut-arrow svg{width:14px;height:14px}
+
+/* Tab surface, aligned to HRMS internal navigation. */
+#inventoryItemMastersWorkspace .sim-tabs{padding:5px!important;border-radius:var(--imp-radius)!important}
+#inventoryItemMastersWorkspace .sim-tab{min-height:39px!important;padding:8px 14px!important;border-radius:8px!important;font-size:12.5px!important}
+
+/* Embedded Items catalogue card. */
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .inv-config-panel{
+  border:1px solid var(--imp-border)!important;border-radius:var(--imp-radius)!important;background:var(--imp-card)!important;box-shadow:var(--imp-shadow)!important;overflow:hidden!important;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .inv-config-panel-head{
+  min-height:76px;padding:16px 18px!important;align-items:flex-start!important;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .inv-config-panel-title h2{
+  font-size:20px!important;font-weight:650!important;letter-spacing:-.02em!important;text-transform:none!important;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .inv-config-panel-title p{font-size:12px!important;margin-top:3px!important;color:var(--imp-muted)!important}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .inv-config-badge{
+  min-width:auto!important;padding:5px 10px!important;border-radius:7px!important;font-size:11px!important;font-weight:650!important;
+  background:var(--inv-emerald-soft,#e9f9f1)!important;color:var(--inv-emerald,#087d56)!important;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-toolbar{
+  grid-template-columns:minmax(280px,1fr) minmax(170px,200px) minmax(160px,190px) auto!important;
+  gap:9px!important;padding:10px 16px 13px!important;background:var(--imp-soft)!important;border-bottom:1px solid var(--imp-border)!important;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-toolbar .inv-config-input,
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-toolbar .inv-config-select{
+  height:39px!important;border-radius:7px!important;font-size:12px!important;background:var(--imp-card)!important;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-clear{
+  min-width:82px;height:39px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;
+  border:1px solid var(--imp-border);border-radius:7px;background:var(--imp-card);color:var(--imp-text);font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-clear:hover{background:var(--imp-soft)}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-clear svg{width:15px;height:15px}
+
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-wrap{min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;padding:0!important;background:var(--imp-card)!important}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-table{min-width:0!important;width:100%!important}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-item-cell{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-avatar{
+  flex:none;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;background:var(--imp-primary-soft);color:var(--imp-primary);
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-main strong{font-size:12px!important;font-weight:650!important;line-height:1.25!important}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-main small{font-size:10.5px!important;margin-top:2px!important;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-chip{
+  display:inline-flex!important;align-items:center!important;min-height:28px!important;border:0!important;border-radius:7px!important;padding:0 9px!important;background:var(--inv-slate-soft)!important;color:var(--inv-text-soft)!important;
+  font-size:10.5px!important;font-weight:700!important;white-space:nowrap;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-chip.good{background:var(--inv-emerald-soft)!important;color:var(--inv-emerald)!important}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-chip.warn{background:var(--inv-amber-soft)!important;color:var(--inv-amber)!important}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-chip.bad{background:var(--inv-red-soft)!important;color:var(--inv-red)!important}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-action-btn{
+  width:31px;height:31px;border:1px solid var(--inv-border);border-radius:7px;background:var(--inv-surface);color:var(--inv-text);display:grid;place-items:center;cursor:pointer;padding:0;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-action-btn:hover{background:var(--imp-soft);color:var(--imp-primary)}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-action-btn svg{width:16px;height:16px}
+
+/* Drawer remains functional but receives the same calm design language. */
+.inventory-items-layer .si-drawer{width:min(620px,calc(100vw - 18px))!important}
+.inventory-items-layer .si-head{padding:18px 19px!important}
+.inventory-items-layer .si-head h2{font-size:20px!important;font-weight:650!important}
+.inventory-items-layer .si-body{padding:17px!important;gap:13px!important}
+.inventory-items-layer .si-actions{padding:13px 17px!important}
+.inventory-items-layer .si-card{border-radius:10px!important}
+.inventory-items-layer .si-tabs{border-radius:8px!important}
+
+html[data-theme="dark"] #inventoryItemMastersWorkspace .im-shortcut,
+body[data-theme="dark"] #inventoryItemMastersWorkspace .im-shortcut{background:var(--inv-surface);border-color:var(--inv-border)}
+
+@media(max-width:1120px){
+  #inventoryItemMastersWorkspace .im-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-toolbar{grid-template-columns:1fr 1fr!important}
+  #inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-toolbar [data-search]{grid-column:1/-1}
+}
+@media(max-width:760px){
+  #inventoryItemMastersWorkspace .sim-head{padding:16px!important}
+  #inventoryItemMastersWorkspace .im-shortcuts{grid-template-columns:1fr}
+  #inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-toolbar{grid-template-columns:1fr!important}
+  #inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-toolbar [data-search]{grid-column:auto}
+  #inventoryItemMastersWorkspace .ms-metric>div:not(.ms-mini-bars){padding-right:45px}
+  #inventoryItemMastersWorkspace .ms-mini-bars{right:10px}
+}
+
+/* --------------------------------------------------------------------------
+   Remaining Item Masters tabs — Categories / Units / Import
+   Keep the same HRMS-aligned visual hierarchy as the selected Items page.
+   -------------------------------------------------------------------------- */
+/* The shell stays a real box. Tab content must not use display:contents,
+   because that promotes the catalogue table into the shell flex formatting
+   context and the header, KPIs, shortcuts and tabs disappear once rows paint. */
+#inventoryItemMastersWorkspace>.sim-view{display:block;min-width:0}
+#inventoryItemMastersWorkspace .sim-subview{display:block;min-width:0}
+
+/* Shared metric rows for embedded master tabs. */
+#inventoryItemMastersWorkspace .icat-summary,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-summary,#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-summary,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-summary,#inventoryItemMastersWorkspace #invItemImport .inv-config-summary{
+  order:2;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;margin:0!important;
+}
+#inventoryItemMastersWorkspace .icat-stat,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-stat,#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-stat,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-stat,#inventoryItemMastersWorkspace #invItemImport .inv-config-stat{
+  position:relative;display:flex!important;align-items:center!important;gap:12px!important;
+  min-height:83px!important;padding:15px 17px!important;border:1px solid var(--imp-border)!important;
+  border-radius:var(--imp-radius)!important;background:var(--imp-card)!important;box-shadow:none!important;overflow:hidden;
+}
+#inventoryItemMastersWorkspace .icat-stat>.ms-metric-icon,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-stat>.ms-metric-icon,
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-stat>.ms-metric-icon,
+#inventoryItemMastersWorkspace #invItemImport .inv-config-stat>.ms-metric-icon{
+  flex:none;width:38px!important;height:38px!important;border-radius:9px!important;display:grid!important;place-items:center!important;
+  background:var(--imp-primary-soft)!important;color:var(--imp-primary)!important;
+}
+#inventoryItemMastersWorkspace .icat-stat>.ms-metric-icon svg,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-stat>.ms-metric-icon svg,
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-stat>.ms-metric-icon svg,
+#inventoryItemMastersWorkspace #invItemImport .inv-config-stat>.ms-metric-icon svg{width:19px!important;height:19px!important}
+#inventoryItemMastersWorkspace .icat-stat>div,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-stat>div,
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-stat>div,
+#inventoryItemMastersWorkspace #invItemImport .inv-config-stat>div{min-width:0;padding-right:58px}
+#inventoryItemMastersWorkspace .icat-stat>div>span,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-stat>div>span,
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-stat>div>span,
+#inventoryItemMastersWorkspace #invItemImport .inv-config-stat>div>span{display:block!important;color:var(--imp-muted)!important;font-size:11.5px!important;font-weight:500!important}
+#inventoryItemMastersWorkspace .icat-stat strong,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-stat strong,
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-stat strong,
+#inventoryItemMastersWorkspace #invItemImport .inv-config-stat strong{display:block!important;margin-top:3px!important;font-size:25px!important;line-height:1.05!important;font-weight:650!important;letter-spacing:-.025em!important;color:var(--imp-text)!important}
+#inventoryItemMastersWorkspace .icat-stat .ms-mini-bars,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-stat .ms-mini-bars,
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-stat .ms-mini-bars,
+#inventoryItemMastersWorkspace #invItemImport .inv-config-stat .ms-mini-bars{position:absolute;right:16px;bottom:17px;height:34px;width:58px;display:flex;align-items:flex-end;justify-content:flex-end;gap:3px}
+#inventoryItemMastersWorkspace .icat-stat .ms-mini-bars i,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-stat .ms-mini-bars i,
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-stat .ms-mini-bars i,
+#inventoryItemMastersWorkspace #invItemImport .inv-config-stat .ms-mini-bars i{display:block;width:5px;border-radius:4px 4px 1px 1px;background:var(--imp-primary);opacity:.9}
+#inventoryItemMastersWorkspace .metric-green>.ms-metric-icon{background:var(--inv-emerald-soft,#eaf9f2)!important;color:var(--inv-emerald,#0b9566)!important}
+#inventoryItemMastersWorkspace .metric-green .ms-mini-bars i{background:var(--inv-emerald,#0b9566)!important}
+#inventoryItemMastersWorkspace .metric-orange>.ms-metric-icon{background:var(--inv-amber-soft,#fff4df)!important;color:var(--inv-amber,#c97700)!important}
+#inventoryItemMastersWorkspace .metric-orange .ms-mini-bars i{background:var(--inv-amber,#c97700)!important}
+#inventoryItemMastersWorkspace .metric-purple>.ms-metric-icon{background:var(--inv-violet-soft,var(--imp-primary-soft))!important;color:var(--inv-violet,var(--imp-primary))!important}
+#inventoryItemMastersWorkspace .metric-purple .ms-mini-bars i{background:var(--inv-violet,var(--imp-primary))!important}
+
+/* Category and unit shortcut rows occupy the same visual position as Items shortcuts. */
+#inventoryItemMastersWorkspace .category-shortcuts,
+#inventoryItemMastersWorkspace .unit-shortcuts{order:3;margin:0!important}
+#inventoryItemMastersWorkspace .category-shortcuts .im-shortcut.is-active,
+#inventoryItemMastersWorkspace .unit-shortcuts .im-shortcut.is-active,
+#inventoryItemMastersWorkspace .sim-card-host .inv-config-stat.is-active{border-color:var(--imp-primary)!important;background:var(--imp-primary-soft)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--imp-primary) 15%,transparent)}
+#inventoryItemMastersWorkspace .sim-card-host [data-unit-kpi]{cursor:pointer}
+
+/* Category catalogue. */
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-card{order:5;border:1px solid var(--imp-border)!important;border-radius:var(--imp-radius)!important;background:var(--imp-card)!important;box-shadow:var(--imp-shadow)!important;overflow:hidden!important}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-card-h{min-height:76px;padding:16px 18px!important;align-items:flex-start!important}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-card-h h2{font-size:20px!important;line-height:1.2!important;font-weight:650!important;letter-spacing:-.02em!important}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-card-h p{font-size:12px!important;margin-top:4px!important;color:var(--imp-muted)!important}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-card-h .icat-chip{min-width:auto!important;padding:5px 10px!important;border:1px solid color-mix(in srgb,var(--inv-emerald,#0b9566) 24%,var(--imp-border))!important;border-radius:7px!important;background:var(--inv-emerald-soft,#eaf9f2)!important;color:var(--inv-emerald,#087d56)!important;font-size:11px!important}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-filters{grid-template-columns:minmax(280px,1fr) minmax(165px,205px)!important;gap:9px!important;padding:10px 16px 13px!important;background:var(--imp-soft)!important;border-bottom:1px solid var(--imp-border)!important}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-filters input,
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-filters select{height:39px!important;border-radius:7px!important;background:var(--imp-card)!important;font-size:12px!important}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-table-wrap{min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;padding:0!important;background:var(--imp-card)!important}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-table{min-width:0!important;width:100%!important}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-table td strong{font-size:13px!important;font-weight:600!important;color:var(--inv-text)!important}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-table .icat-chip{display:inline-flex!important;align-items:center!important;min-height:28px!important;border:0!important;border-radius:7px!important;padding:0 9px!important;background:var(--inv-slate-soft)!important;color:var(--inv-text-soft)!important;font-size:10.5px!important;font-weight:700!important;text-transform:capitalize}
+#inventoryItemMastersWorkspace #invCategoriesTree .icat-table .icat-chip.active{background:var(--inv-emerald-soft)!important;color:var(--inv-emerald)!important}
+
+/* Units catalogue. */
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-workbench{order:5;margin:0!important;display:block!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-panel{border:1px solid var(--imp-border)!important;border-radius:var(--imp-radius)!important;background:var(--imp-card)!important;box-shadow:var(--imp-shadow)!important;overflow:hidden!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-panel-head{min-height:76px;padding:16px 18px!important;align-items:flex-start!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-panel-title h2{font-size:20px!important;font-weight:650!important;letter-spacing:-.02em!important;text-transform:none!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-panel-title p{font-size:12px!important;margin-top:4px!important;color:var(--imp-muted)!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-badge{padding:5px 10px!important;border-radius:7px!important;font-size:11px!important;background:var(--inv-emerald-soft,#eaf9f2)!important;color:var(--inv-emerald,#087d56)!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .umt-toolbar{grid-template-columns:minmax(280px,1fr) minmax(165px,205px) minmax(165px,205px)!important;gap:9px!important;padding:10px 16px 13px!important;background:var(--imp-soft)!important;border-bottom:1px solid var(--imp-border)!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .umt-toolbar .inv-config-input,
+#inventoryItemMastersWorkspace #inventoryUnitsPage .umt-toolbar .inv-config-select{height:39px!important;border-radius:7px!important;background:var(--imp-card)!important;font-size:12px!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .umt-wrap{min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;padding:0!important;background:var(--imp-card)!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .umt-table{min-width:0!important;width:100%!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .umt-table td strong{font-size:13px!important;font-weight:600!important;color:var(--inv-text)!important}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .umt-chip{display:inline-flex!important;align-items:center!important;min-height:28px!important;border:0!important;border-radius:7px!important;padding:0 9px!important;background:var(--inv-slate-soft)!important;color:var(--inv-text-soft)!important;font-size:10.5px!important;font-weight:700!important;text-transform:capitalize}
+#inventoryItemMastersWorkspace #inventoryUnitsPage .umt-chip.good{border-color:transparent!important;background:var(--inv-emerald-soft)!important;color:var(--inv-emerald)!important}
+
+/* Catalogue lists use the Codes & Labels registry table. */
+#inventoryItemMastersWorkspace .si-table,
+#inventoryItemMastersWorkspace .icat-table,
+#inventoryItemMastersWorkspace .umt-table{
+  display:table!important;width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important;background:transparent!important;
+}
+#inventoryItemMastersWorkspace .si-table thead,
+#inventoryItemMastersWorkspace .icat-table thead,
+#inventoryItemMastersWorkspace .umt-table thead{display:table-header-group!important;position:sticky;top:0;z-index:2;padding:0!important;background:var(--inv-surface-soft)!important}
+#inventoryItemMastersWorkspace .si-table tbody,
+#inventoryItemMastersWorkspace .icat-table tbody,
+#inventoryItemMastersWorkspace .umt-table tbody{display:table-row-group!important;width:100%!important}
+#inventoryItemMastersWorkspace .si-table tr,
+#inventoryItemMastersWorkspace .icat-table tr,
+#inventoryItemMastersWorkspace .umt-table tr{display:table-row!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+#inventoryItemMastersWorkspace .si-table th,
+#inventoryItemMastersWorkspace .icat-table th,
+#inventoryItemMastersWorkspace .umt-table th,
+#inventoryItemMastersWorkspace .si-table td,
+#inventoryItemMastersWorkspace .icat-table td,
+#inventoryItemMastersWorkspace .umt-table td{
+  display:table-cell!important;padding:10px 8px!important;border:0!important;border-bottom:1px solid var(--inv-border)!important;
+  vertical-align:middle!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;height:auto!important;max-width:0;
+}
+#inventoryItemMastersWorkspace .si-table th,
+#inventoryItemMastersWorkspace .icat-table th,
+#inventoryItemMastersWorkspace .umt-table th{
+  background:var(--inv-surface-soft)!important;color:var(--inv-muted)!important;font-size:10px!important;font-weight:700!important;
+  letter-spacing:.03em!important;text-transform:uppercase!important;
+}
+#inventoryItemMastersWorkspace .si-table td,
+#inventoryItemMastersWorkspace .icat-table td,
+#inventoryItemMastersWorkspace .umt-table td{background:transparent!important;color:var(--inv-text)!important;font-size:11.5px!important;font-weight:500!important}
+body.inv-premium-ui #inventoryItemMastersWorkspace .si-table tbody tr:nth-child(even),
+body.inv-premium-ui #inventoryItemMastersWorkspace .icat-table tbody tr:nth-child(even),
+body.inv-premium-ui #inventoryItemMastersWorkspace .umt-table tbody tr:nth-child(even){background:transparent!important}
+#inventoryItemMastersWorkspace .si-table tbody tr:hover,
+#inventoryItemMastersWorkspace .icat-table tbody tr:hover,
+#inventoryItemMastersWorkspace .umt-table tbody tr:hover,
+#inventoryItemMastersWorkspace .si-table tbody tr.is-selected{background:var(--inv-primary-soft)!important;box-shadow:none!important;transform:none!important}
+#inventoryItemMastersWorkspace .si-table th:nth-child(1){width:15%}
+#inventoryItemMastersWorkspace .si-table th:nth-child(2){width:13%}
+#inventoryItemMastersWorkspace .si-table th:nth-child(3){width:14%}
+#inventoryItemMastersWorkspace .si-table th:nth-child(4){width:7%}
+#inventoryItemMastersWorkspace .si-table th:nth-child(5){width:12%}
+#inventoryItemMastersWorkspace .si-table th:nth-child(6){width:13%}
+#inventoryItemMastersWorkspace .si-table th:nth-child(7){width:8%}
+#inventoryItemMastersWorkspace .si-table th:nth-child(8){width:10%}
+#inventoryItemMastersWorkspace .si-table th:nth-child(9){width:8%}
+#inventoryItemMastersWorkspace .icat-table th:nth-child(1){width:26%}
+#inventoryItemMastersWorkspace .icat-table th:nth-child(2){width:16%}
+#inventoryItemMastersWorkspace .icat-table th:nth-child(3){width:22%}
+#inventoryItemMastersWorkspace .icat-table th:nth-child(4){width:10%}
+#inventoryItemMastersWorkspace .icat-table th:nth-child(5){width:16%}
+#inventoryItemMastersWorkspace .icat-table th:nth-child(6){width:10%}
+#inventoryItemMastersWorkspace .umt-table th:nth-child(1){width:22%}
+#inventoryItemMastersWorkspace .umt-table th:nth-child(2){width:12%}
+#inventoryItemMastersWorkspace .umt-table th:nth-child(3){width:16%}
+#inventoryItemMastersWorkspace .umt-table th:nth-child(4){width:26%}
+#inventoryItemMastersWorkspace .umt-table th:nth-child(5){width:14%}
+#inventoryItemMastersWorkspace .umt-table th:nth-child(6){width:10%}
+#inventoryItemMastersWorkspace .si-table th:nth-child(7),
+#inventoryItemMastersWorkspace .si-table td:nth-child(7),
+#inventoryItemMastersWorkspace .icat-table th:nth-child(4),
+#inventoryItemMastersWorkspace .icat-table td:nth-child(4){text-align:right!important;font-variant-numeric:tabular-nums}
+#inventoryItemMastersWorkspace .si-table th:last-child,
+#inventoryItemMastersWorkspace .si-table td:last-child,
+#inventoryItemMastersWorkspace .icat-table th:last-child,
+#inventoryItemMastersWorkspace .icat-table td:last-child,
+#inventoryItemMastersWorkspace .umt-table th:last-child,
+#inventoryItemMastersWorkspace .umt-table td:last-child{text-align:right!important}
+#inventoryItemMastersWorkspace .si-item-cell{display:flex;align-items:center;gap:8px;min-width:0}
+#inventoryItemMastersWorkspace .si-avatar{flex:none;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;background:var(--inv-primary-soft);color:var(--inv-primary)}
+#inventoryItemMastersWorkspace .si-avatar svg{width:14px;height:14px;color:var(--inv-primary)}
+#inventoryItemMastersWorkspace .si-main{min-width:0}
+#inventoryItemMastersWorkspace .si-main strong,
+#inventoryItemMastersWorkspace .icat-table td strong,
+#inventoryItemMastersWorkspace .umt-table td strong{display:block!important;font-size:12px!important;font-weight:750!important;letter-spacing:.01em!important;color:var(--inv-text)!important}
+#inventoryItemMastersWorkspace .si-main strong,
+#inventoryItemMastersWorkspace .si-main small{overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+#inventoryItemMastersWorkspace .si-main small{display:block!important;margin-top:3px!important;color:var(--inv-muted)!important;font-size:9.8px!important;font-weight:500!important;white-space:nowrap}
+#inventoryItemMastersWorkspace .si-chip,
+#inventoryItemMastersWorkspace .icat-table .icat-chip,
+#inventoryItemMastersWorkspace .umt-chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemMastersWorkspace .si-action-btn{width:31px;height:31px;border:1px solid var(--inv-border);border-radius:7px;background:var(--inv-surface);color:var(--inv-text);display:inline-grid;place-items:center;cursor:pointer;padding:0}
+#inventoryItemMastersWorkspace .si-action-btn svg{width:14px;height:14px;color:var(--inv-text)}
+#inventoryItemMastersWorkspace .si-action-btn:hover{background:var(--inv-primary-soft);color:var(--inv-primary);border-color:transparent}
+#inventoryItemMastersWorkspace .im-list-footer{min-height:48px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--inv-muted);font-size:10.5px;border-top:1px solid var(--inv-border);background:var(--inv-surface)}
+
+/* Import workflow: same metric cards, HRMS-like action cards, calmer form panels. */
+#inventoryItemMastersWorkspace .sim-card-host .iimp-steps,
+#inventoryItemMastersWorkspace #invItemImport .iimp-steps{order:3;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin:0!important}
+#inventoryItemMastersWorkspace .sim-card-host .iimp-step,
+#inventoryItemMastersWorkspace #invItemImport .iimp-step{position:relative;display:flex!important;align-items:center!important;min-height:68px!important;padding:12px 14px!important;border:1px solid var(--imp-border)!important;border-radius:var(--imp-radius)!important;background:var(--imp-card)!important;gap:11px!important;transition:.16s ease}
+#inventoryItemMastersWorkspace .sim-card-host .iimp-step b,
+#inventoryItemMastersWorkspace #invItemImport .iimp-step b{flex:none;width:35px!important;height:35px!important;border-radius:9px!important;background:var(--imp-primary-soft)!important;color:var(--imp-primary)!important;font-size:12px!important}
+#inventoryItemMastersWorkspace .sim-card-host .iimp-step span,
+#inventoryItemMastersWorkspace #invItemImport .iimp-step span{display:flex!important;flex-direction:column;gap:2px;color:var(--imp-text)!important}
+#inventoryItemMastersWorkspace .sim-card-host .iimp-step span strong,
+#inventoryItemMastersWorkspace #invItemImport .iimp-step span strong{font-size:12px;font-weight:650}
+#inventoryItemMastersWorkspace .sim-card-host .iimp-step span small,
+#inventoryItemMastersWorkspace #invItemImport .iimp-step span small{font-size:11px;color:var(--imp-muted);font-weight:500}
+#inventoryItemMastersWorkspace .sim-card-host .iimp-step.is-active,
+#inventoryItemMastersWorkspace #invItemImport .iimp-step.is-active{border-color:var(--imp-primary)!important;background:var(--imp-primary-soft)!important}
+#inventoryItemMastersWorkspace .sim-card-host .iimp-step.is-done b,
+#inventoryItemMastersWorkspace #invItemImport .iimp-step.is-done b{background:var(--inv-emerald-soft,#eaf9f2)!important;color:var(--inv-emerald,#087d56)!important}
+#inventoryItemMastersWorkspace .sim-card-host .iimp-step.is-done,
+#inventoryItemMastersWorkspace #invItemImport .iimp-step.is-done{border-color:color-mix(in srgb,var(--inv-emerald,#0b9566) 28%,var(--imp-border))!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-workbench{order:5;margin:0!important;gap:12px!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-panel{border-radius:var(--imp-radius)!important;box-shadow:none!important;overflow:hidden!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-panel-head{padding:16px 18px!important;min-height:76px!important;align-items:flex-start!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-panel-title h2{font-size:20px!important;font-weight:650!important;letter-spacing:-.02em!important;text-transform:none!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-panel-title p{font-size:12px!important;color:var(--imp-muted)!important;margin-top:4px!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-editor{padding:14px 16px 16px!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-section{border-radius:9px!important;background:var(--imp-card)!important;overflow:hidden!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-section-title{padding:13px 14px!important;background:var(--imp-soft)!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-section-title h3{font-size:12.5px!important;font-weight:650!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-section-title p{font-size:11px!important;margin-top:3px!important;color:var(--imp-muted)!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-section-body{padding:14px!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-upload-zone{border-radius:9px!important;padding:16px!important;background:var(--imp-soft)!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-input,
+#inventoryItemMastersWorkspace #invItemImport .inv-config-select,
+#inventoryItemMastersWorkspace #invItemImport .inv-config-textarea{border-radius:7px!important;background:var(--imp-card)!important;font-size:12px!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-mini-stats{gap:10px!important}
+#inventoryItemMastersWorkspace #invItemImport .inv-config-mini-stat{border-radius:8px!important;background:var(--imp-soft)!important}
+
+/* Existing edit drawers kept, just brought into the same clean visual system. */
+#invCategoriesTree .icat-drawer,
+#inventoryUnitsPage .umt-drawer{border-left:1px solid var(--imp-border);box-shadow:0 18px 50px rgba(15,23,42,.18)!important}
+#invCategoriesTree .icat-drawer-head,
+#inventoryUnitsPage .umt-head{padding:18px 19px!important}
+#invCategoriesTree .icat-drawer-head h2,
+#inventoryUnitsPage .umt-head h2{font-size:20px!important;font-weight:650!important}
+#invCategoriesTree .icat-drawer-body,
+#inventoryUnitsPage .umt-body{padding:17px!important}
+#invCategoriesTree .icat-drawer-actions,
+#inventoryUnitsPage .umt-actions{padding:13px 17px!important}
+
+@media(max-width:1120px){
+  #inventoryItemMastersWorkspace .icat-summary,
+  #inventoryItemMastersWorkspace .sim-card-host .inv-config-summary,#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-summary,
+  #inventoryItemMastersWorkspace .sim-card-host .inv-config-summary,#inventoryItemMastersWorkspace #invItemImport .inv-config-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #inventoryItemMastersWorkspace #invCategoriesTree .icat-filters,
+  #inventoryItemMastersWorkspace #inventoryUnitsPage .umt-toolbar{grid-template-columns:1fr 1fr!important}
+  #inventoryItemMastersWorkspace #invCategoriesTree .icat-filters [data-q],
+  #inventoryItemMastersWorkspace #inventoryUnitsPage .umt-toolbar [data-search]{grid-column:1/-1}
+}
+@media(max-width:760px){
+  #inventoryItemMastersWorkspace .icat-summary,
+  #inventoryItemMastersWorkspace .sim-card-host .inv-config-summary,#inventoryItemMastersWorkspace #inventoryUnitsPage .inv-config-summary,
+  #inventoryItemMastersWorkspace .sim-card-host .inv-config-summary,#inventoryItemMastersWorkspace #invItemImport .inv-config-summary,
+  #inventoryItemMastersWorkspace .sim-card-host .iimp-steps,
+  #inventoryItemMastersWorkspace #invItemImport .iimp-steps{grid-template-columns:1fr!important}
+  #inventoryItemMastersWorkspace #invCategoriesTree .icat-filters,
+  #inventoryItemMastersWorkspace #inventoryUnitsPage .umt-toolbar{grid-template-columns:1fr!important}
+  #inventoryItemMastersWorkspace #invCategoriesTree .icat-filters [data-q],
+  #inventoryItemMastersWorkspace #inventoryUnitsPage .umt-toolbar [data-search]{grid-column:auto}
+}

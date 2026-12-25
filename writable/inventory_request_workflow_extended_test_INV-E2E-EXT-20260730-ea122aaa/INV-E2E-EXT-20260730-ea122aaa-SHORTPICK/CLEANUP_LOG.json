@@ -1,0 +1,19 @@
+[
+    {
+        "phase": "start",
+        "at": "2026-07-30T03:33:32-05:00"
+    },
+    {
+        "phase": "reverse_surplus",
+        "qty": 5,
+        "voucher_id": 168
+    },
+    {
+        "phase": "delete_zero_balance",
+        "id": 56
+    },
+    {
+        "phase": "end",
+        "at": "2026-07-30T03:33:32-05:00"
+    }
+]

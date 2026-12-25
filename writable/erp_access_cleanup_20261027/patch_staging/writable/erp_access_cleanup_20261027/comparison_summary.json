@@ -1,0 +1,18 @@
+{
+    "generated_at": "2026-10-27T05:59:03+00:00",
+    "counts": {
+        "local_total": 32,
+        "server_total_parsed": 92,
+        "server_artic_fox_mapped": 69,
+        "matched_same_level": 26,
+        "conflicts_level_or_status": 1,
+        "local_only": 5,
+        "server_only_artic_fox": 42,
+        "server_only_other_org": 23,
+        "invalid_company_or_branch_refs": 0,
+        "confirmed_demo_to_delete": 15,
+        "valid_to_retain": 17
+    },
+    "brand_map_note": "Server dump uses legacy bigint brand_id/branch_id. Only brand 1 mapped to BR26W3Z5V8AD. Other server brands are reference-only and must NOT be imported.",
+    "do_not_import_server_grants": true
+}

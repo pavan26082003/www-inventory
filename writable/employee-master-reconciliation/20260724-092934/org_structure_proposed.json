@@ -1,0 +1,336 @@
+{
+    "brand_id": 1,
+    "principle": "No fabricated hierarchy. Preserve flat roots until HR confirms parent relationships.",
+    "company_root": {
+        "action": "REQUIRES_HR_REVIEW",
+        "confidence": "LIKELY",
+        "proposal": "Optional single company root (e.g. brand legal name) above current flat department roots",
+        "evidence": [
+            "multiple_root_org_units=11",
+            "is_flat=yes",
+            "brand_id=1"
+        ],
+        "do_not_auto_apply": true
+    },
+    "nodes": [
+        {
+            "org_unit_id": 5,
+            "code": "ACC",
+            "name": "Accounts",
+            "current_parent_id": null,
+            "proposed_parent_id": null,
+            "legacy_department_id": 3,
+            "branch_id": 3,
+            "confidence": "NEEDS_HR_REVIEW",
+            "action": "REQUIRES_HR_REVIEW",
+            "evidence": [
+                "flat_root_from_legacy_department_bootstrap",
+                "no_deterministic_parent_evidence"
+            ]
+        },
+        {
+            "org_unit_id": 6,
+            "code": "ADMIN",
+            "name": "Administration",
+            "current_parent_id": null,
+            "proposed_parent_id": null,
+            "legacy_department_id": 5,
+            "branch_id": 1,
+            "confidence": "NEEDS_HR_REVIEW",
+            "action": "REQUIRES_HR_REVIEW",
+            "evidence": [
+                "flat_root_from_legacy_department_bootstrap",
+                "no_deterministic_parent_evidence"
+            ]
+        },
+        {
+            "org_unit_id": 7,
+            "code": "66",
+            "name": "cleanning",
+            "current_parent_id": null,
+            "proposed_parent_id": null,
+            "legacy_department_id": 6,
+            "branch_id": 1,
+            "confidence": "NEEDS_HR_REVIEW",
+            "action": "REQUIRES_HR_REVIEW",
+            "evidence": [
+                "flat_root_from_legacy_department_bootstrap",
+                "no_deterministic_parent_evidence"
+            ]
+        },
+        {
+            "org_unit_id": 10,
+            "code": "ENG",
+            "name": "Engineering",
+            "current_parent_id": null,
+            "proposed_parent_id": null,
+            "legacy_department_id": 9,
+            "branch_id": 1,
+            "confidence": "NEEDS_HR_REVIEW",
+            "action": "REQUIRES_HR_REVIEW",
+            "evidence": [
+                "flat_root_from_legacy_department_bootstrap",
+                "no_deterministic_parent_evidence"
+            ]
+        },
+        {
+            "org_unit_id": 11,
+            "code": "HR",
+            "name": "HR",
+            "current_parent_id": null,
+            "proposed_parent_id": null,
+            "legacy_department_id": 2,
+            "branch_id": 1,
+            "confidence": "NEEDS_HR_REVIEW",
+            "action": "REQUIRES_HR_REVIEW",
+            "evidence": [
+                "flat_root_from_legacy_department_bootstrap",
+                "no_deterministic_parent_evidence"
+            ]
+        },
+        {
+            "org_unit_id": 12,
+            "code": "PROD",
+            "name": "Production",
+            "current_parent_id": null,
+            "proposed_parent_id": null,
+            "legacy_department_id": 1,
+            "branch_id": 1,
+            "confidence": "NEEDS_HR_REVIEW",
+            "action": "REQUIRES_HR_REVIEW",
+            "evidence": [
+                "flat_root_from_legacy_department_bootstrap",
+                "no_deterministic_parent_evidence"
+            ]
+        },
+        {
+            "org_unit_id": 15,
+            "code": "WH",
+            "name": "Warehouse",
+            "current_parent_id": null,
+            "proposed_parent_id": null,
+            "legacy_department_id": 4,
+            "branch_id": 2,
+            "confidence": "NEEDS_HR_REVIEW",
+            "action": "REQUIRES_HR_REVIEW",
+            "evidence": [
+                "flat_root_from_legacy_department_bootstrap",
+                "no_deterministic_parent_evidence"
+            ]
+        }
+    ],
+    "decisions": [
+        {
+            "org_unit_id": 5,
+            "name": "Accounts",
+            "decision": "REQUIRES_HR_REVIEW",
+            "confidence": "NEEDS_HR_REVIEW",
+            "note": "Do not invent company root\/parent without HR confirmation"
+        },
+        {
+            "org_unit_id": 6,
+            "name": "Administration",
+            "decision": "REQUIRES_HR_REVIEW",
+            "confidence": "NEEDS_HR_REVIEW",
+            "note": "Do not invent company root\/parent without HR confirmation"
+        },
+        {
+            "org_unit_id": 7,
+            "name": "cleanning",
+            "decision": "REQUIRES_HR_REVIEW",
+            "confidence": "NEEDS_HR_REVIEW",
+            "note": "Do not invent company root\/parent without HR confirmation"
+        },
+        {
+            "org_unit_id": 8,
+            "name": "E2E Appraisals — APP-E2E-20260722-093359",
+            "decision": "DO_NOT_CHANGE",
+            "confidence": "HIGH",
+            "note": "Non-REAL unit (TEST_FIXTURE) — leave pending cleanup review"
+        },
+        {
+            "org_unit_id": 9,
+            "name": "E2E Perf — APP-E2E-20260722-093359",
+            "decision": "DO_NOT_CHANGE",
+            "confidence": "HIGH",
+            "note": "Non-REAL unit (TEST_FIXTURE) — leave pending cleanup review"
+        },
+        {
+            "org_unit_id": 10,
+            "name": "Engineering",
+            "decision": "REQUIRES_HR_REVIEW",
+            "confidence": "NEEDS_HR_REVIEW",
+            "note": "Do not invent company root\/parent without HR confirmation"
+        },
+        {
+            "org_unit_id": 11,
+            "name": "HR",
+            "decision": "REQUIRES_HR_REVIEW",
+            "confidence": "NEEDS_HR_REVIEW",
+            "note": "Do not invent company root\/parent without HR confirmation"
+        },
+        {
+            "org_unit_id": 12,
+            "name": "Production",
+            "decision": "REQUIRES_HR_REVIEW",
+            "confidence": "NEEDS_HR_REVIEW",
+            "note": "Do not invent company root\/parent without HR confirmation"
+        },
+        {
+            "org_unit_id": 13,
+            "name": "TM Demo HR",
+            "decision": "DO_NOT_CHANGE",
+            "confidence": "HIGH",
+            "note": "Non-REAL unit (DEMO) — leave pending cleanup review"
+        },
+        {
+            "org_unit_id": 14,
+            "name": "TM Demo Production",
+            "decision": "DO_NOT_CHANGE",
+            "confidence": "HIGH",
+            "note": "Non-REAL unit (DEMO) — leave pending cleanup review"
+        },
+        {
+            "org_unit_id": 15,
+            "name": "Warehouse",
+            "decision": "REQUIRES_HR_REVIEW",
+            "confidence": "NEEDS_HR_REVIEW",
+            "note": "Do not invent company root\/parent without HR confirmation"
+        }
+    ],
+    "proposed_tree_note": "Proposed tree equals current tree for REAL units until HR review. Non-REAL units flagged separately.",
+    "proposed_tree": [
+        {
+            "id": 5,
+            "code": "ACC",
+            "name": "Accounts",
+            "status": "active",
+            "legacy_department_id": 3,
+            "branch_id": 3,
+            "head_employee_id": 5,
+            "classification": "REAL",
+            "depth": 0,
+            "children": []
+        },
+        {
+            "id": 6,
+            "code": "ADMIN",
+            "name": "Administration",
+            "status": "active",
+            "legacy_department_id": 5,
+            "branch_id": 1,
+            "head_employee_id": 1,
+            "classification": "REAL",
+            "depth": 0,
+            "children": []
+        },
+        {
+            "id": 7,
+            "code": "66",
+            "name": "cleanning",
+            "status": "active",
+            "legacy_department_id": 6,
+            "branch_id": 1,
+            "head_employee_id": 41,
+            "classification": "REAL",
+            "depth": 0,
+            "children": []
+        },
+        {
+            "id": 8,
+            "code": "DEPT-APP-E2E-20260722-093359",
+            "name": "E2E Appraisals — APP-E2E-20260722-093359",
+            "status": "active",
+            "legacy_department_id": 38,
+            "branch_id": null,
+            "head_employee_id": 3,
+            "classification": "TEST_FIXTURE",
+            "depth": 0,
+            "children": []
+        },
+        {
+            "id": 9,
+            "code": "DEPT-PERF-APP-E2E-20260722-093359",
+            "name": "E2E Perf — APP-E2E-20260722-093359",
+            "status": "active",
+            "legacy_department_id": 39,
+            "branch_id": null,
+            "head_employee_id": 3,
+            "classification": "TEST_FIXTURE",
+            "depth": 0,
+            "children": []
+        },
+        {
+            "id": 10,
+            "code": "ENG",
+            "name": "Engineering",
+            "status": "active",
+            "legacy_department_id": 9,
+            "branch_id": 1,
+            "head_employee_id": null,
+            "classification": "REAL",
+            "depth": 0,
+            "children": []
+        },
+        {
+            "id": 11,
+            "code": "HR",
+            "name": "HR",
+            "status": "active",
+            "legacy_department_id": 2,
+            "branch_id": 1,
+            "head_employee_id": 2,
+            "classification": "REAL",
+            "depth": 0,
+            "children": []
+        },
+        {
+            "id": 12,
+            "code": "PROD",
+            "name": "Production",
+            "status": "active",
+            "legacy_department_id": 1,
+            "branch_id": 1,
+            "head_employee_id": 3,
+            "classification": "REAL",
+            "depth": 0,
+            "children": []
+        },
+        {
+            "id": 13,
+            "code": "TMDEMO-HR",
+            "name": "TM Demo HR",
+            "status": "active",
+            "legacy_department_id": 8,
+            "branch_id": 4,
+            "head_employee_id": null,
+            "classification": "DEMO",
+            "depth": 0,
+            "children": []
+        },
+        {
+            "id": 14,
+            "code": "TMDEMO-PROD",
+            "name": "TM Demo Production",
+            "status": "active",
+            "legacy_department_id": 7,
+            "branch_id": 4,
+            "head_employee_id": null,
+            "classification": "DEMO",
+            "depth": 0,
+            "children": []
+        },
+        {
+            "id": 15,
+            "code": "WH",
+            "name": "Warehouse",
+            "status": "active",
+            "legacy_department_id": 4,
+            "branch_id": 2,
+            "head_employee_id": null,
+            "classification": "REAL",
+            "depth": 0,
+            "children": []
+        }
+    ]
+}

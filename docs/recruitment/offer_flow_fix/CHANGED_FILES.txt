@@ -1,0 +1,93 @@
+Recruitment Offer Flow — exact changed/created paths
+Project root: C:\Program Files\Ampps\www
+Scope: Recruitment offer flow only
+
+MODIFIED
+API/V1/HRMS/Recruitment/RecruitmentPublicApiController.php
+  Why: secure immutable public PDF download with non-enumerating response handling.
+API/V1/HRMS/Recruitment/SelectionOffersApiController.php
+  Why: structured 422 field errors, detail/draft-preview/resend endpoints, generic exception handling.
+app/Config/HRMS_Routes.php
+  Why: offer-only detail, preview-draft, resend, and public/admin document routes plus existing API alias parity.
+app/Models/HRMS/Recruitment/OfferModel.php
+  Why: governed fields, template/manager brand checks, material-change invalidation, immutable history and communication detail.
+app/Services/HRMS/Recruitment/OfferTemplateRenderer.php
+  Why: reusable merge snapshot/readiness and candidate-visible terms.
+app/Services/HRMS/Recruitment/OfferWorkflowService.php
+  Why: authoritative validation, approvals, versioning, PDF/hash integrity, automatic send/resend, secure response and handoff.
+app/Views/Hrms/pages/recruitment/selection/offers.php
+  Why: scoped responsive Offer Desk, four-step editor, field errors, previews, history and state-aware actions.
+app/Views/Hrms/public/recruitment-offer-response.php
+  Why: complete candidate-facing offer metadata, acknowledgement and secure PDF download.
+
+CREATED
+app/Services/HRMS/Recruitment/OfferValidationException.php
+  Why: PHP 7.4-compatible structured validation error carrier.
+database/recruitment_offer_flow/01_PRECHECK.sql
+  Why: read-only schema/data precheck.
+database/recruitment_offer_flow/02_APPLY.sql
+  Why: idempotent additive offer/template/version governance migration.
+database/recruitment_offer_flow/03_VERIFY.sql
+  Why: post-apply column and governance verification.
+database/recruitment_offer_flow/04_ROLLBACK.sql
+  Why: explicit reviewed destructive rollback for the additive columns.
+tests/recruitment/offer_flow/run_offer_flow_e2e.php
+  Why: repeatable disposable 42-case workflow/security harness with guaranteed cleanup.
+docs/recruitment/offer_flow_fix/README.md
+docs/recruitment/offer_flow_fix/ROOT_CAUSE_REPORT.md
+docs/recruitment/offer_flow_fix/OFFER_WORKFLOW_REPORT.md
+docs/recruitment/offer_flow_fix/UI_ACCEPTANCE_REPORT.md
+docs/recruitment/offer_flow_fix/TEST_REPORT.md
+docs/recruitment/offer_flow_fix/TEST_RECORD_CLEANUP_REPORT.md
+docs/recruitment/offer_flow_fix/CHANGED_FILES.txt
+  Why: requested implementation, root-cause, workflow, UI, test, cleanup, and exact-scope handoff.
+
+GENERATED TEST EVIDENCE (not production source)
+writable/recruitment-offer-flow-audit/latest.json
+  Why: final machine-readable harness result; 44 PASS, 0 FAIL, 1 NOT RUN, zero fixture residual.
+
+UNCHANGED / OUT OF SCOPE
+Employee Master, Organization, Positions/Seats, Exit, Appraisals, Payroll, Attendance, Finance, Assets, global theme/navigation, shared authentication, and shared integration contracts.
+
+FOCUSED HR-RECORDED RESPONSE ADDITION - 2026-08-01
+
+MODIFIED
+app/Models/HRMS/Recruitment/OfferModel.php
+  Why: persist governed response-token/snapshot evidence and expose created onboarding IDs in offer detail.
+app/Services/HRMS/Recruitment/OfferWorkflowService.php
+  Why: validate HR evidence, verify immutable integrity, consume the candidate token, and record HR-attributed terminal events.
+app/Views/Hrms/pages/recruitment/selection/offers.php
+  Why: add the scoped responsive Record response form, state-aware action, validation, audit-friendly copy, and busy/focus behavior.
+tests/recruitment/offer_flow/run_offer_flow_e2e.php
+  Why: add repeatable response evidence, accepted state, terminal guard, UI contract, and onboarding read-model regression cases.
+docs/recruitment/offer_flow_fix/README.md
+docs/recruitment/offer_flow_fix/OFFER_WORKFLOW_REPORT.md
+docs/recruitment/offer_flow_fix/UI_ACCEPTANCE_REPORT.md
+docs/recruitment/offer_flow_fix/TEST_REPORT.md
+docs/recruitment/offer_flow_fix/TEST_RECORD_CLEANUP_REPORT.md
+docs/recruitment/offer_flow_fix/CHANGED_FILES.txt
+  Why: record the focused workflow, UI, tests, cleanup, and exact file scope.
+
+CREATED
+tests/recruitment/offer_flow/manage_manual_response_browser_fixture.php
+  Why: create and safely remove the exact sent-offer/onboarding browser fixture.
+docs/recruitment/offer_flow_fix/MANUAL_RESPONSE_IMPLEMENTATION_REPORT.md
+  Why: requested focused implementation and change report.
+
+DATABASE CHANGES
+None. No schema SQL was created or executed for this focused addition.
+
+FOCUSED BEFORE / AFTER SHA-256
+Format: before -> after  path
+59F19458DBAB855126BFE1F464831683D34EAF22744909ACA1AC50E63B802453 -> ED97F43A38373F9B10670D6922E638513A8E92E7F3769038286E97438B1B34FC  app/Models/HRMS/Recruitment/OfferModel.php
+C72A8993AE828D45F94DD7E59036F8EBE85EE094A4972C09078881623C5E4476 -> 35572817265462AD750173766C5C5F1622C70760179AB13BFE1AA286A30A108A  app/Services/HRMS/Recruitment/OfferWorkflowService.php
+5DD3261B5CF2F1CDABA842162613F879409AC4C861D02C019FA38AF759DFB5B8 -> 7DDF28E2F4819A4133A52FCB777440468413B9C2D2B9470A6F56CB03ECCCBCB6  app/Views/Hrms/pages/recruitment/selection/offers.php
+0F5AD1C5C0D61BE11CEBCBA7539F3D1818812CF3B073726245E35B53737B28C6 -> 42C7B33ACC5E2DF7A1CB321E6EF97633CB7AB5557D34F15E9BAAC636B56F4241  tests/recruitment/offer_flow/run_offer_flow_e2e.php
+NEW -> 2225B5726DB1F773DC14EA62D8B896096C42075DCDBC1C11777BA0E1D73CE263  tests/recruitment/offer_flow/manage_manual_response_browser_fixture.php
+8F820023F197BCD37BD635864CB4CE37FBC4BFA3A18CCB5A08FF10B403EF1CE9 -> AB8CA24F0600266F9879250A0ADF1DC7653649658DD1DF0DAD3BD7003DCB59C2  docs/recruitment/offer_flow_fix/README.md
+E0C0F2EC419B949409BE6785545C1925DCB24EF6B60872C837A9E4327E8B3AAC -> 86D686A83A2F82B54927D63564BBB2EA55CDCE23B2CF7CCF033F40EB0EEA914D  docs/recruitment/offer_flow_fix/OFFER_WORKFLOW_REPORT.md
+BE26E02CE8652D3FB0F764237DDA0A28FA18F41309761DEA4F1E72003AD779BF -> 6A75BA73B386533C8B6CE24971090B2662314CC4D1E2B8A10D7F500AF71971F9  docs/recruitment/offer_flow_fix/UI_ACCEPTANCE_REPORT.md
+4C90CDA509794CAED340D434FB2E6D4DA2D77612FA123187B2647EFEA328A725 -> 550F71BFE306E34BE699E4B868622D35A4586E169C8E742B86EC456000E98578  docs/recruitment/offer_flow_fix/TEST_REPORT.md
+BCBDACEAC725DA9DCDE315470B2218B69727CD0957353644E527B545D668AE8A -> 4D5ED194AD5C921511BD2D9718D1C808B6249DB028823DBE543694BECEC7EC67  docs/recruitment/offer_flow_fix/TEST_RECORD_CLEANUP_REPORT.md
+NEW -> DE643EB8504F2D00E8426E4928715D300C6DE71B40F59E26CD9BDBAA00416610  docs/recruitment/offer_flow_fix/MANUAL_RESPONSE_IMPLEMENTATION_REPORT.md
+65B9F6A580334EB8857F0EC1C21492D98E0FCED773AF3B5D733FB571F2325D09 -> SELF  docs/recruitment/offer_flow_fix/CHANGED_FILES.txt (self-hash intentionally omitted)

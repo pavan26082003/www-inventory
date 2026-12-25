@@ -1,0 +1,8 @@
+{
+    "pass": 19,
+    "fail": 0,
+    "skip": 0,
+    "cycle_id": 11,
+    "template_id": 10,
+    "defects": []
+}

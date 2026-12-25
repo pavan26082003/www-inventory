@@ -1,0 +1,375 @@
+(function () {
+    'use strict';
+
+    var app = document.getElementById('inventoryApp');
+    if (!app) {
+        return;
+    }
+
+    var pageUrl = app.getAttribute('data-page-url') || '';
+    var homeUrl = app.getAttribute('data-home-url') || '';
+    var defaultPage = app.getAttribute('data-active-page') || 'dashboard';
+
+    var pageContent = document.getElementById('inventoryPageContent');
+    var pageTitle = document.getElementById('inventoryPageTitle');
+    var pageSubtitle = document.getElementById('inventoryPageSubtitle');
+    var themeToggle = document.getElementById('inventoryThemeToggle');
+    var dateTimeEl = document.getElementById('inventoryDateTime');
+    var mobileMenu = document.getElementById('inventoryMobileMenu');
+    var backdrop = document.getElementById('inventoryBackdrop');
+
+    function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+        }
+    }
+
+    function runPageScripts(container) {
+        if (!container) {
+            return;
+        }
+
+        var scripts = container.querySelectorAll('script');
+        var i;
+
+        for (i = 0; i < scripts.length; i += 1) {
+            var oldScript = scripts[i];
+            var newScript = document.createElement('script');
+            var attrs = oldScript.attributes;
+            var j;
+
+            for (j = 0; j < attrs.length; j += 1) {
+                newScript.setAttribute(attrs[j].name, attrs[j].value);
+            }
+
+            newScript.text = oldScript.text || oldScript.textContent || '';
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        }
+    }
+
+    function getPageFromUrl() {
+        var params = new URLSearchParams(window.location.search || '');
+        var pageFromQuery = params.get('page');
+
+        if (pageFromQuery) {
+            return pageFromQuery;
+        }
+
+        if (window.location.hash && window.location.hash.length > 1) {
+            return window.location.hash.substring(1);
+        }
+
+        return defaultPage || 'dashboard';
+    }
+
+    function buildQueryStringWithPage(page) {
+        var params = new URLSearchParams(window.location.search || '');
+        params.set('page', page);
+        return params.toString();
+    }
+
+    function buildContextQueryString() {
+        var params = new URLSearchParams(window.location.search || '');
+        params.delete('page');
+        return params.toString();
+    }
+
+    function buildFetchUrl(page) {
+        var url = pageUrl + '/' + encodeURIComponent(page);
+        var query = buildContextQueryString();
+
+        if (query) {
+            url += '?' + query;
+        }
+
+        return url;
+    }
+
+    function setTheme(mode) {
+        if (mode !== 'dark') {
+            mode = 'light';
+        }
+
+        document.documentElement.setAttribute('data-theme', mode);
+        localStorage.setItem('inventory_theme_mode', mode);
+
+        var iconWrap = themeToggle ? themeToggle.querySelector('.inv-mode-pill-icon') : null;
+        if (iconWrap) {
+            iconWrap.innerHTML = mode === 'dark' ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
+        }
+
+        refreshIcons();
+    }
+
+    function initTheme() {
+        var saved = localStorage.getItem('inventory_theme_mode') || 'light';
+        setTheme(saved);
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function () {
+                var current = document.documentElement.getAttribute('data-theme') || 'light';
+                setTheme(current === 'dark' ? 'light' : 'dark');
+            });
+        }
+    }
+
+    function updateDateTime() {
+        if (!dateTimeEl) {
+            return;
+        }
+
+        var now = new Date();
+        var date = now.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: 'short'
+        });
+        var time = now.toLocaleTimeString('en-US', {
+            hour: 'numeric',
+            minute: '2-digit'
+        });
+
+        dateTimeEl.textContent = date + ' · ' + time;
+    }
+
+    function initClock() {
+        updateDateTime();
+        window.setInterval(updateDateTime, 30000);
+    }
+
+    function isMobileNav() {
+        return window.matchMedia('(max-width: 860px)').matches;
+    }
+
+    function openMobileSidebar() {
+        if (!isMobileNav()) {
+            return;
+        }
+
+        app.classList.add('is-sidebar-open');
+        app.classList.add('sidebar-open');
+        document.body.classList.add('inv-mobile-nav-open');
+
+        if (mobileMenu) {
+            mobileMenu.setAttribute('aria-expanded', 'true');
+        }
+    }
+
+    function closeMobileSidebar() {
+        app.classList.remove('is-sidebar-open');
+        app.classList.remove('sidebar-open');
+        document.body.classList.remove('inv-mobile-nav-open');
+
+        if (mobileMenu) {
+            mobileMenu.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    function openParentGroup(button) {
+        var group = button.closest('.inv-nav-group');
+        if (group) {
+            group.classList.add('is-open');
+        }
+    }
+
+    function setActiveNav(page) {
+        var activeItems = document.querySelectorAll('.inv-nav-link.is-active, .inv-nav-sublink.is-active');
+        var activeGroups = document.querySelectorAll('.inv-nav-group.has-active');
+        var i;
+
+        for (i = 0; i < activeItems.length; i += 1) {
+            activeItems[i].classList.remove('is-active');
+        }
+
+        for (i = 0; i < activeGroups.length; i += 1) {
+            activeGroups[i].classList.remove('has-active');
+        }
+
+        var target = document.querySelector('[data-page="' + page + '"]');
+        if (target) {
+            target.classList.add('is-active');
+            openParentGroup(target);
+
+            var group = target.closest('.inv-nav-group');
+            if (group) {
+                group.classList.add('has-active');
+            }
+        }
+    }
+
+    function setTopbar(title, subtitle) {
+        if (pageTitle && title) {
+            pageTitle.textContent = title;
+        }
+
+        if (pageSubtitle && subtitle) {
+            pageSubtitle.textContent = subtitle;
+        }
+
+        if (title) {
+            document.title = title + ' | ERP Inventory';
+        }
+    }
+
+    function showSkeleton() {
+        if (!pageContent) {
+            return;
+        }
+
+        pageContent.innerHTML = '<div class="inv-page-skeleton"><div></div><div></div><div></div></div>';
+    }
+
+    function escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function showError(message) {
+        if (!pageContent) {
+            return;
+        }
+
+        pageContent.innerHTML = '<div class="inv-error-card"><strong>Unable to load page</strong><p>' + escapeHtml(message) + '</p></div>';
+    }
+
+    function loadPage(page, title, subtitle, pushState) {
+        if (!pageContent || !pageUrl) {
+            return;
+        }
+
+        showSkeleton();
+        setActiveNav(page);
+        setTopbar(title, subtitle);
+
+        fetch(buildFetchUrl(page), {
+            method: 'GET',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            credentials: 'same-origin'
+        })
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error('Page request failed with status ' + response.status);
+                }
+
+                return response.text();
+            })
+            .then(function (html) {
+                pageContent.innerHTML = html;
+                runPageScripts(pageContent);
+                refreshIcons();
+                closeMobileSidebar();
+
+                if (pushState && window.history && homeUrl) {
+                    var query = buildQueryStringWithPage(page);
+                    window.history.pushState({
+                        page: page,
+                        title: title,
+                        subtitle: subtitle
+                    }, '', homeUrl + (query ? '?' + query : ''));
+                }
+            })
+            .catch(function (error) {
+                showError(error.message || 'Unknown error.');
+                refreshIcons();
+            });
+    }
+
+    function initNavigation() {
+        var groupButtons = document.querySelectorAll('.inv-nav-group-toggle');
+        var pageButtons = document.querySelectorAll('[data-page]');
+        var i;
+
+        for (i = 0; i < groupButtons.length; i += 1) {
+            groupButtons[i].addEventListener('click', function () {
+                var group = this.closest('.inv-nav-group');
+                if (group) {
+                    group.classList.toggle('is-open');
+                }
+            });
+        }
+
+        for (i = 0; i < pageButtons.length; i += 1) {
+            pageButtons[i].addEventListener('click', function () {
+                var page = this.getAttribute('data-page') || 'dashboard';
+                var title = this.getAttribute('data-title') || this.textContent.trim();
+                var subtitle = this.getAttribute('data-subtitle') || 'Inventory & Warehouse';
+
+                loadPage(page, title, subtitle, true);
+            });
+        }
+
+        window.addEventListener('popstate', function (event) {
+            var page = getPageFromUrl();
+            var target = document.querySelector('[data-page="' + page + '"]');
+            var title = target ? (target.getAttribute('data-title') || 'Inventory') : 'Inventory';
+            var subtitle = target ? (target.getAttribute('data-subtitle') || 'Inventory & Warehouse') : 'Inventory & Warehouse';
+
+            if (event.state && event.state.page) {
+                page = event.state.page;
+                title = event.state.title || title;
+                subtitle = event.state.subtitle || subtitle;
+            }
+
+            loadPage(page, title, subtitle, false);
+        });
+    }
+
+    function initMobileSidebar() {
+        if (mobileMenu) {
+            mobileMenu.setAttribute('aria-controls', 'inventorySidebar');
+            mobileMenu.setAttribute('aria-expanded', 'false');
+
+            mobileMenu.addEventListener('click', function () {
+                if (app.classList.contains('is-sidebar-open')) {
+                    closeMobileSidebar();
+                } else {
+                    openMobileSidebar();
+                }
+            });
+        }
+
+        if (backdrop) {
+            backdrop.addEventListener('click', closeMobileSidebar);
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeMobileSidebar();
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (!isMobileNav()) {
+                closeMobileSidebar();
+            }
+        });
+    }
+
+    function initInitialPage() {
+        var initialPage = getPageFromUrl();
+        var target = document.querySelector('[data-page="' + initialPage + '"]');
+        var title = 'Inventory Dashboard';
+        var subtitle = 'Inventory & Warehouse • Overview';
+
+        if (target) {
+            title = target.getAttribute('data-title') || title;
+            subtitle = target.getAttribute('data-subtitle') || subtitle;
+        }
+
+        loadPage(initialPage, title, subtitle, false);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        initTheme();
+        initClock();
+        initNavigation();
+        initMobileSidebar();
+        initInitialPage();
+        refreshIcons();
+    });
+}());

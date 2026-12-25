@@ -1,0 +1,94 @@
+/* Employee Attendance Setup — Bulk Assign and Manage Presets sub-pages.
+   Same two-panel language as the Request Center "Create Request" page. HRMS tokens only. */
+
+/* Swap the employee register for the sub-page while it is open. */
+.av2 .av2-employee-setup.is-sub > .av2-eas-kpis,
+.av2 .av2-employee-setup.is-sub > .av2-eas-split{display:none}
+.av2 .av2-eas-sub{display:grid;gap:14px;min-width:0}
+
+/* Header card */
+.av2 .av2-eas-sub-head{display:flex;align-items:center;gap:15px;padding:18px 20px;min-width:0}
+.av2 .av2-eas-sub-head .av2-icon{order:1;width:54px;height:54px;flex:0 0 54px}
+.av2 .av2-eas-sub-head .av2-icon svg{width:27px;height:27px}
+.av2 .av2-eas-sub-head .av2-grow{order:2}
+.av2 .av2-eas-sub-head .av2-grow h2{font-size:25px;line-height:1.2;font-weight:600}
+.av2 .av2-eas-sub-head .av2-grow p{margin-top:5px;max-width:78ch}
+.av2 .av2-eas-sub-head > .av2-btn{order:3;align-self:flex-start;white-space:nowrap}
+
+/* Panels */
+.av2 .av2-eas-sub-split{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.av2 .av2-eas-sub-split .av2-panel-header{align-items:center}
+.av2 .av2-eas-sub-right .av2-panel-header .av2-mini-icon{flex:0 0 40px}
+.av2 .av2-eas-sub-right .av2-panel-header h2{overflow-wrap:anywhere}
+.av2 .av2-eas-sub-filters.is-single{grid-template-columns:minmax(0,1fr)}
+.av2 .av2-eas-sub-left .av2-actions .av2-btn,
+.av2 .av2-eas-sub-right .av2-actions .av2-btn{min-height:36px;padding:7px 11px}
+
+/* Inline status strip (never scrolls out of view) */
+.av2 .av2-eas-sub-note{flex-shrink:0;padding:9px 15px;border-bottom:1px solid var(--ems-border);background:var(--ems-surface-soft);color:var(--ems-text-soft);font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.av2 .av2-eas-sub-note.is-error{background:var(--ems-red-soft);color:var(--ems-red);border-bottom-color:var(--ems-red)}
+.av2 .av2-eas-sub-note.is-success{background:var(--ems-green-soft);color:var(--ems-green);border-bottom-color:var(--ems-green)}
+
+/* Left lists */
+.av2 .av2-eas-sel,.av2 .av2-eas-preset{grid-template-columns:auto minmax(0,1fr) auto;min-height:68px}
+.av2 .av2-eas-preset{font:inherit;text-align:left;cursor:pointer}
+.av2 .av2-eas-sel-end{display:flex;align-items:center;gap:6px;min-width:0}
+.av2 .av2-eas-sel-remove{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ems-text-muted)}
+.av2 .av2-eas-sel-remove:not(:disabled):hover{border-color:var(--ems-border-control);background:var(--ems-control-hover-bg);color:var(--ems-red)}
+.av2 .av2-eas-sel .av2-record-copy small:not(.av2-error){white-space:normal}
+.av2 .av2-chip.is-bad{background:var(--ems-red-soft);color:var(--ems-red);border-color:var(--ems-red)}
+.av2 .av2-eas-sub-left .av2-empty .av2-btn{margin-top:4px}
+
+/* Right form: numbered sections, same rhythm as Create Request */
+.av2 .av2-eas-subform{gap:14px}
+.av2 .av2-eas-sec{border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface);min-width:0}
+.av2 .av2-eas-sec-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--ems-border-light)}
+.av2 .av2-eas-sec-head h3{font-size:15px;font-weight:600;line-height:1.3;color:var(--ems-text)}
+.av2 .av2-eas-sec-head p{margin-top:2px;font-size:12px;color:var(--ems-text-muted)}
+.av2 .av2-eas-help{grid-column:1/-1;margin:0;font-size:12px;line-height:1.45;color:var(--ems-text-muted)}
+.av2 .av2-eas-setting{border:1px solid var(--ems-border);border-radius:6px;padding:8px 10px;background:var(--ems-surface-soft);min-height:42px}
+.av2 .av2-field.is-invalid input,.av2 .av2-field.is-invalid select,.av2 .av2-field.is-invalid textarea{border-color:var(--ems-red)}
+.av2 .av2-field .av2-error{font-weight:400}
+.av2 .av2-eas-subform textarea{min-height:84px}
+
+/* Segmented choice (mode) */
+.av2 .av2-eas-segs{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:7px}
+.av2 .av2-eas-seg{min-height:44px;line-height:1.2}
+.av2 .av2-eas-seg.is-active{background:var(--ems-primary-soft);border-color:var(--ems-primary);box-shadow:inset 0 0 0 1px var(--ems-primary);color:var(--ems-text)}
+.av2 .av2-eas-seg:disabled{opacity:.5}
+
+/* Result card (preview / apply) */
+.av2 .av2-eas-result-host{display:grid;margin-bottom:14px}
+.av2 .av2-eas-result-host:empty{display:none;margin:0}
+.av2 .av2-eas-result{display:grid;gap:10px;padding:14px;border:1px solid var(--ems-border-card);border-radius:8px;background:var(--ems-surface-soft)}
+.av2 .av2-eas-result.has-failed{border-color:var(--ems-red)}
+.av2 .av2-eas-result h3{font-size:15px;font-weight:600;color:var(--ems-text)}
+.av2 .av2-eas-result-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.av2 .av2-eas-result-stat{display:grid;gap:1px;padding:9px 10px;border:1px solid var(--ems-border);border-radius:6px;background:var(--ems-surface)}
+.av2 .av2-eas-result-stat strong{font-size:19px;font-weight:600;line-height:1.2;color:var(--ems-text)}
+.av2 .av2-eas-result-stat.is-bad strong{color:var(--ems-red)}
+.av2 .av2-eas-result-list{display:grid;gap:6px;max-height:240px;overflow-y:auto;overscroll-behavior:contain}
+.av2 .av2-eas-result-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--ems-border);border-radius:6px;background:var(--ems-surface);min-width:0}
+.av2 .av2-eas-result-row strong{display:block;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.av2 .av2-eas-result-row small{display:block;margin-top:2px;overflow-wrap:anywhere}
+
+/* Responsive */
+@media(max-width:1100px){
+  .av2 .av2-eas-sub-split{grid-template-columns:minmax(0,1fr)}
+  .av2 .av2-eas-sub-split .av2-panel{height:auto;max-height:none;overflow:visible}
+  .av2 .av2-eas-sub-left .av2-list{max-height:340px;flex:none}
+  .av2 .av2-eas-sub-right .av2-scroll{flex:none;overflow:visible}
+}
+@media(max-width:767px){
+  .av2 .av2-eas-sub-head{flex-wrap:wrap;padding:16px}
+  .av2 .av2-eas-sub-head .av2-grow{flex-basis:calc(100% - 70px)}
+  .av2 .av2-eas-sub-head > .av2-btn{order:0;width:100%}
+  .av2 .av2-eas-sub-head .av2-grow h2{font-size:21px}
+  .av2 .av2-eas-sub-split .av2-fields{grid-template-columns:minmax(0,1fr)}
+  .av2 .av2-eas-sub-split .av2-panel-header{padding:12px}
+  .av2 .av2-eas-sub-split .av2-panel-header .av2-actions{width:100%}
+  .av2 .av2-eas-sub-split .av2-panel-header .av2-actions .av2-btn{flex:1 1 auto}
+  .av2 .av2-eas-result-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .av2 .av2-eas-segs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.av2 .av2-eas-sub *{transition:none!important;animation:none!important}}

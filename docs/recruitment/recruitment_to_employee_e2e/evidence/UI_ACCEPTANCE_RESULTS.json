@@ -1,0 +1,43 @@
+{
+  "performed_at": "2026-07-31",
+  "browser_runtime_viewport": "1280x720",
+  "themes": ["dark", "light"],
+  "summary": {
+    "body_horizontal_overflow_failures": 0,
+    "missing_lucide_replacements": 0,
+    "visible_server_error_states": 0
+  },
+  "authenticated_surfaces": [
+    {"surface": "Recruitment Dashboard", "dark": "PASS", "light": "PASS"},
+    {"surface": "Hiring & Jobs", "dark": "PASS_AS_BRAND_ADMIN", "light": "PASS_AS_BRAND_ADMIN"},
+    {"surface": "Candidate Pipeline", "dark": "PASS", "light": "PASS"},
+    {"surface": "Selection & Offers", "dark": "PASS", "light": "PASS"},
+    {"surface": "Onboarding", "dark": "PASS_AS_BRAND_ADMIN", "light": "PASS_AS_BRAND_ADMIN"},
+    {"surface": "Recruitment Setup", "dark": "PASS", "light": "PASS"},
+    {"surface": "Onboarding Letter Studio", "dark": "PASS", "light": "PASS", "notes": "Real dialog, focus inside, body scroll locked, 12 starters and five signature methods visible."},
+    {"surface": "Employee Directory", "dark": "PASS", "light": "PASS"},
+    {"surface": "Employee Details/My Profile", "dark": "PASS", "light": "PASS"},
+    {"surface": "Organization", "dark": "PASS", "light": "PASS"},
+    {"surface": "Positions & Workforce", "dark": "PASS", "light": "PASS"},
+    {"surface": "Movements", "dark": "PASS_AS_BRAND_ADMIN", "light": "PASS_AS_BRAND_ADMIN"}
+  ],
+  "public_careers": {
+    "dark": "PASS",
+    "light": "PASS",
+    "search_and_filter": "PASS",
+    "post_cleanup_reload": "PASS"
+  },
+  "report_only_issue": {
+    "status": "CONFIRMED",
+    "description": "Disposable non-admin persona with explicit Recruitment/Talent permissions received 403 on Hiring & Jobs, Onboarding, and Movements; existing brand-admin context loaded them.",
+    "owner": "shared shell/auth permission alias integration",
+    "source_changed": false
+  },
+  "not_run": [
+    "Exact 1440x900 viewport: browser resize API unavailable",
+    "Exact 1024x768 viewport: browser resize API unavailable",
+    "Exact 390x844 viewport: browser resize API unavailable",
+    "Direct DevTools console/network export: browser integration API unavailable"
+  ],
+  "fixture_cleanup": {"hrms": 0, "erp": 0, "factor": 0, "state_file_remaining": false}
+}

@@ -1,0 +1,15 @@
+{
+  "name": "inventory-ui-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inventory module browser UI E2E (Playwright)",
+  "scripts": {
+    "test:ui-e2e": "node run_inventory_ui_e2e.mjs",
+    "prepare:env": "php ../CLI/prepare_inventory_ui_e2e_env.php",
+    "cleanup:env": "php ../CLI/cleanup_inventory_ui_e2e_env.php",
+    "probe:db": "php ../CLI/probe_inventory_ui_e2e_db.php"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}

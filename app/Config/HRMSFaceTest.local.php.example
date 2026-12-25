@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * Opt-in Face Attendance Test for a specific host (file-replace deploy).
+ *
+ * Copy to: app/Config/HRMSFaceTest.local.php
+ * Do NOT commit the real opt-in file into public Assets zips.
+ *
+ * scope:
+ *   staging = allowed on this host (use carefully on production)
+ *   local   = only when both HTTP ends are loopback
+ */
+
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath((string) $_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
+return array(
+    'enabled' => true,
+    'scope' => 'staging',
+);

@@ -1,0 +1,56 @@
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.lnk
+.cursor/debug-*.log
+.cursor/*.log
+
+# Local debug / runtime logs
+*.log
+debug-*.log
+
+# Secrets and local credentials
+*.env
+*.local.env
+*.secret
+writable/*.secret
+writable/*.local.env
+writable/hrms-biometric-private/
+app/Config/*.local.env
+
+# CodeIgniter runtime
+writable/cache/
+writable/logs/
+writable/session/
+writable/debugbar/
+writable/tmp/
+writable/uploads/
+writable/chrome-pdf-profile/
+
+# Local backups, staged packages, and deploy archives
+writable/backup/
+writable/backups/
+writable/package_stage/
+writable/package-builds/
+writable/retired/
+writable/HRMS_MODULE_FULL_*/
+writable/*.zip
+writable/**/*.zip
+/*.zip
+Inventory/DB/backups/
+
+# Dated local copies (keep current app/assets)
+app_19-05-26/
+assets20th may/
+
+# Files GitHub rejects (over 100 MB)
+files/timeline_files/C51V961.EXE
+
+# Local-only utilities
+phpinfo.php
+tmp-*.html
+
+# Keep writable folder structure
+!writable/.htaccess
+!writable/index.html

@@ -1,0 +1,214 @@
+{
+    "generated_at": "2026-08-13T05:06:27+00:00",
+    "php_version": "8.2.31",
+    "prefix": "EXITV2_20260813050623_9022",
+    "counts": {
+        "PASS": 26,
+        "FAIL": 0,
+        "NOT_RUN": 1,
+        "KNOWN_EXCEPTION": 0
+    },
+    "baseline_before": {
+        "users": 38,
+        "exits": 9,
+        "erp_users": 40,
+        "erp_access": 68
+    },
+    "results": [
+        {
+            "case": "NORMALIZED_SCHEMA",
+            "status": "PASS",
+            "message": "All normalized Exit v2 tables are present.",
+            "evidence": {
+                "present": 14,
+                "expected": 14
+            }
+        },
+        {
+            "case": "PERMISSION_INTENTS",
+            "status": "PASS",
+            "message": "View-only keys cannot mutate and explicit self/waiver permissions resolve.",
+            "evidence": []
+        },
+        {
+            "case": "CREATE_AND_DUPLICATE_GUARD",
+            "status": "PASS",
+            "message": "A brand-scoped case number and submitted state were created.",
+            "evidence": []
+        },
+        {
+            "case": "DUPLICATE_ACTIVE_CASE",
+            "status": "PASS",
+            "message": "A second active case for the employee was rejected.",
+            "evidence": []
+        },
+        {
+            "case": "CROSS_BRAND_CASE_READ",
+            "status": "PASS",
+            "message": "The same case ID is not readable through another brand.",
+            "evidence": []
+        },
+        {
+            "case": "DECISION_NOTICE_STATE_MACHINE",
+            "status": "PASS",
+            "message": "Manager review, HR review, notice approval, and offboarding activation used governed transitions.",
+            "evidence": {
+                "status": "offboarding_active"
+            }
+        },
+        {
+            "case": "STRUCTURED_HANDOVER",
+            "status": "PASS",
+            "message": "Employee progress, recipient verification, and manager sign-off completed the plan.",
+            "evidence": []
+        },
+        {
+            "case": "WAIVER_SELF_APPROVAL_GUARD",
+            "status": "PASS",
+            "message": "A separate authorized fixture approved a governed task waiver.",
+            "evidence": []
+        },
+        {
+            "case": "SYSTEM_TASK_MANUAL_BLOCK",
+            "status": "PASS",
+            "message": "HRMS access cutoff cannot be marked complete manually.",
+            "evidence": []
+        },
+        {
+            "case": "TRUTHFUL_FAILED_INTEGRATION",
+            "status": "PASS",
+            "message": "Missing Finance/Payroll contract remained unavailable without inventing paid success.",
+            "evidence": []
+        },
+        {
+            "case": "SERVER_CLOSURE_GATES",
+            "status": "PASS",
+            "message": "All mandatory server-side gates passed only after owner fixture signals.",
+            "evidence": {
+                "blockers": []
+            }
+        },
+        {
+            "case": "HRMS_ONLY_ACCESS_AND_HANDOFF",
+            "status": "PASS",
+            "message": "Employee Master mapped resignation correctly, ERP identity stayed active, only HRMS access was suspended, and unrelated ERP access remained active.",
+            "evidence": {
+                "employee_status": "resigned",
+                "erp_status": "active",
+                "grants": {
+                    "hrms": "suspended",
+                    "inventory": "active"
+                }
+            }
+        },
+        {
+            "case": "ACCESS_CUTOFF_IDEMPOTENCY",
+            "status": "PASS",
+            "message": "Repeated cutoff request detected completed evidence and made no second mutation.",
+            "evidence": []
+        },
+        {
+            "case": "RESIGNATION_WITHDRAWAL",
+            "status": "PASS",
+            "message": "Original case was retained and moved to withdrawn with related work cancelled safely.",
+            "evidence": []
+        },
+        {
+            "case": "SEPARATION_OUTCOME_MAPPING",
+            "status": "PASS",
+            "message": "Contract, retirement, termination, absconding, mutual separation, and death cases stored their approved Employee Master outcomes.",
+            "evidence": []
+        },
+        {
+            "case": "REDUNDANCY_EXIT_TYPE",
+            "status": "PASS",
+            "message": "Redundancy / layoff exit type maps to terminated Employee Master outcome.",
+            "evidence": []
+        },
+        {
+            "case": "EXIT_INTERVIEW_PRIVACY",
+            "status": "PASS",
+            "message": "Exit interview completed and HR-only fields were redacted for employee scope.",
+            "evidence": []
+        },
+        {
+            "case": "DOCUMENT_RELEASE_AND_ACK",
+            "status": "PASS",
+            "message": "Local Exit document release created acknowledgement and employee acknowledgement succeeded.",
+            "evidence": []
+        },
+        {
+            "case": "NOTIFICATION_QUEUE_TRUTHFUL",
+            "status": "PASS",
+            "message": "Transition notifications were queued as delivery_unavailable without inventing a successful send.",
+            "evidence": []
+        },
+        {
+            "case": "HOLD_RESUME_STATE_MACHINE",
+            "status": "PASS",
+            "message": "Hold and resume restored a governed resumable stage.",
+            "evidence": []
+        },
+        {
+            "case": "RESUME_PERMISSION_BOUNDARY",
+            "status": "PASS",
+            "message": "Manager review permission alone cannot authorize HR approval/resume intent.",
+            "evidence": []
+        },
+        {
+            "case": "COMPLETION_TRANSITION_BYPASS",
+            "status": "PASS",
+            "message": "Raw completed transition is blocked without readiness/handoff.",
+            "evidence": []
+        },
+        {
+            "case": "WITHDRAWAL_RESIGNATION_ONLY_SM",
+            "status": "PASS",
+            "message": "State machine enforces resignation-only withdrawal.",
+            "evidence": []
+        },
+        {
+            "case": "WITHDRAWAL_DECLINE_RESTORE",
+            "status": "PASS",
+            "message": "Declined withdrawal restored the prior manager_review stage.",
+            "evidence": []
+        },
+        {
+            "case": "IMMUTABLE_CASE_EVENTS",
+            "status": "PASS",
+            "message": "Case workflow generated a dedicated append-only event history.",
+            "evidence": {
+                "event_count": 33
+            }
+        },
+        {
+            "case": "FIXTURE_CLEANUP",
+            "status": "PASS",
+            "message": "Fixture-owned HRMS and ERP rows were removed and baseline counts restored.",
+            "evidence": {
+                "before": {
+                    "users": 38,
+                    "exits": 9,
+                    "erp_users": 40,
+                    "erp_access": 68
+                },
+                "after": {
+                    "users": 38,
+                    "exits": 9,
+                    "erp_users": 40,
+                    "erp_access": 68
+                },
+                "remaining": {
+                    "remaining_fixture_employees": 0,
+                    "remaining_fixture_exit_records": 0
+                }
+            }
+        },
+        {
+            "case": "PHP_7_4_33_RUNTIME",
+            "status": "NOT_RUN",
+            "message": "Exact PHP 7.4.33 is unavailable; current CLI is 8.2.31.",
+            "evidence": []
+        }
+    ]
+}

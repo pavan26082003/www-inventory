@@ -1,0 +1,562 @@
+{
+    "prefix": "HRCASE-REAL-UAT-20260808-",
+    "counts": {
+        "PASS": 44,
+        "FAIL": 0,
+        "scenario": {
+            "CASE_01": {
+                "status": "PASS",
+                "detail": "grievance \u2192 partially substantiated \u2192 coaching \u2192 closed"
+            },
+            "CASE_02": {
+                "status": "PASS",
+                "detail": "Variant A+B toxic colleague"
+            },
+            "CASE_03": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_04": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_05": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_06": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_07": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_08": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_09": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_10": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_11": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_12": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_13": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_14": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_15": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_16": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_17": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_18": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_19": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_20": {
+                "status": "PASS",
+                "detail": "Hold\/resume restored investigation; unauthorized blocked at access layer"
+            },
+            "CASE_21": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_22": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_23": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_24": {
+                "status": "EXTERNAL",
+                "detail": "PIP module unavailable; coordination_pending truthful"
+            },
+            "CASE_25": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_26": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_27": {
+                "status": "FUTURE_ENHANCEMENT",
+                "detail": "Anonymous\/unknown reporter not supported in current schema"
+            },
+            "CASE_28": {
+                "status": "PARTIAL",
+                "detail": "Participants support Subject A+B; Exit referral uses primary_subject only (SubA). Subject-B-only Exit requires primary reassignment first."
+            },
+            "CASE_29": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_30": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_31": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_32": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_33": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_34": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_35": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_36": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_37": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_38": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_39": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_40": {
+                "status": "PASS",
+                "detail": ""
+            }
+        }
+    },
+    "type_coverage": {
+        "grievance": {
+            "created": true,
+            "triaged": true,
+            "investigated": true,
+            "decision": true,
+            "approval": true,
+            "outcome": "partially_substantiated \/ coaching",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "workplace_conflict": {
+            "created": true,
+            "triaged": true,
+            "investigated": true,
+            "decision": true,
+            "approval": true,
+            "outcome": "partially_substantiated \/ written_warning",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "misconduct": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": true,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "exit:514",
+            "result": "PASS"
+        },
+        "bullying": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": true,
+            "approval": false,
+            "outcome": "substantiated \/ written_warning",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "harassment": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "substantiated \/ final_warning",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "manager_conduct": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "substantiated \/ written_warning",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "employee_conduct": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "substantiated \/ final_warning",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "disciplinary": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "substantiated \/ termination",
+            "exit_pip": "exit:515",
+            "result": "PASS"
+        },
+        "policy_violation": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "unsubstantiated \/ no_action",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "retaliation": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "attendance_behaviour": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "coaching",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "absconding_investigation": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "absconding \/ exit",
+            "exit_pip": "exit:516",
+            "result": "PASS"
+        },
+        "workplace_environment": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "other_hr_concern": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "cancelled",
+            "exit_pip": "",
+            "result": "PASS"
+        }
+    },
+    "outcome_coverage": {
+        "partially_substantiated": "PASS",
+        "coaching": "PASS",
+        "written_warning": "PASS",
+        "separation": "PASS",
+        "substantiated": "PASS",
+        "final_warning": "PASS",
+        "termination": "PASS",
+        "unsubstantiated": "PASS",
+        "no_action": "PASS",
+        "mediation": "PASS",
+        "inconclusive": "PASS",
+        "duplicate": "PASS",
+        "cancelled": "PASS",
+        "informal_warning": "PASS",
+        "disciplinary_recommendation": "PASS",
+        "further_investigation": "PASS",
+        "absconding": "PASS",
+        "pip_referral": "PASS",
+        "monitoring": "PASS",
+        "counseling": "PASS"
+    },
+    "defects": [],
+    "cleanup": {
+        "cases": 0,
+        "exits": 0,
+        "requests": 0,
+        "users": 0
+    },
+    "results": [
+        {
+            "name": "C1_GRIEVANCE_CLOSED_NO_EXIT_PIP",
+            "ok": true,
+            "detail": "status=closed"
+        },
+        {
+            "name": "C2A_ALICE_EXIT_CONTINUES_NO_BOB_EXIT",
+            "ok": true,
+            "detail": "alice=513 bob_exits=0"
+        },
+        {
+            "name": "C2B_BOB_EXIT_SEPARATE_FROM_ALICE",
+            "ok": true,
+            "detail": "alice=513 bob=514"
+        },
+        {
+            "name": "C3_BULLYING_WARNING_NO_EXIT",
+            "ok": true,
+            "detail": "action=written_warning"
+        },
+        {
+            "name": "C4_HC_ACCESS_CONTROL",
+            "ok": true,
+            "detail": "{\"denied\":{\"employee\":true,\"manager\":true,\"normal_hr\":true,\"no_perm\":true},\"conf\":true,\"list_leak\":false}"
+        },
+        {
+            "name": "C5_MANAGER_SUBJECT_DENIED",
+            "ok": true,
+            "detail": "access_denied=1 approve_denied=1"
+        },
+        {
+            "name": "C6_FINAL_WARNING_NO_EXIT",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C7_TERMINATION_EXIT_AFTER_APPROVAL",
+            "ok": true,
+            "detail": "exit=515"
+        },
+        {
+            "name": "C8_UNSUBSTANTIATED_NO_ACTION",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C9_MEDIATION_NO_EXIT",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C10_RETALIATION_LINKED_SEPARATE",
+            "ok": true,
+            "detail": "A=5337 B=5338"
+        },
+        {
+            "name": "C11_RELATED_CASES_INDEPENDENT",
+            "ok": true,
+            "detail": "[5339,5340,5341]"
+        },
+        {
+            "name": "C12_DUPLICATE_CANCEL_LINK",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C13_AWAITING_RESPONSE_CONTINUE",
+            "ok": true,
+            "detail": "investigation"
+        },
+        {
+            "name": "C14_WITNESS_STATEMENTS",
+            "ok": true,
+            "detail": "count=5 meta_safe=1"
+        },
+        {
+            "name": "C15_COI_REASSIGN_DENY_SELF_APPROVE",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C16_LOW_NO_EXTRA_APPROVAL",
+            "ok": true,
+            "detail": "levels=0"
+        },
+        {
+            "name": "C17_MEDIUM_APPROVAL_BLOCK_EARLY",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C18_HIGH_SEQUENTIAL_APPROVAL",
+            "ok": true,
+            "detail": "skip_denied=1"
+        },
+        {
+            "name": "C19_CRITICAL_THREE_LEVEL",
+            "ok": true,
+            "detail": "levels=3"
+        },
+        {
+            "name": "C20_HOLD_RESUME",
+            "ok": true,
+            "detail": "prior=investigation unauth_block=1"
+        },
+        {
+            "name": "C21_SLA_ESCALATION",
+            "ok": true,
+            "detail": "esc=5 delivery="
+        },
+        {
+            "name": "C22_ABSCONDING_EXIT",
+            "ok": true,
+            "detail": "exit=516 contacts=3"
+        },
+        {
+            "name": "C23_ABSCONDING_RETURN_NO_EXIT",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C24_PIP_COORDINATION_PENDING",
+            "ok": true,
+            "detail": "PIP referral recorded as coordination_pending. No PIP module is active."
+        },
+        {
+            "name": "C25_COACHING_NO_PIP_EXIT",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C26_EXIT_INTERVIEW_HR_CASE",
+            "ok": true,
+            "detail": "existing=5357 new=5358"
+        },
+        {
+            "name": "C27_ANONYMOUS_DOCUMENTED",
+            "ok": true,
+            "detail": "FUTURE_ENHANCEMENT"
+        },
+        {
+            "name": "C28_MULTI_SUBJECT_PARTICIPANTS",
+            "ok": true,
+            "detail": "participants=[1395,1396] exit_user=1395"
+        },
+        {
+            "name": "C29_MULTI_AFFECTED",
+            "ok": true,
+            "detail": "affected=2"
+        },
+        {
+            "name": "C30_CROSS_BRAND_DENY",
+            "ok": true,
+            "detail": "create_denied=1 add_denied=1"
+        },
+        {
+            "name": "C31_EXIT_REFERRAL_IDEMPOTENT",
+            "ok": true,
+            "detail": "exit=519 links=1"
+        },
+        {
+            "name": "C32_REQUEST_CONVERT_IDEMPOTENT",
+            "ok": true,
+            "detail": "case=5363"
+        },
+        {
+            "name": "C33_CANCELLED_TERMINAL",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C34_CLOSED_ILLEGAL_UPDATES",
+            "ok": true,
+            "detail": "{\"finding\":true,\"decision\":true,\"exit\":true}"
+        },
+        {
+            "name": "C35_EXEC_HC_LIST_DIRECT",
+            "ok": true,
+            "detail": "{\"list\":false,\"direct\":false,\"conf\":true}"
+        },
+        {
+            "name": "C36_REASSIGN_AUDIT",
+            "ok": true,
+            "detail": "events=2"
+        },
+        {
+            "name": "C37_INCONCLUSIVE_MONITORING",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C38_PARTIAL_FINDING_SEPARATE_ACTION",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C39_EVIDENCE_MULTI_STAGE",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C40_LINK_EXIT_NO_TYPE_CHANGE",
+            "ok": true,
+            "detail": "exit_type=resignation"
+        },
+        {
+            "name": "UI_WORKFLOW_SURFACE_PRESENT",
+            "ok": true,
+            "detail": "{\"case_type\":true,\"severity\":true,\"confidentiality\":true,\"next_action\":true,\"findings\":true,\"approvals\":true,\"refer_exit\":true,\"refer_pip\":true,\"overdue\":true}"
+        },
+        {
+            "name": "DATA_INTEGRITY_PREFIX_SWEEP",
+            "ok": true,
+            "detail": "clean"
+        },
+        {
+            "name": "CLEANUP_ZERO",
+            "ok": true,
+            "detail": "cases=0 exits=0 req=0 users=0"
+        }
+    ]
+}

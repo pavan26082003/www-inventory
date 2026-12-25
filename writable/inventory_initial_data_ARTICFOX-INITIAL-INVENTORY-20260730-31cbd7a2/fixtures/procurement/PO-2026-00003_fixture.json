@@ -1,0 +1,17 @@
+{
+    "request_key": "procurement.purchase_order.vendor_accepted",
+    "note": "Local development integration fixture â€” not an externally issued PO.",
+    "payload": {
+        "brand_id": 1,
+        "branch_id": 1,
+        "po_id": 20260003,
+        "po_no": "PO-2026-00003",
+        "vendor_name": "Precision Fabric and Foam Works",
+        "vendor_gstin": null,
+        "vendor_pan": "pending verification",
+        "currency": "INR",
+        "expected_delivery_date": "2026-08-09",
+        "fixture_source": "local_development_integration_fixture",
+        "run_id": "ARTICFOX-INITIAL-INVENTORY-20260730-31cbd7a2"
+    }
+}

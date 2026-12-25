@@ -1,0 +1,509 @@
+{
+    "pass": 21,
+    "fail": 6,
+    "not_tested": 2,
+    "results": [
+        {
+            "name": "tables_ready",
+            "status": "PASS",
+            "detail": {
+                "authority": true,
+                "exceptions": true
+            }
+        },
+        {
+            "name": "default_authority_legacy_or_explicit",
+            "status": "PASS",
+            "detail": {
+                "source": "legacy_headcount"
+            }
+        },
+        {
+            "name": "org_unit_available",
+            "status": "PASS",
+            "detail": {
+                "org_unit_id": 12,
+                "legacy_department_id": 1
+            }
+        },
+        {
+            "name": "fixture_position_create",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "position_id": 6,
+                "position": {
+                    "id": 6,
+                    "brand_id": 1,
+                    "org_unit_id": 12,
+                    "designation_id": 1,
+                    "branch_id": null,
+                    "position_code": "WRV1TEST-062934-SEN-DEV",
+                    "position_name": "WRV1 Senior Developer",
+                    "description": null,
+                    "reports_to_position_id": null,
+                    "employment_type": null,
+                    "level_name": null,
+                    "pay_grade": null,
+                    "approved_headcount": 2,
+                    "minimum_headcount": null,
+                    "status": "active",
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 06:29:34",
+                    "updated_at": null,
+                    "org_unit_name": "Production",
+                    "org_unit_code": "PROD",
+                    "designation_name": "Production Manager",
+                    "designation_code": "PROD-MGR",
+                    "branch_name": null,
+                    "reports_to_name": null,
+                    "reports_to_code": null
+                },
+                "seats_created": 2,
+                "message": "Position created."
+            }
+        },
+        {
+            "name": "reconciliation_runs",
+            "status": "PASS",
+            "detail": {
+                "row_count": 14,
+                "summary": {
+                    "legacy_plans": 1,
+                    "positions": 2,
+                    "active_employees": 16,
+                    "mapped_employees": 0,
+                    "unmapped_employees": 16,
+                    "exceptions_active": 0,
+                    "status_counts": {
+                        "RECONCILED": 1,
+                        "HEADCOUNT_MISMATCH": 0,
+                        "EMPLOYEE_UNMAPPED": 12,
+                        "OVER_CAPACITY": 0,
+                        "AMBIGUOUS": 0,
+                        "NO_LEGACY_PLAN": 1,
+                        "NO_NEW_POSITION": 0,
+                        "EXCLUDED_WITH_REASON": 0
+                    }
+                },
+                "statuses_seen": [
+                    "NO_LEGACY_PLAN",
+                    "EMPLOYEE_UNMAPPED",
+                    "RECONCILED"
+                ]
+            }
+        },
+        {
+            "name": "status_headcount_mismatch",
+            "status": "FAIL",
+            "detail": {
+                "forced": false,
+                "note": "observed in brand snapshot or skip if no keyed plan"
+            }
+        },
+        {
+            "name": "status_no_legacy_plan",
+            "status": "PASS",
+            "detail": {
+                "seen": true
+            }
+        },
+        {
+            "name": "status_no_new_position",
+            "status": "NOT_TESTED",
+            "detail": {
+                "seen": false
+            }
+        },
+        {
+            "name": "fixture_employee_create",
+            "status": "FAIL",
+            "detail": {
+                "employee_id": 0
+            }
+        },
+        {
+            "name": "status_employee_unmapped",
+            "status": "FAIL",
+            "detail": {
+                "employee_id": 0,
+                "readiness": "NOT_READY"
+            }
+        },
+        {
+            "name": "mapping_correction_map_employee",
+            "status": "FAIL",
+            "detail": {
+                "success": false,
+                "message": "employee_id, position_id, and reason are required."
+            }
+        },
+        {
+            "name": "status_over_capacity_reject_map",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "employee_id, position_id, and reason are required."
+            }
+        },
+        {
+            "name": "exception_accept",
+            "status": "FAIL",
+            "detail": {
+                "success": false,
+                "message": "brand_id and employee_id are required.",
+                "code": "BRAND_ISOLATION"
+            }
+        },
+        {
+            "name": "cross_brand_map_fails",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Employee not found in the current brand.",
+                "code": "BRAND_ISOLATION"
+            }
+        },
+        {
+            "name": "cross_brand_exception_fails",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Employee not found in the current brand.",
+                "code": "BRAND_ISOLATION"
+            }
+        },
+        {
+            "name": "authority_blocked_when_not_ready",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Cannot activate while readiness is NOT_READY.",
+                "readiness": {
+                    "brand_id": 1,
+                    "status": "NOT_READY",
+                    "ready": false,
+                    "blockers": [
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #3 has no active primary assignment and no approved exception.",
+                            "employee_id": 3
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #4 has no active primary assignment and no approved exception.",
+                            "employee_id": 4
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #5 has no active primary assignment and no approved exception.",
+                            "employee_id": 5
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #7 has no active primary assignment and no approved exception.",
+                            "employee_id": 7
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #8 has no active primary assignment and no approved exception.",
+                            "employee_id": 8
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #9 has no active primary assignment and no approved exception.",
+                            "employee_id": 9
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #41 has no active primary assignment and no approved exception.",
+                            "employee_id": 41
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #51 has no active primary assignment and no approved exception.",
+                            "employee_id": 51
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #53 has no active primary assignment and no approved exception.",
+                            "employee_id": 53
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #54 has no active primary assignment and no approved exception.",
+                            "employee_id": 54
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #55 has no active primary assignment and no approved exception.",
+                            "employee_id": 55
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #90 has no active primary assignment and no approved exception.",
+                            "employee_id": 90
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #91 has no active primary assignment and no approved exception.",
+                            "employee_id": 91
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #92 has no active primary assignment and no approved exception.",
+                            "employee_id": 92
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #93 has no active primary assignment and no approved exception.",
+                            "employee_id": 93
+                        },
+                        {
+                            "code": "EMPLOYEE_UNMAPPED",
+                            "message": "Active employee #94 has no active primary assignment and no approved exception.",
+                            "employee_id": 94
+                        }
+                    ],
+                    "blocker_count": 16,
+                    "checked_at": "2026-07-24T06:29:36+00:00"
+                },
+                "code": "NOT_READY"
+            }
+        },
+        {
+            "name": "status_ambiguous_classifier",
+            "status": "NOT_TESTED",
+            "detail": {
+                "bootstrap_ambiguous": false
+            }
+        },
+        {
+            "name": "status_over_capacity_classifier",
+            "status": "PASS",
+            "detail": {
+                "bootstrap_over": false,
+                "map_rejected": true
+            }
+        },
+        {
+            "name": "readiness_ready_case",
+            "status": "PASS",
+            "detail": {
+                "brand_id": 1,
+                "status": "READY",
+                "ready": true,
+                "blockers": [],
+                "blocker_count": 0,
+                "checked_at": "2026-07-24T06:29:36+00:00"
+            }
+        },
+        {
+            "name": "authority_activation_when_ready",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "message": "Position Workforce Authority activated for this brand.",
+                "status": {
+                    "brand_id": 1,
+                    "authority_source": "positions",
+                    "authority_label": "Positions & Seats",
+                    "banner": "Positions & Seats are authoritative.",
+                    "row": {
+                        "brand_id": 1,
+                        "authority_source": "positions",
+                        "activated_at": "2026-07-24 06:29:36",
+                        "activated_by_user_id": 1,
+                        "activation_reason": "WRV1 harness temporary activate",
+                        "rolled_back_at": null,
+                        "rolled_back_by_user_id": null,
+                        "rollback_reason": null,
+                        "updated_by_user_id": 1,
+                        "created_at": "2026-07-24 06:29:36",
+                        "updated_at": null
+                    },
+                    "readiness": {
+                        "brand_id": 1,
+                        "status": "READY",
+                        "ready": true,
+                        "blockers": [],
+                        "blocker_count": 0,
+                        "checked_at": "2026-07-24T06:29:36+00:00"
+                    },
+                    "can_activate": false,
+                    "can_rollback": true,
+                    "recruitment_note": "Recruitment Workforce continues using hrms_headcount_plans until a future cutover."
+                }
+            }
+        },
+        {
+            "name": "authority_rollback",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "message": "Rolled back to legacy_headcount authority.",
+                "status": {
+                    "brand_id": 1,
+                    "authority_source": "legacy_headcount",
+                    "authority_label": "Legacy Headcount",
+                    "banner": "Position workforce is in reconciliation mode.",
+                    "row": {
+                        "brand_id": 1,
+                        "authority_source": "legacy_headcount",
+                        "activated_at": "2026-07-24 06:29:36",
+                        "activated_by_user_id": 1,
+                        "activation_reason": "WRV1 harness temporary activate",
+                        "rolled_back_at": "2026-07-24 06:29:36",
+                        "rolled_back_by_user_id": 1,
+                        "rollback_reason": "WRV1 harness rollback",
+                        "updated_by_user_id": 1,
+                        "created_at": "2026-07-24 06:29:36",
+                        "updated_at": "2026-07-24 06:29:36"
+                    },
+                    "readiness": {
+                        "brand_id": 1,
+                        "status": "READY",
+                        "ready": true,
+                        "blockers": [],
+                        "blocker_count": 0,
+                        "checked_at": "2026-07-24T06:29:36+00:00"
+                    },
+                    "can_activate": true,
+                    "can_rollback": false,
+                    "recruitment_note": "Recruitment Workforce continues using hrms_headcount_plans until a future cutover."
+                }
+            }
+        },
+        {
+            "name": "production_brand_left_on_legacy",
+            "status": "PASS",
+            "detail": {
+                "source": "legacy_headcount"
+            }
+        },
+        {
+            "name": "posted_brand_isolation_brand1_unchanged",
+            "status": "PASS",
+            "detail": {
+                "brand1": "legacy_headcount",
+                "brand2": "legacy_headcount"
+            }
+        },
+        {
+            "name": "canonical_demand_legacy_source",
+            "status": "PASS",
+            "detail": {
+                "summary": {
+                    "approved_capacity": 5,
+                    "filled": 16,
+                    "vacant": 0,
+                    "recruiting": 16,
+                    "joining": 4,
+                    "unallocated_need": 0,
+                    "unallocated_need_meaning": "legacy_pipeline_gap"
+                }
+            }
+        },
+        {
+            "name": "canonical_demand_positions_source",
+            "status": "PASS",
+            "detail": {
+                "summary": {
+                    "approved_capacity": 7,
+                    "filled": 0,
+                    "vacant": 7,
+                    "recruiting": null,
+                    "joining": null,
+                    "unallocated_need": 7,
+                    "unallocated_need_meaning": "current_vacant_capacity_only"
+                },
+                "notes": [
+                    "Recruiting\/Joining seat allocations are NOT integrated yet.",
+                    "positions-source unallocated_need is CURRENT VACANT CAPACITY ONLY.",
+                    "Do not treat vacant seats as a full hiring pipeline gap."
+                ]
+            }
+        },
+        {
+            "name": "recruitment_output_unchanged",
+            "status": "PASS",
+            "detail": {
+                "before": {
+                    "approved_headcount": 5,
+                    "planned_headcount": 5,
+                    "active_employees": 16,
+                    "joining_soon": 4,
+                    "remaining_recruiting": 16,
+                    "open_jobs": 16,
+                    "pending_requests": 5,
+                    "unallocated_hiring_need": 0,
+                    "remaining_gap": 0,
+                    "overstaffed_roles": 14,
+                    "unplanned_roles": 17,
+                    "planned_roles": 1
+                },
+                "after": {
+                    "approved_headcount": 5,
+                    "planned_headcount": 5,
+                    "active_employees": 16,
+                    "joining_soon": 4,
+                    "remaining_recruiting": 16,
+                    "open_jobs": 16,
+                    "pending_requests": 5,
+                    "unallocated_hiring_need": 0,
+                    "remaining_gap": 0,
+                    "overstaffed_roles": 14,
+                    "unplanned_roles": 17,
+                    "planned_roles": 1
+                }
+            }
+        },
+        {
+            "name": "bootstrap_idempotency",
+            "status": "PASS",
+            "detail": {
+                "first_created": 0,
+                "second_created": 0
+            }
+        },
+        {
+            "name": "exception_accept_idempotent",
+            "status": "FAIL",
+            "detail": {
+                "success": false,
+                "message": "brand_id and employee_id are required.",
+                "code": "BRAND_ISOLATION"
+            }
+        },
+        {
+            "name": "workspace_includes_authority_recon",
+            "status": "PASS",
+            "detail": [
+                "source_label",
+                "source_key",
+                "authority",
+                "authority_banner",
+                "recruitment_link",
+                "coverage",
+                "lookups",
+                "plans",
+                "designations",
+                "org_units",
+                "positions",
+                "vacancies",
+                "parity",
+                "reconciliation",
+                "parity_view",
+                "mapping_issues",
+                "readiness",
+                "demand",
+                "bootstrap",
+                "api_base"
+            ]
+        }
+    ],
+    "generated_at": "2026-07-24T06:29:37+00:00"
+}

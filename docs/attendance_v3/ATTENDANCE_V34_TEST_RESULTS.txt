@@ -1,0 +1,21 @@
+HRMS Attendance V3.4 local results — 2026-11-12
+
+attendance_v34_scope_probe.php
+PASS 16 / FAIL 0
+UNTESTED Real second company without a grant — hrms_users has no other brand/branch pair.
+The empty fixture grant BRV34TEST0001 / BHV34TEST0001 was deleted after the probe.
+Punches stayed at 4 and enrollment id stayed 7.
+
+attendance_v33_external_api_probe.php
+PASS 19 / FAIL 0
+Events 4->4, enrollment 7->7.
+
+attendance_v33_image_url_probe.php
+PASS 10 / FAIL 0
+
+Not executed, by design:
+- Live face revoke, enrollment replace, and a successful new punch.
+- Admin grant and revoke over HTTP (those routes require an HRMS session; unauthenticated calls return 401).
+- Factor HTTP confirmation that a brand is active, a branch belongs to it, or HRMS entitlement is active. No machine-token Factor contract exists.
+- HTTPS rejection on a non-local host beyond the existing untrusted-Host check.
+- A URL without /index.php. AMPPS has no front-controller rewrite.

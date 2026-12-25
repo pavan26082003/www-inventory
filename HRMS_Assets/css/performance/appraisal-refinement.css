@@ -1,0 +1,162 @@
+/* PMS V2 Appraisals – Option 1 structure, Option 3 density. Scoped to Appraisals routes.
+   Uses HRMS tokens only; no fixed palette or global sidebar styling. */
+.performance-v1[data-initial-section="reviews"],
+.performance-v1[data-initial-section="appraisal-detail"] {min-width:0; width:100%;}
+.performance-v1[data-initial-section="reviews"] .pv-shell,
+.performance-v1[data-initial-section="appraisal-detail"] .pv-shell {display:block;min-width:0;width:100%;}
+.performance-v1[data-initial-section="reviews"] [data-pv-content],
+.performance-v1[data-initial-section="appraisal-detail"] [data-pv-content] {max-width:none;min-width:0;width:100%;}
+/* Main cycle screen */
+.performance-v1[data-initial-section="reviews"] .pv-performance-hero{padding:16px 18px;gap:12px;align-items:center;}
+.performance-v1[data-initial-section="reviews"] .pv-performance-hero h1{font-size:23px;letter-spacing:-.025em;}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-kpi-strip{margin:12px 0 8px;min-width:0;}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-kpi-strip .pv-grid.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-kpi-strip .pv-kpi{padding:12px;min-height:96px;min-width:0;}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-kpi-strip .pv-kpi strong{font-size:22px;}
+.performance-v1[data-initial-section="reviews"] .pv-tabs{margin:0 0 12px;gap:5px;min-width:0;overflow-x:auto;}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-register{min-width:0;margin-top:8px;}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-register>.pv-card-head{padding:13px 16px;}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-register>.pv-card-head h3{font-size:15px;}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-scope-note{margin:12px 14px 0;border:1px solid var(--ems-border);border-radius:7px;padding:10px 12px;background:var(--ems-surface-soft);}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-scope-icon{width:32px;height:32px;flex-basis:32px;}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-scope-note p{font-size:12px;}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-filters{display:grid;grid-template-columns:minmax(185px,1.7fr) repeat(3,minmax(140px,1fr));align-items:end;gap:9px;padding:12px 14px;}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-filters .pv-field{margin:0;min-width:0;}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-filters .pv-input{width:100%;min-width:0;}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--ems-surface-soft);}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-actions .pv-ref-selected-label{flex:1 1 230px;font-size:12px;color:var(--ems-text-soft);}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-actions .pv-appraisal-bulk-summary{margin-left:auto;}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-table{margin:0 14px 0;border:1px solid var(--ems-border);border-radius:7px;overflow:auto;max-width:calc(100% - 28px);}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-table .pv-table{width:100%;min-width:900px;}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-table .pv-table td,
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-table .pv-table th{padding:10px 10px;vertical-align:middle;}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-table .pv-person{min-width:140px;}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-footer{padding:12px 14px;gap:9px;flex-wrap:wrap;}
+.performance-v1[data-initial-section="reviews"] .pv-ref-reviewers{gap:3px;flex-wrap:wrap;}
+.performance-v1[data-initial-section="reviews"] .pv-ref-reviewer-chip{font-size:10px;}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-table .pv-btn{white-space:nowrap;}
+/* Dedicated full-page appraisal workflow: no pinned detail column. */
+.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-page{width:100%;max-width:none;gap:12px;}
+.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-page-head{padding:16px 18px;align-items:center;}
+.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-page-head h1{font-size:23px;}
+.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-tabs{background:transparent;margin-top:0;}
+.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-page>.pv-card{min-width:0;}
+.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-page .pv-grid.two{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));}
+.pv-appraisal-stage-card{padding:14px 16px;border:1px solid var(--ems-border);border-radius:8px;background:var(--ems-surface);min-width:0;}
+.pv-appraisal-stage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px;}
+.pv-appraisal-stage-head strong{font-size:14px;font-weight:600;}
+.pv-appraisal-stage-head span{font-size:12px;color:var(--ems-text-soft);}
+.pv-appraisal-stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;}
+.pv-appraisal-stage{position:relative;display:flex;align-items:center;flex-direction:column;gap:5px;text-align:center;padding:0 7px;min-width:0;}
+.pv-appraisal-stage:after{content:"";position:absolute;left:calc(50% + 17px);right:calc(-50% + 17px);top:15px;height:1px;background:var(--ems-border);}
+.pv-appraisal-stage:last-child:after{display:none;}
+.pv-appraisal-stage-symbol{position:relative;z-index:1;display:grid;place-items:center;width:31px;height:31px;border:1px solid var(--ems-border);border-radius:50%;background:var(--ems-surface-soft);color:var(--ems-text-soft);}
+.pv-appraisal-stage-symbol svg{width:15px;height:15px;}
+.pv-appraisal-stage.done .pv-appraisal-stage-symbol{background:color-mix(in srgb,var(--ems-green) 14%,var(--ems-surface));color:var(--ems-green);border-color:var(--ems-green);}
+.pv-appraisal-stage.current .pv-appraisal-stage-symbol{background:color-mix(in srgb,var(--ems-orange) 12%,var(--ems-surface));color:var(--ems-orange);border-color:var(--ems-orange);}
+.pv-appraisal-stage strong{font-weight:600;font-size:12px;}
+.pv-appraisal-stage small{font-size:11px;color:var(--ems-text-soft);}
+.pv-appraisal-stage-note{margin:13px 0 0;padding-top:11px;border-top:1px solid var(--ems-border);font-size:12px;color:var(--ems-text-soft);}
+@media(max-width:1250px){.performance-v1[data-initial-section="reviews"] .pv-appraisal-kpi-strip .pv-grid.kpis{grid-template-columns:repeat(3,minmax(0,1fr));}.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-filters{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:800px){.performance-v1[data-initial-section="reviews"] .pv-appraisal-kpi-strip .pv-grid.kpis{grid-template-columns:repeat(2,minmax(0,1fr));}.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-stat-grid,.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-page .pv-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}.pv-appraisal-stages{overflow-x:auto;grid-template-columns:repeat(5,minmax(120px,1fr));padding-bottom:4px;}}
+@media(max-width:560px){.performance-v1[data-initial-section="reviews"] .pv-appraisal-kpi-strip .pv-grid.kpis{grid-template-columns:1fr 1fr;}.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-filters{grid-template-columns:1fr;}.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-actions .pv-btn{flex:1 1 auto;}.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-stat-grid,.performance-v1[data-initial-section="appraisal-detail"] .pv-detail-page .pv-grid.two{grid-template-columns:1fr;}.pv-appraisal-stage-card{overflow:hidden;}}
+
+
+/* Appraisal register and reviewer queue: focused, full-width Option 2 refinement. */
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-kpi-strip .pv-kpi{border-radius:8px;min-height:108px;align-items:center}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-kpi-strip .pv-kpi>div{min-width:0}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-kpi-strip .pv-kpi small{line-height:1.4}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-register{border-radius:8px}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-scope-note{border-radius:8px}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-table{border-radius:8px}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-table .pv-table td{line-height:1.5}
+.performance-v1[data-initial-section="reviews"] .pv-ref-appraisal-actions{gap:10px}
+.performance-v1[data-initial-section="reviews"] .pv-rr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:13px}
+.performance-v1[data-initial-section="reviews"] .pv-rr-stats>.pv-card{display:grid;gap:4px;padding:15px 16px;min-height:91px}
+.performance-v1[data-initial-section="reviews"] .pv-rr-stats small,.performance-v1[data-initial-section="reviews"] .pv-rr-stats span{font-size:11px;color:var(--ems-text-soft)}
+.performance-v1[data-initial-section="reviews"] .pv-rr-stats strong{font-size:23px;line-height:1.2;font-weight:650;color:var(--ems-text)}
+.performance-v1[data-initial-section="reviews"] .pv-rr-register{overflow:hidden}
+.performance-v1[data-initial-section="reviews"] .pv-rr-register>.pv-card-head{min-height:66px}
+.performance-v1[data-initial-section="reviews"] .pv-rr-list{display:grid}
+.performance-v1[data-initial-section="reviews"] .pv-rr-row{display:grid;grid-template-columns:39px minmax(0,1fr) auto auto;gap:13px;align-items:center;min-width:0;padding:14px 16px;border-top:1px solid var(--ems-border)}
+.performance-v1[data-initial-section="reviews"] .pv-rr-row:hover{background:var(--ems-surface-soft)}
+.performance-v1[data-initial-section="reviews"] .pv-rr-role-icon{display:grid;place-items:center;width:37px;height:37px;border-radius:8px;background:var(--pv-soft-accent);color:var(--pv-accent)}
+.performance-v1[data-initial-section="reviews"] .pv-rr-role-icon svg{width:18px;height:18px}
+.performance-v1[data-initial-section="reviews"] .pv-rr-person{display:grid;gap:3px;min-width:0}
+.performance-v1[data-initial-section="reviews"] .pv-rr-person strong{font-size:13px;line-height:1.35}
+.performance-v1[data-initial-section="reviews"] .pv-rr-person small{font-size:11px;color:var(--ems-text-soft);line-height:1.4}
+.performance-v1[data-initial-section="reviews"] .pv-rr-row .pv-btn{min-width:106px;justify-content:center}
+.performance-v1[data-initial-section="reviews"] .pv-rr-empty{padding:30px 18px;text-align:center;color:var(--ems-text-soft);font-size:12px}
+.pv-app-manager-cta-content{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.pv-app-manager-cta-content strong,.pv-app-manager-cta-content small{display:block}
+.pv-app-manager-cta-content strong{font-size:14px}
+.pv-app-manager-cta-content small{color:var(--ems-text-soft);font-size:12px;margin-top:5px}
+@media(max-width:800px){.performance-v1[data-initial-section="reviews"] .pv-rr-stats{grid-template-columns:1fr 1fr}.performance-v1[data-initial-section="reviews"] .pv-rr-row{grid-template-columns:39px minmax(0,1fr) auto}.performance-v1[data-initial-section="reviews"] .pv-rr-row>.pv-btn{grid-column:2/-1;justify-self:start}}
+@media(max-width:560px){.performance-v1[data-initial-section="reviews"] .pv-rr-stats{grid-template-columns:1fr}.performance-v1[data-initial-section="reviews"] .pv-rr-row{grid-template-columns:39px minmax(0,1fr)}.performance-v1[data-initial-section="reviews"] .pv-rr-status{grid-column:2}.performance-v1[data-initial-section="reviews"] .pv-rr-row>.pv-btn{grid-column:2}}
+
+/* PMS Appraisals Option 1 — Premium Register, October 15, 2026.
+   Page-level refinement only, inherits global HRMS light/dark theme tokens. */
+.performance-v1[data-initial-section="reviews"] .pv-app-premium{display:grid;gap:14px;width:100%;min-width:0}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium>.pv-performance-hero{margin:0}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-nav{min-width:0;margin:0}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-nav .pv-tabs{display:flex;align-items:center;gap:20px;margin:0;padding:0 6px;border-bottom:1px solid var(--ems-border);overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.performance-v1[data-initial-section="reviews"] .pv-appraisal-nav .pv-tabs button{white-space:nowrap}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;min-width:0}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-metric{display:flex;align-items:center;gap:13px;min-width:0;min-height:100px;padding:15px 16px;border-radius:8px;background:var(--ems-surface);box-shadow:var(--ems-shadow-sm)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-metric>div{display:grid;gap:3px;min-width:0}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-metric .pv-app-premium-label{font-size:11px;color:var(--ems-text-soft);font-weight:500}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-metric strong{font-size:24px;line-height:1.1;color:var(--ems-text);font-weight:650;font-variant-numeric:tabular-nums}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-metric small{font-size:11px;color:var(--ems-text-soft);line-height:1.35}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-icon{display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:8px;background:var(--pv-soft-accent);color:var(--pv-accent)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-icon svg{width:19px;height:19px}
+.performance-v1[data-initial-section="reviews"] .pv-app-metric-ready .pv-app-premium-icon{background:var(--pv-soft-good);color:var(--pv-good)}
+.performance-v1[data-initial-section="reviews"] .pv-app-metric-active .pv-app-premium-icon{background:var(--pv-soft-warn);color:var(--pv-warn)}
+.performance-v1[data-initial-section="reviews"] .pv-app-metric-done .pv-app-premium-icon{background:var(--pv-soft-good);color:var(--pv-good)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-register,.performance-v1[data-initial-section="reviews"] .pv-app-premium-panel{min-width:0;margin:0;overflow:hidden;border-radius:8px;background:var(--ems-surface)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-register>.pv-card-head,.performance-v1[data-initial-section="reviews"] .pv-app-premium-panel>.pv-card-head{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:75px;padding:15px 17px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-register>.pv-card-head h3,.performance-v1[data-initial-section="reviews"] .pv-app-premium-panel>.pv-card-head h3{margin:0;font-size:15px;font-weight:650}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-register>.pv-card-head p{margin-top:5px;font-size:12px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-register>.pv-card-head .pv-btn{flex:0 0 auto;white-space:nowrap}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 17px;border-bottom:1px solid var(--ems-border);background:var(--ems-surface-soft)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-intro>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-intro strong{font-size:12px;font-weight:600;color:var(--ems-text)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-intro span{font-size:11px;color:var(--ems-text-soft)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-scope-link{display:inline-flex;align-items:center;gap:5px;color:var(--pv-accent);font-size:11px;font-weight:600;text-decoration:none}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-scope-link svg{width:13px;height:13px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-filters{display:grid;grid-template-columns:minmax(190px,1.5fr) repeat(3,minmax(145px,1fr));align-items:end;gap:11px;padding:13px 17px;border-bottom:1px solid var(--ems-border);background:var(--ems-surface)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-filters .pv-field{min-width:0;margin:0}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-filters .pv-field>span{display:block;font-size:11px;margin-bottom:6px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-filters .pv-input{width:100%;min-width:0;min-height:37px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-bulk{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 17px;border-bottom:1px solid var(--ems-border);background:var(--ems-surface)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-bulk>span{font-size:11px;color:var(--ems-text-soft)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-bulk>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-bulk .pv-btn{font-size:11px;min-height:33px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-table{margin:0;max-width:100%;max-height:min(62vh,730px);overflow:auto;border:0;border-radius:0;scrollbar-width:thin;overscroll-behavior:contain}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-table .pv-table{min-width:1010px;width:100%}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-table .pv-table th{position:sticky;top:0;z-index:1;background:var(--ems-surface-soft);font-size:11px;font-weight:600;padding:11px 12px;white-space:nowrap}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-table .pv-table td{font-size:12px;padding:10px 12px;vertical-align:middle;line-height:1.45}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-table .pv-table th:first-child,.performance-v1[data-initial-section="reviews"] .pv-app-premium-table .pv-table td:first-child{width:38px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-table .pv-person{min-width:165px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-table .pv-person strong{font-size:12px;font-weight:600}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-table .pv-person small{font-size:10px;color:var(--ems-text-soft)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-table td small{display:block;margin-top:3px;color:var(--ems-text-soft);font-size:10px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-dept{display:block;font-weight:600;color:var(--ems-text);font-size:12px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-review-status{display:grid;gap:2px;min-width:110px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-review-status strong{font-weight:600;font-size:11px;color:var(--ems-text)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-review-status small{font-size:10px;line-height:1.45}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-unlaunched{color:var(--ems-text-soft);font-size:11px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-next{font-size:11px;color:var(--ems-text-soft)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-table .pv-btn{padding:6px 11px;min-height:31px;white-space:nowrap;justify-content:center;font-size:11px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 17px;border-top:1px solid var(--ems-border);font-size:11px;color:var(--ems-text-soft)}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-footer>div{display:flex;align-items:center;gap:9px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-footer .pv-btn{min-height:31px;font-size:11px}
+.performance-v1[data-initial-section="reviews"] .pv-app-premium-empty{padding:24px 17px;text-align:center;font-size:12px;color:var(--ems-text-soft)}
+@media(max-width:1200px){.performance-v1[data-initial-section="reviews"] .pv-app-premium-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:950px){.performance-v1[data-initial-section="reviews"] .pv-app-premium-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.performance-v1[data-initial-section="reviews"] .pv-app-premium-metrics,.performance-v1[data-initial-section="reviews"] .pv-app-premium-filters{grid-template-columns:1fr}.performance-v1[data-initial-section="reviews"] .pv-app-premium-register>.pv-card-head{flex-wrap:wrap}.performance-v1[data-initial-section="reviews"] .pv-app-premium-register>.pv-card-head .pv-btn{width:100%;justify-content:center}.performance-v1[data-initial-section="reviews"] .pv-app-premium-bulk,.performance-v1[data-initial-section="reviews"] .pv-app-premium-footer{align-items:stretch;flex-direction:column}.performance-v1[data-initial-section="reviews"] .pv-app-premium-bulk>div{width:100%}.performance-v1[data-initial-section="reviews"] .pv-app-premium-bulk .pv-btn{flex:1}}
+
+/* HR review takeover: contained in the existing reviewer card, not a side panel. */
+.pv-hr-takeover{margin-top:12px;padding:12px;border:1px solid var(--ems-border);border-radius:8px;background:var(--ems-surface-soft);display:grid;gap:10px}
+.pv-hr-takeover .pv-field{width:100%;display:grid;gap:5px}
+.pv-hr-takeover .pv-btn{justify-self:start}

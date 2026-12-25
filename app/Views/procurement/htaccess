@@ -1,0 +1,30 @@
+<IfModule mod_rewrite.c>
+    Options -Indexes
+    RewriteEngine On
+
+    # --------------------------------------------------
+    # Allow existing files and folders directly
+    # Example: CSS, JS, images, uploads
+    # --------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # --------------------------------------------------
+    # Procurement clean URLs
+    # Example:
+    # /procurement/admin?user_id=177&appuser=test@email.com
+    # --------------------------------------------------
+    RewriteRule ^procurement/?$ index.php/procurement/admin [L,QSA]
+    RewriteRule ^procurement/admin/?$ index.php/procurement/admin [L,QSA]
+    RewriteRule ^procurement/admin/page/([A-Za-z0-9_-]+)/?$ index.php/procurement/admin/page/$1 [L,QSA]
+
+    # --------------------------------------------------
+    # CodeIgniter 4 front controller fallback
+    # --------------------------------------------------
+    RewriteRule ^(.*)$ index.php/$1 [L,QSA]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    ErrorDocument 404 index.php
+</IfModule>

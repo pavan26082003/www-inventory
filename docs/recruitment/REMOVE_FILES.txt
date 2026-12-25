@@ -1,0 +1,7 @@
+# No files are marked safe to delete in this stabilization batch.
+
+# Intentionally retained (do not delete):
+# - app/Commands/RecruitmentCommunicationsWork.php (quarantined; documents HTTP process-due)
+# - Hiring Request services/models/tables
+# - RecruitmentV2 stack (mutating paths gated to 410)
+# - Historical acknowledgement / offer template tables

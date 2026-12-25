@@ -1,0 +1,153 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-11T05:15:00.000Z",
+  "__export_source": "hrms.attendance.v3",
+  "resources": [
+    {
+      "_id": "wrk_att_v3",
+      "_type": "workspace",
+      "name": "HRMS Attendance V3",
+      "description": "Local Ampps Attendance V3 APIs"
+    },
+    {
+      "_id": "env_att_v3",
+      "_type": "environment",
+      "parentId": "wrk_att_v3",
+      "name": "Local Ampps",
+      "data": {
+        "base_url": "http://localhost/index.php",
+        "ci_session": "REPLACE_ME",
+        "employee_id": "3222"
+      }
+    },
+    {
+      "_id": "req_health",
+      "_type": "request",
+      "parentId": "wrk_att_v3",
+      "name": "DB Health",
+      "method": "GET",
+      "url": "{{ _.base_url }}/hrms/admin/attendance/db-health",
+      "headers": [
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "parentId": "wrk_att_v3",
+      "name": "Register Employee",
+      "method": "POST",
+      "url": "{{ _.base_url }}/hrms/admin/attendance/employees/{{ _.employee_id }}/register",
+      "headers": [
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_directory",
+      "_type": "request",
+      "parentId": "wrk_att_v3",
+      "name": "Employee Directory",
+      "method": "GET",
+      "url": "{{ _.base_url }}/hrms/admin/attendance/employees/{{ _.employee_id }}/directory",
+      "headers": [
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_enroll",
+      "_type": "request",
+      "parentId": "wrk_att_v3",
+      "name": "Enroll Face (3 JPEG samples)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/hrms/admin/attendance/employees/{{ _.employee_id }}/face",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_confirmed\": true,\n  \"replace\": false,\n  \"samples\": [\n    {\"descriptor\": [], \"image\": \"data:image/jpeg;base64,\"},\n    {\"descriptor\": [], \"image\": \"data:image/jpeg;base64,\"},\n    {\"descriptor\": [], \"image\": \"data:image/jpeg;base64,\"}\n  ]\n}"
+      }
+    },
+    {
+      "_id": "req_face_image",
+      "_type": "request",
+      "parentId": "wrk_att_v3",
+      "name": "Protected Face Image Sample 1",
+      "method": "GET",
+      "url": "{{ _.base_url }}/hrms/admin/attendance/employees/{{ _.employee_id }}/face-image/1",
+      "headers": [
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_sync",
+      "_type": "request",
+      "parentId": "wrk_att_v3",
+      "name": "Encrypted Template Sync",
+      "method": "GET",
+      "url": "{{ _.base_url }}/hrms/admin/attendance/face-templates/sync",
+      "headers": [
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_verify",
+      "_type": "request",
+      "parentId": "wrk_att_v3",
+      "name": "Face Verify",
+      "method": "POST",
+      "url": "{{ _.base_url }}/hrms/admin/attendance/face-test/verify",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_for_test\": true,\n  \"descriptor\": []\n}"
+      }
+    },
+    {
+      "_id": "req_checkin",
+      "_type": "request",
+      "parentId": "wrk_att_v3",
+      "name": "Punch Check In",
+      "method": "POST",
+      "url": "{{ _.base_url }}/hrms/admin/attendance/face-test/punch",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_for_test\": true,\n  \"punch_type\": \"check_in\",\n  \"descriptor\": []\n}"
+      }
+    },
+    {
+      "_id": "req_checkout",
+      "_type": "request",
+      "parentId": "wrk_att_v3",
+      "name": "Punch Check Out",
+      "method": "POST",
+      "url": "{{ _.base_url }}/hrms/admin/attendance/face-test/punch",
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_for_test\": true,\n  \"punch_type\": \"check_out\",\n  \"descriptor\": []\n}"
+      }
+    }
+  ]
+}

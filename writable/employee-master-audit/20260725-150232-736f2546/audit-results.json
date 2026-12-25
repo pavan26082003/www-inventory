@@ -1,0 +1,25 @@
+{
+    "started_at": "2026-07-25T15:02:32+00:00",
+    "run_id": "20260725-150232-736f2546",
+    "out_dir": "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-150232-736f2546",
+    "state_path": "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-150232-736f2546/fixture-state.json",
+    "base_url": "http://localhost/index.php",
+    "pass": 0,
+    "fail": 1,
+    "not_tested": 0,
+    "tests": [
+        {
+            "area": "Harness",
+            "name": "unhandled_exception",
+            "status": "FAIL",
+            "detail": {
+                "message": "Required HRMS permission is missing: users.manage",
+                "file": "C:\\Program Files\\Ampps\\www\\tests\\employees\\run_employee_master_audit.php",
+                "line": 223
+            }
+        }
+    ],
+    "cleanup": [],
+    "finished_at": "2026-07-25T15:02:33+00:00",
+    "ready": false
+}

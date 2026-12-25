@@ -1,0 +1,83 @@
+{
+    "database": "inventory_db",
+    "mode": "preflight_readonly",
+    "information_schema_used": false,
+    "destructive_ops": false,
+    "actions": [
+        {
+            "object": "inventory_outbound_execution_allocations",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_outbound_return_allocations",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_outbound_return_lines.batch_id",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_outbound_return_lines.serial_id",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_outbound_dispatches.transport_mode",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_outbound_dispatches.estimated_departure_at",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_outbound_dispatches.estimated_delivery_at",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_outbound_dispatches.transport_remarks",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_inbound_deliveries.exception_posting_status",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_inbound_deliveries.exception_posting_error",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_inbound_deliveries.exception_posted_at",
+            "action": "skip_exists",
+            "exists": true
+        },
+        {
+            "object": "inventory_stock_vouchers.uq_inv_stock_voucher_idempotency",
+            "action": "skip_exists",
+            "exists": true,
+            "note": null
+        },
+        {
+            "object": "migration:20260806_inventory_core_workflow_execution_returns_v1",
+            "action": "already_recorded",
+            "exists": true
+        },
+        {
+            "object": "migration:20260806_inventory_core_workflow_alters_v1",
+            "action": "already_recorded",
+            "exists": true
+        }
+    ],
+    "summary": {
+        "would_change": 0,
+        "already_applied": 14
+    }
+}

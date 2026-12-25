@@ -1,0 +1,762 @@
+/* =========================================================
+   FinCore Module Pages — unified UI (excludes Dashboard)
+   Header → KPI (4 in one row) → Filters → Table → Charts
+   Dashboard (.fincore-dashboard-page) keeps its own styles.
+========================================================= */
+
+.finance-page:not(.fincore-dashboard-page) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+/* ---- Module headers (match dashboard look, not applied to dashboard) ---- */
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-page-head,
+    .vc-head,
+    .ap-head,
+    .ar-head,
+    .bc-head,
+    .inv-head,
+    .as-head,
+    .tx-head,
+    .pay-head
+) {
+    order: 1 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+    flex-wrap: wrap !important;
+    margin: 0 !important;
+    padding: 18px 20px !important;
+    border: 1px solid var(--erp-line, #e2e8f0) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(180deg, var(--erp-surface, #fff) 0%, var(--erp-surface-soft, #f8fbff) 100%) !important;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-title h1,
+    .vc-title h1,
+    .ap-title h1,
+    .ar-title h1,
+    .bc-title h1,
+    .inv-title h1,
+    .as-title h1,
+    .tx-title h1,
+    .pay-title h1
+) {
+    margin: 0 0 6px !important;
+    font-size: 24px !important;
+    line-height: 1.1 !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--erp-text, #111827) !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-title p,
+    .vc-title p,
+    .ap-title p,
+    .ar-title p,
+    .bc-title p,
+    .inv-title p,
+    .as-title p,
+    .tx-title p,
+    .pay-title p
+) {
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--erp-muted, #64748b) !important;
+    line-height: 1.35 !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-head-actions,
+    .vc-top-actions,
+    .ap-top-actions,
+    .ar-top-actions,
+    .bc-toolbar,
+    .inv-toolbar,
+    .as-toolbar,
+    .tx-toolbar,
+    .pay-toolbar
+) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+}
+
+/* ---- KPI rows: up to 6 compact horizontal cards ---- */
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-kpi-row,
+    .vc-kpi-row,
+    .ap-kpi-row,
+    .ar-kpi-row,
+    .bc-kpi-row,
+    .inv-kpi-row,
+    .as-kpi-row,
+    .tx-kpi-row,
+    .pay-kpi-row,
+    .ac-kpi-row
+) {
+    order: 2 !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 188px), 1fr)) !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-kpi-row,
+    .vc-kpi-row,
+    .ap-kpi-row,
+    .ar-kpi-row,
+    .bc-kpi-row,
+    .inv-kpi-row,
+    .as-kpi-row,
+    .tx-kpi-row,
+    .pay-kpi-row,
+    .ac-kpi-row
+) > *:nth-child(n+7) {
+    display: flex !important;
+}
+
+.fincore-rp-page .rp-kpis {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+/* ---- Compact horizontal KPI cards (module pages only) ---- */
+.finance-page:not(.fincore-dashboard-page) :is(
+    .fc-kpi-card,
+    .gl-kpi,
+    .vc-kpi,
+    .ap-kpi,
+    .ar-kpi,
+    .bc-kpi,
+    .inv-kpi,
+    .as-kpi,
+    .tx-kpi,
+    .pay-kpi,
+    .ac-kpi
+),
+.fincore-rp-page .rp-kpi {
+    min-height: 108px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    column-gap: 0 !important;
+    row-gap: 0 !important;
+    padding: 16px 18px 14px !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--erp-line, #e0e0e0) !important;
+    background: var(--erp-surface, #ffffff) !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    transition: border-color 0.16s ease !important;
+    appearance: none !important;
+    font: inherit !important;
+    color: inherit !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .fc-kpi-card.is-expanded,
+    .gl-kpi.is-expanded,
+    .ap-kpi.is-expanded,
+    .ar-kpi.is-expanded,
+    .bc-kpi.is-expanded,
+    .inv-kpi.is-expanded,
+    .as-kpi.is-expanded,
+    .tx-kpi.is-expanded,
+    .pay-kpi.is-expanded,
+    .ac-kpi.is-expanded
+) {
+    grid-column: 1 / -1 !important;
+    order: 99 !important;
+    align-items: start !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    padding-bottom: 12px !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-detail {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid rgba(255, 153, 0, 0.12) !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-detail-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-detail-head strong {
+    color: #08132c !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-detail-head span {
+    color: #667085 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-detail-table {
+    max-height: 220px !important;
+    overflow: auto !important;
+    border: 1px solid rgba(255, 153, 0, 0.08) !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-detail-table table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-detail-table th,
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-detail-table td {
+    padding: 8px 10px !important;
+    border-bottom: 1px solid rgba(255, 153, 0, 0.08) !important;
+    text-align: left !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-detail-table th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1 !important;
+    color: #475569 !important;
+    background: #f8fafc !important;
+    font-weight: 700 !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-detail-table tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .ap-detail-panel,
+    .ar-detail-panel,
+    .pay-detail,
+    .as-detail,
+    .bc-detail,
+    .tx-detail,
+    .inv-detail,
+    .gl-detail-card
+) {
+    display: none !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .fc-kpi-card:hover,
+    .gl-kpi:hover,
+    .vc-kpi:hover,
+    .ap-kpi:hover,
+    .ar-kpi:hover,
+    .bc-kpi:hover,
+    .inv-kpi:hover,
+    .as-kpi:hover,
+    .tx-kpi:hover,
+    .pay-kpi:hover,
+    .ac-kpi:hover,
+    .fc-kpi-card.is-active,
+    .gl-kpi.is-active,
+    .ap-kpi.is-active,
+    .ar-kpi.is-active,
+    .bc-kpi.is-active,
+    .inv-kpi.is-active,
+    .as-kpi.is-active,
+    .tx-kpi.is-active,
+    .pay-kpi.is-active,
+    .ac-kpi.is-active
+) {
+    transform: translateY(-1px) !important;
+    border-color: rgba(255, 153, 0, 0.28) !important;
+    box-shadow: 0 12px 28px rgba(255, 153, 0, 0.12) !important;
+    background: linear-gradient(135deg, rgba(255, 153, 0, 0.06), var(--erp-surface, #fff)) !important;
+}
+
+.fincore-rp-page .rp-kpi:hover,
+.fincore-rp-page .rp-kpi.is-active {
+    transform: translateY(-1px) !important;
+    border-color: rgba(255, 153, 0, 0.28) !important;
+    box-shadow: 0 12px 28px rgba(255, 153, 0, 0.12) !important;
+    background: linear-gradient(135deg, rgba(255, 153, 0, 0.06), var(--rp-card, #fff)) !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .fc-kpi-icon,
+    .gl-kpi-icon,
+    .vc-kpi-icon,
+    .ap-kpi-icon,
+    .ar-kpi-icon,
+    .bc-kpi-icon,
+    .inv-kpi-icon,
+    .as-kpi-icon,
+    .tx-kpi-icon,
+    .pay-kpi-icon
+) {
+    display: none !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .fc-kpi-icon svg,
+    .gl-kpi-icon svg,
+    .ap-kpi-icon svg,
+    .ar-kpi-icon svg,
+    .bc-kpi-icon svg,
+    .inv-kpi-icon svg,
+    .as-kpi-icon svg,
+    .tx-kpi-icon svg,
+    .pay-kpi-icon svg
+) {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-icon.blue,
+.finance-page:not(.fincore-dashboard-page) .gl-kpi-icon.blue,
+.finance-page:not(.fincore-dashboard-page) .ap-kpi-icon.blue,
+.finance-page:not(.fincore-dashboard-page) .ar-kpi-icon.blue,
+.finance-page:not(.fincore-dashboard-page) .bc-kpi-icon.blue,
+.finance-page:not(.fincore-dashboard-page) .inv-kpi-icon.blue,
+.finance-page:not(.fincore-dashboard-page) .as-kpi-icon.blue,
+.finance-page:not(.fincore-dashboard-page) .tx-kpi-icon.blue,
+.finance-page:not(.fincore-dashboard-page) .pay-kpi-icon.blue { color: var(--erp-info, #68baea) !important; background: var(--erp-info-soft, #e8f0fe) !important; }
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-icon.green,
+.finance-page:not(.fincore-dashboard-page) .gl-kpi-icon.green,
+.finance-page:not(.fincore-dashboard-page) .ap-kpi-icon.green,
+.finance-page:not(.fincore-dashboard-page) .ar-kpi-icon.green,
+.finance-page:not(.fincore-dashboard-page) .bc-kpi-icon.green,
+.finance-page:not(.fincore-dashboard-page) .inv-kpi-icon.green,
+.finance-page:not(.fincore-dashboard-page) .as-kpi-icon.green,
+.finance-page:not(.fincore-dashboard-page) .tx-kpi-icon.green,
+.finance-page:not(.fincore-dashboard-page) .pay-kpi-icon.green { color: var(--erp-success, #137333) !important; background: var(--erp-success-soft, #e6f4ea) !important; }
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-icon.orange,
+.finance-page:not(.fincore-dashboard-page) .gl-kpi-icon.orange,
+.finance-page:not(.fincore-dashboard-page) .ap-kpi-icon.orange,
+.finance-page:not(.fincore-dashboard-page) .ar-kpi-icon.orange,
+.finance-page:not(.fincore-dashboard-page) .bc-kpi-icon.orange,
+.finance-page:not(.fincore-dashboard-page) .inv-kpi-icon.orange,
+.finance-page:not(.fincore-dashboard-page) .as-kpi-icon.orange,
+.finance-page:not(.fincore-dashboard-page) .tx-kpi-icon.orange,
+.finance-page:not(.fincore-dashboard-page) .pay-kpi-icon.orange { color: var(--erp-warning, #8d6605) !important; background: var(--erp-warning-soft, #fef7e0) !important; }
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-icon.red,
+.finance-page:not(.fincore-dashboard-page) .gl-kpi-icon.red,
+.finance-page:not(.fincore-dashboard-page) .ap-kpi-icon.red,
+.finance-page:not(.fincore-dashboard-page) .ar-kpi-icon.red,
+.finance-page:not(.fincore-dashboard-page) .bc-kpi-icon.red,
+.finance-page:not(.fincore-dashboard-page) .inv-kpi-icon.red,
+.finance-page:not(.fincore-dashboard-page) .as-kpi-icon.red,
+.finance-page:not(.fincore-dashboard-page) .tx-kpi-icon.red,
+.finance-page:not(.fincore-dashboard-page) .pay-kpi-icon.red { color: var(--erp-danger, #b3261e) !important; background: var(--erp-danger-soft, #fce8e6) !important; }
+
+.finance-page:not(.fincore-dashboard-page) .fc-kpi-icon.purple { color: var(--erp-primary, #537D96) !important; background: var(--erp-primary-soft, #e8f0fe) !important; }
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .fc-kpi-copy,
+    .gl-kpi-copy,
+    .vc-kpi-copy,
+    .ap-kpi > .fc-kpi-copy,
+    .ar-kpi > .fc-kpi-copy,
+    .pay-kpi > .fc-kpi-copy,
+    .bc-kpi > .fc-kpi-copy,
+    .inv-kpi > .fc-kpi-copy,
+    .as-kpi > .fc-kpi-copy,
+    .tx-kpi > .fc-kpi-copy,
+    .ac-kpi > .fc-kpi-copy
+) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: 100% !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    overflow: visible !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .fc-kpi-copy small,
+    .gl-kpi-copy small,
+    .vc-kpi-copy small,
+    .ap-kpi small,
+    .ar-kpi small,
+    .bc-kpi-title,
+    .inv-kpi-title,
+    .as-kpi-title,
+    .tx-kpi-title,
+    .pay-kpi small,
+    .ac-kpi small
+) {
+    display: block !important;
+    color: #34405d !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    margin: 0 0 6px !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.fincore-rp-page .rp-kpi small {
+    display: block !important;
+    color: #667085 !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    margin: 0 0 2px !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .fc-kpi-copy strong,
+    .gl-kpi-copy strong,
+    .vc-kpi-copy strong,
+    .ap-kpi strong,
+    .ar-kpi strong,
+    .bc-kpi-value,
+    .inv-kpi-value,
+    .as-kpi-value,
+    .tx-kpi-value,
+    .pay-kpi strong,
+    .ac-kpi strong
+) {
+    display: block !important;
+    color: #08132c !important;
+    font-size: clamp(18px, max(14cqi, calc(var(--kpi-cw, 200px) * 0.145)), 36px) !important;
+    font-weight: 760 !important;
+    letter-spacing: -0.035em !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .ap-kpi,
+    .ar-kpi,
+    .pay-kpi,
+    .gl-kpi,
+    .vc-kpi,
+    .bc-kpi,
+    .inv-kpi,
+    .as-kpi,
+    .tx-kpi,
+    .ac-kpi
+) > .fc-kpi-copy > strong {
+    display: block !important;
+    color: #08132c !important;
+    font-size: clamp(18px, max(14cqi, calc(var(--kpi-cw, 200px) * 0.145)), 36px) !important;
+    font-weight: 760 !important;
+    letter-spacing: -0.035em !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.fincore-rp-page .rp-kpi strong {
+    display: block !important;
+    color: #08132c !important;
+    font-size: clamp(18px, max(14cqi, calc(var(--kpi-cw, 200px) * 0.145)), 36px) !important;
+    font-weight: 760 !important;
+    letter-spacing: -0.035em !important;
+    line-height: 1.1 !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .fc-kpi-copy .note,
+    .gl-kpi-note,
+    .vc-kpi-copy em,
+    .ap-kpi .note,
+    .ar-kpi .note,
+    .bc-kpi-note,
+    .inv-kpi-note,
+    .as-kpi-note,
+    .tx-kpi-note,
+    .pay-kpi .note,
+    .ac-kpi .note
+) {
+    display: block !important;
+    margin-top: 6px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+    color: var(--erp-success, #059669) !important;
+    font-style: normal !important;
+    width: auto !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.fincore-rp-page .rp-kpi .note {
+    display: inline-flex !important;
+    margin-top: 3px !important;
+    font-size: 8px !important;
+    font-weight: 700 !important;
+    color: var(--rp-muted, #667085) !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(.vc-kpi-copy em) {
+    color: var(--erp-muted, #64748b) !important;
+    background: rgba(148, 163, 184, 0.12) !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(.note.is-down, .note.is-bad, .gl-kpi-note.is-bad, .gl-kpi-note.is-warn) {
+    color: var(--erp-danger, #dc2626) !important;
+    background: transparent !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(.note.is-warn, .gl-kpi-note.is-warn) {
+    color: var(--erp-warning, #d97706) !important;
+    background: rgba(217, 119, 6, 0.12) !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(.ap-kpi::after, .ar-kpi::after, .bc-kpi::after, .inv-kpi::after, .as-kpi::after, .tx-kpi::after, .pay-kpi::after) {
+    display: none !important;
+}
+
+.fc-kpi-empty {
+    grid-column: 1 / -1;
+    padding: 24px;
+    border: 1px dashed var(--erp-line, #e2e8f0);
+    border-radius: 18px;
+    text-align: center;
+    color: var(--erp-muted, #64748b);
+    font-size: 13px;
+}
+
+/* ---- Filters / toolbars ---- */
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-filters,
+    .vc-filters,
+    .ap-filters,
+    .ar-filters,
+    .bc-filters,
+    .bc-card.bc-filters,
+    .inv-filters,
+    .as-filters,
+    .tx-filters,
+    .tx-card.tx-filters,
+    .pay-filters
+) {
+    order: 3 !important;
+}
+
+.vc-detail-panel { order: 6 !important; }
+.vc-record-detail { order: 7 !important; }
+
+/* ---- Main table panels ---- */
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-workspace-grid,
+    .gl-main-panel,
+    .vc-main-panel,
+    .ap-main-card,
+    .ar-main-card,
+    .bc-main-card,
+    .inv-main-card,
+    .as-main-card,
+    .tx-main-card,
+    .pay-main-card
+) {
+    order: 4 !important;
+}
+
+.gl-workspace-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+.gl-main-panel { width: 100% !important; }
+
+/* ---- Charts ---- */
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-bottom-analytics,
+    .ap-analytics-bottom,
+    .ar-bottom-grid,
+    .inv-charts,
+    .as-charts,
+    .tx-charts,
+    .pay-charts
+) {
+    order: 5 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+.bc-charts,
+.bc-chart,
+[data-bc-chart] {
+    display: none !important;
+}
+
+.bc-detail,
+.gl-detail-card,
+.ap-detail-panel,
+.vc-record-detail,
+.gl-record-detail,
+.bc-bank-payment-queue {
+    order: 6 !important;
+}
+
+/* ---- Primary / Create buttons (module pages only) ---- */
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-primary-btn,
+    .vc-primary-btn,
+    .ap-primary-btn,
+    .ar-primary-btn,
+    .bc-primary-btn,
+    .inv-primary-btn,
+    .as-primary-btn,
+    .tx-primary-btn,
+    .pay-primary-btn,
+    .fr-btn.fr-btn-primary,
+    .fr-btn-primary,
+    [data-gl-action="create"],
+    [data-vc-action="create"],
+    [data-ap-action="create"],
+    [data-ar-action="create"],
+    [data-bc-action="create"],
+    [data-inv-action="create"],
+    [data-as-action="create"],
+    [data-tax-action="create"],
+    [data-budget-action="create"],
+    [data-pay-action="create"]
+) {
+    min-height: 32px !important;
+    padding: 0 16px !important;
+    border-radius: 3px !important;
+    border: 1px solid var(--erp-primary, #537D96) !important;
+    background: var(--erp-primary, #537D96) !important;
+    color: var(--erp-on-primary, #ffffff) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+    transition: background 0.18s ease, border-color 0.18s ease !important;
+}
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-primary-btn,
+    .vc-primary-btn,
+    .ap-primary-btn,
+    .ar-primary-btn,
+    .bc-primary-btn,
+    .inv-primary-btn,
+    .as-primary-btn,
+    .tx-primary-btn,
+    .pay-primary-btn,
+    .fr-btn.fr-btn-primary,
+    .fr-btn-primary
+):hover {
+    background: var(--erp-primary-hover, #456a80) !important;
+    color: var(--erp-on-primary, #ffffff) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.finance-page:not(.fincore-dashboard-page) :is(
+    .gl-primary-btn:hover,
+    .vc-primary-btn:hover,
+    .ap-primary-btn:hover,
+    .ar-primary-btn:hover,
+    .bc-primary-btn:hover,
+    .inv-primary-btn:hover,
+    .as-primary-btn:hover,
+    .tx-primary-btn:hover,
+    .pay-primary-btn:hover,
+    .fr-btn.fr-btn-primary:hover
+) {
+    transform: none !important;
+    background: var(--erp-primary-hover, #456a80) !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 1320px) {
+    .finance-page:not(.fincore-dashboard-page) :is(
+        .gl-kpi-row, .vc-kpi-row, .ap-kpi-row, .ar-kpi-row,
+        .bc-kpi-row, .inv-kpi-row, .as-kpi-row, .tx-kpi-row, .pay-kpi-row, .ac-kpi-row
+    ) {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 1100px) {
+    .finance-page:not(.fincore-dashboard-page) :is(
+        .gl-kpi-row, .vc-kpi-row, .ap-kpi-row, .ar-kpi-row,
+        .bc-kpi-row, .inv-kpi-row, .as-kpi-row, .tx-kpi-row, .pay-kpi-row, .ac-kpi-row
+    ) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .finance-page:not(.fincore-dashboard-page) :is(
+        .gl-bottom-analytics, .ap-analytics-bottom, .ar-bottom-grid,
+        .inv-charts, .as-charts, .tx-charts, .pay-charts
+    ) {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 620px) {
+    .finance-page:not(.fincore-dashboard-page) :is(
+        .gl-kpi-row, .vc-kpi-row, .ap-kpi-row, .ar-kpi-row,
+        .bc-kpi-row, .inv-kpi-row, .as-kpi-row, .tx-kpi-row, .pay-kpi-row, .ac-kpi-row
+    ) {
+        grid-template-columns: 1fr !important;
+    }
+
+    .fincore-rp-page .rp-kpis {
+        grid-template-columns: 1fr !important;
+    }
+
+    .finance-page:not(.fincore-dashboard-page) :is(.fc-kpi-copy strong, .ap-kpi strong, .bc-kpi-value) {
+        white-space: normal !important;
+    }
+
+    .finance-page:not(.fincore-dashboard-page) :is(.ap-head, .ar-head, .bc-head) {
+        flex-direction: column !important;
+    }
+}

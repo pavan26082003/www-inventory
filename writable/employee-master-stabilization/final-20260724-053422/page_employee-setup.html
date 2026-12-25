@@ -1,0 +1,36 @@
+<div class="hrms-page employees-setup-page" data-setup-url="http://localhost/index.php/hrms/admin/employees/setup-data">
+  <div class="page-header-row">
+    <div>
+      <h2 class="page-title">Employee Setup</h2>
+      <p class="page-subtitle">Master configuration for departments, designations, and branches. Organization aggregates these for navigation only.</p>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-item"><span class="kpi-label">Branches</span><span class="kpi-value">5</span></div>
+    <div class="kpi-item"><span class="kpi-label">Departments</span><span class="kpi-value">15</span></div>
+    <div class="kpi-item"><span class="kpi-label">Designations</span><span class="kpi-value">22</span></div>
+  </div>
+
+  <div class="setup-link-grid">
+          <a class="setup-link-card" href="#departments" data-route="departments">
+        <strong>Departments</strong>
+        <span>Open master page</span>
+      </a>
+          <a class="setup-link-card" href="#designations" data-route="designations">
+        <strong>Designations</strong>
+        <span>Open master page</span>
+      </a>
+          <a class="setup-link-card" href="#branches" data-route="branches">
+        <strong>Branches</strong>
+        <span>Open master page</span>
+      </a>
+      </div>
+</div>
+<style>
+.employees-setup-page .page-header-row{margin-bottom:1rem}
+.employees-setup-page .kpi-strip{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+.employees-setup-page .kpi-item{display:flex;flex-direction:column;min-width:7rem}
+.employees-setup-page .setup-link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem}
+.employees-setup-page .setup-link-card{display:flex;flex-direction:column;gap:.35rem;padding:1rem;border:1px solid var(--ems-border, rgba(0,0,0,.12));border-radius:8px;text-decoration:none;color:inherit}
+</style>

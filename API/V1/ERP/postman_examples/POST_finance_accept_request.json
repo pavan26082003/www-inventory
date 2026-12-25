@@ -1,0 +1,14 @@
+{
+  "module": "finance",
+  "accepted_by_user_id": 177,
+  "local_reference": {
+    "reference_type": "finance_request",
+    "reference_id": 1,
+    "reference_no": "FIN-REQ-001"
+  },
+  "status": {
+    "request_status": "accepted",
+    "approval_status": "pending"
+  },
+  "remarks": "Finance request created from procurement vendor invoice"
+}

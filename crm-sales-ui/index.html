@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus ERP · Sales Management</title>
+  <script>
+    (function () {
+      var d = { theme: "light", accent: "blue", density: "comfortable", radius: "soft", motion: "full", header: "glass", contrast: "standard", accentHex: "#1a73e8" };
+      try { var s = JSON.parse(localStorage.getItem("sc_appearance") || "null"); if (s) Object.assign(d, s); }
+      catch (e) {}
+      if (!localStorage.getItem("sc_appearance") && localStorage.getItem("sc_theme")) d.theme = localStorage.getItem("sc_theme");
+      var theme = d.theme === "system"
+        ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        : d.theme;
+      var r = document.documentElement;
+      r.setAttribute("data-theme", theme);
+      r.setAttribute("data-theme-pref", d.theme);
+      r.setAttribute("data-accent", d.accent || "blue");
+      r.setAttribute("data-density", d.density || "comfortable");
+      r.setAttribute("data-radius", d.radius || "soft");
+      r.setAttribute("data-motion", d.motion || "full");
+      r.setAttribute("data-header", d.header || "glass");
+      r.setAttribute("data-contrast", d.contrast || "standard");
+      r.style.setProperty("--brand-custom", d.accentHex || "#1a73e8");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css?v=20261013a">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="erp-bar">
+      <a class="erp-logo" href="#sales/dashboard"><span class="mark">N</span> Nexus ERP · Sales</a>
+      <nav class="erp-nav">
+        <a href="#sales/dashboard" data-mod="sales"><i data-lucide="briefcase"></i> <span>Sales</span></a>
+      </nav>
+      <div class="erp-spacer"></div>
+      <select class="erp-pill" id="roleSelect" data-role title="Demo role — UI only">
+        <option>Owner / Admin</option>
+      </select>
+    </div>
+
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" title="Menu"><i data-lucide="menu"></i></button>
+      <div class="search-wrap">
+        <i data-lucide="search" class="search-ico"></i>
+        <input id="globalSearch" placeholder="Search opportunities, quotations, customers, orders, invoices...">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="top-actions">
+        <div class="dropdown">
+          <button class="btn btn-primary btn-sm" id="createBtn"><i data-lucide="plus"></i> <span class="create-label">Create</span></button>
+          <div class="menu" id="createMenu"></div>
+        </div>
+        <div class="dropdown">
+          <button class="icon-btn" id="bellBtn" title="Notifications"><i data-lucide="bell"></i></button>
+          <div class="menu" id="notifMenu" style="width:320px"></div>
+        </div>
+        <a class="icon-btn" href="#settings/appearance" title="Appearance"><i data-lucide="palette"></i></a>
+        <button class="icon-btn" id="themeBtn" data-action="theme" title="Switch theme"><i data-lucide="moon"></i></button>
+        <div class="avatar" title="Anjali Mehta">AM</div>
+      </div>
+    </header>
+
+    <div class="overlay-nav" id="navOverlay"></div>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar"></aside>
+      <main class="main">
+        <div class="page" id="page"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-back" id="modalBack"></div>
+  <div class="drawer-back" id="drawerBack"></div>
+  <aside class="drawer" id="drawer"></aside>
+  <div class="toast-wrap" id="toasts"></div>
+
+  <script src="assets/js/data.js?v=20261013a"></script>
+  <script src="assets/js/api-adapter.js?v=20261013a"></script>
+  <script src="assets/js/ui.js?v=20261013a"></script>
+  <script src="assets/js/sales.js?v=20261013a"></script>
+  <script src="assets/js/app.js?v=20261013a"></script>
+  <script>
+    document.getElementById("createBtn").addEventListener("click", function (e) {
+      e.stopPropagation();
+      SC.toggleMenu("createMenu");
+    });
+    document.getElementById("bellBtn").addEventListener("click", function (e) {
+      e.stopPropagation();
+      var m = document.getElementById("notifMenu");
+      m.innerHTML = SC_DATA.notifications.map(function (n) {
+        return '<div class="menu-item" style="flex-direction:column;align-items:flex-start"><strong>' + SC.esc(n.title) + '</strong><span class="page-sub">' + SC.esc(n.body) + " · " + n.time + "</span></div>";
+      }).join("");
+      SC.toggleMenu("notifMenu");
+    });
+    document.getElementById("menuBtn").addEventListener("click", function () {
+      document.getElementById("sidebar").classList.toggle("mobile-open");
+      document.getElementById("navOverlay").classList.toggle("open");
+    });
+    document.getElementById("navOverlay").addEventListener("click", function () {
+      document.getElementById("sidebar").classList.remove("mobile-open");
+      this.classList.remove("open");
+    });
+    document.getElementById("sidebar").addEventListener("click", function (e) {
+      if (e.target.closest("#collapseSide")) {
+        SC.state.sidebarCollapsed = !SC.state.sidebarCollapsed;
+        SC.renderSidebar(SC.parseHash().module);
+      }
+    });
+  </script>
+</body>
+</html>

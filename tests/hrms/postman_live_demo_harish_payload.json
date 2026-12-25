@@ -1,0 +1,31 @@
+{
+  "mode": "ok",
+  "force_http": 0,
+  "invalid_json": false,
+  "events": [
+    {
+      "event_id": 300101,
+      "event_uid": "POSTMAN-HARISH-20260825-IN",
+      "factor_user_id": 1002,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "POSTMAN-TEST-DEVICE",
+      "device_user_code": "EMP002",
+      "event_at": "2026-08-25T09:04:00+05:30",
+      "event_type": "check_in",
+      "verification_method": "fingerprint"
+    },
+    {
+      "event_id": 300102,
+      "event_uid": "POSTMAN-HARISH-20260825-OUT",
+      "factor_user_id": 1002,
+      "factor_brand_id": "1",
+      "factor_branch_id": 1,
+      "device_uid": "POSTMAN-TEST-DEVICE",
+      "device_user_code": "EMP002",
+      "event_at": "2026-08-25T18:15:00+05:30",
+      "event_type": "check_out",
+      "verification_method": "fingerprint"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+    "brand_id": 1,
+    "tables": {
+        "inventory_items": 0,
+        "inventory_categories": 0,
+        "inventory_item_templates": 0,
+        "inventory_item_attributes": 0,
+        "inventory_product_families": 0,
+        "inventory_boms": 0,
+        "inventory_stock_balances": 0,
+        "inventory_warehouses": 6,
+        "inventory_units": 9,
+        "inventory_settings": 6
+    },
+    "environment": "development",
+    "user_id": 177
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HRMS Attendance Integration — Postman Testing Guide</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #1a1a1a;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  h1 { font-size: 20pt; margin: 0 0 6px; color: #0f172a; }
+  h2 {
+    font-size: 14pt;
+    margin: 22px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #0f766e;
+    color: #0f766e;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 12pt; margin: 16px 0 6px; color: #134e4a; page-break-after: avoid; }
+  p, li { margin: 4px 0; }
+  .meta { color: #475569; font-size: 10pt; margin-bottom: 18px; }
+  .box {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+  }
+  .warn {
+    border-left: 4px solid #d97706;
+    background: #fffbeb;
+    padding: 8px 12px;
+    margin: 10px 0;
+  }
+  .ok {
+    border-left: 4px solid #059669;
+    background: #ecfdf5;
+    padding: 8px 12px;
+    margin: 10px 0;
+  }
+  .danger {
+    border-left: 4px solid #dc2626;
+    background: #fef2f2;
+    padding: 8px 12px;
+    margin: 10px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 8px 0 14px;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #0f766e; color: #fff; }
+  tr:nth-child(even) td { background: #f1f5f9; }
+  code, .mono {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt;
+    background: #e2e8f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.5pt;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+  ol.steps > li { margin: 6px 0; }
+  .step-num {
+    display: inline-block;
+    min-width: 1.5em;
+    font-weight: 700;
+    color: #0f766e;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #ccfbf1;
+    color: #115e59;
+  }
+  .badge-block { background: #fee2e2; color: #991b1b; }
+  .badge-read { background: #dbeafe; color: #1e40af; }
+  footer {
+    margin-top: 28px;
+    padding-top: 10px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 9pt;
+    color: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<h1>HRMS Attendance Integration<br>Postman Testing Guide</h1>
+<p class="meta">
+  Version 2026-11-10 &nbsp;|&nbsp; CodeIgniter 4 / PHP 7.4+ / MySQL<br>
+  Audience: QA / Integration engineers connecting an external face-recognition attendance app to HRMS<br>
+  Companion files:
+  <code>tests/postman/HRMS_Attendance_Integration.postman_collection.json</code>,
+  <code>tests/postman/HRMS_Attendance_Integration.postman_environment.json</code>
+</p>
+
+<div class="ok">
+  <strong>Central rule:</strong> HRMS is the employee authority. <code>attendance_db</code> holds linked Attendance users,
+  encrypted biometric templates and operational punches. Do <em>not</em> create a second employee master.
+  Liveness detection is <strong>not</strong> implemented.
+</div>
+
+<h2>1. What this PDF covers</h2>
+<ol>
+  <li>How to import and configure Postman for the external Attendance Integration APIs</li>
+  <li>Authentication and environment variables</li>
+  <li>Complete API inventory for device integration (service token)</li>
+  <li>Exact request/response contracts</li>
+  <li>Correct Postman test order (run these first)</li>
+  <li>PASS / FAIL / BLOCKED expectations</li>
+  <li>Safety rules (no fake biometrics, no production writes)</li>
+</ol>
+
+<h2>2. Import into Postman</h2>
+<ol class="steps">
+  <li><strong>Import collection:</strong> <code>tests/postman/HRMS_Attendance_Integration.postman_collection.json</code></li>
+  <li><strong>Import environment:</strong> <code>tests/postman/HRMS_Attendance_Integration.postman_environment.json</code></li>
+  <li>Select environment <em>HRMS Attendance Integration (placeholders)</em> in the top-right dropdown</li>
+  <li>Fill variables (see section 3). Never commit real tokens.</li>
+  <li>Send requests in the numbered folder order (section 7).</li>
+</ol>
+
+<div class="box">
+  <strong>Base path used by the collection:</strong><br>
+  <code>{{base_url}}/index.php/api/v1/hrms/attendance/integration/...</code><br>
+  Example local: <code>http://localhost/index.php/api/v1/hrms/attendance/integration/health</code>
+</div>
+
+<h2>3. Environment variables</h2>
+<table>
+  <thead>
+    <tr><th>Variable</th><th>Example / placeholder</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>base_url</code></td><td><code>http://localhost</code></td><td>No trailing slash. Include site root only.</td></tr>
+    <tr><td><code>api_token</code></td><td><code>REPLACE_WITH_INBOUND_TOKEN</code></td><td>From <code>app/Config/HRMS_AttendanceService.local.php</code> → <code>inbound_token</code> (or fallback <code>token</code>). Secret — do not share.</td></tr>
+    <tr><td><code>brand_id</code></td><td><code>BRXXXXXXXX</code></td><td>Factor company key the token may access.</td></tr>
+    <tr><td><code>branch_id</code></td><td><code>BHXXXXXXXX</code></td><td>Active Factor branch of that brand. Required for writes / verify / punch.</td></tr>
+    <tr><td><code>hrms_employee_id</code></td><td>auto from List employees</td><td>HRMS <code>hrms_users.id</code>.</td></tr>
+    <tr><td><code>attendance_user_id</code></td><td>auto when registered</td><td>attendance_db <code>users.id</code> linked to HRMS employee.</td></tr>
+    <tr><td><code>event_id</code></td><td><code>device-evt-001</code></td><td>Unique per punch; reuse to test duplicate/idempotent replay.</td></tr>
+    <tr><td><code>wrong_brand_id</code></td><td><code>BR0000000000</code></td><td>For cross-brand rejection test.</td></tr>
+    <tr><td><code>date</code></td><td><code>YYYY-MM-DD</code></td><td>Punch list / daily report.</td></tr>
+    <tr><td><code>month</code></td><td><code>YYYY-MM</code></td><td>Monthly aggregate.</td></tr>
+  </tbody>
+</table>
+
+<h3>Auth header (any one)</h3>
+<pre>X-HRMS-Attendance-Integration-Token: {{api_token}}
+
+# also accepted:
+Authorization: Bearer {{api_token}}
+X-HRMS-Attendance-Token: {{api_token}}</pre>
+
+<div class="warn">
+  Service tokens do <strong>not</strong> impersonate HRMS administrators.
+  Interactive Attendance Owner / HRMS admin session APIs are a separate path and are not for device clients.
+</div>
+
+<h2>4. Architecture reminder</h2>
+<table>
+  <thead><tr><th>Layer</th><th>Authority</th><th>Stores</th></tr></thead>
+  <tbody>
+    <tr><td>Factor</td><td>Company / branch membership + module gate</td><td>factor_db2</td></tr>
+    <tr><td>HRMS</td><td>Employee master, daily/monthly attendance calc</td><td>hrms_db (<code>hrms_users</code>, <code>hrms_daily_attendance</code>, …)</td></tr>
+    <tr><td>Attendance</td><td>Linked users, encrypted face templates, raw punches</td><td>attendance_db (<code>users</code>, <code>face_data</code>, <code>attendance_events</code>, …)</td></tr>
+    <tr><td>External face app</td><td>Capture descriptors + call HRMS integration APIs</td><td>No employee master of record</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Integration API inventory (device path)</h2>
+<p>Controller: <code>API/V1/HRMS/AttendanceIntegrationApiController.php</code> &nbsp;|&nbsp; Auth: inbound service token</p>
+<table>
+  <thead>
+    <tr><th>Method</th><th>URL</th><th>Purpose</th><th>Branch required?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>GET</td><td><code>/api/v1/hrms/attendance/integration/health</code></td><td>Attendance DB health</td><td>No</td></tr>
+    <tr><td>GET</td><td><code>/api/v1/hrms/attendance/integration/employees</code></td><td>Paginated employee list + registration/face flags</td><td>Optional filter</td></tr>
+    <tr><td>GET</td><td><code>/api/v1/hrms/attendance/integration/employees/{id}</code></td><td>Employee detail</td><td>Optional filter</td></tr>
+    <tr><td>GET</td><td><code>/api/v1/hrms/attendance/integration/employees/{id}/status</code></td><td>Registration + face status</td><td>Optional</td></tr>
+    <tr><td>POST</td><td><code>/api/v1/hrms/attendance/integration/employees/{id}/register</code></td><td>Idempotent HRMS → attendance_db sync</td><td><strong>Yes</strong></td></tr>
+    <tr><td>GET</td><td><code>/api/v1/hrms/attendance/integration/employees/{id}/face</code></td><td>Face enrollment metadata (no descriptors)</td><td>Optional</td></tr>
+    <tr><td>POST</td><td><code>/api/v1/hrms/attendance/integration/employees/{id}/face</code></td><td>Enroll / replace face</td><td><strong>Yes</strong></td></tr>
+    <tr><td>DELETE</td><td><code>/api/v1/hrms/attendance/integration/employees/{id}/face</code></td><td>Revoke face</td><td><strong>Yes</strong></td></tr>
+    <tr><td>POST</td><td><code>/api/v1/hrms/attendance/integration/verify</code></td><td>Server-side face match</td><td><strong>Yes</strong></td></tr>
+    <tr><td>POST</td><td><code>/api/v1/hrms/attendance/integration/punches</code></td><td>Check-in / check-out</td><td><strong>Yes</strong></td></tr>
+    <tr><td>GET</td><td><code>/api/v1/hrms/attendance/integration/punches</code></td><td>Raw punch retrieval</td><td><strong>Yes</strong></td></tr>
+    <tr><td>GET</td><td><code>/api/v1/hrms/attendance/integration/daily</code></td><td>Daily attendance rows</td><td><strong>Yes</strong></td></tr>
+    <tr><td>GET</td><td><code>/api/v1/hrms/attendance/integration/monthly</code></td><td>Monthly aggregate</td><td><strong>Yes</strong></td></tr>
+  </tbody>
+</table>
+
+<div class="box">
+  <strong>HTTP statuses to expect:</strong>
+  200 success &nbsp;|&nbsp; 201 punch created &nbsp;|&nbsp; 401 bad/missing token &nbsp;|&nbsp; 403 brand/branch/scope denied &nbsp;|&nbsp;
+  404 not found &nbsp;|&nbsp; 409 conflict / mapping mismatch &nbsp;|&nbsp; 413 payload too large &nbsp;|&nbsp;
+  422 validation &nbsp;|&nbsp; 503 attendance DB / token not configured
+</div>
+
+<h2>6. Request contracts</h2>
+
+<h3>6.1 List employees</h3>
+<pre>GET .../employees?brand_id={{brand_id}}&amp;branch_id={{branch_id}}&amp;page=1&amp;per_page=50&amp;status=active&amp;q=</pre>
+<p>Safe fields only (no bank, salary, documents, biometric descriptors). Response includes
+<code>hrms_employee_id</code>, code, name, department, designation, branch, status, and
+<code>attendance.registered / attendance_user_id / face_enrolled / stable_attendance_code</code>.</p>
+
+<h3>6.2 Register / sync (idempotent)</h3>
+<pre>POST .../employees/{{hrms_employee_id}}/register
+{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}"
+}</pre>
+
+<h3>6.3 Face enrollment descriptor format (validated)</h3>
+<div class="danger">
+  Do <strong>not</strong> invent biometric sample values. Paste only authorized, consented descriptors from a trusted capture tool.
+  Responses never return stored biometric bytes.
+</div>
+<pre>POST .../employees/{{hrms_employee_id}}/face
+{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}",
+  "consent_confirmed": true,
+  "replace": false,
+  "samples": [
+    [ /* exactly 128 finite floats */ ],
+    [ /* exactly 128 finite floats */ ],
+    [ /* exactly 128 finite floats */ ]
+  ]
+}</pre>
+<ul>
+  <li>Exactly <strong>3</strong> samples</li>
+  <li>Each sample = 128 floats, finite, <code>|v| ≤ 10</code>, non-zero vector norm</li>
+  <li>Samples must be mutually similar (≥ 96 similarity score)</li>
+  <li>Encrypted at rest in attendance_db</li>
+  <li>Invalid short sample arrays must return <strong>422</strong> (collection includes this negative test)</li>
+</ul>
+
+<h3>6.4 Face verification</h3>
+<pre>POST .../verify
+{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}",
+  "consent_confirmed": true,
+  "descriptor": [ /* 128 floats */ ]
+}</pre>
+<p>Matching is brand/branch scoped. <code>liveness_detection</code> is always reported as <code>false</code>.</p>
+
+<h3>6.5 Punch (Check In / Check Out)</h3>
+<pre>POST .../punches
+{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}",
+  "consent_confirmed": true,
+  "punch_type": "check_in",
+  "event_id": "{{event_id}}",
+  "event_at": "2026-11-10 09:05:00",
+  "device_uid": "device-lab-01",
+  "descriptor": [ /* 128 floats — required */ ]
+}</pre>
+<ul>
+  <li>Server verifies the descriptor before saving — <code>recognized=true</code> alone is rejected</li>
+  <li>Optional <code>hrms_employee_id</code> may only confirm the server match (mismatch → 409)</li>
+  <li>Duplicate same <code>event_id</code> is idempotent (expect <code>duplicate: true</code>, no second event row)</li>
+  <li>Does not re-implement OT / late / payroll logic — feeds existing Daily Attendance pipeline</li>
+</ul>
+
+<h3>6.6 Revoke face</h3>
+<pre>DELETE .../employees/{{hrms_employee_id}}/face
+{
+  "brand_id": "{{brand_id}}",
+  "branch_id": "{{branch_id}}",
+  "confirm": true,
+  "reason": "Integration test revocation"
+}</pre>
+<p><span class="badge badge-block">DESTRUCTIVE</span> Use only on consented staging subjects.</p>
+
+<h2>7. Test first in Postman — correct order</h2>
+<div class="ok">
+  Run these in order. Automated assertions are already attached on several collection requests.
+</div>
+<ol class="steps">
+  <li><span class="step-num">1.</span> <strong>Unauthorized token rejection</strong> (Health folder) — expect <span class="badge badge-block">401</span></li>
+  <li><span class="step-num">2.</span> <strong>Integration health</strong> — expect <span class="badge">200</span> (or 503 if attendance_db not configured)</li>
+  <li><span class="step-num">3.</span> <strong>List employees</strong> — expect 200; collection auto-sets <code>hrms_employee_id</code> / <code>attendance_user_id</code></li>
+  <li><span class="step-num">4.</span> <strong>Get employee</strong> + <strong>Registration status</strong></li>
+  <li><span class="step-num">5.</span> <strong>Register / sync employee</strong> — run twice; second call must stay idempotent</li>
+  <li><span class="step-num">6.</span> <strong>Face enrollment status</strong> — metadata only, no descriptors</li>
+  <li><span class="step-num">7.</span> <strong>Invalid enrollment payload rejection</strong> — short samples → <span class="badge badge-block">422</span></li>
+  <li><span class="step-num">8.</span> <strong>Unknown / invalid descriptor rejection</strong> (Verify folder) → <span class="badge badge-block">422</span></li>
+  <li><span class="step-num">9.</span> <span class="badge badge-block">STAGING ONLY</span> Enroll / Verify / Punch with <em>real</em> consented descriptors</li>
+  <li><span class="step-num">10.</span> <strong>Duplicate punch replay</strong> — same <code>event_id</code></li>
+  <li><span class="step-num">11.</span> <strong>List raw punches</strong> for <code>{{date}}</code></li>
+  <li><span class="step-num">12.</span> <strong>Daily</strong> then <strong>Monthly</strong> reports</li>
+  <li><span class="step-num">13.</span> <strong>Cross-brand access rejection</strong> — <code>wrong_brand_id</code> → 401/403/404</li>
+</ol>
+
+<h2>8. PASS / FAIL / BLOCKED checklist</h2>
+<table>
+  <thead><tr><th>Case</th><th>Expected</th><th>Record</th></tr></thead>
+  <tbody>
+    <tr><td>Authorized employee list (own brand/branch)</td><td>200 + employees array</td><td>PASS / FAIL</td></tr>
+    <tr><td>Register sync idempotent</td><td>200 both times; stable attendance_user_id</td><td>PASS / FAIL</td></tr>
+    <tr><td>Face status</td><td>200; no biometric payload</td><td>PASS / FAIL</td></tr>
+    <tr><td>Invalid enrollment</td><td>422</td><td>PASS / FAIL</td></tr>
+    <tr><td>Verify with authorized descriptor</td><td>200 matched / unmatched</td><td>PASS / FAIL / <span class="badge badge-block">BLOCKED</span> if no consented data</td></tr>
+    <tr><td>Wrong-person / unknown face</td><td>422 or matched=false</td><td>PASS / FAIL / BLOCKED</td></tr>
+    <tr><td>Valid punch</td><td>201 created (or 200 duplicate)</td><td>PASS / FAIL / BLOCKED</td></tr>
+    <tr><td>Duplicate punch</td><td>idempotent; no second event</td><td>PASS / FAIL / BLOCKED</td></tr>
+    <tr><td>Punch retrieval</td><td>200 events list</td><td>PASS / FAIL</td></tr>
+    <tr><td>Daily attendance</td><td>200 rows</td><td>PASS / FAIL</td></tr>
+    <tr><td>Bad token</td><td>401</td><td>PASS / FAIL</td></tr>
+    <tr><td>Cross-brand</td><td>401/403/404</td><td>PASS / FAIL</td></tr>
+    <tr><td>Cross-branch write</td><td>403/422</td><td>PASS / FAIL</td></tr>
+  </tbody>
+</table>
+
+<h2>9. Related admin APIs (not for device Postman pack)</h2>
+<p>These remain session-authenticated for the HRMS UI. Do <strong>not</strong> use them as the external device path:</p>
+<ul>
+  <li><code>hrms/admin/attendance/employees/{id}/register|status|face|photo</code> — <code>AttendanceEmployeeApiController</code></li>
+  <li><code>hrms/admin/attendance/face-test/*</code> — local/staging browser terminal only</li>
+  <li><code>hrms/admin/attendance/daily-data</code>, <code>monthly-data</code>, <code>external-sync</code> — UI / outbound sync</li>
+  <li><code>hrms/admin/attendance/self/punch</code> — employee self GPS/camera path</li>
+</ul>
+
+<h2>10. Attendance User ID 73 note</h2>
+<div class="warn">
+  Staging historically mapped Attendance user <code>73</code> ↔ HRMS employee <code>3222</code>
+  (<code>employee_code</code> / stable code like <code>HRMS-3222</code>).
+  Registry identity is explicit: <code>identity_source=hrms</code> + <code>external_user_id</code> + synthetic code.
+  Do <strong>not</strong> match by name/email alone. If a restore creates conflicting rows, reconcile mappings before enroll/punch.
+</div>
+
+<h2>11. Safety rules</h2>
+<ul>
+  <li>Use staging / isolated test data for all writes</li>
+  <li>Never alter production attendance or biometric records during testing</li>
+  <li>Never put real production tokens, secrets, or biometric templates into this PDF, Git, or shared screenshots</li>
+  <li>Do not claim liveness exists</li>
+  <li>Do not accept client-only <code>recognized=true</code> as identity proof</li>
+</ul>
+
+<h2>12. Config required before first green health check</h2>
+<pre>// app/Config/HRMS_AttendanceService.local.php  (DO NOT COMMIT)
+return [
+  'inbound_token' => 'your-long-revocable-secret',
+  // optional:
+  // 'allowed_brands' => ['BRXXXXXXXX'],
+  // 'scopes' => ['*'],
+];</pre>
+<p>Also ensure <code>Attendance_Database</code> is enabled and attendance_db tables exist:
+<code>users</code>, <code>face_data</code>, <code>attendance_events</code>, <code>attendance_sessions</code>.</p>
+
+<footer>
+  Generated for HRMS Attendance Integration Postman testing.<br>
+  Source of truth for routes: <code>app/Config/HRMS_Routes.php</code> (group <code>api/v1/hrms</code> → <code>attendance/integration/*</code>).<br>
+  Additional markdown inventory: <code>docs/hrms/Attendance/HRMS_Attendance_API_Inventory_20261110.md</code>
+  and <code>docs/hrms/Attendance/HRMS_Attendance_Integration_API.md</code>.
+</footer>
+
+</body>
+</html>

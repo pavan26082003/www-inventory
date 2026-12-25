@@ -1,0 +1,69 @@
+﻿+----------------------------------------------+--------+----------+--------+
+| assertion                                    | actual | expected | status |
++----------------------------------------------+--------+----------+--------+
+| one_active_company_root                      |      1 |        1 | PASS   |
+| clean_departments_under_approved_divisions   |      7 |        7 | PASS   |
+| facilities_unit_is_planned_not_active        |      1 |        1 | PASS   |
+| no_duplicate_active_unit_under_same_parent   |      0 |        0 | PASS   |
+| assigned_employee_pointing_at_retired_master |      0 |        0 | PASS   |
+| duplicate_seat_occupancy                     |      0 |        0 | PASS   |
+| multiple_active_primary_assignments          |      0 |        0 | PASS   |
+| cross_brand_assignments                      |      0 |        0 | PASS   |
+| assigned_without_verified_identity           |      0 |        0 | PASS   |
+| four_approved_assignments_still_valid        |      4 |        4 | PASS   |
+| demo_test_users_have_no_assignment           |      0 |        0 | PASS   |
+| ready_kpi_matches_database                   |      4 |        4 | PASS   |
+| recruitment_authority_unchanged              |      1 |        1 | PASS   |
+| headcount_plans_preserved                    |      1 |        1 | PASS   |
+| historical_legacy_departments_preserved      |     11 |       11 | PASS   |
+| retired_departments_not_selectable           |      0 |        0 | PASS   |
+| metronix_brand_untouched                     |      6 |        6 | PASS   |
++----------------------------------------------+--------+----------+--------+
++------+-------------+-----------------------------+------------+---------+-------------+--------------------------+------------------+--------------+
+| id   | code        | name                        | unit_type  | status  | parent_code | compatibility_department | active_positions | filled_seats |
++------+-------------+-----------------------------+------------+---------+-------------+--------------------------+------------------+--------------+
+|   23 | AF-IOT      | Arctic Fox IoT Technologies | company    | active  | NULL        | NULL                     |                0 |            0 |
+|   24 | AF-EXEC     | Executive Office            | division   | active  | AF-IOT      | NULL                     |                0 |            0 |
+|   25 | AF-PE       | Product & Engineering       | division   | active  | AF-IOT      | AF-PE                    |                1 |            1 |
+|   26 | AF-OPS      | Operations & Supply Chain   | division   | active  | AF-IOT      | AF-OPS                   |                1 |            1 |
+|   27 | AF-CSOL     | Customer Solutions          | division   | active  | AF-IOT      | AF-CSOL                  |                1 |            1 |
+|   28 | AF-CORP     | Corporate Services          | division   | active  | AF-IOT      | AF-CORP                  |                1 |            1 |
+|   29 | AF-SALES    | Sales & Marketing           | division   | planned | AF-IOT      | NULL                     |                0 |            0 |
+|   30 | AF-PE-ENG   | Engineering                 | department | active  | AF-PE       | NULL                     |                0 |            0 |
+|   31 | AF-OPS-PROD | Production                  | department | active  | AF-OPS      | NULL                     |                0 |            0 |
+|   32 | AF-OPS-WH   | Warehouse                   | department | active  | AF-OPS      | NULL                     |                0 |            0 |
+|   33 | AF-CORP-HR  | Human Resources             | department | active  | AF-CORP     | NULL                     |                0 |            0 |
+|   34 | AF-CORP-FIN | Finance & Accounts          | department | active  | AF-CORP     | NULL                     |                0 |            0 |
+|   35 | AF-CORP-ADM | Administration              | department | active  | AF-CORP     | NULL                     |                0 |            0 |
+|   36 | AF-CORP-FAC | Facilities & Administration | department | planned | AF-CORP     | NULL                     |                0 |            0 |
++------+-------------+-----------------------------+------------+---------+-------------+--------------------------+------------------+--------------+
++----+---------------+-------------------+--------+---------------------------+-------------------+-------------------------------------+--------------------+--------------------+------------------------+------------------+----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| id | employee_code | display_name      | status | compatibility_department  | department_status | compatibility_designation           | designation_status | authoritative_unit | authoritative_position | seat_code        | exception_type       | exception_reason                                                                                                                                                                 |
++----+---------------+-------------------+--------+---------------------------+-------------------+-------------------------------------+--------------------+--------------------+------------------------+------------------+----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|  3 | EMP002        | Harish Kumar      | active | Production                | inactive          | HR Executive                        | inactive           | NULL               | NULL                   | NULL             | demo_test_quarantine | Employee Master legacy department replacement V1: Seeded demo identity address "harish.kumar@demo.hrms". Upstream eFactor job title is "payroll demo user".                      |
+|  4 | EMP003        | Rahul Kumar       | active | Production                | inactive          | Production Manager                  | inactive           | NULL               | NULL                   | NULL             | demo_test_quarantine | Employee Master legacy department replacement V1: Seeded demo identity address "rahul@demo.com". Upstream eFactor job title is "payroll demo user".                              |
+|  5 | EMP004        | Neha Reddy        | active | Accounts                  | inactive          | Payroll Executive                   | inactive           | NULL               | NULL                   | NULL             | demo_test_quarantine | Employee Master legacy department replacement V1: Seeded demo identity address "neha@demo.com". Upstream eFactor job title is "payroll demo user".                               |
+|  7 | EMP006        | Meena Iyer        | active | Administration            | inactive          | Admin Executive                     | inactive           | NULL               | NULL                   | NULL             | demo_test_quarantine | Employee Master legacy department replacement V1: Seeded demo identity address "meena@demo.com". Upstream eFactor job title is "payroll demo user".                              |
+|  8 | EMP007        | Arjun Naik        | active | Production                | inactive          | Machine Operator                    | inactive           | NULL               | NULL                   | NULL             | demo_test_quarantine | Employee Master legacy department replacement V1: Seeded demo identity address "arjun@demo.com". Upstream eFactor job title is "payroll demo user".                              |
+|  9 | 555           | Shiva Sai Thota   | active | NULL                      | NULL              | NULL                                | NULL               | NULL               | NULL                   | NULL             | demo_test_quarantine | Employee Master legacy department replacement V1: Seeded demo identity address "hrms-demo-user-9@efactor-payroll-demo.local". Upstream eFactor job title is "payroll demo user". |
+| 41 | EMP0077       | Balaji Kumar      | active | Production                | inactive          | Production Manager                  | inactive           | NULL               | NULL                   | NULL             | identity_review      | Employee Master legacy department replacement V1: HRMS mobile "9000000001" does not match upstream identity phone "8919313309".                                                  |
+| 90 | EMP0184       | Violet Evergarden | active | Corporate Services        | active            | People & Administration Coordinator | active             | AF-CORP            | AF-CORP-PAC            | AF-CORP-PAC-S001 | NULL                 | NULL                                                                                                                                                                             |
+| 92 | EMP-2026-0002 | Hari kumar        | active | Operations & Supply Chain | active            | Operations Team Lead                | active             | AF-OPS             | AF-OPS-OTL             | AF-OPS-OTL-S001  | NULL                 | NULL                                                                                                                                                                             |
+| 93 | EMP-2026-0003 | Kiran             | active | Product & Engineering     | active            | IoT Software Engineer               | active             | AF-PE              | AF-PE-IOTSE            | AF-PE-IOTSE-S001 | NULL                 | NULL                                                                                                                                                                             |
+| 94 | EMP-2026-0004 | Levi Ackerman     | active | Customer Solutions        | active            | Field Employee                      | active             | AF-CSOL            | AF-CSOL-FE             | AF-CSOL-FE-S001  | NULL                 | NULL                                                                                                                                                                             |
++----+---------------+-------------------+--------+---------------------------+-------------------+-------------------------------------+--------------------+--------------------+------------------------+------------------+----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++------+-----------------------------------+--------------------------------------------+----------+-----------------+--------------+----------------+------------------+
+| id   | department_code                   | department_name                            | status   | attendance_rows | payroll_rows | appraisal_rows | job_history_rows |
++------+-----------------------------------+--------------------------------------------+----------+-----------------+--------------+----------------+------------------+
+|    1 | PROD                              | Production                                 | inactive |             167 |           13 |             11 |                6 |
+|    2 | HR                                | HR                                         | inactive |              65 |            5 |              2 |                2 |
+|    3 | ACC                               | Accounts                                   | inactive |              34 |            3 |              2 |                1 |
+|    4 | WH                                | Warehouse                                  | inactive |               5 |            0 |              0 |                1 |
+|    5 | ADMIN                             | Administration                             | inactive |              36 |            3 |              3 |                2 |
+|    6 | 66                                | cleanning                                  | inactive |               0 |            2 |              0 |                1 |
+|    7 | TMDEMO-PROD                       | TM Demo Production                         | inactive |              60 |            4 |              0 |                2 |
+|    8 | TMDEMO-HR                         | TM Demo HR                                 | inactive |               0 |            0 |              0 |                0 |
+|    9 | ENG                               | Engineering                                | inactive |               4 |            5 |              1 |                2 |
+|   38 | DEPT-APP-E2E-20260722-093359      | E2E Appraisals ΓÇö APP-E2E-20260722-093359   | inactive |               0 |            0 |              0 |                0 |
+|   39 | DEPT-PERF-APP-E2E-20260722-093359 | E2E Perf ΓÇö APP-E2E-20260722-093359         | inactive |               0 |            0 |              0 |                0 |
++------+-----------------------------------+--------------------------------------------+----------+-----------------+--------------+----------------+------------------+

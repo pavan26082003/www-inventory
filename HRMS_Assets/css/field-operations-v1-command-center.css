@@ -1,0 +1,1513 @@
+﻿/* HRMS Field Operations V1 — approved map-first Command Center, Overview ONLY.
+   Deliberately uses existing HRMS theme tokens (including all dark/light variants).
+   No Tracking module, API, model, or other V1 view changes are required. */
+.fieldops-page[data-fieldops-page-mode="overview"] {
+  --foc-surface:var(--fo-card);
+  --foc-text:var(--fo-deep);
+  --foc-muted:var(--fo-muted);
+  --foc-line:var(--fo-border-card);
+  --foc-hairline:var(--fo-border-light);
+  --foc-brand:var(--fo-primary);
+  --foc-brand-soft:var(--fo-primary-soft);
+  --foc-success:var(--fo-green);
+  --foc-success-soft:var(--fo-green-soft);
+  --foc-warn:var(--fo-orange);
+  --foc-warn-soft:var(--fo-orange-soft);
+  --foc-shadow:var(--fo-shadow);
+  min-width:0;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head {display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:14px;border-bottom:0;padding:4px 0 9px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading {min-width:0;gap:4px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-crumb {font-size:11px;letter-spacing:.045em;font-weight:650;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading h2 {display:flex;align-items:center;gap:11px;flex-wrap:wrap;font-weight:680;font-size:clamp(22px,2vw,28px);letter-spacing:-.035em;color:var(--foc-text);line-height:1.2}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-title-icon {width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:var(--foc-brand-soft);color:var(--foc-brand)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-title-icon svg {width:23px;height:23px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-mode-label {padding:5px 8px;background:var(--foc-brand-soft);color:var(--foc-brand);border-radius:5px;font-size:11px;font-weight:650;letter-spacing:0;white-space:nowrap}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-mode-label.is-demo {background:var(--foc-warn-soft);color:var(--foc-warn)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading > p:last-child {margin-left:55px;font-size:12px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions {display:flex;align-items:end;flex-wrap:wrap;gap:9px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date {min-width:160px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date input {height:39px;background:var(--fo-control);font-size:12px;border-radius:6px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions .fieldops-btn {height:39px;min-height:39px;padding:8px 13px;border-radius:6px;white-space:nowrap}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview {display:block;min-width:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-workspace {display:grid;grid-template-columns:minmax(288px,324px) minmax(0,1fr);gap:12px;min-width:0;align-items:stretch}
+/* Team panel */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster {display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--foc-surface);border:1px solid var(--foc-line);border-radius:8px;box-shadow:none;min-height:610px;max-height:calc(100vh - 194px)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-top {padding:15px 14px 12px;border-bottom:1px solid var(--foc-hairline);flex:0 0 auto}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-heading h3 {font-size:17px;font-weight:680;color:var(--foc-text);line-height:1.35;margin:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-heading p {font-size:11px;margin:2px 0 0;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-icon-btn {display:inline-flex;align-items:center;justify-content:center;height:34px;width:34px;border:1px solid var(--fo-border-control);border-radius:6px;color:var(--foc-text);background:var(--foc-surface);text-decoration:none;flex:0 0 auto;cursor:pointer}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-icon-btn svg {width:16px;height:16px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-icon-btn:hover {color:var(--foc-brand);border-color:var(--foc-brand)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-search {display:flex;align-items:center;gap:9px;padding:0 10px;width:100%;height:39px;border:1px solid var(--fo-border-control);border-radius:6px;color:var(--foc-muted);background:var(--fo-control)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-search svg {width:16px;height:16px;flex:0 0 auto}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-search input {height:100%;width:100%;border:0;outline:0;box-shadow:none;background:transparent;font:inherit;font-size:11.5px;color:var(--foc-text);min-width:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-search input::placeholder {color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-segments {display:flex;gap:4px;overflow-x:auto;margin-top:11px;padding-bottom:1px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-segments button {border:1px solid var(--fo-border-control);border-radius:6px;background:var(--foc-surface);color:var(--foc-muted);padding:6px 10px;min-height:31px;font:inherit;font-weight:600;font-size:11px;white-space:nowrap;cursor:pointer;transition:background .14s,color .14s}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-segments button:hover {background:var(--fo-control-hover)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-segments button.active {background:var(--foc-brand);color:var(--ems-on-primary,var(--fo-card));border-color:var(--foc-brand)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-list {display:block;overflow:auto;min-height:0;max-height:none;flex:1 1 auto;overscroll-behavior:contain}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-item {display:block;border:0;border-bottom:1px solid var(--foc-hairline);padding:0;min-width:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-item.selected {background:var(--foc-brand-soft);box-shadow:inset 3px 0 0 var(--foc-brand)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-team-main {display:grid;grid-template-columns:36px minmax(0,1fr) 14px;gap:9px;align-items:center;width:100%;padding:11px 12px;border:0;background:transparent;color:var(--foc-text);text-align:left;cursor:pointer;font:inherit}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-team-main:hover {background:var(--fo-soft)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-avatar {height:34px;width:34px;border-radius:8px;font-size:11px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-copy {display:grid;gap:3px;min-width:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-title {display:flex;align-items:center;gap:5px;justify-content:space-between;min-width:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-title strong {font-size:12px;min-width:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-copy > span:not(.fo-overview-team-title),.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-copy small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:450;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-team-arrow {font-size:20px;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-actions {display:flex;justify-content:flex-end;margin:0;padding:0 12px 9px 54px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-actions .fieldops-btn {min-height:24px;padding:3px 8px;font-size:10px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-demo-only {font-size:9px;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-foot {display:flex;align-items:center;gap:6px;padding:11px 13px;font-size:10px;line-height:1.4;color:var(--foc-muted);border-top:1px solid var(--foc-hairline)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-foot svg {height:13px;width:13px;color:var(--foc-brand);flex-shrink:0}
+/* Shared data-status styling deliberately semantic */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-pill {display:inline-flex;align-items:center;gap:4px;padding:4px 7px;font-size:10px;line-height:1.2;font-weight:620;border-radius:5px;background:var(--foc-brand-soft);color:var(--foc-brand);white-space:nowrap;font-style:normal}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-pill.active {background:var(--foc-success-soft);color:var(--foc-success)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-pill.travelling {background:var(--foc-brand-soft);color:var(--foc-brand)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-pill.attention {background:var(--foc-warn-soft);color:var(--foc-warn)}
+/* Map stage */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-main {min-width:0;display:flex;flex-direction:column;gap:12px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell {position:relative;min-width:0;height:clamp(470px,59vh,660px);min-height:470px;border:1px solid var(--foc-line);border-radius:8px;overflow:hidden;background:var(--fo-soft);isolation:isolate}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map {position:absolute;inset:0;height:100%;width:100%;min-height:0;margin:0;border:0;background:var(--fo-soft);z-index:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .leaflet-container {height:100%;width:100%;background:var(--fo-soft);z-index:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar {position:absolute;top:13px;left:13px;right:13px;z-index:490;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-left,.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-right {display:flex;align-items:center;gap:9px;padding:8px 10px;min-height:40px;border:1px solid var(--foc-line);border-radius:8px;background:var(--foc-surface);box-shadow:var(--foc-shadow);pointer-events:auto}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-left {min-width:0;max-width:52%}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-left svg {height:16px;width:16px;color:var(--foc-brand)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-left strong {white-space:nowrap;font-size:12px;color:var(--foc-text)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-location {font-size:10px;color:var(--foc-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-right {gap:7px;padding:5px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-demo-btn {display:flex;align-items:center;gap:6px;min-height:30px;padding:6px 8px;font-size:10px;font-weight:650;border:0;border-radius:6px;background:var(--foc-brand-soft);color:var(--foc-brand);cursor:pointer}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-demo-btn[aria-pressed="true"] {color:var(--foc-warn);background:var(--foc-warn-soft)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-demo-btn svg {width:13px;height:13px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-right .fo-command-icon-btn {height:30px;width:30px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-legend {position:absolute;bottom:14px;left:13px;display:flex;gap:14px;align-items:center;padding:11px 12px;z-index:480;border-radius:8px;border:1px solid var(--foc-line);background:var(--foc-surface);box-shadow:var(--foc-shadow);font-size:10px;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-legend span {display:flex;align-items:center;gap:5px;white-space:nowrap}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-legend-dot {height:9px;width:9px;display:inline-block;border-radius:50%;background:var(--foc-brand)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-legend-dot.on-site {background:var(--foc-success)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-legend-dot.attention {background:var(--foc-warn)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-caption {position:absolute;right:13px;bottom:14px;max-width:45%;z-index:480;display:flex;align-items:center;gap:6px;padding:10px 12px;border-radius:8px;border:1px solid var(--foc-line);background:var(--foc-surface);box-shadow:var(--foc-shadow);font-size:10px;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-caption svg {width:13px;height:13px;color:var(--foc-brand);flex:0 0 auto}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map-empty {position:absolute;bottom:74px;left:50%;transform:translateX(-50%);right:auto;width:max-content;max-width:65%;z-index:420;padding:11px 14px;font-size:11px;border-radius:6px;pointer-events:none}
+/* Leaflet divIcon markers */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-marker-wrap {background:transparent;border:0;box-shadow:none}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-pin {height:39px;width:39px;display:flex;align-items:center;justify-content:center;border-radius:50%;transform:none;border:3px solid var(--foc-surface);outline:2px solid var(--foc-brand);background:var(--foc-brand);color:var(--ems-on-primary,var(--fo-card));box-shadow:0 4px 13px var(--fo-border-control);font-weight:650;font-size:10px;letter-spacing:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-pin.active {background:var(--foc-success);outline-color:var(--foc-success)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-pin.attention {background:var(--foc-warn);outline-color:var(--foc-warn)}
+/* Selected employee context card */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {position:absolute;z-index:480;right:14px;top:67px;width:min(305px,calc(100% - 28px));padding:13px 14px;border-radius:8px;background:var(--foc-surface);border:1px solid var(--foc-line);box-shadow:var(--foc-shadow);color:var(--foc-text)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected[hidden] {display:none}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-top {display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:13px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-avatar {display:inline-flex;align-items:center;justify-content:center;width:35px;height:35px;border-radius:8px;background:var(--foc-brand-soft);color:var(--foc-brand);font-weight:650;font-size:11px;flex:0 0 auto}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-name {min-width:0;display:grid;flex:1 1 auto;gap:2px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-name strong {font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-name small {font-size:10px;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-close {align-self:flex-start;font-size:17px;border:0;background:transparent;color:var(--foc-muted);cursor:pointer;line-height:1}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-line {display:flex;gap:8px;align-items:center;margin:6px 0;font-size:11px;color:var(--foc-text);min-width:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-line span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-mini-icon {font-style:normal;color:var(--foc-brand);font-size:15px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-progress {display:grid;grid-template-columns:1fr auto;gap:8px;font-size:10px;margin-top:12px;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-progress strong {color:var(--foc-text)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-progress-track {grid-column:span 2;background:var(--fo-soft);height:6px;overflow:hidden;border-radius:5px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-progress-track div {height:100%;border-radius:5px;background:var(--foc-brand)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-bottom {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:11px;border-top:1px solid var(--foc-hairline);font-size:10px;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-bottom small {font-size:10px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-bottom button {padding:0;background:transparent;border:0;color:var(--foc-brand);font:inherit;font-weight:650;cursor:pointer}
+/* Compact KPI row */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-under-map {display:flex;flex-direction:column;gap:11px;min-width:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi {min-height:60px;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:10px 12px;border-radius:8px;background:var(--foc-surface);border:1px solid var(--foc-line);box-shadow:none}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-icon {width:30px;height:30px;display:flex;justify-content:center;align-items:center;border-radius:6px;background:var(--foc-brand-soft);color:var(--foc-brand);flex-shrink:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-icon svg {width:15px;height:15px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-copy {display:grid;gap:1px;min-width:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-copy strong {font-size:18px;line-height:1.1;font-weight:690;color:var(--foc-text)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-copy span {font-size:10px;color:var(--foc-muted);white-space:nowrap}
+/* Action queues */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-card {min-width:0;min-height:145px;border:1px solid var(--foc-line);border-radius:8px;overflow:hidden;background:var(--foc-surface)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-card-head {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--foc-hairline);min-height:46px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-head-label {display:flex;align-items:center;gap:8px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-head-label h3 {margin:0;font-size:12px;font-weight:650;color:var(--foc-text)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-head-label h3 small {font-size:11px;font-weight:550;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-card-head a {color:var(--foc-brand);font-size:10px;font-weight:650;text-decoration:none;white-space:nowrap}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-icon-warn,.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-icon-accent,.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-row-icon {height:24px;width:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-icon-warn,.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-row-icon {color:var(--foc-warn);background:var(--foc-warn-soft)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-icon-accent {color:var(--foc-brand);background:var(--foc-brand-soft)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-icon-warn svg,.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-icon-accent svg,.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-row-icon svg {width:14px;height:14px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-card-content {max-height:220px;overflow-y:auto}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-card-content[hidden] {display:none}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-queue-row {display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--foc-hairline);background:transparent;font:inherit;color:var(--foc-text);font-size:11px}
+.fieldops-page[data-fieldops-page-mode="overview"] button.fo-command-queue-row {cursor:pointer}
+.fieldops-page[data-fieldops-page-mode="overview"] button.fo-command-queue-row:hover {background:var(--fo-soft)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-queue-row > svg {width:14px;height:14px;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-row-main {display:grid;min-width:0;gap:2px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-row-main strong,.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-title {font-size:11px;font-weight:650;color:var(--foc-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-row-main small {font-size:10px;color:var(--foc-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-row {display:grid;grid-template-columns:85px minmax(0,1.4fr) minmax(0,.7fr) auto;align-items:center;gap:7px;min-width:0;width:100%;padding:12px;border:0;border-bottom:1px solid var(--foc-hairline);background:transparent;color:var(--foc-text);text-align:left;font:inherit;font-size:10px}
+.fieldops-page[data-fieldops-page-mode="overview"] button.fo-command-work-row {cursor:pointer}
+.fieldops-page[data-fieldops-page-mode="overview"] button.fo-command-work-row:hover {background:var(--fo-soft)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-row > svg {width:12px;height:12px;color:var(--foc-muted)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-id {font-size:10px;font-weight:650;white-space:nowrap}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-owner {color:var(--foc-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-empty {padding:26px 12px;margin:0;color:var(--foc-muted);font-size:11px;text-align:center}
+/* Secondary details collapsed to keep the command surface useful. */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary {border:1px solid var(--foc-line);border-radius:8px;background:var(--foc-surface);overflow:hidden}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary summary {display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:11px;font-weight:600;color:var(--foc-text);padding:12px 14px;list-style:none}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary summary::-webkit-details-marker {display:none}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary summary > span {display:flex;align-items:center;gap:7px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary summary svg {width:14px;height:14px;color:var(--foc-brand)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary[open] summary > svg {transform:rotate(180deg)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-aux-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;border-top:1px solid var(--foc-hairline)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-activity {max-height:230px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-travel-metrics {padding:10px;gap:8px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-travel-note {padding:0 10px 10px}
+/* Prevent legacy CSS from pulling unrelated cards into this new layout. */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command .fo-overview-team-list,.fieldops-page[data-fieldops-page-mode="overview"] .fo-command .fo-overview-kpis {position:static;max-width:none}
+@media (max-width:1260px) {
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-workspace {grid-template-columns:minmax(262px,290px) minmax(0,1fr)}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid {grid-template-columns:1fr}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-caption {max-width:42%}
+}
+@media (max-width:970px) {
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-workspace {grid-template-columns:1fr}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-main {display:contents}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell {grid-row:1}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster {grid-row:2;max-height:425px;min-height:250px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-under-map {grid-row:3}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell {height:460px;min-height:420px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid {grid-template-columns:1fr 1fr}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-list {overflow:auto}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-aux-grid {grid-template-columns:1fr}
+}
+@media (max-width:680px) {
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head {align-items:flex-start;flex-direction:column;gap:10px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading h2 {font-size:20px;gap:8px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading > p:last-child {margin-left:0}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-title-icon {height:34px;width:34px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-title-icon svg {height:17px;width:17px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions {width:100%;flex-wrap:wrap;align-items:end}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date {flex:1 1 100%}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions .fieldops-btn {flex:1 1 auto}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell {height:390px;min-height:390px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar {left:9px;right:9px;top:9px;align-items:stretch}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-left {max-width:40%;padding:7px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-left strong {font-size:10px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-location {display:none}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {top:61px;right:9px;width:min(280px,calc(100% - 18px));padding:10px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-legend {bottom:9px;left:9px;padding:8px;gap:7px;font-size:9px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-caption {display:none}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpis {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi {min-height:57px;padding:8px}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid {grid-template-columns:1fr}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-row {grid-template-columns:68px minmax(0,1fr) auto}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-owner {display:none}
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-row .fo-command-pill {justify-self:end}
+}
+@media (prefers-reduced-motion:reduce) {
+ .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-segments button {transition:none}
+}
+
+
+/* FIELD OPERATIONS V1 | OVERVIEW: MAP-FIRST COMMAND CENTER
+   Soft page canvas (no giant white card). Compact hero + elevated map workspace.
+   Only affects [data-fieldops-page-mode="overview"]. Theme tokens only. */
+.fieldops-page[data-fieldops-page-mode="overview"] {
+  --fom-gap: 12px;
+  --fom-roster: clamp(284px, 23vw, 326px);
+  --fom-page-pad: 10px;
+  position: relative !important;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: block !important;
+  gap: 0 !important;
+  padding: var(--fom-page-pad) !important;
+  margin: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+  height: calc(100dvh - 106px);
+  min-height: 640px;
+  overflow: hidden !important;
+  /* Soft page canvas — not a white card wrapper. */
+  background: var(--fo-soft) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* Kill leftover legacy page chrome that used to sit under/behind the Command Center. */
+.fieldops-page[data-fieldops-page-mode="overview"] > .fieldops-head,
+.fieldops-page[data-fieldops-page-mode="overview"] > .fieldops-stats,
+.fieldops-page[data-fieldops-page-mode="overview"] > .fieldops-primary-nav,
+.fieldops-page[data-fieldops-page-mode="overview"] > [data-fieldops-filter-form],
+.fieldops-page[data-fieldops-page-mode="overview"] > .fieldops-tabs:not(.fieldops-primary-nav) {
+  display: none !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview {
+  position: absolute !important;
+  inset: var(--fom-page-pad);
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-workspace {
+  /* Elevated map frame — the primary visual workspace. */
+  position: relative;
+  inset: auto;
+  display: block !important;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-main,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-under-map {
+  display: contents !important;
+}
+/* Map tiles fill the elevated workspace; no nested white card. */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  z-index: 0;
+  background: var(--fo-soft);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .leaflet-container {
+  position: absolute !important;
+  inset: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  border-radius: 8px;
+}
+/* Title and operations toolbar float over the background, not inside a top dashboard row. */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head {
+  position: absolute !important;
+  z-index: 650;
+  top: 18px;
+  left: var(--fom-gap);
+  right: var(--fom-gap);
+  width: auto;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border: 0 !important;
+  background: transparent;
+  pointer-events: none;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head > * {pointer-events: auto}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading {
+  display: grid;
+  align-items: start;
+  gap: 5px;
+  min-width: 0;
+  max-width: 55%;
+  padding: 4px 7px 7px 0;
+  text-shadow: 0 1px 0 var(--fo-card);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading h2 {
+  font-size: clamp(21px, 1.9vw, 28px);
+  gap: 8px;
+  line-height: 1.2;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-title-icon {
+  height: 34px;
+  width: 34px;
+  flex: 0 0 auto;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-title-icon svg {height: 19px;width: 19px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading > p:last-child {
+  margin: 0 !important;
+  font-size: 11.5px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 2px 0 0;
+  flex-wrap: wrap;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date {
+  min-width: 156px;
+  padding: 0;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date > span {font-size: 10px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date input,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions .fieldops-btn {
+  height: 38px;
+  min-height: 38px;
+  border-radius: 6px;
+  box-shadow: var(--foc-shadow);
+}
+/* Four genuinely floating compact KPI cards across the upper-right map area. */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpis {
+  position: absolute !important;
+  z-index: 580;
+  top: 102px;
+  left: calc(var(--fom-roster) + 2 * var(--fom-gap));
+  right: var(--fom-gap);
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 9px;
+  min-width: 0;
+  max-width: none !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi {
+  min-width: 0;
+  min-height: 72px;
+  padding: 12px;
+  background: var(--foc-surface);
+  box-shadow: var(--foc-shadow);
+  align-items: center;
+  flex-direction: row;
+  gap: 10px;
+  border-radius: 8px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-icon {width: 34px;height: 34px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-copy strong {font-size: 23px;font-weight: 700;order:2}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-copy span {font-size: 11px;font-weight: 600;order:1}
+/* Team panel is an actual map overlay, NOT a fixed left column.
+   Top clears the in-workspace toolbar only (hero lives outside workspace). */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster {
+  position: absolute !important;
+  z-index: 580;
+  top: calc(var(--fom-toolbar-h, 40px) + 24px);
+  bottom: var(--fom-gap);
+  left: var(--fom-gap);
+  width: var(--fom-roster) !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--foc-surface);
+  border: 1px solid var(--foc-line);
+  box-shadow: var(--foc-shadow);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-top {padding: 14px 13px 12px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-foot {
+  flex: 0 0 auto;
+  padding: 10px 13px;
+  line-height: 1.35;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-team-main {padding: 9px 11px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-actions {padding-bottom: 6px}
+/* The mini-toolbar does not cover the title or KPIs. */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar {
+  z-index: 570;
+  top: 188px;
+  left: auto;
+  right: var(--fom-gap);
+  width: auto;
+  max-width: calc(100% - var(--fom-roster) - 3 * var(--fom-gap));
+  display: flex;
+  justify-content: flex-end;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-left {display: none}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-right {padding: 4px}
+/* Employee context stays compact and dismissible, anchored to bottom right. */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {
+  position: absolute !important;
+  z-index: 610;
+  top: auto !important;
+  right: var(--fom-gap) !important;
+  bottom: calc(var(--fom-gap) + 2px) !important;
+  width: clamp(278px, 25%, 320px) !important;
+  max-width: calc(100% - 2 * var(--fom-gap));
+  min-width: 0;
+  padding: 14px;
+  box-shadow: var(--foc-shadow);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-top {margin-bottom: 10px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-line {margin: 9px 0;line-height: 1.45}
+/* Floating operational queues in the free region between roster and employee card. */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid {
+  position: absolute !important;
+  z-index: 580;
+  bottom: var(--fom-gap);
+  left: calc(var(--fom-roster) + 2 * var(--fom-gap));
+  right: calc(clamp(278px, 25%, 320px) + 2 * var(--fom-gap));
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px;
+  align-items: stretch;
+  min-width: 0;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-card {
+  min-width: 0;
+  height: 153px;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--foc-surface);
+  box-shadow: var(--foc-shadow);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-card-head {
+  min-height: 45px;
+  padding: 8px 10px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-head-label {gap: 5px;min-width:0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-head-label h3 {font-size: 11px;white-space:nowrap}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-head-label h3 small {font-size:9px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-card-head a {font-size: 9px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-card-content {
+  max-height: 108px;
+  overflow: auto;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-queue-row,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-row {padding: 9px 10px;font-size: 10px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-row {grid-template-columns: 62px minmax(0, 1fr)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-row .fo-command-work-owner,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-row .fo-command-pill,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-row > svg {display:none}
+/* Auxiliary section is still accessible without pushing the map down. */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary {
+  position: absolute !important;
+  z-index: 580;
+  top: 235px;
+  right: var(--fom-gap);
+  width: 248px;
+  max-width: calc(100% - var(--fom-roster) - 3 * var(--fom-gap));
+  background: var(--foc-surface);
+  box-shadow: var(--foc-shadow);
+  overflow: visible;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary summary {padding: 10px 12px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary:not([open]) {width: 224px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary[open] {width: min(480px, 55%);max-height: calc(100% - 270px);overflow: auto}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-aux-grid {grid-template-columns:1fr;gap:8px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-caption {display:none !important}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-legend {
+  z-index: 570;
+  bottom: 64px;
+  left: 12px;
+  border-radius: 8px;
+  padding: 9px;
+  gap: 8px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map-empty {
+  left: 52%;
+  right: auto;
+  bottom: calc(50% - 18px);
+  max-width: 340px;
+  font-size: 11px;
+  border-radius: 6px;
+  text-align: center;
+}
+/* keep map buttons interactive without stealing clicks from map */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpis,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid {pointer-events:none}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-card {pointer-events:auto}
+/* Smaller desktops: priorities are roster + map; use shorter KPI cards and single work queue. */
+@media (max-width: 1440px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] {--fom-roster: 285px;--fom-gap: 14px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpis {gap: 7px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi {padding: 9px 10px;gap: 6px;min-height: 63px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-copy strong {font-size:20px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid {left:calc(var(--fom-roster) + 2 * var(--fom-gap));right:calc(276px + 2 * var(--fom-gap))}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {width:276px !important}
+}
+@media (max-width: 1120px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] {--fom-roster:260px;--fom-gap:12px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading h2 {font-size:20px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading > p:last-child {display:none}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpis {top:110px;grid-template-columns:repeat(2,minmax(0,1fr)) !important;right:12px;max-width:400px !important;left:auto}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster {top:calc(var(--fom-toolbar-h, 40px) + 24px);width:var(--fom-roster) !important}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar {top:246px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid {grid-template-columns:1fr !important;left:calc(var(--fom-roster) + 2 * var(--fom-gap));right:calc(260px + 2 * var(--fom-gap))}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-card.fo-command-work {display:none}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {width:260px !important}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-legend {left:calc(var(--fom-roster) + 2 * var(--fom-gap))}
+}
+@media (max-width: 850px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] {
+    --fom-gap: 10px;
+    height: calc(100dvh - 68px);
+    min-height: 860px;
+    overflow: auto !important;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview {position:relative !important;min-height:860px;height:860px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head {top:12px;left:12px;right:12px;gap:7px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading {max-width: 58%;padding:2px 0}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading h2 {font-size:18px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-title-icon {display:none}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-mode-label {font-size:9px;padding:4px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions {max-width:41%;gap:5px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date {min-width:0;width:100%}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date > span {display:none}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date input {width:100%;height:34px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions .fieldops-btn {height:32px;min-height:32px;padding:5px 7px;font-size:10px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions .fieldops-btn:not(.primary) {display:none}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpis {
+    top:113px;
+    left:10px;
+    right:10px;
+    max-width:none !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:5px;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi {min-height:58px;padding:7px 5px;gap:4px;flex-direction:column}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-icon {height:17px;width:17px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-icon svg {height:11px;width:11px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-copy {align-items:center}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-copy span {font-size:9px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpi-copy strong {font-size:17px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster {
+    top:calc(var(--fom-toolbar-h, 40px) + 56px);
+    bottom:auto;
+    left:10px;
+    width:min(295px,calc(100% - 20px)) !important;
+    height:290px !important;
+    max-height:290px !important;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-heading {margin-bottom:7px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-top {padding:9px 10px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-segments {margin-top:6px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar {top:187px;right:10px;left:auto;max-width:132px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-right {display:grid;gap:4px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {top:490px !important;right:10px !important;bottom:auto !important;width:min(300px,calc(100% - 20px)) !important}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid {top:auto;bottom:10px;left:10px;right:10px;grid-template-columns:1fr 1fr !important;gap:6px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-card.fo-command-work {display:block}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-card {height:145px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-legend {left:10px;bottom:165px;font-size:9px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary {top:498px;left:10px;right:auto;width:225px;max-width:calc(100% - 20px)}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary[open] {width:calc(100% - 20px);max-height:190px;overflow:auto}
+}
+@media (max-width: 560px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] {height:945px;min-height:945px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview {height:945px;min-height:945px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-crumb {font-size:9px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading h2 {font-size:16px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading {max-width:58%}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-mode-label {margin-top:1px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpis {top:100px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster {top:calc(var(--fom-toolbar-h, 40px) + 52px);width:calc(100% - 20px) !important;height:280px !important;max-height:280px !important}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar {top:462px;left:10px;right:auto;max-width:none}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-right {display:flex}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {top:519px !important;left:10px;right:10px !important;width:calc(100% - 20px) !important}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary {top:483px;left:auto;right:10px;max-width:164px;width:164px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary[open] {width:calc(100% - 20px);left:10px;right:10px;max-height:190px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid {bottom:10px;grid-template-columns:1fr 1fr !important;gap:6px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-card-head {padding:6px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-head-label h3 {font-size:10px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-card-head a {display:none}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-row {grid-template-columns:1fr}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-work-id {display:none}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-legend {bottom:169px}
+}
+/* Compact mobile header correction: keep date / action wholly above the KPI row. */
+@media (max-width:560px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] {height:1015px;min-height:1015px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview {height:1015px;min-height:1015px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head {top:10px;left:10px;right:10px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading {max-width:58%;padding:3px 0}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-heading h2 {font-size:16px;line-height:1.13;gap:3px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-crumb {font-size:8px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions {
+    position:absolute;
+    top:0;
+    right:0;
+    width:137px;
+    max-width:137px;
+    min-width:0;
+    display:grid;
+    gap:4px;
+    justify-items:stretch;
+    margin:0;
+    padding:0;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date {display:block;width:100%;margin:0}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-date input {height:32px;min-height:32px;padding:4px;font-size:10px;width:100%}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions .fieldops-btn.primary {width:100%;height:32px;min-height:32px;font-size:10px;display:flex;justify-content:center;align-items:center;padding:4px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-kpis {top:146px;left:10px;right:10px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster {top:223px;height:290px !important;max-height:290px !important}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar {top:522px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary {top:525px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {top:582px !important}
+}
+
+/* Stable Command Center layout: fixed toolbar + independent Field Team overlay. */
+.fieldops-page[data-fieldops-page-mode="overview"] {
+  --fom-gap: 12px;
+  --fom-roster: clamp(280px, 22vw, 320px);
+  --fom-toolbar-h: 40px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-workspace {
+  position: relative;
+  inset: auto;
+  display: block !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-toolbar,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head {
+  position: absolute !important;
+  z-index: 650;
+  top: 12px !important;
+  left: 12px !important;
+  right: 12px !important;
+  width: auto !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-toolbar > * {
+  pointer-events: auto;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-team-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 118px;
+  min-height: var(--fom-toolbar-h);
+  height: var(--fom-toolbar-h);
+  padding: 0 12px;
+  border: 1px solid var(--foc-line);
+  border-radius: 6px;
+  background: var(--foc-surface);
+  color: var(--foc-text);
+  box-shadow: var(--foc-shadow);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-team-toggle[aria-pressed="true"] {
+  background: var(--foc-brand);
+  border-color: var(--foc-brand);
+  color: #fff;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-team-toggle svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  flex: 1 1 auto;
+  width: auto !important;
+  min-width: 160px;
+  max-width: none !important;
+  z-index: 1;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-bar {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--fom-toolbar-h);
+  height: var(--fom-toolbar-h);
+  padding: 0 12px;
+  border: 1px solid var(--foc-line);
+  border-radius: 6px;
+  background: var(--foc-surface);
+  box-shadow: var(--foc-shadow);
+  color: var(--foc-muted);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-field > svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--foc-text);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--foc-muted);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-clear[hidden] {display: none !important}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-clear svg {width: 14px;height: 14px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--foc-line);
+  border-radius: 8px;
+  background: var(--foc-surface);
+  box-shadow: var(--foc-shadow);
+  z-index: 660;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-results[hidden] {display: none !important}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-result {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--foc-hairline);
+  background: transparent;
+  color: var(--foc-text);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-result:last-child {border-bottom: 0}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-result:hover {background: var(--fo-control-hover)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-result strong {font-size: 12px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-result span,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-result em {
+  color: var(--foc-muted);
+  font-size: 11px;
+  font-style: normal;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-empty {
+  padding: 12px;
+  color: var(--foc-muted);
+  font-size: 12px;
+  text-align: center;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-mode[hidden] {display: none !important}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--fom-toolbar-h);
+  height: var(--fom-toolbar-h);
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--foc-surface);
+  border: 1px solid var(--foc-line);
+  box-shadow: var(--foc-shadow);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-date > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-date input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  height: 32px;
+  width: 128px;
+  padding: 0;
+  font-weight: 600;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions .fieldops-btn {
+  height: var(--fom-toolbar-h);
+  min-height: var(--fom-toolbar-h);
+  border-radius: 6px;
+  padding: 0 12px;
+  white-space: nowrap;
+  box-shadow: var(--foc-shadow);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster {
+  position: absolute !important;
+  z-index: 580;
+  top: 60px !important;
+  left: 12px !important;
+  bottom: 12px !important;
+  width: var(--fom-roster) !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column;
+  border-radius: 8px !important;
+  border: 1px solid var(--foc-line);
+  background: var(--foc-surface);
+  box-shadow: var(--foc-shadow) !important;
+  overflow: hidden;
+}
+.fieldops-page[data-fieldops-page-mode="overview"].fo-roster-collapsed .fo-command-roster,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster[hidden] {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-actions .fo-command-icon-btn,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-search {
+  border-radius: 6px !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-pill,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-segments button {
+  border-radius: 5px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-segments b {
+  font-weight: 700;
+  font-style: normal;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-team-main {
+  grid-template-columns: 36px minmax(0,1fr) auto;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-avatar {border-radius: 50%}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-empty {
+  min-height: 180px;
+  place-content: center;
+  gap: 8px;
+  padding: 24px 18px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-empty-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 2px;
+  border-radius: 8px;
+  background: var(--foc-brand-soft);
+  color: var(--foc-brand);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-empty-icon svg {width: 18px;height: 18px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-empty strong {
+  display: block;
+  color: var(--foc-text);
+  font-size: 13px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-empty p {
+  margin: 0;
+  max-width: 24ch;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-summary-grid,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-auxiliary,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-toolbar-left,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-foot,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-area-summary {display: none !important}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-map-tools {
+  top: auto !important;
+  right: auto !important;
+  left: 12px !important;
+  bottom: 12px !important;
+  width: auto !important;
+  max-width: none !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-tool-cluster {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  padding: 4px !important;
+  min-height: 0 !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--foc-line);
+  background: var(--foc-surface) !important;
+  box-shadow: var(--foc-shadow) !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  min-width: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--foc-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-tool svg {width: 14px;height: 14px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-tool[aria-pressed="true"] {
+  color: var(--foc-warn);
+  background: var(--foc-warn-soft);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-activity {
+  top: auto !important;
+  bottom: 12px !important;
+  left: auto !important;
+  right: 12px !important;
+  width: min(420px, calc(100% - 36px)) !important;
+  max-width: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  padding: 10px 8px 8px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--foc-line) !important;
+  background: var(--foc-surface) !important;
+  box-shadow: var(--foc-shadow) !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-activity-title {
+  grid-column: 1 / -1;
+  margin: 0 8px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--foc-muted);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric {
+  min-height: 0 !important;
+  padding: 4px 10px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric + .fo-stage-metric {
+  box-shadow: inset 1px 0 0 var(--foc-hairline) !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric .fo-overview-kpi-icon {display: none !important}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric .fo-overview-kpi-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric .fo-overview-kpi-copy strong {
+  order: 0 !important;
+  font-size: 20px !important;
+  line-height: 1.1;
+  color: var(--foc-text);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric .fo-overview-kpi-copy span {
+  order: 0 !important;
+  font-size: 11px !important;
+  color: var(--foc-muted);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {
+  top: 60px !important;
+  right: 12px !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: min(300px, calc(100% - 24px)) !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  box-shadow: var(--foc-shadow) !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-selected-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--foc-brand-soft);
+  color: var(--foc-brand);
+  font-weight: 700;
+  font-size: 12px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-pop-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--foc-muted);
+  cursor: pointer;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-pop-person {
+  display: grid;
+  grid-template-columns: 40px minmax(0,1fr);
+  gap: 8px;
+  align-items: center;
+  padding-right: 24px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-pop-person strong {display:block;font-size:14px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-pop-person small,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-pop-live,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-pop-site span {color:var(--foc-muted);font-size:11px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-pop-person em {grid-column:2;justify-self:start}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-pop-site {margin-top:10px;display:grid;gap:2px;padding-top:10px;border-top:1px solid var(--foc-hairline)}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-pop-site strong {font-size:13px}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-pop-link {
+  margin-top: 12px;
+  width: 100%;
+  border: 0;
+  background: var(--foc-brand);
+  color: #fff;
+  border-radius: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-legend {
+  left: 12px !important;
+  bottom: 56px !important;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map-empty {
+  left: 50% !important;
+  top: 50% !important;
+  bottom: auto !important;
+  right: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(320px, 70%) !important;
+  max-width: 320px !important;
+  padding: 14px 16px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--foc-line);
+  background: var(--foc-surface) !important;
+  box-shadow: var(--foc-shadow) !important;
+  text-align: center;
+  display: grid;
+  gap: 4px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map-empty strong {
+  color: var(--foc-text);
+  font-size: 13px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .leaflet-top.leaflet-left {
+  top: 60px;
+  left: 12px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-search-pin {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 8px auto 0;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--foc-brand);
+  border: 2px solid var(--foc-surface);
+  box-shadow: 0 4px 10px rgba(15,23,42,.25);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-pin.is-area-match {
+  outline-width: 3px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-pin.is-stale {
+  opacity: .72;
+}
+@media (max-width: 1100px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-team-toggle span {display:none}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-team-toggle {min-width: 40px;padding: 0}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-date input {width: 110px}
+}
+@media (max-width: 850px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] {
+    padding: 8px !important;
+    min-height: 640px;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] {
+    --fom-page-pad: 8px;
+    padding: 8px !important;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview {inset: 8px}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-toolbar {
+    top: 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    flex-wrap: wrap;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate {
+    order: 3;
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster {
+    top: 104px !important;
+    left: 8px !important;
+    bottom: auto !important;
+    height: min(42vh, 280px) !important;
+    width: calc(100% - 16px) !important;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {
+    top: auto !important;
+    bottom: 12px !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-activity {display: none !important}
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-map-tools {
+    left: 8px !important;
+    bottom: 8px !important;
+  }
+}
+
+/* ── Map-first stack: compact hero + elevated map (Overview only) ────────
+   No page-level white card. Soft canvas → hero surface → map workspace. */
+.fieldops-page[data-fieldops-page-mode="overview"] {
+  --fom-hero-h: 88px;
+  --fom-frame-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview.fo-command {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  position: absolute !important;
+  top: var(--fom-page-pad, 10px) !important;
+  right: var(--fom-page-pad, 10px) !important;
+  bottom: var(--fom-page-pad, 10px) !important;
+  left: var(--fom-page-pad, 10px) !important;
+  width: auto !important;
+  height: unset !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero {
+  position: relative !important;
+  z-index: 3 !important;
+  flex: 0 0 auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  height: var(--fom-hero-h);
+  max-height: 96px;
+  padding: 12px 16px;
+  border: 1px solid var(--foc-line);
+  border-radius: 8px;
+  background: var(--foc-surface) !important;
+  background-color: var(--foc-surface) !important;
+  box-shadow: var(--foc-shadow);
+  min-width: 0;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-copy {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-crumb {
+  margin: 0;
+  color: var(--foc-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--foc-brand-soft);
+  color: var(--foc-brand);
+  border: 1px solid var(--foc-line);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-titles {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-titles h2 {
+  margin: 0;
+  color: var(--foc-text);
+  font-size: clamp(1.125rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-titles p {
+  margin: 0;
+  color: var(--foc-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  max-width: min(280px, 42%);
+  padding: 6px 12px;
+  border: 1px solid var(--foc-line);
+  border-radius: 999px;
+  background: var(--fo-soft);
+  color: var(--foc-muted);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--foc-muted);
+  box-shadow: 0 0 0 3px var(--fo-soft);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status[data-state="live"] {
+  color: var(--foc-success);
+  background: var(--foc-success-soft);
+  border-color: var(--foc-line);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status[data-state="live"] .fo-command-hero-status-dot {
+  background: var(--foc-success);
+  box-shadow: 0 0 0 3px var(--foc-success-soft);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status[data-state="empty"],
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status[data-state="loading"],
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status[data-state="idle"] {
+  color: var(--foc-muted);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status[data-state="demo"] {
+  color: var(--foc-warn);
+  background: var(--foc-warn-soft);
+  border-color: var(--foc-line);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status[data-state="demo"] .fo-command-hero-status-dot {
+  background: var(--foc-warn);
+  box-shadow: 0 0 0 3px var(--foc-warn-soft);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status[data-state="error"] {
+  color: var(--fo-red, #b42318);
+  background: var(--fo-red-soft, #fef3f2);
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status[data-state="error"] .fo-command-hero-status-dot {
+  background: var(--fo-red, #b42318);
+}
+/* Elevated map workspace — primary visual block (not nested in a white card). */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-workspace {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  inset: auto !important;
+  z-index: 1;
+  flex: 1 1 0 !important;
+  display: block !important;
+  grid-template-columns: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 0 !important; /* flex-grow fills leftover space under the hero */
+  margin: 0 !important;
+  border: 1px solid var(--foc-line) !important;
+  border-radius: 8px !important;
+  background: var(--fo-soft) !important;
+  box-shadow: var(--fom-frame-shadow) !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background: var(--fo-soft) !important;
+  z-index: 0;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .leaflet-container {
+  border-radius: 8px !important;
+}
+/* Discreet empty/status chip — does not block the map center. */
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map-empty,
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-stage-map-status {
+  left: 12px !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: 56px !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: min(280px, calc(100% - 24px)) !important;
+  min-height: 0 !important;
+  padding: 8px 12px !important;
+  border: 1px solid var(--foc-line) !important;
+  border-radius: 6px !important;
+  background: var(--foc-surface) !important;
+  box-shadow: var(--foc-shadow) !important;
+  color: var(--foc-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0;
+  pointer-events: none;
+  z-index: 470;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map-empty[hidden],
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-stage-map-status[hidden] {
+  display: none !important;
+}
+.fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map-empty strong {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--foc-text);
+}
+@media (max-width: 850px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] {
+    --fom-hero-h: auto;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview.fo-command {
+    top: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    left: 8px !important;
+    gap: 8px !important;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero {
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    padding: 12px 14px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-titles p {
+    white-space: normal;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status {
+    max-width: 100%;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-overview-map-empty,
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-stage-map-status {
+    bottom: 48px !important;
+    left: 8px !important;
+  }
+}
+@media (max-width: 680px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-titles h2 {
+    font-size: 1.05rem;
+  }
+}
+/* Neutralize legacy fixed-height .fo-overview media rules so flex stack stays intact. */
+@media (max-width: 850px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview.fo-command {
+    position: absolute !important;
+    height: unset !important;
+    min-height: 0 !important;
+  }
+}
+@media (max-width: 560px) {
+  .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview.fo-command {
+    height: unset !important;
+    min-height: 0 !important;
+  }
+}

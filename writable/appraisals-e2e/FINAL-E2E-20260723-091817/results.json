@@ -1,0 +1,65 @@
+{
+    "run_id": "FINAL-E2E-20260723-091817",
+    "started_at": "2026-07-23T09:18:17+05:30",
+    "steps": [
+        {
+            "name": "baseline.attendance_coverage",
+            "status": "pass",
+            "at": "2026-07-23T09:18:18+05:30",
+            "message": "all selected employees have June attendance"
+        },
+        {
+            "name": "baseline.salary_structures",
+            "status": "pass",
+            "at": "2026-07-23T09:18:18+05:30",
+            "message": "salary structures present"
+        },
+        {
+            "name": "setup.rating_scale",
+            "status": "pass",
+            "at": "2026-07-23T09:18:18+05:30",
+            "message": "scale_id=9"
+        },
+        {
+            "name": "setup.weight_profile",
+            "status": "pass",
+            "at": "2026-07-23T09:18:18+05:30",
+            "message": "weight_profile_id=9"
+        },
+        {
+            "name": "setup.template",
+            "status": "pass",
+            "at": "2026-07-23T09:18:18+05:30",
+            "message": "template_id=16 questions=16"
+        },
+        {
+            "name": "setup.template_reload_persist",
+            "status": "pass",
+            "at": "2026-07-23T09:18:18+05:30",
+            "message": "persisted questions=16"
+        },
+        {
+            "name": "cycle.create_and_launch",
+            "status": "fail",
+            "at": "2026-07-23T09:18:18+05:30",
+            "error": "Every eligible employee must have an explicitly confirmed active reviewer before completing the cycle wizard."
+        }
+    ],
+    "summary": {
+        "pass": 6,
+        "fail": 1
+    },
+    "defects": [
+        {
+            "step": "cycle.create_and_launch",
+            "detail": "Every eligible employee must have an explicitly confirmed active reviewer before completing the cycle wizard."
+        }
+    ],
+    "ids": {
+        "rating_scale_id": 9,
+        "weight_profile_id": 9,
+        "template_id": 16
+    },
+    "finished_at": "2026-07-23T09:18:18+05:30",
+    "overall": "PASS_WITH_LIMITATIONS_OR_FAIL"
+}

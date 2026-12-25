@@ -1,0 +1,214 @@
+{
+    "run_key": "RECRUIT-E2E-20260731-035336-A4C9",
+    "generated_at": "2026-07-31T03:53:40-05:00",
+    "php_version": "8.2.31",
+    "database": "hrms_db",
+    "counts": {
+        "PASS": 21,
+        "FAIL": 1,
+        "NOT_RUN": 0,
+        "NOT_APPLICABLE": 0
+    },
+    "fatal": "TypeError: mysqli::query(): Argument #2 ($result_mode) must be of type int, array given",
+    "cleanup_errors": [],
+    "ids": {
+        "actor": 383,
+        "factor": 9180,
+        "request": 50,
+        "job": 40,
+        "second_job": 41,
+        "candidate": 36,
+        "application": 48,
+        "second_application": 49,
+        "cancelled_interview": 31,
+        "interview": 32,
+        "main_offer": 23,
+        "rejected_offer": 24,
+        "handoff": 4,
+        "onboarding": 15,
+        "employee": 0,
+        "custom_ack_template": 22
+    },
+    "results": [
+        {
+            "case": "WORKFORCE_AUTHORITY",
+            "status": "PASS",
+            "message": "The configured authority was used without cutover.",
+            "evidence": {
+                "authority": "legacy_headcount"
+            }
+        },
+        {
+            "case": "FIXTURE_ACTOR",
+            "status": "PASS",
+            "message": "Created a non-login, safe-recipient Recruitment actor.",
+            "evidence": {
+                "actor_id": 383
+            }
+        },
+        {
+            "case": "HIRING_REQUEST_TO_JOB",
+            "status": "PASS",
+            "message": "Approved temporary demand converted idempotently to one open job.",
+            "evidence": {
+                "request_id": 50,
+                "job_id": 40
+            }
+        },
+        {
+            "case": "CANDIDATE_MULTIPLE_APPLICATIONS",
+            "status": "PASS",
+            "message": "One candidate master owns two job applications.",
+            "evidence": {
+                "candidate_id": 36,
+                "applications": [
+                    48,
+                    49
+                ]
+            }
+        },
+        {
+            "case": "INTERVIEW_WORKFLOW",
+            "status": "PASS",
+            "message": "Schedule, automatic communication, reschedule, cancellation, final scorecard and completion executed.",
+            "evidence": {
+                "interview_id": 32,
+                "mail_attempts": 9,
+                "retry_visible": true
+            }
+        },
+        {
+            "case": "EMAIL_DELIVERY_FAILURE_VISIBILITY",
+            "status": "PASS",
+            "message": "Safe .invalid recipients produced auditable communication attempts; no real recipient was used.",
+            "evidence": {
+                "attempts": 9
+            }
+        },
+        {
+            "case": "SELECTION_DECISION",
+            "status": "PASS",
+            "message": "Final selection used completed panel evidence.",
+            "evidence": []
+        },
+        {
+            "case": "NO_ACCEPTED_OFFER_BLOCK",
+            "status": "PASS",
+            "message": "Onboarding refused an unaccepted offer.",
+            "evidence": []
+        },
+        {
+            "case": "MATERIAL_OFFER_EDIT",
+            "status": "PASS",
+            "message": "Material terms invalidated prior approval.",
+            "evidence": []
+        },
+        {
+            "case": "OFFER_IMMUTABLE_DOCUMENT",
+            "status": "PASS",
+            "message": "Approved HTML, version hash and a real PDF were generated.",
+            "evidence": {
+                "offer_id": 23
+            }
+        },
+        {
+            "case": "EXPIRED_OFFER_TOKEN",
+            "status": "PASS",
+            "message": "Expired secure offer tokens cannot respond.",
+            "evidence": {
+                "state": "expired"
+            }
+        },
+        {
+            "case": "OFFER_CANDIDATE_RESPONSE",
+            "status": "PASS",
+            "message": "The candidate accepted one immutable offer token and reuse was refused.",
+            "evidence": {
+                "mail_outcome": "delivery failed visibly"
+            }
+        },
+        {
+            "case": "REJECTED_OFFER_BLOCK",
+            "status": "PASS",
+            "message": "A rejected offer could not start onboarding.",
+            "evidence": []
+        },
+        {
+            "case": "ONBOARDING_IDEMPOTENCY",
+            "status": "PASS",
+            "message": "Repeated handoff reused the canonical onboarding case.",
+            "evidence": []
+        },
+        {
+            "case": "READINESS_INITIAL_BLOCKERS",
+            "status": "PASS",
+            "message": "Missing identity, documents, tasks and required acknowledgements were visible blockers.",
+            "evidence": {
+                "blockers": []
+            }
+        },
+        {
+            "case": "UNKNOWN_IDENTITY_BLOCK",
+            "status": "PASS",
+            "message": "Unknown eFactor identity was rejected.",
+            "evidence": []
+        },
+        {
+            "case": "EXACT_EFACTOR_ERP_IDENTITY",
+            "status": "PASS",
+            "message": "Exact ID + email + mobile resolved one active Factor identity and canonical ERP user.",
+            "evidence": {
+                "factor_user_id": 9180,
+                "erp_user_id": 9180
+            }
+        },
+        {
+            "case": "REQUIRED_DOCUMENT_GATE",
+            "status": "PASS",
+            "message": "Required secure local documents blocked before upload and passed only after HR verification.",
+            "evidence": []
+        },
+        {
+            "case": "INVALID_ACKNOWLEDGEMENT_FILE",
+            "status": "PASS",
+            "message": "Unsafe signed-file type was rejected before persistence.",
+            "evidence": []
+        },
+        {
+            "case": "ACK_TEMPLATE_SNAPSHOT_IMMUTABILITY",
+            "status": "PASS",
+            "message": "Editing the reusable template created a new version without changing the accepted instance.",
+            "evidence": []
+        },
+        {
+            "case": "HARNESS",
+            "status": "FAIL",
+            "message": "The controlled workflow stopped before completion.",
+            "evidence": {
+                "exception": "TypeError: mysqli::query(): Argument #2 ($result_mode) must be of type int, array given",
+                "trace": [
+                    "#0 C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\RecruitmentOnboardingModel.php(875): mysqli->query()",
+                    "#1 C:\\Program Files\\Ampps\\www\\tests\\recruitment\\recruitment_to_employee_e2e\\run_recruitment_to_employee_e2e.php(276): App\\Models\\HRMS\\Recruitment\\RecruitmentOnboardingModel->acceptCandidateAcknowledgement()",
+                    "#2 {main}"
+                ]
+            }
+        },
+        {
+            "case": "FIXTURE_CLEANUP",
+            "status": "PASS",
+            "message": "Guaranteed cleanup completed and searched participating identity/workflow stores.",
+            "evidence": {
+                "residual": {
+                    "hrms_candidates": 0,
+                    "hrms_users": 0,
+                    "hrms_jobs": 0,
+                    "hrms_requests": 0,
+                    "hrms_email_logs": 0,
+                    "erp_users": 0,
+                    "factor_users": 0
+                },
+                "cleanup_errors": []
+            }
+        }
+    ]
+}

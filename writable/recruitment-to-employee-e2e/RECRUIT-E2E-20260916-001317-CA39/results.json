@@ -1,0 +1,206 @@
+{
+    "run_key": "RECRUIT-E2E-20260916-001317-CA39",
+    "generated_at": "2026-09-16T00:13:22-05:00",
+    "php_version": "8.2.31",
+    "database": "hrms_db",
+    "counts": {
+        "PASS": 17,
+        "FAIL": 2,
+        "NOT_RUN": 0,
+        "NOT_APPLICABLE": 0
+    },
+    "fatal": "mysqli_sql_exception: Table 'erp_db.dms_document_types' doesn't exist",
+    "cleanup_errors": [
+        "RuntimeException: Fixture file escaped its containment root."
+    ],
+    "ids": {
+        "actor": 2643,
+        "factor": 9371,
+        "request": 64,
+        "job": 68,
+        "second_job": 69,
+        "candidate": 97,
+        "application": 124,
+        "second_application": 125,
+        "cancelled_interview": 66,
+        "interview": 67,
+        "main_offer": 79,
+        "rejected_offer": 80,
+        "handoff": 29,
+        "onboarding": 40,
+        "employee": 0,
+        "custom_ack_template": 45
+    },
+    "results": [
+        {
+            "case": "WORKFORCE_AUTHORITY",
+            "status": "PASS",
+            "message": "The configured authority was used without cutover.",
+            "evidence": {
+                "authority": "legacy_headcount"
+            }
+        },
+        {
+            "case": "FIXTURE_ACTOR",
+            "status": "PASS",
+            "message": "Created a non-login, safe-recipient Recruitment actor.",
+            "evidence": {
+                "actor_id": 2643
+            }
+        },
+        {
+            "case": "HIRING_REQUEST_TO_JOB",
+            "status": "PASS",
+            "message": "Approved temporary demand converted idempotently to one open job.",
+            "evidence": {
+                "request_id": 64,
+                "job_id": 68
+            }
+        },
+        {
+            "case": "CANDIDATE_MULTIPLE_APPLICATIONS",
+            "status": "PASS",
+            "message": "One candidate master owns two job applications.",
+            "evidence": {
+                "candidate_id": 97,
+                "applications": [
+                    124,
+                    125
+                ]
+            }
+        },
+        {
+            "case": "INTERVIEW_WORKFLOW",
+            "status": "PASS",
+            "message": "Schedule, automatic communication, reschedule, cancellation, final scorecard and completion executed.",
+            "evidence": {
+                "interview_id": 67,
+                "mail_attempts": 14,
+                "retry_visible": false
+            }
+        },
+        {
+            "case": "EMAIL_DELIVERY_FAILURE_VISIBILITY",
+            "status": "PASS",
+            "message": "Safe .invalid recipients produced auditable communication attempts; no real recipient was used.",
+            "evidence": {
+                "attempts": 14
+            }
+        },
+        {
+            "case": "SELECTION_DECISION",
+            "status": "PASS",
+            "message": "Final selection used completed panel evidence.",
+            "evidence": []
+        },
+        {
+            "case": "NO_ACCEPTED_OFFER_BLOCK",
+            "status": "PASS",
+            "message": "Onboarding refused an unaccepted offer.",
+            "evidence": []
+        },
+        {
+            "case": "MATERIAL_OFFER_EDIT",
+            "status": "PASS",
+            "message": "Material terms invalidated prior approval.",
+            "evidence": []
+        },
+        {
+            "case": "OFFER_IMMUTABLE_DOCUMENT",
+            "status": "PASS",
+            "message": "Approved HTML, version hash and a real PDF were generated.",
+            "evidence": {
+                "offer_id": 79
+            }
+        },
+        {
+            "case": "EXPIRED_OFFER_TOKEN",
+            "status": "PASS",
+            "message": "Expired secure offer tokens cannot respond.",
+            "evidence": {
+                "state": "expired"
+            }
+        },
+        {
+            "case": "OFFER_CANDIDATE_RESPONSE",
+            "status": "PASS",
+            "message": "The candidate accepted one immutable offer token and reuse was refused.",
+            "evidence": {
+                "mail_outcome": "transport accepted"
+            }
+        },
+        {
+            "case": "REJECTED_OFFER_BLOCK",
+            "status": "PASS",
+            "message": "A rejected offer could not start onboarding.",
+            "evidence": []
+        },
+        {
+            "case": "ONBOARDING_IDEMPOTENCY",
+            "status": "PASS",
+            "message": "Repeated handoff reused the canonical onboarding case.",
+            "evidence": []
+        },
+        {
+            "case": "READINESS_INITIAL_BLOCKERS",
+            "status": "PASS",
+            "message": "Missing identity, documents, tasks and required acknowledgements were visible blockers.",
+            "evidence": {
+                "blockers": []
+            }
+        },
+        {
+            "case": "UNKNOWN_IDENTITY_BLOCK",
+            "status": "PASS",
+            "message": "Unknown eFactor identity was rejected.",
+            "evidence": []
+        },
+        {
+            "case": "EXACT_EFACTOR_ERP_IDENTITY",
+            "status": "PASS",
+            "message": "Exact ID + email + mobile resolved one active Factor identity and canonical ERP user.",
+            "evidence": {
+                "factor_user_id": 9371,
+                "erp_user_id": 9371
+            }
+        },
+        {
+            "case": "HARNESS",
+            "status": "FAIL",
+            "message": "The controlled workflow stopped before completion.",
+            "evidence": {
+                "exception": "mysqli_sql_exception: Table 'erp_db.dms_document_types' doesn't exist",
+                "validation_errors": [],
+                "trace": [
+                    "#0 C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSOnboardingDocumentsModel.php(73): mysqli->prepare()",
+                    "#1 C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSOnboardingDocumentsModel.php(105): App\\Models\\HRMS\\HRMSOnboardingDocumentsModel->dmsFetchAll()",
+                    "#2 C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSOnboardingDocumentsModel.php(127): App\\Models\\HRMS\\HRMSOnboardingDocumentsModel->dmsFetchOne()",
+                    "#3 C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSOnboardingDocumentsModel.php(289): App\\Models\\HRMS\\HRMSOnboardingDocumentsModel->listRequirements()",
+                    "#4 C:\\Program Files\\Ampps\\www\\tests\\recruitment\\recruitment_to_employee_e2e\\run_recruitment_to_employee_e2e.php(257): App\\Models\\HRMS\\HRMSOnboardingDocumentsModel->getChecklistWithDocuments()",
+                    "#5 {main}"
+                ]
+            }
+        },
+        {
+            "case": "FIXTURE_CLEANUP",
+            "status": "FAIL",
+            "message": "Guaranteed cleanup completed and searched participating identity/workflow stores.",
+            "evidence": {
+                "residual": {
+                    "hrms_candidates": 1,
+                    "hrms_users": 1,
+                    "hrms_jobs": 2,
+                    "hrms_requests": 1,
+                    "hrms_timeline": 9,
+                    "hrms_email_logs": 29,
+                    "hrms_communication_outbox": 43,
+                    "erp_users": 1,
+                    "factor_users": 1
+                },
+                "cleanup_errors": [
+                    "RuntimeException: Fixture file escaped its containment root."
+                ]
+            }
+        }
+    ]
+}

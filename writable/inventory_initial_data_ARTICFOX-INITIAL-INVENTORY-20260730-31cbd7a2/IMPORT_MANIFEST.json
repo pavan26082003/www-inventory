@@ -1,0 +1,5236 @@
+{
+    "run_id": "ARTICFOX-INITIAL-INVENTORY-20260730-31cbd7a2",
+    "fixture_note": "Local development integration fixture — not externally issued legal documents.",
+    "started_at": "2026-07-30T04:14:59-05:00",
+    "ids": {
+        "categories": {
+            "CAT-JEWELLERY-PACKAGING": 27,
+            "CAT-JEWELLERY-PACKAGING-FINISHED-JEWELLERY-BOXES": 28,
+            "CAT-JEWELLERY-PACKAGING-PL-CONTAINERS": 29,
+            "CAT-JEWELLERY-PACKAGING-PL-CONTAINERS-WITH-FABRIC": 30,
+            "CAT-JEWELLERY-PACKAGING-PL-CONTAINERS-WITHOUT-FABRIC": 31,
+            "CAT-JEWELLERY-PACKAGING-PACKAGING-RAW-MATERIALS": 32,
+            "CAT-JEWELLERY-PACKAGING-PACKAGING-RAW-MATERIALS-CLOTH-AND-FABRIC": 33,
+            "CAT-JEWELLERY-PACKAGING-PACKAGING-RAW-MATERIALS-FOAM-SHEETS": 34,
+            "CAT-JEWELLERY-PACKAGING-PACKAGING-RAW-MATERIALS-ADHESIVES": 35,
+            "CAT-JEWELLERY-PACKAGING-PACKAGING-RAW-MATERIALS-THREADS": 36,
+            "CAT-JEWELLERY-PACKAGING-PACKAGING-RAW-MATERIALS-PAPER-AND-BOARD": 37,
+            "CAT-JEWELLERY-PACKAGING-PACKAGING-RAW-MATERIALS-LABELS": 38,
+            "CAT-JEWELLERY-PACKAGING-PACKAGING-RAW-MATERIALS-HARDWARE-AND-FITTINGS": 39,
+            "CAT-IOT-AND-ELECTRONICS": 40,
+            "CAT-IOT-AND-ELECTRONICS-FINISHED-DEVICES": 41,
+            "CAT-IOT-AND-ELECTRONICS-FINISHED-DEVICES-GATEWAYS": 42,
+            "CAT-IOT-AND-ELECTRONICS-FINISHED-DEVICES-SENSOR-NODES": 43,
+            "CAT-IOT-AND-ELECTRONICS-FINISHED-DEVICES-ASSET-TRACKING": 44,
+            "CAT-IOT-AND-ELECTRONICS-FINISHED-DEVICES-ENERGY-MONITORING": 45,
+            "CAT-IOT-AND-ELECTRONICS-FINISHED-DEVICES-ACCESS-CONTROL": 46,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-ASSEMBLIES": 47,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-ASSEMBLIES-PCB-ASSEMBLIES": 48,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-ASSEMBLIES-HARNESS-ASSEMBLIES": 49,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-ASSEMBLIES-ENCLOSURE-ASSEMBLIES": 50,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-COMPONENTS": 51,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-COMPONENTS-MICROCONTROLLERS": 52,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-COMPONENTS-COMMUNICATION-MODULES": 53,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-COMPONENTS-SENSORS": 54,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-COMPONENTS-POWER-COMPONENTS": 55,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-COMPONENTS-CONNECTORS": 56,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-COMPONENTS-ANTENNAS": 57,
+            "CAT-IOT-AND-ELECTRONICS-ELECTRONIC-COMPONENTS-BARE-PCBS": 58,
+            "CAT-IOT-AND-ELECTRONICS-MECHANICAL-COMPONENTS": 59,
+            "CAT-IOT-AND-ELECTRONICS-MECHANICAL-COMPONENTS-ENCLOSURES": 60,
+            "CAT-IOT-AND-ELECTRONICS-MECHANICAL-COMPONENTS-GASKETS": 61,
+            "CAT-IOT-AND-ELECTRONICS-MECHANICAL-COMPONENTS-FASTENERS": 62,
+            "CAT-IOT-AND-ELECTRONICS-MECHANICAL-COMPONENTS-MOUNTING-HARDWARE": 63,
+            "CAT-IOT-AND-ELECTRONICS-BATTERIES-AND-POWER": 64,
+            "CAT-IOT-AND-ELECTRONICS-PRODUCTION-CONSUMABLES": 65,
+            "CAT-IOT-AND-ELECTRONICS-PRODUCT-PACKAGING": 66,
+            "CAT-IOT-AND-ELECTRONICS-SERVICE-SPARES": 67
+        },
+        "attributes": {
+            "DESIGN_FINISH": 14,
+            "SERIES": 15,
+            "VALUE_RANGE": 16,
+            "PRODUCT_SIZE": 17,
+            "BOX_TYPE": 18,
+            "FABRIC_STATUS": 19,
+            "CONTAINER_VARIANT": 20,
+            "MATERIAL_GROUP": 21,
+            "MATERIAL_VARIANT": 22,
+            "COLOUR": 23,
+            "MANUFACTURER": 24,
+            "MANUFACTURER_PART_NUMBER": 25,
+            "MODEL": 26,
+            "PRODUCT_REVISION": 27,
+            "HARDWARE_REVISION": 28,
+            "COMMUNICATION_PROTOCOL": 29,
+            "WIRELESS_TECHNOLOGY": 30,
+            "FREQUENCY_BAND": 31,
+            "CELLULAR_TECHNOLOGY": 32,
+            "SENSOR_TYPE": 33,
+            "MEASUREMENT_RANGE": 34,
+            "SUPPLY_VOLTAGE": 35,
+            "OPERATING_CURRENT": 36,
+            "POWER_RATING": 37,
+            "BATTERY_CHEMISTRY": 38,
+            "BATTERY_CAPACITY": 39,
+            "CONNECTOR_TYPE": 40,
+            "INTERFACE": 41,
+            "ANTENNA_TYPE": 42,
+            "IP_RATING": 43,
+            "ENCLOSURE_MATERIAL": 44,
+            "MOUNTING_TYPE": 45,
+            "OPERATING_TEMPERATURE": 46,
+            "STORAGE_TEMPERATURE": 47,
+            "PCB_LAYER_COUNT": 48,
+            "FIRMWARE_COMPATIBILITY": 49,
+            "CALIBRATION_REQUIRED": 50,
+            "COUNTRY_OF_ORIGIN": 51
+        },
+        "templates": {
+            "TPL-PKG-BOX": 4,
+            "TPL-PKG-PLC": 5,
+            "TPL-PKG-RM": 6,
+            "TPL-IOT-FG": 7,
+            "TPL-IOT-COMP": 8
+        },
+        "families": {
+            "FAM-BX-ECO": 9,
+            "FAM-BX-PRM": 10,
+            "FAM-BX-IND": 11,
+            "FAM-BX-KK": 12,
+            "FAM-BX-GEN": 13,
+            "FAM-PLC-WF": 14,
+            "FAM-PLC-NF": 15,
+            "FAM-IOT-GW": 16,
+            "FAM-IOT-TAG": 17,
+            "FAM-IOT-SEN": 18,
+            "FAM-IOT-EM": 19,
+            "FAM-IOT-WL": 20,
+            "FAM-IOT-AC": 21,
+            "FAM-IOT-CGW": 22,
+            "FAM-IOT-RT": 23
+        },
+        "items": {
+            "PKG-BX-ECO-0001": 90,
+            "PKG-BX-ECO-0002": 91,
+            "PKG-BX-ECO-0003": 92,
+            "PKG-BX-ECO-0004": 93,
+            "PKG-BX-ECO-0005": 94,
+            "PKG-BX-ECO-0006": 95,
+            "PKG-BX-ECO-0007": 96,
+            "PKG-BX-ECO-0008": 97,
+            "PKG-BX-ECO-0009": 98,
+            "PKG-BX-ECO-0010": 99,
+            "PKG-BX-ECO-0011": 100,
+            "PKG-BX-ECO-0012": 101,
+            "PKG-BX-ECO-0013": 102,
+            "PKG-BX-ECO-0014": 103,
+            "PKG-BX-ECO-0015": 104,
+            "PKG-BX-ECO-0016": 105,
+            "PKG-BX-ECO-0017": 106,
+            "PKG-BX-ECO-0018": 107,
+            "PKG-BX-ECO-0019": 108,
+            "PKG-BX-ECO-0020": 109,
+            "PKG-BX-ECO-0021": 110,
+            "PKG-BX-ECO-0022": 111,
+            "PKG-BX-ECO-0023": 112,
+            "PKG-BX-ECO-0024": 113,
+            "PKG-BX-ECO-0025": 114,
+            "PKG-BX-ECO-0026": 115,
+            "PKG-BX-ECO-0027": 116,
+            "PKG-BX-ECO-0028": 117,
+            "PKG-BX-ECO-0029": 118,
+            "PKG-BX-ECO-0030": 119,
+            "PKG-BX-ECO-0031": 120,
+            "PKG-BX-ECO-0032": 121,
+            "PKG-BX-ECO-0033": 122,
+            "PKG-BX-ECO-0034": 123,
+            "PKG-BX-ECO-0035": 124,
+            "PKG-BX-ECO-0036": 125,
+            "PKG-BX-ECO-0037": 126,
+            "PKG-BX-ECO-0038": 127,
+            "PKG-BX-ECO-0039": 128,
+            "PKG-BX-ECO-0040": 129,
+            "PKG-BX-ECO-0041": 130,
+            "PKG-BX-ECO-0042": 131,
+            "PKG-BX-ECO-0043": 132,
+            "PKG-BX-ECO-0044": 133,
+            "PKG-BX-ECO-0045": 134,
+            "PKG-BX-ECO-0046": 135,
+            "PKG-BX-ECO-0047": 136,
+            "PKG-BX-ECO-0048": 137,
+            "PKG-BX-ECO-0049": 138,
+            "PKG-BX-ECO-0050": 139,
+            "PKG-BX-ECO-0051": 140,
+            "PKG-BX-IND-0001": 141,
+            "PKG-BX-IND-0002": 142,
+            "PKG-BX-IND-0003": 143,
+            "PKG-BX-IND-0004": 144,
+            "PKG-BX-IND-0005": 145,
+            "PKG-BX-IND-0006": 146,
+            "PKG-BX-IND-0007": 147,
+            "PKG-BX-IND-0008": 148,
+            "PKG-BX-IND-0009": 149,
+            "PKG-BX-IND-0010": 150,
+            "PKG-BX-IND-0011": 151,
+            "PKG-BX-IND-0012": 152,
+            "PKG-BX-IND-0013": 153,
+            "PKG-BX-IND-0014": 154,
+            "PKG-BX-IND-0015": 155,
+            "PKG-BX-IND-0016": 156,
+            "PKG-BX-IND-0017": 157,
+            "PKG-BX-IND-0018": 158,
+            "PKG-BX-IND-0019": 159,
+            "PKG-BX-IND-0020": 160,
+            "PKG-BX-IND-0021": 161,
+            "PKG-BX-IND-0022": 162,
+            "PKG-BX-IND-0023": 163,
+            "PKG-BX-IND-0024": 164,
+            "PKG-BX-IND-0025": 165,
+            "PKG-BX-IND-0026": 166,
+            "PKG-BX-IND-0027": 167,
+            "PKG-BX-IND-0028": 168,
+            "PKG-BX-IND-0029": 169,
+            "PKG-BX-IND-0030": 170,
+            "PKG-BX-IND-0031": 171,
+            "PKG-BX-IND-0032": 172,
+            "PKG-BX-IND-0033": 173,
+            "PKG-BX-IND-0034": 174,
+            "PKG-BX-IND-0035": 175,
+            "PKG-BX-IND-0036": 176,
+            "PKG-BX-IND-0037": 177,
+            "PKG-BX-IND-0038": 178,
+            "PKG-BX-IND-0039": 179,
+            "PKG-BX-IND-0040": 180,
+            "PKG-BX-IND-0041": 181,
+            "PKG-BX-IND-0042": 182,
+            "PKG-BX-IND-0043": 183,
+            "PKG-BX-IND-0044": 184,
+            "PKG-BX-IND-0045": 185,
+            "PKG-BX-IND-0046": 186,
+            "PKG-BX-IND-0047": 187,
+            "PKG-BX-IND-0048": 188,
+            "PKG-BX-IND-0049": 189,
+            "PKG-BX-IND-0050": 190,
+            "PKG-BX-IND-0051": 191,
+            "PKG-BX-IND-0052": 192,
+            "PKG-BX-IND-0053": 193,
+            "PKG-BX-IND-0054": 194,
+            "PKG-BX-IND-0055": 195,
+            "PKG-BX-IND-0056": 196,
+            "PKG-BX-IND-0057": 197,
+            "PKG-BX-IND-0058": 198,
+            "PKG-BX-IND-0059": 199,
+            "PKG-BX-IND-0060": 200,
+            "PKG-BX-IND-0061": 201,
+            "PKG-BX-IND-0062": 202,
+            "PKG-BX-IND-0063": 203,
+            "PKG-BX-IND-0064": 204,
+            "PKG-BX-IND-0065": 205,
+            "PKG-BX-IND-0066": 206,
+            "PKG-BX-IND-0067": 207,
+            "PKG-BX-IND-0068": 208,
+            "PKG-BX-IND-0069": 209,
+            "PKG-BX-IND-0070": 210,
+            "PKG-BX-IND-0071": 211,
+            "PKG-BX-IND-0072": 212,
+            "PKG-BX-IND-0073": 213,
+            "PKG-BX-IND-0074": 214,
+            "PKG-BX-IND-0075": 215,
+            "PKG-BX-IND-0076": 216,
+            "PKG-BX-IND-0077": 217,
+            "PKG-BX-IND-0078": 218,
+            "PKG-BX-IND-0079": 219,
+            "PKG-BX-IND-0080": 220,
+            "PKG-BX-IND-0081": 221,
+            "PKG-BX-IND-0082": 222,
+            "PKG-BX-IND-0083": 223,
+            "PKG-BX-IND-0084": 224,
+            "PKG-BX-IND-0085": 225,
+            "PKG-BX-IND-0086": 226,
+            "PKG-BX-IND-0087": 227,
+            "PKG-BX-IND-0088": 228,
+            "PKG-BX-IND-0089": 229,
+            "PKG-BX-IND-0090": 230,
+            "PKG-BX-IND-0091": 231,
+            "PKG-BX-IND-0092": 232,
+            "PKG-BX-IND-0093": 233,
+            "PKG-BX-IND-0094": 234,
+            "PKG-BX-IND-0095": 235,
+            "PKG-BX-IND-0096": 236,
+            "PKG-BX-IND-0097": 237,
+            "PKG-BX-IND-0098": 238,
+            "PKG-BX-IND-0099": 239,
+            "PKG-BX-IND-0100": 240,
+            "PKG-BX-KK-0001": 241,
+            "PKG-BX-IND-0101": 242,
+            "PKG-BX-IND-0102": 243,
+            "PKG-BX-IND-0103": 244,
+            "PKG-BX-IND-0104": 245,
+            "PKG-BX-IND-0105": 246,
+            "PKG-BX-IND-0106": 247,
+            "PKG-BX-IND-0107": 248,
+            "PKG-BX-IND-0108": 249,
+            "PKG-BX-IND-0109": 250,
+            "PKG-BX-IND-0110": 251,
+            "PKG-BX-IND-0111": 252,
+            "PKG-BX-IND-0112": 253,
+            "PKG-BX-IND-0113": 254,
+            "PKG-BX-IND-0114": 255,
+            "PKG-BX-IND-0115": 256,
+            "PKG-BX-IND-0116": 257,
+            "PKG-BX-IND-0117": 258,
+            "PKG-BX-IND-0118": 259,
+            "PKG-BX-IND-0119": 260,
+            "PKG-BX-IND-0120": 261,
+            "PKG-BX-IND-0121": 262,
+            "PKG-BX-IND-0122": 263,
+            "PKG-BX-IND-0123": 264,
+            "PKG-BX-IND-0124": 265,
+            "PKG-BX-IND-0125": 266,
+            "PKG-BX-IND-0126": 267,
+            "PKG-BX-IND-0127": 268,
+            "PKG-BX-IND-0128": 269,
+            "PKG-BX-IND-0129": 270,
+            "PKG-BX-IND-0130": 271,
+            "PKG-BX-IND-0131": 272,
+            "PKG-BX-IND-0132": 273,
+            "PKG-BX-IND-0133": 274,
+            "PKG-BX-IND-0134": 275,
+            "PKG-BX-IND-0135": 276,
+            "PKG-BX-IND-0136": 277,
+            "PKG-BX-IND-0137": 278,
+            "PKG-BX-IND-0138": 279,
+            "PKG-BX-IND-0139": 280,
+            "PKG-BX-IND-0140": 281,
+            "PKG-BX-IND-0141": 282,
+            "PKG-BX-IND-0142": 283,
+            "PKG-BX-IND-0143": 284,
+            "PKG-BX-IND-0144": 285,
+            "PKG-BX-IND-0145": 286,
+            "PKG-BX-IND-0146": 287,
+            "PKG-BX-IND-0147": 288,
+            "PKG-BX-IND-0148": 289,
+            "PKG-BX-IND-0149": 290,
+            "PKG-BX-IND-0150": 291,
+            "PKG-BX-IND-0151": 292,
+            "PKG-BX-IND-0152": 293,
+            "PKG-BX-IND-0153": 294,
+            "PKG-BX-IND-0154": 295,
+            "PKG-BX-KK-0002": 296,
+            "PKG-BX-KK-0003": 297,
+            "PKG-BX-KK-0004": 298,
+            "PKG-BX-KK-0005": 299,
+            "PKG-BX-KK-0006": 300,
+            "PKG-BX-KK-0007": 301,
+            "PKG-BX-KK-0008": 302,
+            "PKG-BX-KK-0009": 303,
+            "PKG-BX-KK-0010": 304,
+            "PKG-BX-KK-0011": 305,
+            "PKG-BX-KK-0012": 306,
+            "PKG-BX-KK-0013": 307,
+            "PKG-BX-KK-0014": 308,
+            "PKG-BX-KK-0015": 309,
+            "PKG-BX-KK-0016": 310,
+            "PKG-BX-KK-0017": 311,
+            "PKG-BX-KK-0018": 312,
+            "PKG-BX-KK-0019": 313,
+            "PKG-BX-KK-0020": 314,
+            "PKG-BX-KK-0021": 315,
+            "PKG-BX-KK-0022": 316,
+            "PKG-BX-KK-0023": 317,
+            "PKG-BX-KK-0024": 318,
+            "PKG-BX-KK-0025": 319,
+            "PKG-BX-KK-0026": 320,
+            "PKG-BX-KK-0027": 321,
+            "PKG-BX-KK-0028": 322,
+            "PKG-BX-KK-0029": 323,
+            "PKG-BX-KK-0030": 324,
+            "PKG-BX-KK-0031": 325,
+            "PKG-BX-KK-0032": 326,
+            "PKG-BX-KK-0033": 327,
+            "PKG-BX-KK-0034": 328,
+            "PKG-BX-KK-0035": 329,
+            "PKG-BX-KK-0036": 330,
+            "PKG-BX-KK-0037": 331,
+            "PKG-BX-KK-0038": 332,
+            "PKG-BX-KK-0039": 333,
+            "PKG-BX-KK-0040": 334,
+            "PKG-BX-KK-0041": 335,
+            "PKG-BX-KK-0042": 336,
+            "PKG-BX-KK-0043": 337,
+            "PKG-BX-KK-0044": 338,
+            "PKG-BX-KK-0045": 339,
+            "PKG-BX-KK-0046": 340,
+            "PKG-BX-KK-0047": 341,
+            "PKG-BX-KK-0048": 342,
+            "PKG-BX-KK-0049": 343,
+            "PKG-BX-KK-0050": 344,
+            "PKG-BX-KK-0051": 345,
+            "PKG-BX-KK-0052": 346,
+            "PKG-BX-KK-0053": 347,
+            "PKG-BX-KK-0054": 348,
+            "PKG-BX-KK-0055": 349,
+            "PKG-BX-KK-0056": 350,
+            "PKG-BX-KK-0057": 351,
+            "PKG-BX-KK-0058": 352,
+            "PKG-BX-KK-0059": 353,
+            "PKG-BX-KK-0060": 354,
+            "PKG-BX-KK-0061": 355,
+            "PKG-BX-KK-0062": 356,
+            "PKG-BX-KK-0063": 357,
+            "PKG-BX-KK-0064": 358,
+            "PKG-BX-KK-0065": 359,
+            "PKG-BX-KK-0066": 360,
+            "PKG-BX-KK-0067": 361,
+            "PKG-BX-KK-0068": 362,
+            "PKG-BX-KK-0069": 363,
+            "PKG-BX-KK-0070": 364,
+            "PKG-BX-KK-0071": 365,
+            "PKG-BX-KK-0072": 366,
+            "PKG-BX-KK-0073": 367,
+            "PKG-BX-KK-0074": 368,
+            "PKG-BX-KK-0075": 369,
+            "PKG-BX-KK-0076": 370,
+            "PKG-BX-KK-0077": 371,
+            "PKG-BX-KK-0078": 372,
+            "PKG-BX-KK-0079": 373,
+            "PKG-BX-KK-0080": 374,
+            "PKG-BX-KK-0081": 375,
+            "PKG-BX-KK-0082": 376,
+            "PKG-BX-KK-0083": 377,
+            "PKG-BX-KK-0084": 378,
+            "PKG-BX-KK-0085": 379,
+            "PKG-BX-KK-0086": 380,
+            "PKG-BX-KK-0087": 381,
+            "PKG-BX-KK-0088": 382,
+            "PKG-BX-KK-0089": 383,
+            "PKG-BX-KK-0090": 384,
+            "PKG-BX-KK-0091": 385,
+            "PKG-BX-KK-0092": 386,
+            "PKG-BX-KK-0093": 387,
+            "PKG-BX-KK-0094": 388,
+            "PKG-BX-KK-0095": 389,
+            "PKG-BX-KK-0096": 390,
+            "PKG-BX-KK-0097": 391,
+            "PKG-BX-KK-0098": 392,
+            "PKG-BX-KK-0099": 393,
+            "PKG-BX-KK-0100": 394,
+            "PKG-BX-KK-0101": 395,
+            "PKG-BX-KK-0102": 396,
+            "PKG-BX-KK-0103": 397,
+            "PKG-BX-KK-0104": 398,
+            "PKG-BX-KK-0105": 399,
+            "PKG-BX-KK-0106": 400,
+            "PKG-BX-KK-0107": 401,
+            "PKG-BX-KK-0108": 402,
+            "PKG-BX-KK-0109": 403,
+            "PKG-BX-KK-0110": 404,
+            "PKG-BX-KK-0111": 405,
+            "PKG-BX-KK-0112": 406,
+            "PKG-BX-KK-0113": 407,
+            "PKG-BX-KK-0114": 408,
+            "PKG-BX-KK-0115": 409,
+            "PKG-BX-KK-0116": 410,
+            "PKG-BX-KK-0117": 411,
+            "PKG-BX-KK-0118": 412,
+            "PKG-BX-KK-0119": 413,
+            "PKG-BX-KK-0120": 414,
+            "PKG-BX-KK-0121": 415,
+            "PKG-BX-KK-0122": 416,
+            "PKG-BX-KK-0123": 417,
+            "PKG-BX-KK-0124": 418,
+            "PKG-BX-KK-0125": 419,
+            "PKG-BX-KK-0126": 420,
+            "PKG-BX-KK-0127": 421,
+            "PKG-BX-KK-0128": 422,
+            "PKG-BX-KK-0129": 423,
+            "PKG-BX-KK-0130": 424,
+            "PKG-BX-KK-0131": 425,
+            "PKG-BX-KK-0132": 426,
+            "PKG-BX-KK-0133": 427,
+            "PKG-BX-KK-0134": 428,
+            "PKG-BX-KK-0135": 429,
+            "PKG-BX-KK-0136": 430,
+            "PKG-BX-KK-0137": 431,
+            "PKG-BX-KK-0138": 432,
+            "PKG-BX-KK-0139": 433,
+            "PKG-BX-KK-0140": 434,
+            "PKG-BX-KK-0141": 435,
+            "PKG-BX-KK-0142": 436,
+            "PKG-BX-KK-0143": 437,
+            "PKG-BX-KK-0144": 438,
+            "PKG-BX-KK-0145": 439,
+            "PKG-BX-KK-0146": 440,
+            "PKG-BX-KK-0147": 441,
+            "PKG-BX-KK-0148": 442,
+            "PKG-BX-KK-0149": 443,
+            "PKG-BX-KK-0150": 444,
+            "PKG-BX-KK-0151": 445,
+            "PKG-BX-KK-0152": 446,
+            "PKG-BX-KK-0153": 447,
+            "PKG-BX-KK-0154": 448,
+            "PKG-BX-KK-0155": 449,
+            "PKG-BX-KK-0156": 450,
+            "PKG-BX-KK-0157": 451,
+            "PKG-BX-KK-0158": 452,
+            "PKG-BX-PRM-0001": 453,
+            "PKG-BX-PRM-0002": 454,
+            "PKG-BX-PRM-0003": 455,
+            "PKG-BX-PRM-0004": 456,
+            "PKG-BX-PRM-0005": 457,
+            "PKG-BX-PRM-0006": 458,
+            "PKG-BX-PRM-0007": 459,
+            "PKG-BX-PRM-0008": 460,
+            "PKG-BX-PRM-0009": 461,
+            "PKG-BX-PRM-0010": 462,
+            "PKG-BX-PRM-0011": 463,
+            "PKG-BX-PRM-0012": 464,
+            "PKG-BX-PRM-0013": 465,
+            "PKG-BX-PRM-0014": 466,
+            "PKG-BX-PRM-0015": 467,
+            "PKG-BX-PRM-0016": 468,
+            "PKG-BX-PRM-0017": 469,
+            "PKG-BX-PRM-0018": 470,
+            "PKG-BX-PRM-0019": 471,
+            "PKG-BX-PRM-0020": 472,
+            "PKG-BX-PRM-0021": 473,
+            "PKG-BX-PRM-0022": 474,
+            "PKG-BX-PRM-0023": 475,
+            "PKG-BX-PRM-0024": 476,
+            "PKG-BX-PRM-0025": 477,
+            "PKG-BX-PRM-0026": 478,
+            "PKG-BX-PRM-0027": 479,
+            "PKG-BX-PRM-0028": 480,
+            "PKG-BX-PRM-0029": 481,
+            "PKG-BX-PRM-0030": 482,
+            "PKG-BX-PRM-0031": 483,
+            "PKG-BX-PRM-0032": 484,
+            "PKG-BX-PRM-0033": 485,
+            "PKG-BX-PRM-0034": 486,
+            "PKG-BX-PRM-0035": 487,
+            "PKG-BX-PRM-0036": 488,
+            "PKG-BX-PRM-0037": 489,
+            "PKG-BX-PRM-0038": 490,
+            "PKG-BX-PRM-0039": 491,
+            "PKG-BX-PRM-0040": 492,
+            "PKG-BX-PRM-0041": 493,
+            "PKG-BX-PRM-0042": 494,
+            "PKG-BX-PRM-0043": 495,
+            "PKG-BX-PRM-0044": 496,
+            "PKG-BX-PRM-0045": 497,
+            "PKG-BX-PRM-0046": 498,
+            "PKG-BX-PRM-0047": 499,
+            "PKG-BX-PRM-0048": 500,
+            "PKG-BX-PRM-0049": 501,
+            "PKG-BX-PRM-0050": 502,
+            "PKG-BX-PRM-0051": 503,
+            "PKG-BX-PRM-0052": 504,
+            "PKG-BX-PRM-0053": 505,
+            "PKG-BX-PRM-0054": 506,
+            "PKG-BX-PRM-0055": 507,
+            "PKG-BX-PRM-0056": 508,
+            "PKG-BX-PRM-0057": 509,
+            "PKG-BX-PRM-0058": 510,
+            "PKG-BX-PRM-0059": 511,
+            "PKG-BX-PRM-0060": 512,
+            "PKG-BX-PRM-0061": 513,
+            "PKG-BX-PRM-0062": 514,
+            "PKG-BX-PRM-0063": 515,
+            "PKG-BX-PRM-0064": 516,
+            "PKG-BX-PRM-0065": 517,
+            "PKG-BX-PRM-0066": 518,
+            "PKG-BX-PRM-0067": 519,
+            "PKG-BX-PRM-0068": 520,
+            "PKG-BX-PRM-0069": 521,
+            "PKG-BX-PRM-0070": 522,
+            "PKG-BX-PRM-0071": 523,
+            "PKG-BX-PRM-0072": 524,
+            "PKG-BX-PRM-0073": 525,
+            "PKG-BX-PRM-0074": 526,
+            "PKG-BX-PRM-0075": 527,
+            "PKG-BX-PRM-0076": 528,
+            "PKG-BX-PRM-0077": 529,
+            "PKG-BX-PRM-0078": 530,
+            "PKG-BX-PRM-0079": 531,
+            "PKG-BX-PRM-0080": 532,
+            "PKG-BX-PRM-0081": 533,
+            "PKG-BX-PRM-0082": 534,
+            "PKG-BX-PRM-0083": 535,
+            "PKG-BX-PRM-0084": 536,
+            "PKG-BX-PRM-0085": 537,
+            "PKG-BX-PRM-0086": 538,
+            "PKG-BX-PRM-0087": 539,
+            "PKG-BX-PRM-0088": 540,
+            "PKG-BX-PRM-0089": 541,
+            "PKG-BX-PRM-0090": 542,
+            "PKG-BX-PRM-0091": 543,
+            "PKG-BX-PRM-0092": 544,
+            "PKG-BX-PRM-0093": 545,
+            "PKG-BX-PRM-0094": 546,
+            "PKG-BX-PRM-0095": 547,
+            "PKG-BX-PRM-0096": 548,
+            "PKG-BX-PRM-0097": 549,
+            "PKG-BX-PRM-0098": 550,
+            "PKG-BX-PRM-0099": 551,
+            "PKG-BX-PRM-0100": 552,
+            "PKG-BX-PRM-0101": 553,
+            "PKG-BX-PRM-0102": 554,
+            "PKG-BX-PRM-0103": 555,
+            "PKG-BX-PRM-0104": 556,
+            "PKG-BX-PRM-0105": 557,
+            "PKG-BX-PRM-0106": 558,
+            "PKG-BX-PRM-0107": 559,
+            "PKG-BX-PRM-0108": 560,
+            "PKG-BX-PRM-0109": 561,
+            "PKG-BX-PRM-0110": 562,
+            "PKG-BX-PRM-0111": 563,
+            "PKG-BX-PRM-0112": 564,
+            "PKG-BX-PRM-0113": 565,
+            "PKG-BX-PRM-0114": 566,
+            "PKG-BX-PRM-0115": 567,
+            "PKG-BX-PRM-0116": 568,
+            "PKG-BX-PRM-0117": 569,
+            "PKG-BX-PRM-0118": 570,
+            "PKG-BX-PRM-0119": 571,
+            "PKG-BX-PRM-0120": 572,
+            "PKG-BX-PRM-0121": 573,
+            "PKG-BX-PRM-0122": 574,
+            "PKG-BX-PRM-0123": 575,
+            "PKG-BX-PRM-0124": 576,
+            "PKG-BX-PRM-0125": 577,
+            "PKG-BX-PRM-0126": 578,
+            "PKG-BX-PRM-0127": 579,
+            "PKG-BX-PRM-0128": 580,
+            "PKG-BX-PRM-0129": 581,
+            "PKG-BX-PRM-0130": 582,
+            "PKG-BX-PRM-0131": 583,
+            "PKG-BX-PRM-0132": 584,
+            "PKG-BX-PRM-0133": 585,
+            "PKG-BX-PRM-0134": 586,
+            "PKG-BX-PRM-0135": 587,
+            "PKG-BX-PRM-0136": 588,
+            "PKG-BX-PRM-0137": 589,
+            "PKG-BX-PRM-0138": 590,
+            "PKG-BX-PRM-0139": 591,
+            "PKG-BX-PRM-0140": 592,
+            "PKG-BX-PRM-0141": 593,
+            "PKG-BX-PRM-0142": 594,
+            "PKG-BX-PRM-0143": 595,
+            "PKG-BX-PRM-0144": 596,
+            "PKG-BX-PRM-0145": 597,
+            "PKG-BX-PRM-0146": 598,
+            "PKG-BX-PRM-0147": 599,
+            "PKG-BX-PRM-0148": 600,
+            "PKG-BX-PRM-0149": 601,
+            "PKG-BX-PRM-0150": 602,
+            "PKG-BX-PRM-0151": 603,
+            "PKG-BX-PRM-0152": 604,
+            "PKG-BX-PRM-0153": 605,
+            "PKG-BX-PRM-0154": 606,
+            "PKG-BX-PRM-0155": 607,
+            "PKG-BX-PRM-0156": 608,
+            "PLC-DMD-WF-0001": 609,
+            "PLC-DMD-WF-0002": 610,
+            "PLC-DMD-WF-0003": 611,
+            "PLC-DMD-WF-0004": 612,
+            "PLC-DMD-WF-0005": 613,
+            "PLC-DMD-WF-0006": 614,
+            "PLC-DMD-WF-0007": 615,
+            "PLC-DMD-WF-0008": 616,
+            "PLC-DMD-WF-0009": 617,
+            "PLC-DMD-WF-0010": 618,
+            "PLC-DMD-WF-0011": 619,
+            "PLC-DMD-WF-0012": 620,
+            "PLC-DMD-WF-0013": 621,
+            "PLC-DMD-WF-0014": 622,
+            "PLC-DMD-WF-0015": 623,
+            "PLC-DMD-WF-0016": 624,
+            "PLC-DMD-WF-0017": 625,
+            "PLC-DMD-WF-0018": 626,
+            "PLC-DMD-WF-0019": 627,
+            "PLC-DMD-WF-0020": 628,
+            "PLC-DMD-WF-0021": 629,
+            "PLC-DMD-WF-0022": 630,
+            "PLC-DMD-WF-0023": 631,
+            "PLC-DMD-WF-0024": 632,
+            "PLC-DMD-WF-0025": 633,
+            "PLC-DMD-WF-0026": 634,
+            "PLC-DMD-WF-0027": 635,
+            "PLC-DMD-WF-0028": 636,
+            "PLC-DMD-WF-0029": 637,
+            "PLC-DMD-WF-0030": 638,
+            "PLC-DMD-WF-0031": 639,
+            "PLC-DMD-WF-0032": 640,
+            "PLC-DMD-WF-0033": 641,
+            "PLC-DMD-WF-0034": 642,
+            "PLC-DMD-WF-0035": 643,
+            "PLC-DMD-WF-0036": 644,
+            "PLC-DMD-WF-0037": 645,
+            "PLC-DMD-WF-0038": 646,
+            "PLC-DMD-WF-0039": 647,
+            "PLC-DMD-WF-0040": 648,
+            "PLC-DMD-WF-0041": 649,
+            "PLC-DMD-WF-0042": 650,
+            "PLC-DMD-WF-0043": 651,
+            "PLC-DMD-WF-0044": 652,
+            "PLC-DMD-WF-0045": 653,
+            "PLC-DMD-WF-0046": 654,
+            "PLC-DMD-WF-0047": 655,
+            "PLC-DMD-WF-0048": 656,
+            "PLC-DMD-WF-0049": 657,
+            "PLC-DMD-WF-0050": 658,
+            "PLC-DMD-WF-0051": 659,
+            "PLC-DMD-WF-0052": 660,
+            "PLC-DMD-WF-0053": 661,
+            "PLC-DMD-NF-0001": 662,
+            "PLC-DMD-NF-0002": 663,
+            "PLC-DMD-NF-0003": 664,
+            "PLC-DMD-NF-0004": 665,
+            "PLC-DMD-NF-0005": 666,
+            "PLC-DMD-NF-0006": 667,
+            "PLC-DMD-NF-0007": 668,
+            "PLC-DMD-NF-0008": 669,
+            "PLC-DMD-NF-0009": 670,
+            "PLC-DMD-NF-0010": 671,
+            "PLC-DMD-NF-0011": 672,
+            "PLC-DMD-NF-0012": 673,
+            "PLC-DMD-NF-0013": 674,
+            "PLC-DMD-NF-0014": 675,
+            "PLC-DMD-NF-0015": 676,
+            "PLC-DMD-NF-0016": 677,
+            "PLC-DMD-NF-0017": 678,
+            "PLC-DMD-NF-0018": 679,
+            "PLC-DMD-NF-0019": 680,
+            "PLC-DMD-NF-0020": 681,
+            "PLC-DMD-NF-0021": 682,
+            "PLC-DMD-NF-0022": 683,
+            "PLC-DMD-NF-0023": 684,
+            "PLC-DMD-NF-0024": 685,
+            "PLC-DMD-NF-0025": 686,
+            "PLC-DMD-NF-0026": 687,
+            "PLC-DMD-NF-0027": 688,
+            "RM-BURFI-CLOT-WHITE": 689,
+            "RM-BURFI-CLOT-BLACK": 690,
+            "RM-BURFI-CLOT-BLUE": 691,
+            "RM-FOAM-CLOTH-WHITE": 692,
+            "RM-FOAM-CLOTH-BLACK": 693,
+            "RM-FOAM-CLOTH-BLUE": 694,
+            "RM-FOAM-9MM": 695,
+            "RM-FOAM-17MM": 696,
+            "RM-FOAM-25MM": 697,
+            "RM-GLUE-STICK-TRANSPARENT": 698,
+            "RM-THREADS-MIXED-COLOUR": 699,
+            "RM-THREADS-WHITE-REGULA": 700,
+            "RM-THREADS-POLYESTER-AQ": 701,
+            "IOT-GW-LORA-0001": 702,
+            "IOT-TAG-BLE-0001": 703,
+            "IOT-SEN-TH-0001": 704,
+            "IOT-EM-3PH-0001": 705,
+            "IOT-WL-DET-0001": 706,
+            "IOT-AC-IND-0001": 707,
+            "IOT-GW-CELL-0001": 708,
+            "IOT-RT-SENS-0001": 709,
+            "PCB-GW-LORA-0001": 710,
+            "PCB-SEN-TH-0001": 711,
+            "PCB-EM-3PH-0001": 712,
+            "PCB-TAG-BLE-0001": 713,
+            "PCB-GW-CELL-0001": 714,
+            "ASM-ANT-HAR-0001": 715,
+            "ASM-ENC-ABS-0001": 716,
+            "ASM-PWR-IN-0001": 717,
+            "ASM-BAT-PACK-0001": 718,
+            "CMP-MCU-ESP32S3-001": 719,
+            "CMP-MCU-STM32-001": 720,
+            "CMP-RAD-SX1262-001": 721,
+            "CMP-CELL-BG95-001": 722,
+            "CMP-SEN-SHT40-001": 723,
+            "CMP-SEN-ACC3-001": 724,
+            "CMP-CT-3PH-001": 725,
+            "CMP-IC-ENERGY-001": 726,
+            "CMP-ANT-BLE-001": 727,
+            "CMP-ANT-LORA-001": 728,
+            "CMP-ANT-LTE-001": 729,
+            "CMP-PCB-FR4-4L-001": 730,
+            "CMP-ENC-ABS-001": 731,
+            "CMP-ENC-PC-001": 732,
+            "CMP-ENC-DIN-001": 733,
+            "CMP-CON-USBC-001": 734,
+            "CMP-CON-TERM-001": 735,
+            "CMP-CON-JST-001": 736,
+            "CMP-PSU-12V2A-001": 737,
+            "BAT-LIION-37-001": 738,
+            "BAT-CR2477-001": 739,
+            "CMP-SCR-SS-001": 740,
+            "CMP-GSK-SIL-001": 741,
+            "CMP-THP-PAD-001": 742,
+            "PKG-LBL-PROD-001": 743,
+            "PKG-LBL-SER-001": 744,
+            "PKG-DOC-UG-001": 745,
+            "PKG-CTN-CORR-001": 746,
+            "PKG-BAG-ESD-001": 747,
+            "PKG-POUCH-BB-001": 748,
+            "CON-SOLDER-WIRE-001": 749,
+            "CON-SOLDER-PASTE-001": 750,
+            "CON-IPA-001": 751,
+            "CON-COAT-CONF-001": 752,
+            "CON-HS-SLEEVE-001": 753,
+            "CON-CABLE-TIE-001": 754,
+            "SPR-ANT-REPL-001": 755,
+            "SPR-PSU-REPL-001": 756,
+            "SPR-ENC-COVER-001": 757,
+            "SPR-GSK-REPL-001": 758
+        },
+        "boms": {
+            "BOM-IOT-GW-LORA-0001": {
+                "bom_id": 4,
+                "version_id": 4
+            },
+            "BOM-PCB-GW-LORA-0001": {
+                "bom_id": 5,
+                "version_id": 5
+            },
+            "BOM-IOT-SEN-TH-0001": {
+                "bom_id": 6,
+                "version_id": 6
+            },
+            "BOM-PCB-SEN-TH-0001": {
+                "bom_id": 7,
+                "version_id": 7
+            },
+            "BOM-IOT-TAG-BLE-0001": {
+                "bom_id": 8,
+                "version_id": 8
+            },
+            "BOM-PCB-TAG-BLE-0001": {
+                "bom_id": 9,
+                "version_id": 9
+            },
+            "BOM-PKG-BX-ECO-0001": {
+                "bom_id": 10,
+                "version_id": 10
+            },
+            "BOM-PLC-WF-0001": {
+                "bom_id": 11,
+                "version_id": 11
+            }
+        },
+        "opening_stock": [
+            {
+                "item_code": "PKG-BX-ECO-0001",
+                "opening_id": 4,
+                "voucher_id": 177,
+                "qty": 455
+            },
+            {
+                "item_code": "PKG-BX-ECO-0002",
+                "opening_id": 5,
+                "voucher_id": 178,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-ECO-0003",
+                "opening_id": 6,
+                "voucher_id": 179,
+                "qty": 100
+            },
+            {
+                "item_code": "PKG-BX-ECO-0004",
+                "opening_id": 7,
+                "voucher_id": 180,
+                "qty": 437
+            },
+            {
+                "item_code": "PKG-BX-ECO-0005",
+                "opening_id": 8,
+                "voucher_id": 181,
+                "qty": 30
+            },
+            {
+                "item_code": "PKG-BX-ECO-0006",
+                "opening_id": 9,
+                "voucher_id": 182,
+                "qty": 130
+            },
+            {
+                "item_code": "PKG-BX-ECO-0007",
+                "opening_id": 10,
+                "voucher_id": 183,
+                "qty": 326
+            },
+            {
+                "item_code": "PKG-BX-ECO-0008",
+                "opening_id": 11,
+                "voucher_id": 184,
+                "qty": 296
+            },
+            {
+                "item_code": "PKG-BX-ECO-0009",
+                "opening_id": 12,
+                "voucher_id": 185,
+                "qty": 70
+            },
+            {
+                "item_code": "PKG-BX-ECO-0010",
+                "opening_id": 13,
+                "voucher_id": 186,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-ECO-0011",
+                "opening_id": 14,
+                "voucher_id": 187,
+                "qty": 193
+            },
+            {
+                "item_code": "PKG-BX-ECO-0012",
+                "opening_id": 15,
+                "voucher_id": 188,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0013",
+                "opening_id": 16,
+                "voucher_id": 189,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-ECO-0014",
+                "opening_id": 17,
+                "voucher_id": 190,
+                "qty": 362
+            },
+            {
+                "item_code": "PKG-BX-ECO-0015",
+                "opening_id": 18,
+                "voucher_id": 191,
+                "qty": 78
+            },
+            {
+                "item_code": "PKG-BX-ECO-0016",
+                "opening_id": 19,
+                "voucher_id": 192,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-ECO-0017",
+                "opening_id": 20,
+                "voucher_id": 193,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0018",
+                "opening_id": 21,
+                "voucher_id": 194,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-ECO-0019",
+                "opening_id": 22,
+                "voucher_id": 195,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-ECO-0020",
+                "opening_id": 23,
+                "voucher_id": 196,
+                "qty": 484
+            },
+            {
+                "item_code": "PKG-BX-ECO-0021",
+                "opening_id": 24,
+                "voucher_id": 197,
+                "qty": 498
+            },
+            {
+                "item_code": "PKG-BX-ECO-0022",
+                "opening_id": 25,
+                "voucher_id": 198,
+                "qty": 300
+            },
+            {
+                "item_code": "PKG-BX-ECO-0023",
+                "opening_id": 26,
+                "voucher_id": 199,
+                "qty": 401
+            },
+            {
+                "item_code": "PKG-BX-ECO-0024",
+                "opening_id": 27,
+                "voucher_id": 200,
+                "qty": 295
+            },
+            {
+                "item_code": "PKG-BX-ECO-0025",
+                "opening_id": 28,
+                "voucher_id": 201,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0026",
+                "opening_id": 29,
+                "voucher_id": 202,
+                "qty": 80
+            },
+            {
+                "item_code": "PKG-BX-ECO-0027",
+                "opening_id": 30,
+                "voucher_id": 203,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-ECO-0028",
+                "opening_id": 31,
+                "voucher_id": 204,
+                "qty": 197
+            },
+            {
+                "item_code": "PKG-BX-ECO-0029",
+                "opening_id": 32,
+                "voucher_id": 205,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0030",
+                "opening_id": 33,
+                "voucher_id": 206,
+                "qty": 85
+            },
+            {
+                "item_code": "PKG-BX-ECO-0031",
+                "opening_id": 34,
+                "voucher_id": 207,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0032",
+                "opening_id": 35,
+                "voucher_id": 208,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0033",
+                "opening_id": 36,
+                "voucher_id": 209,
+                "qty": 85
+            },
+            {
+                "item_code": "PKG-BX-ECO-0034",
+                "opening_id": 37,
+                "voucher_id": 210,
+                "qty": 179
+            },
+            {
+                "item_code": "PKG-BX-ECO-0035",
+                "opening_id": 38,
+                "voucher_id": 211,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0036",
+                "opening_id": 39,
+                "voucher_id": 212,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0037",
+                "opening_id": 40,
+                "voucher_id": 213,
+                "qty": 25
+            },
+            {
+                "item_code": "PKG-BX-ECO-0038",
+                "opening_id": 41,
+                "voucher_id": 214,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0039",
+                "opening_id": 42,
+                "voucher_id": 215,
+                "qty": 14
+            },
+            {
+                "item_code": "PKG-BX-ECO-0040",
+                "opening_id": 43,
+                "voucher_id": 216,
+                "qty": 85
+            },
+            {
+                "item_code": "PKG-BX-ECO-0041",
+                "opening_id": 44,
+                "voucher_id": 217,
+                "qty": 48
+            },
+            {
+                "item_code": "PKG-BX-ECO-0042",
+                "opening_id": 45,
+                "voucher_id": 218,
+                "qty": 43
+            },
+            {
+                "item_code": "PKG-BX-ECO-0043",
+                "opening_id": 46,
+                "voucher_id": 219,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0044",
+                "opening_id": 47,
+                "voucher_id": 220,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0045",
+                "opening_id": 48,
+                "voucher_id": 221,
+                "qty": 24
+            },
+            {
+                "item_code": "PKG-BX-ECO-0046",
+                "opening_id": 49,
+                "voucher_id": 222,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0047",
+                "opening_id": 50,
+                "voucher_id": 223,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0048",
+                "opening_id": 51,
+                "voucher_id": 224,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0049",
+                "opening_id": 52,
+                "voucher_id": 225,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0050",
+                "opening_id": 53,
+                "voucher_id": 226,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-ECO-0051",
+                "opening_id": 54,
+                "voucher_id": 227,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0001",
+                "opening_id": 55,
+                "voucher_id": 228,
+                "qty": 165
+            },
+            {
+                "item_code": "PKG-BX-IND-0002",
+                "opening_id": 56,
+                "voucher_id": 229,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0003",
+                "opening_id": 57,
+                "voucher_id": 230,
+                "qty": 112
+            },
+            {
+                "item_code": "PKG-BX-IND-0004",
+                "opening_id": 58,
+                "voucher_id": 231,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0005",
+                "opening_id": 59,
+                "voucher_id": 232,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0006",
+                "opening_id": 60,
+                "voucher_id": 233,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0007",
+                "opening_id": 61,
+                "voucher_id": 234,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0008",
+                "opening_id": 62,
+                "voucher_id": 235,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0009",
+                "opening_id": 63,
+                "voucher_id": 236,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0010",
+                "opening_id": 64,
+                "voucher_id": 237,
+                "qty": 266
+            },
+            {
+                "item_code": "PKG-BX-IND-0011",
+                "opening_id": 65,
+                "voucher_id": 238,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0012",
+                "opening_id": 66,
+                "voucher_id": 239,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0013",
+                "opening_id": 67,
+                "voucher_id": 240,
+                "qty": 12
+            },
+            {
+                "item_code": "PKG-BX-IND-0014",
+                "opening_id": 68,
+                "voucher_id": 241,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0015",
+                "opening_id": 69,
+                "voucher_id": 242,
+                "qty": 34
+            },
+            {
+                "item_code": "PKG-BX-IND-0016",
+                "opening_id": 70,
+                "voucher_id": 243,
+                "qty": 21
+            },
+            {
+                "item_code": "PKG-BX-IND-0017",
+                "opening_id": 71,
+                "voucher_id": 244,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0018",
+                "opening_id": 72,
+                "voucher_id": 245,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0019",
+                "opening_id": 73,
+                "voucher_id": 246,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0020",
+                "opening_id": 74,
+                "voucher_id": 247,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0021",
+                "opening_id": 75,
+                "voucher_id": 248,
+                "qty": 204
+            },
+            {
+                "item_code": "PKG-BX-IND-0022",
+                "opening_id": 76,
+                "voucher_id": 249,
+                "qty": 96
+            },
+            {
+                "item_code": "PKG-BX-IND-0023",
+                "opening_id": 77,
+                "voucher_id": 250,
+                "qty": 165
+            },
+            {
+                "item_code": "PKG-BX-IND-0024",
+                "opening_id": 78,
+                "voucher_id": 251,
+                "qty": 197
+            },
+            {
+                "item_code": "PKG-BX-IND-0025",
+                "opening_id": 79,
+                "voucher_id": 252,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0026",
+                "opening_id": 80,
+                "voucher_id": 253,
+                "qty": 498
+            },
+            {
+                "item_code": "PKG-BX-IND-0027",
+                "opening_id": 81,
+                "voucher_id": 254,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0028",
+                "opening_id": 82,
+                "voucher_id": 255,
+                "qty": 100
+            },
+            {
+                "item_code": "PKG-BX-IND-0029",
+                "opening_id": 83,
+                "voucher_id": 256,
+                "qty": 100
+            },
+            {
+                "item_code": "PKG-BX-IND-0030",
+                "opening_id": 84,
+                "voucher_id": 257,
+                "qty": 200
+            },
+            {
+                "item_code": "PKG-BX-IND-0031",
+                "opening_id": 85,
+                "voucher_id": 258,
+                "qty": 199
+            },
+            {
+                "item_code": "PKG-BX-IND-0032",
+                "opening_id": 86,
+                "voucher_id": 259,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0033",
+                "opening_id": 87,
+                "voucher_id": 260,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0034",
+                "opening_id": 88,
+                "voucher_id": 261,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0035",
+                "opening_id": 89,
+                "voucher_id": 262,
+                "qty": 67
+            },
+            {
+                "item_code": "PKG-BX-IND-0036",
+                "opening_id": 90,
+                "voucher_id": 263,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0037",
+                "opening_id": 91,
+                "voucher_id": 264,
+                "qty": 329
+            },
+            {
+                "item_code": "PKG-BX-IND-0038",
+                "opening_id": 92,
+                "voucher_id": 265,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0039",
+                "opening_id": 93,
+                "voucher_id": 266,
+                "qty": 306
+            },
+            {
+                "item_code": "PKG-BX-IND-0040",
+                "opening_id": 94,
+                "voucher_id": 267,
+                "qty": 334
+            },
+            {
+                "item_code": "PKG-BX-IND-0041",
+                "opening_id": 95,
+                "voucher_id": 268,
+                "qty": 439
+            },
+            {
+                "item_code": "PKG-BX-IND-0042",
+                "opening_id": 96,
+                "voucher_id": 269,
+                "qty": 467
+            },
+            {
+                "item_code": "PKG-BX-IND-0043",
+                "opening_id": 97,
+                "voucher_id": 270,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0044",
+                "opening_id": 98,
+                "voucher_id": 271,
+                "qty": 200
+            },
+            {
+                "item_code": "PKG-BX-IND-0045",
+                "opening_id": 99,
+                "voucher_id": 272,
+                "qty": 118
+            },
+            {
+                "item_code": "PKG-BX-IND-0046",
+                "opening_id": 100,
+                "voucher_id": 273,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0047",
+                "opening_id": 101,
+                "voucher_id": 274,
+                "qty": 200
+            },
+            {
+                "item_code": "PKG-BX-IND-0048",
+                "opening_id": 102,
+                "voucher_id": 275,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0049",
+                "opening_id": 103,
+                "voucher_id": 276,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0050",
+                "opening_id": 104,
+                "voucher_id": 277,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0051",
+                "opening_id": 105,
+                "voucher_id": 278,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0052",
+                "opening_id": 106,
+                "voucher_id": 279,
+                "qty": 17
+            },
+            {
+                "item_code": "PKG-BX-IND-0053",
+                "opening_id": 107,
+                "voucher_id": 280,
+                "qty": 136
+            },
+            {
+                "item_code": "PKG-BX-IND-0054",
+                "opening_id": 108,
+                "voucher_id": 281,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0055",
+                "opening_id": 109,
+                "voucher_id": 282,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0056",
+                "opening_id": 110,
+                "voucher_id": 283,
+                "qty": 469
+            },
+            {
+                "item_code": "PKG-BX-IND-0057",
+                "opening_id": 111,
+                "voucher_id": 284,
+                "qty": 424
+            },
+            {
+                "item_code": "PKG-BX-IND-0058",
+                "opening_id": 112,
+                "voucher_id": 285,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0059",
+                "opening_id": 113,
+                "voucher_id": 286,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-IND-0060",
+                "opening_id": 114,
+                "voucher_id": 287,
+                "qty": 193
+            },
+            {
+                "item_code": "PKG-BX-IND-0061",
+                "opening_id": 115,
+                "voucher_id": 288,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0062",
+                "opening_id": 116,
+                "voucher_id": 289,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0063",
+                "opening_id": 117,
+                "voucher_id": 290,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0064",
+                "opening_id": 118,
+                "voucher_id": 291,
+                "qty": 346
+            },
+            {
+                "item_code": "PKG-BX-IND-0065",
+                "opening_id": 119,
+                "voucher_id": 292,
+                "qty": 134
+            },
+            {
+                "item_code": "PKG-BX-IND-0066",
+                "opening_id": 120,
+                "voucher_id": 293,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-IND-0067",
+                "opening_id": 121,
+                "voucher_id": 294,
+                "qty": 304
+            },
+            {
+                "item_code": "PKG-BX-IND-0068",
+                "opening_id": 122,
+                "voucher_id": 295,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0069",
+                "opening_id": 123,
+                "voucher_id": 296,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0070",
+                "opening_id": 124,
+                "voucher_id": 297,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0071",
+                "opening_id": 125,
+                "voucher_id": 298,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0072",
+                "opening_id": 126,
+                "voucher_id": 299,
+                "qty": 19
+            },
+            {
+                "item_code": "PKG-BX-IND-0073",
+                "opening_id": 127,
+                "voucher_id": 300,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0074",
+                "opening_id": 128,
+                "voucher_id": 301,
+                "qty": 315
+            },
+            {
+                "item_code": "PKG-BX-IND-0075",
+                "opening_id": 129,
+                "voucher_id": 302,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0076",
+                "opening_id": 130,
+                "voucher_id": 303,
+                "qty": 100
+            },
+            {
+                "item_code": "PKG-BX-IND-0077",
+                "opening_id": 131,
+                "voucher_id": 304,
+                "qty": 24
+            },
+            {
+                "item_code": "PKG-BX-IND-0078",
+                "opening_id": 132,
+                "voucher_id": 305,
+                "qty": 422
+            },
+            {
+                "item_code": "PKG-BX-IND-0079",
+                "opening_id": 133,
+                "voucher_id": 306,
+                "qty": 199
+            },
+            {
+                "item_code": "PKG-BX-IND-0080",
+                "opening_id": 134,
+                "voucher_id": 307,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-IND-0081",
+                "opening_id": 135,
+                "voucher_id": 308,
+                "qty": 180
+            },
+            {
+                "item_code": "PKG-BX-IND-0082",
+                "opening_id": 136,
+                "voucher_id": 309,
+                "qty": 57
+            },
+            {
+                "item_code": "PKG-BX-IND-0083",
+                "opening_id": 137,
+                "voucher_id": 310,
+                "qty": 57
+            },
+            {
+                "item_code": "PKG-BX-IND-0084",
+                "opening_id": 138,
+                "voucher_id": 311,
+                "qty": 30
+            },
+            {
+                "item_code": "PKG-BX-IND-0085",
+                "opening_id": 139,
+                "voucher_id": 312,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0086",
+                "opening_id": 140,
+                "voucher_id": 313,
+                "qty": 118
+            },
+            {
+                "item_code": "PKG-BX-IND-0087",
+                "opening_id": 141,
+                "voucher_id": 314,
+                "qty": 98
+            },
+            {
+                "item_code": "PKG-BX-IND-0088",
+                "opening_id": 142,
+                "voucher_id": 315,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0089",
+                "opening_id": 143,
+                "voucher_id": 316,
+                "qty": 100
+            },
+            {
+                "item_code": "PKG-BX-IND-0090",
+                "opening_id": 144,
+                "voucher_id": 317,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0091",
+                "opening_id": 145,
+                "voucher_id": 318,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0092",
+                "opening_id": 146,
+                "voucher_id": 319,
+                "qty": 248
+            },
+            {
+                "item_code": "PKG-BX-IND-0093",
+                "opening_id": 147,
+                "voucher_id": 320,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0094",
+                "opening_id": 148,
+                "voucher_id": 321,
+                "qty": 299
+            },
+            {
+                "item_code": "PKG-BX-IND-0095",
+                "opening_id": 149,
+                "voucher_id": 322,
+                "qty": 73
+            },
+            {
+                "item_code": "PKG-BX-IND-0096",
+                "opening_id": 150,
+                "voucher_id": 323,
+                "qty": 21
+            },
+            {
+                "item_code": "PKG-BX-IND-0097",
+                "opening_id": 151,
+                "voucher_id": 324,
+                "qty": 35
+            },
+            {
+                "item_code": "PKG-BX-IND-0098",
+                "opening_id": 152,
+                "voucher_id": 325,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0099",
+                "opening_id": 153,
+                "voucher_id": 326,
+                "qty": 49
+            },
+            {
+                "item_code": "PKG-BX-IND-0100",
+                "opening_id": 154,
+                "voucher_id": 327,
+                "qty": 20
+            },
+            {
+                "item_code": "PKG-BX-KK-0001",
+                "opening_id": 155,
+                "voucher_id": 328,
+                "qty": 97
+            },
+            {
+                "item_code": "PKG-BX-IND-0101",
+                "opening_id": 156,
+                "voucher_id": 329,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0102",
+                "opening_id": 157,
+                "voucher_id": 330,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0103",
+                "opening_id": 158,
+                "voucher_id": 331,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0104",
+                "opening_id": 159,
+                "voucher_id": 332,
+                "qty": 24
+            },
+            {
+                "item_code": "PKG-BX-IND-0105",
+                "opening_id": 160,
+                "voucher_id": 333,
+                "qty": 256
+            },
+            {
+                "item_code": "PKG-BX-IND-0106",
+                "opening_id": 161,
+                "voucher_id": 334,
+                "qty": 45
+            },
+            {
+                "item_code": "PKG-BX-IND-0107",
+                "opening_id": 162,
+                "voucher_id": 335,
+                "qty": 417
+            },
+            {
+                "item_code": "PKG-BX-IND-0108",
+                "opening_id": 163,
+                "voucher_id": 336,
+                "qty": 140
+            },
+            {
+                "item_code": "PKG-BX-IND-0109",
+                "opening_id": 164,
+                "voucher_id": 337,
+                "qty": 120
+            },
+            {
+                "item_code": "PKG-BX-IND-0110",
+                "opening_id": 165,
+                "voucher_id": 338,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0111",
+                "opening_id": 166,
+                "voucher_id": 339,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0112",
+                "opening_id": 167,
+                "voucher_id": 340,
+                "qty": 122
+            },
+            {
+                "item_code": "PKG-BX-IND-0113",
+                "opening_id": 168,
+                "voucher_id": 341,
+                "qty": 16
+            },
+            {
+                "item_code": "PKG-BX-IND-0114",
+                "opening_id": 169,
+                "voucher_id": 342,
+                "qty": 24
+            },
+            {
+                "item_code": "PKG-BX-IND-0115",
+                "opening_id": 170,
+                "voucher_id": 343,
+                "qty": 44
+            },
+            {
+                "item_code": "PKG-BX-IND-0116",
+                "opening_id": 171,
+                "voucher_id": 344,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0117",
+                "opening_id": 172,
+                "voucher_id": 345,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0118",
+                "opening_id": 173,
+                "voucher_id": 346,
+                "qty": 403
+            },
+            {
+                "item_code": "PKG-BX-IND-0119",
+                "opening_id": 174,
+                "voucher_id": 347,
+                "qty": 62
+            },
+            {
+                "item_code": "PKG-BX-IND-0120",
+                "opening_id": 175,
+                "voucher_id": 348,
+                "qty": 300
+            },
+            {
+                "item_code": "PKG-BX-IND-0121",
+                "opening_id": 176,
+                "voucher_id": 349,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0122",
+                "opening_id": 177,
+                "voucher_id": 350,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0123",
+                "opening_id": 178,
+                "voucher_id": 351,
+                "qty": 218
+            },
+            {
+                "item_code": "PKG-BX-IND-0124",
+                "opening_id": 179,
+                "voucher_id": 352,
+                "qty": 56
+            },
+            {
+                "item_code": "PKG-BX-IND-0125",
+                "opening_id": 180,
+                "voucher_id": 353,
+                "qty": 65
+            },
+            {
+                "item_code": "PKG-BX-IND-0126",
+                "opening_id": 181,
+                "voucher_id": 354,
+                "qty": 81
+            },
+            {
+                "item_code": "PKG-BX-IND-0127",
+                "opening_id": 182,
+                "voucher_id": 355,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0128",
+                "opening_id": 183,
+                "voucher_id": 356,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0129",
+                "opening_id": 184,
+                "voucher_id": 357,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0130",
+                "opening_id": 185,
+                "voucher_id": 358,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0131",
+                "opening_id": 186,
+                "voucher_id": 359,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0132",
+                "opening_id": 187,
+                "voucher_id": 360,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0133",
+                "opening_id": 188,
+                "voucher_id": 361,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0134",
+                "opening_id": 189,
+                "voucher_id": 362,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0135",
+                "opening_id": 190,
+                "voucher_id": 363,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0136",
+                "opening_id": 191,
+                "voucher_id": 364,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0137",
+                "opening_id": 192,
+                "voucher_id": 365,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0138",
+                "opening_id": 193,
+                "voucher_id": 366,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-BX-IND-0139",
+                "opening_id": 194,
+                "voucher_id": 367,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0140",
+                "opening_id": 195,
+                "voucher_id": 368,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0141",
+                "opening_id": 196,
+                "voucher_id": 369,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0142",
+                "opening_id": 197,
+                "voucher_id": 370,
+                "qty": 127
+            },
+            {
+                "item_code": "PKG-BX-IND-0143",
+                "opening_id": 198,
+                "voucher_id": 371,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0144",
+                "opening_id": 199,
+                "voucher_id": 372,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0145",
+                "opening_id": 200,
+                "voucher_id": 373,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0146",
+                "opening_id": 201,
+                "voucher_id": 374,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0147",
+                "opening_id": 202,
+                "voucher_id": 375,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0148",
+                "opening_id": 203,
+                "voucher_id": 376,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-IND-0149",
+                "opening_id": 204,
+                "voucher_id": 377,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0150",
+                "opening_id": 205,
+                "voucher_id": 378,
+                "qty": 16
+            },
+            {
+                "item_code": "PKG-BX-IND-0151",
+                "opening_id": 206,
+                "voucher_id": 379,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0152",
+                "opening_id": 207,
+                "voucher_id": 380,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0153",
+                "opening_id": 208,
+                "voucher_id": 381,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-IND-0154",
+                "opening_id": 209,
+                "voucher_id": 382,
+                "qty": 99
+            },
+            {
+                "item_code": "PKG-BX-KK-0002",
+                "opening_id": 210,
+                "voucher_id": 383,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0003",
+                "opening_id": 211,
+                "voucher_id": 384,
+                "qty": 493
+            },
+            {
+                "item_code": "PKG-BX-KK-0004",
+                "opening_id": 212,
+                "voucher_id": 385,
+                "qty": 172
+            },
+            {
+                "item_code": "PKG-BX-KK-0005",
+                "opening_id": 213,
+                "voucher_id": 386,
+                "qty": 200
+            },
+            {
+                "item_code": "PKG-BX-KK-0006",
+                "opening_id": 214,
+                "voucher_id": 387,
+                "qty": 148
+            },
+            {
+                "item_code": "PKG-BX-KK-0007",
+                "opening_id": 215,
+                "voucher_id": 388,
+                "qty": 105
+            },
+            {
+                "item_code": "PKG-BX-KK-0008",
+                "opening_id": 216,
+                "voucher_id": 389,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0009",
+                "opening_id": 217,
+                "voucher_id": 390,
+                "qty": 234
+            },
+            {
+                "item_code": "PKG-BX-KK-0010",
+                "opening_id": 218,
+                "voucher_id": 391,
+                "qty": 228
+            },
+            {
+                "item_code": "PKG-BX-KK-0011",
+                "opening_id": 219,
+                "voucher_id": 392,
+                "qty": 231
+            },
+            {
+                "item_code": "PKG-BX-KK-0012",
+                "opening_id": 220,
+                "voucher_id": 393,
+                "qty": 28
+            },
+            {
+                "item_code": "PKG-BX-KK-0013",
+                "opening_id": 221,
+                "voucher_id": 394,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0014",
+                "opening_id": 222,
+                "voucher_id": 395,
+                "qty": 88
+            },
+            {
+                "item_code": "PKG-BX-KK-0015",
+                "opening_id": 223,
+                "voucher_id": 396,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0016",
+                "opening_id": 224,
+                "voucher_id": 397,
+                "qty": 159
+            },
+            {
+                "item_code": "PKG-BX-KK-0017",
+                "opening_id": 225,
+                "voucher_id": 398,
+                "qty": 392
+            },
+            {
+                "item_code": "PKG-BX-KK-0018",
+                "opening_id": 226,
+                "voucher_id": 399,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0019",
+                "opening_id": 227,
+                "voucher_id": 400,
+                "qty": 203
+            },
+            {
+                "item_code": "PKG-BX-KK-0020",
+                "opening_id": 228,
+                "voucher_id": 401,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0021",
+                "opening_id": 229,
+                "voucher_id": 402,
+                "qty": 282
+            },
+            {
+                "item_code": "PKG-BX-KK-0022",
+                "opening_id": 230,
+                "voucher_id": 403,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0023",
+                "opening_id": 231,
+                "voucher_id": 404,
+                "qty": 51
+            },
+            {
+                "item_code": "PKG-BX-KK-0024",
+                "opening_id": 232,
+                "voucher_id": 405,
+                "qty": 100
+            },
+            {
+                "item_code": "PKG-BX-KK-0025",
+                "opening_id": 233,
+                "voucher_id": 406,
+                "qty": 291
+            },
+            {
+                "item_code": "PKG-BX-KK-0026",
+                "opening_id": 234,
+                "voucher_id": 407,
+                "qty": 21
+            },
+            {
+                "item_code": "PKG-BX-KK-0027",
+                "opening_id": 235,
+                "voucher_id": 408,
+                "qty": 36
+            },
+            {
+                "item_code": "PKG-BX-KK-0028",
+                "opening_id": 236,
+                "voucher_id": 409,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0029",
+                "opening_id": 237,
+                "voucher_id": 410,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0030",
+                "opening_id": 238,
+                "voucher_id": 411,
+                "qty": 91
+            },
+            {
+                "item_code": "PKG-BX-KK-0031",
+                "opening_id": 239,
+                "voucher_id": 412,
+                "qty": 68
+            },
+            {
+                "item_code": "PKG-BX-KK-0032",
+                "opening_id": 240,
+                "voucher_id": 413,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-KK-0033",
+                "opening_id": 241,
+                "voucher_id": 414,
+                "qty": 262
+            },
+            {
+                "item_code": "PKG-BX-KK-0034",
+                "opening_id": 242,
+                "voucher_id": 415,
+                "qty": 125
+            },
+            {
+                "item_code": "PKG-BX-KK-0035",
+                "opening_id": 243,
+                "voucher_id": 416,
+                "qty": 14
+            },
+            {
+                "item_code": "PKG-BX-KK-0036",
+                "opening_id": 244,
+                "voucher_id": 417,
+                "qty": 184
+            },
+            {
+                "item_code": "PKG-BX-KK-0037",
+                "opening_id": 245,
+                "voucher_id": 418,
+                "qty": 260
+            },
+            {
+                "item_code": "PKG-BX-KK-0038",
+                "opening_id": 246,
+                "voucher_id": 419,
+                "qty": 61
+            },
+            {
+                "item_code": "PKG-BX-KK-0039",
+                "opening_id": 247,
+                "voucher_id": 420,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0040",
+                "opening_id": 248,
+                "voucher_id": 421,
+                "qty": 83
+            },
+            {
+                "item_code": "PKG-BX-KK-0041",
+                "opening_id": 249,
+                "voucher_id": 422,
+                "qty": 217
+            },
+            {
+                "item_code": "PKG-BX-KK-0042",
+                "opening_id": 250,
+                "voucher_id": 423,
+                "qty": 59
+            },
+            {
+                "item_code": "PKG-BX-KK-0043",
+                "opening_id": 251,
+                "voucher_id": 424,
+                "qty": 22
+            },
+            {
+                "item_code": "PKG-BX-KK-0044",
+                "opening_id": 252,
+                "voucher_id": 425,
+                "qty": 34
+            },
+            {
+                "item_code": "PKG-BX-KK-0045",
+                "opening_id": 253,
+                "voucher_id": 426,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0046",
+                "opening_id": 254,
+                "voucher_id": 427,
+                "qty": 190
+            },
+            {
+                "item_code": "PKG-BX-KK-0047",
+                "opening_id": 255,
+                "voucher_id": 428,
+                "qty": 72
+            },
+            {
+                "item_code": "PKG-BX-KK-0048",
+                "opening_id": 256,
+                "voucher_id": 429,
+                "qty": 47
+            },
+            {
+                "item_code": "PKG-BX-KK-0049",
+                "opening_id": 257,
+                "voucher_id": 430,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0050",
+                "opening_id": 258,
+                "voucher_id": 431,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0051",
+                "opening_id": 259,
+                "voucher_id": 432,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0052",
+                "opening_id": 260,
+                "voucher_id": 433,
+                "qty": 13
+            },
+            {
+                "item_code": "PKG-BX-KK-0053",
+                "opening_id": 261,
+                "voucher_id": 434,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0054",
+                "opening_id": 262,
+                "voucher_id": 435,
+                "qty": 292
+            },
+            {
+                "item_code": "PKG-BX-KK-0055",
+                "opening_id": 263,
+                "voucher_id": 436,
+                "qty": 142
+            },
+            {
+                "item_code": "PKG-BX-KK-0056",
+                "opening_id": 264,
+                "voucher_id": 437,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0057",
+                "opening_id": 265,
+                "voucher_id": 438,
+                "qty": 17
+            },
+            {
+                "item_code": "PKG-BX-KK-0058",
+                "opening_id": 266,
+                "voucher_id": 439,
+                "qty": 168
+            },
+            {
+                "item_code": "PKG-BX-KK-0059",
+                "opening_id": 267,
+                "voucher_id": 440,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0060",
+                "opening_id": 268,
+                "voucher_id": 441,
+                "qty": 25
+            },
+            {
+                "item_code": "PKG-BX-KK-0061",
+                "opening_id": 269,
+                "voucher_id": 442,
+                "qty": 27
+            },
+            {
+                "item_code": "PKG-BX-KK-0062",
+                "opening_id": 270,
+                "voucher_id": 443,
+                "qty": 96
+            },
+            {
+                "item_code": "PKG-BX-KK-0063",
+                "opening_id": 271,
+                "voucher_id": 444,
+                "qty": 78
+            },
+            {
+                "item_code": "PKG-BX-KK-0064",
+                "opening_id": 272,
+                "voucher_id": 445,
+                "qty": 193
+            },
+            {
+                "item_code": "PKG-BX-KK-0065",
+                "opening_id": 273,
+                "voucher_id": 446,
+                "qty": 99
+            },
+            {
+                "item_code": "PKG-BX-KK-0066",
+                "opening_id": 274,
+                "voucher_id": 447,
+                "qty": 70
+            },
+            {
+                "item_code": "PKG-BX-KK-0067",
+                "opening_id": 275,
+                "voucher_id": 448,
+                "qty": 158
+            },
+            {
+                "item_code": "PKG-BX-KK-0068",
+                "opening_id": 276,
+                "voucher_id": 449,
+                "qty": 126
+            },
+            {
+                "item_code": "PKG-BX-KK-0069",
+                "opening_id": 277,
+                "voucher_id": 450,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0070",
+                "opening_id": 278,
+                "voucher_id": 451,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0071",
+                "opening_id": 279,
+                "voucher_id": 452,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0072",
+                "opening_id": 280,
+                "voucher_id": 453,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-KK-0073",
+                "opening_id": 281,
+                "voucher_id": 454,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0074",
+                "opening_id": 282,
+                "voucher_id": 455,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0075",
+                "opening_id": 283,
+                "voucher_id": 456,
+                "qty": 87
+            },
+            {
+                "item_code": "PKG-BX-KK-0076",
+                "opening_id": 284,
+                "voucher_id": 457,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0077",
+                "opening_id": 285,
+                "voucher_id": 458,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0078",
+                "opening_id": 286,
+                "voucher_id": 459,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0079",
+                "opening_id": 287,
+                "voucher_id": 460,
+                "qty": 25
+            },
+            {
+                "item_code": "PKG-BX-KK-0080",
+                "opening_id": 288,
+                "voucher_id": 461,
+                "qty": 43
+            },
+            {
+                "item_code": "PKG-BX-KK-0081",
+                "opening_id": 289,
+                "voucher_id": 462,
+                "qty": 18
+            },
+            {
+                "item_code": "PKG-BX-KK-0082",
+                "opening_id": 290,
+                "voucher_id": 463,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0083",
+                "opening_id": 291,
+                "voucher_id": 464,
+                "qty": 119
+            },
+            {
+                "item_code": "PKG-BX-KK-0084",
+                "opening_id": 292,
+                "voucher_id": 465,
+                "qty": 447
+            },
+            {
+                "item_code": "PKG-BX-KK-0085",
+                "opening_id": 293,
+                "voucher_id": 466,
+                "qty": 220
+            },
+            {
+                "item_code": "PKG-BX-KK-0086",
+                "opening_id": 294,
+                "voucher_id": 467,
+                "qty": 102
+            },
+            {
+                "item_code": "PKG-BX-KK-0087",
+                "opening_id": 295,
+                "voucher_id": 468,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0088",
+                "opening_id": 296,
+                "voucher_id": 469,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0089",
+                "opening_id": 297,
+                "voucher_id": 470,
+                "qty": 102
+            },
+            {
+                "item_code": "PKG-BX-KK-0090",
+                "opening_id": 298,
+                "voucher_id": 471,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0091",
+                "opening_id": 299,
+                "voucher_id": 472,
+                "qty": 190
+            },
+            {
+                "item_code": "PKG-BX-KK-0092",
+                "opening_id": 300,
+                "voucher_id": 473,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0093",
+                "opening_id": 301,
+                "voucher_id": 474,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0094",
+                "opening_id": 302,
+                "voucher_id": 475,
+                "qty": 43
+            },
+            {
+                "item_code": "PKG-BX-KK-0095",
+                "opening_id": 303,
+                "voucher_id": 476,
+                "qty": 14
+            },
+            {
+                "item_code": "PKG-BX-KK-0096",
+                "opening_id": 304,
+                "voucher_id": 477,
+                "qty": 25
+            },
+            {
+                "item_code": "PKG-BX-KK-0097",
+                "opening_id": 305,
+                "voucher_id": 478,
+                "qty": 22
+            },
+            {
+                "item_code": "PKG-BX-KK-0098",
+                "opening_id": 306,
+                "voucher_id": 479,
+                "qty": 34
+            },
+            {
+                "item_code": "PKG-BX-KK-0099",
+                "opening_id": 307,
+                "voucher_id": 480,
+                "qty": 37
+            },
+            {
+                "item_code": "PKG-BX-KK-0100",
+                "opening_id": 308,
+                "voucher_id": 481,
+                "qty": 11
+            },
+            {
+                "item_code": "PKG-BX-KK-0101",
+                "opening_id": 309,
+                "voucher_id": 482,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0102",
+                "opening_id": 310,
+                "voucher_id": 483,
+                "qty": 88
+            },
+            {
+                "item_code": "PKG-BX-KK-0103",
+                "opening_id": 311,
+                "voucher_id": 484,
+                "qty": 36
+            },
+            {
+                "item_code": "PKG-BX-KK-0104",
+                "opening_id": 312,
+                "voucher_id": 485,
+                "qty": 22
+            },
+            {
+                "item_code": "PKG-BX-KK-0105",
+                "opening_id": 313,
+                "voucher_id": 486,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0106",
+                "opening_id": 314,
+                "voucher_id": 487,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0107",
+                "opening_id": 315,
+                "voucher_id": 488,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0108",
+                "opening_id": 316,
+                "voucher_id": 489,
+                "qty": 15
+            },
+            {
+                "item_code": "PKG-BX-KK-0109",
+                "opening_id": 317,
+                "voucher_id": 490,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0110",
+                "opening_id": 318,
+                "voucher_id": 491,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0111",
+                "opening_id": 319,
+                "voucher_id": 492,
+                "qty": 77
+            },
+            {
+                "item_code": "PKG-BX-KK-0112",
+                "opening_id": 320,
+                "voucher_id": 493,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0113",
+                "opening_id": 321,
+                "voucher_id": 494,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0114",
+                "opening_id": 322,
+                "voucher_id": 495,
+                "qty": 24
+            },
+            {
+                "item_code": "PKG-BX-KK-0115",
+                "opening_id": 323,
+                "voucher_id": 496,
+                "qty": 20
+            },
+            {
+                "item_code": "PKG-BX-KK-0116",
+                "opening_id": 324,
+                "voucher_id": 497,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-KK-0117",
+                "opening_id": 325,
+                "voucher_id": 498,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0118",
+                "opening_id": 326,
+                "voucher_id": 499,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0119",
+                "opening_id": 327,
+                "voucher_id": 500,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0120",
+                "opening_id": 328,
+                "voucher_id": 501,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0121",
+                "opening_id": 329,
+                "voucher_id": 502,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0122",
+                "opening_id": 330,
+                "voucher_id": 503,
+                "qty": 36
+            },
+            {
+                "item_code": "PKG-BX-KK-0123",
+                "opening_id": 331,
+                "voucher_id": 504,
+                "qty": 54
+            },
+            {
+                "item_code": "PKG-BX-KK-0124",
+                "opening_id": 332,
+                "voucher_id": 505,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0125",
+                "opening_id": 333,
+                "voucher_id": 506,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0126",
+                "opening_id": 334,
+                "voucher_id": 507,
+                "qty": 183
+            },
+            {
+                "item_code": "PKG-BX-KK-0127",
+                "opening_id": 335,
+                "voucher_id": 508,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0128",
+                "opening_id": 336,
+                "voucher_id": 509,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0129",
+                "opening_id": 337,
+                "voucher_id": 510,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0130",
+                "opening_id": 338,
+                "voucher_id": 511,
+                "qty": 353
+            },
+            {
+                "item_code": "PKG-BX-KK-0131",
+                "opening_id": 339,
+                "voucher_id": 512,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0132",
+                "opening_id": 340,
+                "voucher_id": 513,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0133",
+                "opening_id": 341,
+                "voucher_id": 514,
+                "qty": 19
+            },
+            {
+                "item_code": "PKG-BX-KK-0134",
+                "opening_id": 342,
+                "voucher_id": 515,
+                "qty": 23
+            },
+            {
+                "item_code": "PKG-BX-KK-0135",
+                "opening_id": 343,
+                "voucher_id": 516,
+                "qty": 23
+            },
+            {
+                "item_code": "PKG-BX-KK-0136",
+                "opening_id": 344,
+                "voucher_id": 517,
+                "qty": 19
+            },
+            {
+                "item_code": "PKG-BX-KK-0137",
+                "opening_id": 345,
+                "voucher_id": 518,
+                "qty": 99
+            },
+            {
+                "item_code": "PKG-BX-KK-0138",
+                "opening_id": 346,
+                "voucher_id": 519,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0139",
+                "opening_id": 347,
+                "voucher_id": 520,
+                "qty": 22
+            },
+            {
+                "item_code": "PKG-BX-KK-0140",
+                "opening_id": 348,
+                "voucher_id": 521,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0141",
+                "opening_id": 349,
+                "voucher_id": 522,
+                "qty": 71
+            },
+            {
+                "item_code": "PKG-BX-KK-0142",
+                "opening_id": 350,
+                "voucher_id": 523,
+                "qty": 38
+            },
+            {
+                "item_code": "PKG-BX-KK-0143",
+                "opening_id": 351,
+                "voucher_id": 524,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0144",
+                "opening_id": 352,
+                "voucher_id": 525,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0145",
+                "opening_id": 353,
+                "voucher_id": 526,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0146",
+                "opening_id": 354,
+                "voucher_id": 527,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0147",
+                "opening_id": 355,
+                "voucher_id": 528,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0148",
+                "opening_id": 356,
+                "voucher_id": 529,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0149",
+                "opening_id": 357,
+                "voucher_id": 530,
+                "qty": 48
+            },
+            {
+                "item_code": "PKG-BX-KK-0150",
+                "opening_id": 358,
+                "voucher_id": 531,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0151",
+                "opening_id": 359,
+                "voucher_id": 532,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0152",
+                "opening_id": 360,
+                "voucher_id": 533,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0153",
+                "opening_id": 361,
+                "voucher_id": 534,
+                "qty": 96
+            },
+            {
+                "item_code": "PKG-BX-KK-0154",
+                "opening_id": 362,
+                "voucher_id": 535,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0155",
+                "opening_id": 363,
+                "voucher_id": 536,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0156",
+                "opening_id": 364,
+                "voucher_id": 537,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-KK-0157",
+                "opening_id": 365,
+                "voucher_id": 538,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-KK-0158",
+                "opening_id": 366,
+                "voucher_id": 539,
+                "qty": 22
+            },
+            {
+                "item_code": "PKG-BX-PRM-0001",
+                "opening_id": 367,
+                "voucher_id": 540,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0002",
+                "opening_id": 368,
+                "voucher_id": 541,
+                "qty": 198
+            },
+            {
+                "item_code": "PKG-BX-PRM-0003",
+                "opening_id": 369,
+                "voucher_id": 542,
+                "qty": 212
+            },
+            {
+                "item_code": "PKG-BX-PRM-0004",
+                "opening_id": 370,
+                "voucher_id": 543,
+                "qty": 80
+            },
+            {
+                "item_code": "PKG-BX-PRM-0005",
+                "opening_id": 371,
+                "voucher_id": 544,
+                "qty": 118
+            },
+            {
+                "item_code": "PKG-BX-PRM-0006",
+                "opening_id": 372,
+                "voucher_id": 545,
+                "qty": 11
+            },
+            {
+                "item_code": "PKG-BX-PRM-0007",
+                "opening_id": 373,
+                "voucher_id": 546,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0008",
+                "opening_id": 374,
+                "voucher_id": 547,
+                "qty": 97
+            },
+            {
+                "item_code": "PKG-BX-PRM-0009",
+                "opening_id": 375,
+                "voucher_id": 548,
+                "qty": 19
+            },
+            {
+                "item_code": "PKG-BX-PRM-0010",
+                "opening_id": 376,
+                "voucher_id": 549,
+                "qty": 81
+            },
+            {
+                "item_code": "PKG-BX-PRM-0011",
+                "opening_id": 377,
+                "voucher_id": 550,
+                "qty": 46
+            },
+            {
+                "item_code": "PKG-BX-PRM-0012",
+                "opening_id": 378,
+                "voucher_id": 551,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0013",
+                "opening_id": 379,
+                "voucher_id": 552,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0014",
+                "opening_id": 380,
+                "voucher_id": 553,
+                "qty": 22
+            },
+            {
+                "item_code": "PKG-BX-PRM-0015",
+                "opening_id": 381,
+                "voucher_id": 554,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0016",
+                "opening_id": 382,
+                "voucher_id": 555,
+                "qty": 18
+            },
+            {
+                "item_code": "PKG-BX-PRM-0017",
+                "opening_id": 383,
+                "voucher_id": 556,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-PRM-0018",
+                "opening_id": 384,
+                "voucher_id": 557,
+                "qty": 99
+            },
+            {
+                "item_code": "PKG-BX-PRM-0019",
+                "opening_id": 385,
+                "voucher_id": 558,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0020",
+                "opening_id": 386,
+                "voucher_id": 559,
+                "qty": 56
+            },
+            {
+                "item_code": "PKG-BX-PRM-0021",
+                "opening_id": 387,
+                "voucher_id": 560,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0022",
+                "opening_id": 388,
+                "voucher_id": 561,
+                "qty": 24
+            },
+            {
+                "item_code": "PKG-BX-PRM-0023",
+                "opening_id": 389,
+                "voucher_id": 562,
+                "qty": 17
+            },
+            {
+                "item_code": "PKG-BX-PRM-0024",
+                "opening_id": 390,
+                "voucher_id": 563,
+                "qty": 12
+            },
+            {
+                "item_code": "PKG-BX-PRM-0025",
+                "opening_id": 391,
+                "voucher_id": 564,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0026",
+                "opening_id": 392,
+                "voucher_id": 565,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0027",
+                "opening_id": 393,
+                "voucher_id": 566,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0028",
+                "opening_id": 394,
+                "voucher_id": 567,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0029",
+                "opening_id": 395,
+                "voucher_id": 568,
+                "qty": 48
+            },
+            {
+                "item_code": "PKG-BX-PRM-0030",
+                "opening_id": 396,
+                "voucher_id": 569,
+                "qty": 15
+            },
+            {
+                "item_code": "PKG-BX-PRM-0031",
+                "opening_id": 397,
+                "voucher_id": 570,
+                "qty": 25
+            },
+            {
+                "item_code": "PKG-BX-PRM-0032",
+                "opening_id": 398,
+                "voucher_id": 571,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0033",
+                "opening_id": 399,
+                "voucher_id": 572,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0034",
+                "opening_id": 400,
+                "voucher_id": 573,
+                "qty": 203
+            },
+            {
+                "item_code": "PKG-BX-PRM-0035",
+                "opening_id": 401,
+                "voucher_id": 574,
+                "qty": 49
+            },
+            {
+                "item_code": "PKG-BX-PRM-0036",
+                "opening_id": 402,
+                "voucher_id": 575,
+                "qty": 33
+            },
+            {
+                "item_code": "PKG-BX-PRM-0037",
+                "opening_id": 403,
+                "voucher_id": 576,
+                "qty": 48
+            },
+            {
+                "item_code": "PKG-BX-PRM-0038",
+                "opening_id": 404,
+                "voucher_id": 577,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0039",
+                "opening_id": 405,
+                "voucher_id": 578,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0040",
+                "opening_id": 406,
+                "voucher_id": 579,
+                "qty": 177
+            },
+            {
+                "item_code": "PKG-BX-PRM-0041",
+                "opening_id": 407,
+                "voucher_id": 580,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0042",
+                "opening_id": 408,
+                "voucher_id": 581,
+                "qty": 123
+            },
+            {
+                "item_code": "PKG-BX-PRM-0043",
+                "opening_id": 409,
+                "voucher_id": 582,
+                "qty": 88
+            },
+            {
+                "item_code": "PKG-BX-PRM-0044",
+                "opening_id": 410,
+                "voucher_id": 583,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-PRM-0045",
+                "opening_id": 411,
+                "voucher_id": 584,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0046",
+                "opening_id": 412,
+                "voucher_id": 585,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0047",
+                "opening_id": 413,
+                "voucher_id": 586,
+                "qty": 15
+            },
+            {
+                "item_code": "PKG-BX-PRM-0048",
+                "opening_id": 414,
+                "voucher_id": 587,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0049",
+                "opening_id": 415,
+                "voucher_id": 588,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0050",
+                "opening_id": 416,
+                "voucher_id": 589,
+                "qty": 16
+            },
+            {
+                "item_code": "PKG-BX-PRM-0051",
+                "opening_id": 417,
+                "voucher_id": 590,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0052",
+                "opening_id": 418,
+                "voucher_id": 591,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0053",
+                "opening_id": 419,
+                "voucher_id": 592,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0054",
+                "opening_id": 420,
+                "voucher_id": 593,
+                "qty": 72
+            },
+            {
+                "item_code": "PKG-BX-PRM-0055",
+                "opening_id": 421,
+                "voucher_id": 594,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0056",
+                "opening_id": 422,
+                "voucher_id": 595,
+                "qty": 35
+            },
+            {
+                "item_code": "PKG-BX-PRM-0057",
+                "opening_id": 423,
+                "voucher_id": 596,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0058",
+                "opening_id": 424,
+                "voucher_id": 597,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0059",
+                "opening_id": 425,
+                "voucher_id": 598,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0060",
+                "opening_id": 426,
+                "voucher_id": 599,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0061",
+                "opening_id": 427,
+                "voucher_id": 600,
+                "qty": 27
+            },
+            {
+                "item_code": "PKG-BX-PRM-0062",
+                "opening_id": 428,
+                "voucher_id": 601,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0063",
+                "opening_id": 429,
+                "voucher_id": 602,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0064",
+                "opening_id": 430,
+                "voucher_id": 603,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0065",
+                "opening_id": 431,
+                "voucher_id": 604,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0066",
+                "opening_id": 432,
+                "voucher_id": 605,
+                "qty": 55
+            },
+            {
+                "item_code": "PKG-BX-PRM-0067",
+                "opening_id": 433,
+                "voucher_id": 606,
+                "qty": 20
+            },
+            {
+                "item_code": "PKG-BX-PRM-0068",
+                "opening_id": 434,
+                "voucher_id": 607,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0069",
+                "opening_id": 435,
+                "voucher_id": 608,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0070",
+                "opening_id": 436,
+                "voucher_id": 609,
+                "qty": 14
+            },
+            {
+                "item_code": "PKG-BX-PRM-0071",
+                "opening_id": 437,
+                "voucher_id": 610,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0072",
+                "opening_id": 438,
+                "voucher_id": 611,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0073",
+                "opening_id": 439,
+                "voucher_id": 612,
+                "qty": 15
+            },
+            {
+                "item_code": "PKG-BX-PRM-0074",
+                "opening_id": 440,
+                "voucher_id": 613,
+                "qty": 20
+            },
+            {
+                "item_code": "PKG-BX-PRM-0075",
+                "opening_id": 441,
+                "voucher_id": 614,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0076",
+                "opening_id": 442,
+                "voucher_id": 615,
+                "qty": 32
+            },
+            {
+                "item_code": "PKG-BX-PRM-0077",
+                "opening_id": 443,
+                "voucher_id": 616,
+                "qty": 24
+            },
+            {
+                "item_code": "PKG-BX-PRM-0078",
+                "opening_id": 444,
+                "voucher_id": 617,
+                "qty": 19
+            },
+            {
+                "item_code": "PKG-BX-PRM-0079",
+                "opening_id": 445,
+                "voucher_id": 618,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0080",
+                "opening_id": 446,
+                "voucher_id": 619,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0081",
+                "opening_id": 447,
+                "voucher_id": 620,
+                "qty": 13
+            },
+            {
+                "item_code": "PKG-BX-PRM-0082",
+                "opening_id": 448,
+                "voucher_id": 621,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0083",
+                "opening_id": 449,
+                "voucher_id": 622,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0084",
+                "opening_id": 450,
+                "voucher_id": 623,
+                "qty": 16
+            },
+            {
+                "item_code": "PKG-BX-PRM-0085",
+                "opening_id": 451,
+                "voucher_id": 624,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0086",
+                "opening_id": 452,
+                "voucher_id": 625,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0087",
+                "opening_id": 453,
+                "voucher_id": 626,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0088",
+                "opening_id": 454,
+                "voucher_id": 627,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0089",
+                "opening_id": 455,
+                "voucher_id": 628,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0090",
+                "opening_id": 456,
+                "voucher_id": 629,
+                "qty": 22
+            },
+            {
+                "item_code": "PKG-BX-PRM-0091",
+                "opening_id": 457,
+                "voucher_id": 630,
+                "qty": 17
+            },
+            {
+                "item_code": "PKG-BX-PRM-0092",
+                "opening_id": 458,
+                "voucher_id": 631,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0093",
+                "opening_id": 459,
+                "voucher_id": 632,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0094",
+                "opening_id": 460,
+                "voucher_id": 633,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0095",
+                "opening_id": 461,
+                "voucher_id": 634,
+                "qty": 16
+            },
+            {
+                "item_code": "PKG-BX-PRM-0096",
+                "opening_id": 462,
+                "voucher_id": 635,
+                "qty": 11
+            },
+            {
+                "item_code": "PKG-BX-PRM-0097",
+                "opening_id": 463,
+                "voucher_id": 636,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0098",
+                "opening_id": 464,
+                "voucher_id": 637,
+                "qty": 22
+            },
+            {
+                "item_code": "PKG-BX-PRM-0099",
+                "opening_id": 465,
+                "voucher_id": 638,
+                "qty": 18
+            },
+            {
+                "item_code": "PKG-BX-PRM-0100",
+                "opening_id": 466,
+                "voucher_id": 639,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0101",
+                "opening_id": 467,
+                "voucher_id": 640,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0102",
+                "opening_id": 468,
+                "voucher_id": 641,
+                "qty": 15
+            },
+            {
+                "item_code": "PKG-BX-PRM-0103",
+                "opening_id": 469,
+                "voucher_id": 642,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0104",
+                "opening_id": 470,
+                "voucher_id": 643,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0105",
+                "opening_id": 471,
+                "voucher_id": 644,
+                "qty": 55
+            },
+            {
+                "item_code": "PKG-BX-PRM-0106",
+                "opening_id": 472,
+                "voucher_id": 645,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0107",
+                "opening_id": 473,
+                "voucher_id": 646,
+                "qty": 20
+            },
+            {
+                "item_code": "PKG-BX-PRM-0108",
+                "opening_id": 474,
+                "voucher_id": 647,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0109",
+                "opening_id": 475,
+                "voucher_id": 648,
+                "qty": 25
+            },
+            {
+                "item_code": "PKG-BX-PRM-0110",
+                "opening_id": 476,
+                "voucher_id": 649,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0111",
+                "opening_id": 477,
+                "voucher_id": 650,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0112",
+                "opening_id": 478,
+                "voucher_id": 651,
+                "qty": 112
+            },
+            {
+                "item_code": "PKG-BX-PRM-0113",
+                "opening_id": 479,
+                "voucher_id": 652,
+                "qty": 17
+            },
+            {
+                "item_code": "PKG-BX-PRM-0114",
+                "opening_id": 480,
+                "voucher_id": 653,
+                "qty": 98
+            },
+            {
+                "item_code": "PKG-BX-PRM-0115",
+                "opening_id": 481,
+                "voucher_id": 654,
+                "qty": 13
+            },
+            {
+                "item_code": "PKG-BX-PRM-0116",
+                "opening_id": 482,
+                "voucher_id": 655,
+                "qty": 102
+            },
+            {
+                "item_code": "PKG-BX-PRM-0117",
+                "opening_id": 483,
+                "voucher_id": 656,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0118",
+                "opening_id": 484,
+                "voucher_id": 657,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-PRM-0119",
+                "opening_id": 485,
+                "voucher_id": 658,
+                "qty": 20
+            },
+            {
+                "item_code": "PKG-BX-PRM-0120",
+                "opening_id": 486,
+                "voucher_id": 659,
+                "qty": 25
+            },
+            {
+                "item_code": "PKG-BX-PRM-0121",
+                "opening_id": 487,
+                "voucher_id": 660,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0122",
+                "opening_id": 488,
+                "voucher_id": 661,
+                "qty": 15
+            },
+            {
+                "item_code": "PKG-BX-PRM-0123",
+                "opening_id": 489,
+                "voucher_id": 662,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0124",
+                "opening_id": 490,
+                "voucher_id": 663,
+                "qty": 11
+            },
+            {
+                "item_code": "PKG-BX-PRM-0125",
+                "opening_id": 491,
+                "voucher_id": 664,
+                "qty": 13
+            },
+            {
+                "item_code": "PKG-BX-PRM-0126",
+                "opening_id": 492,
+                "voucher_id": 665,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0127",
+                "opening_id": 493,
+                "voucher_id": 666,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0128",
+                "opening_id": 494,
+                "voucher_id": 667,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0129",
+                "opening_id": 495,
+                "voucher_id": 668,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0130",
+                "opening_id": 496,
+                "voucher_id": 669,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0131",
+                "opening_id": 497,
+                "voucher_id": 670,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0132",
+                "opening_id": 498,
+                "voucher_id": 671,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0133",
+                "opening_id": 499,
+                "voucher_id": 672,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0134",
+                "opening_id": 500,
+                "voucher_id": 673,
+                "qty": 72
+            },
+            {
+                "item_code": "PKG-BX-PRM-0135",
+                "opening_id": 501,
+                "voucher_id": 674,
+                "qty": 30
+            },
+            {
+                "item_code": "PKG-BX-PRM-0136",
+                "opening_id": 502,
+                "voucher_id": 675,
+                "qty": 34
+            },
+            {
+                "item_code": "PKG-BX-PRM-0137",
+                "opening_id": 503,
+                "voucher_id": 676,
+                "qty": 34
+            },
+            {
+                "item_code": "PKG-BX-PRM-0138",
+                "opening_id": 504,
+                "voucher_id": 677,
+                "qty": 34
+            },
+            {
+                "item_code": "PKG-BX-PRM-0139",
+                "opening_id": 505,
+                "voucher_id": 678,
+                "qty": 27
+            },
+            {
+                "item_code": "PKG-BX-PRM-0140",
+                "opening_id": 506,
+                "voucher_id": 679,
+                "qty": 95
+            },
+            {
+                "item_code": "PKG-BX-PRM-0141",
+                "opening_id": 507,
+                "voucher_id": 680,
+                "qty": 45
+            },
+            {
+                "item_code": "PKG-BX-PRM-0142",
+                "opening_id": 508,
+                "voucher_id": 681,
+                "qty": 52
+            },
+            {
+                "item_code": "PKG-BX-PRM-0143",
+                "opening_id": 509,
+                "voucher_id": 682,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-PRM-0144",
+                "opening_id": 510,
+                "voucher_id": 683,
+                "qty": 53
+            },
+            {
+                "item_code": "PKG-BX-PRM-0145",
+                "opening_id": 511,
+                "voucher_id": 684,
+                "qty": 50
+            },
+            {
+                "item_code": "PKG-BX-PRM-0146",
+                "opening_id": 512,
+                "voucher_id": 685,
+                "qty": 31
+            },
+            {
+                "item_code": "PKG-BX-PRM-0147",
+                "opening_id": 513,
+                "voucher_id": 686,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0148",
+                "opening_id": 514,
+                "voucher_id": 687,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0149",
+                "opening_id": 515,
+                "voucher_id": 688,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0150",
+                "opening_id": 516,
+                "voucher_id": 689,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0151",
+                "opening_id": 517,
+                "voucher_id": 690,
+                "qty": 10
+            },
+            {
+                "item_code": "PKG-BX-PRM-0152",
+                "opening_id": 518,
+                "voucher_id": 691,
+                "qty": 18
+            },
+            {
+                "item_code": "PKG-BX-PRM-0153",
+                "opening_id": 519,
+                "voucher_id": 692,
+                "qty": 13
+            },
+            {
+                "item_code": "PKG-BX-PRM-0154",
+                "opening_id": 520,
+                "voucher_id": 693,
+                "qty": 17
+            },
+            {
+                "item_code": "PKG-BX-PRM-0155",
+                "opening_id": 521,
+                "voucher_id": 694,
+                "qty": 24
+            },
+            {
+                "item_code": "PKG-BX-PRM-0156",
+                "opening_id": 522,
+                "voucher_id": 695,
+                "qty": 23
+            },
+            {
+                "item_code": "PLC-DMD-WF-0001",
+                "opening_id": 523,
+                "voucher_id": 696,
+                "qty": 47
+            },
+            {
+                "item_code": "PLC-DMD-WF-0002",
+                "opening_id": 524,
+                "voucher_id": 697,
+                "qty": 230
+            },
+            {
+                "item_code": "PLC-DMD-WF-0003",
+                "opening_id": 525,
+                "voucher_id": 698,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-WF-0004",
+                "opening_id": 526,
+                "voucher_id": 699,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0005",
+                "opening_id": 527,
+                "voucher_id": 700,
+                "qty": 21
+            },
+            {
+                "item_code": "PLC-DMD-WF-0006",
+                "opening_id": 528,
+                "voucher_id": 701,
+                "qty": 206
+            },
+            {
+                "item_code": "PLC-DMD-WF-0007",
+                "opening_id": 529,
+                "voucher_id": 702,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-WF-0008",
+                "opening_id": 530,
+                "voucher_id": 703,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-WF-0009",
+                "opening_id": 531,
+                "voucher_id": 704,
+                "qty": 86
+            },
+            {
+                "item_code": "PLC-DMD-WF-0010",
+                "opening_id": 532,
+                "voucher_id": 705,
+                "qty": 87
+            },
+            {
+                "item_code": "PLC-DMD-WF-0011",
+                "opening_id": 533,
+                "voucher_id": 706,
+                "qty": 44
+            },
+            {
+                "item_code": "PLC-DMD-WF-0012",
+                "opening_id": 534,
+                "voucher_id": 707,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0013",
+                "opening_id": 535,
+                "voucher_id": 708,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0014",
+                "opening_id": 536,
+                "voucher_id": 709,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0015",
+                "opening_id": 537,
+                "voucher_id": 710,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-WF-0016",
+                "opening_id": 538,
+                "voucher_id": 711,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0017",
+                "opening_id": 539,
+                "voucher_id": 712,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-WF-0018",
+                "opening_id": 540,
+                "voucher_id": 713,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0019",
+                "opening_id": 541,
+                "voucher_id": 714,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0020",
+                "opening_id": 542,
+                "voucher_id": 715,
+                "qty": 188
+            },
+            {
+                "item_code": "PLC-DMD-WF-0021",
+                "opening_id": 543,
+                "voucher_id": 716,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0022",
+                "opening_id": 544,
+                "voucher_id": 717,
+                "qty": 154
+            },
+            {
+                "item_code": "PLC-DMD-WF-0023",
+                "opening_id": 545,
+                "voucher_id": 718,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0024",
+                "opening_id": 546,
+                "voucher_id": 719,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0025",
+                "opening_id": 547,
+                "voucher_id": 720,
+                "qty": 34
+            },
+            {
+                "item_code": "PLC-DMD-WF-0026",
+                "opening_id": 548,
+                "voucher_id": 721,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0027",
+                "opening_id": 549,
+                "voucher_id": 722,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0028",
+                "opening_id": 550,
+                "voucher_id": 723,
+                "qty": 24
+            },
+            {
+                "item_code": "PLC-DMD-WF-0029",
+                "opening_id": 551,
+                "voucher_id": 724,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0030",
+                "opening_id": 552,
+                "voucher_id": 725,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0031",
+                "opening_id": 553,
+                "voucher_id": 726,
+                "qty": 300
+            },
+            {
+                "item_code": "PLC-DMD-WF-0032",
+                "opening_id": 554,
+                "voucher_id": 727,
+                "qty": 67
+            },
+            {
+                "item_code": "PLC-DMD-WF-0033",
+                "opening_id": 555,
+                "voucher_id": 728,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0034",
+                "opening_id": 556,
+                "voucher_id": 729,
+                "qty": 76
+            },
+            {
+                "item_code": "PLC-DMD-WF-0035",
+                "opening_id": 557,
+                "voucher_id": 730,
+                "qty": 51
+            },
+            {
+                "item_code": "PLC-DMD-WF-0036",
+                "opening_id": 558,
+                "voucher_id": 731,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0037",
+                "opening_id": 559,
+                "voucher_id": 732,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-WF-0038",
+                "opening_id": 560,
+                "voucher_id": 733,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0039",
+                "opening_id": 561,
+                "voucher_id": 734,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0040",
+                "opening_id": 562,
+                "voucher_id": 735,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-WF-0041",
+                "opening_id": 563,
+                "voucher_id": 736,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0042",
+                "opening_id": 564,
+                "voucher_id": 737,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-WF-0043",
+                "opening_id": 565,
+                "voucher_id": 738,
+                "qty": 278
+            },
+            {
+                "item_code": "PLC-DMD-WF-0044",
+                "opening_id": 566,
+                "voucher_id": 739,
+                "qty": 33
+            },
+            {
+                "item_code": "PLC-DMD-WF-0045",
+                "opening_id": 567,
+                "voucher_id": 740,
+                "qty": 30
+            },
+            {
+                "item_code": "PLC-DMD-WF-0046",
+                "opening_id": 568,
+                "voucher_id": 741,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0047",
+                "opening_id": 569,
+                "voucher_id": 742,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0048",
+                "opening_id": 570,
+                "voucher_id": 743,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-WF-0049",
+                "opening_id": 571,
+                "voucher_id": 744,
+                "qty": 38
+            },
+            {
+                "item_code": "PLC-DMD-WF-0050",
+                "opening_id": 572,
+                "voucher_id": 745,
+                "qty": 89
+            },
+            {
+                "item_code": "PLC-DMD-WF-0051",
+                "opening_id": 573,
+                "voucher_id": 746,
+                "qty": 30
+            },
+            {
+                "item_code": "PLC-DMD-WF-0052",
+                "opening_id": 574,
+                "voucher_id": 747,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-WF-0053",
+                "opening_id": 575,
+                "voucher_id": 748,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-NF-0001",
+                "opening_id": 576,
+                "voucher_id": 749,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-NF-0002",
+                "opening_id": 577,
+                "voucher_id": 750,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-NF-0003",
+                "opening_id": 578,
+                "voucher_id": 751,
+                "qty": 31
+            },
+            {
+                "item_code": "PLC-DMD-NF-0004",
+                "opening_id": 579,
+                "voucher_id": 752,
+                "qty": 76
+            },
+            {
+                "item_code": "PLC-DMD-NF-0005",
+                "opening_id": 580,
+                "voucher_id": 753,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-NF-0006",
+                "opening_id": 581,
+                "voucher_id": 754,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-NF-0007",
+                "opening_id": 582,
+                "voucher_id": 755,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-NF-0008",
+                "opening_id": 583,
+                "voucher_id": 756,
+                "qty": 195
+            },
+            {
+                "item_code": "PLC-DMD-NF-0009",
+                "opening_id": 584,
+                "voucher_id": 757,
+                "qty": 30
+            },
+            {
+                "item_code": "PLC-DMD-NF-0010",
+                "opening_id": 585,
+                "voucher_id": 758,
+                "qty": 63
+            },
+            {
+                "item_code": "PLC-DMD-NF-0011",
+                "opening_id": 586,
+                "voucher_id": 759,
+                "qty": 59
+            },
+            {
+                "item_code": "PLC-DMD-NF-0012",
+                "opening_id": 587,
+                "voucher_id": 760,
+                "qty": 165
+            },
+            {
+                "item_code": "PLC-DMD-NF-0013",
+                "opening_id": 588,
+                "voucher_id": 761,
+                "qty": 54
+            },
+            {
+                "item_code": "PLC-DMD-NF-0014",
+                "opening_id": 589,
+                "voucher_id": 762,
+                "qty": 141
+            },
+            {
+                "item_code": "PLC-DMD-NF-0015",
+                "opening_id": 590,
+                "voucher_id": 763,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-NF-0016",
+                "opening_id": 591,
+                "voucher_id": 764,
+                "qty": 55
+            },
+            {
+                "item_code": "PLC-DMD-NF-0017",
+                "opening_id": 592,
+                "voucher_id": 765,
+                "qty": 60
+            },
+            {
+                "item_code": "PLC-DMD-NF-0018",
+                "opening_id": 593,
+                "voucher_id": 766,
+                "qty": 60
+            },
+            {
+                "item_code": "PLC-DMD-NF-0019",
+                "opening_id": 594,
+                "voucher_id": 767,
+                "qty": 24
+            },
+            {
+                "item_code": "PLC-DMD-NF-0020",
+                "opening_id": 595,
+                "voucher_id": 768,
+                "qty": 75
+            },
+            {
+                "item_code": "PLC-DMD-NF-0021",
+                "opening_id": 596,
+                "voucher_id": 769,
+                "qty": 20
+            },
+            {
+                "item_code": "PLC-DMD-NF-0022",
+                "opening_id": 597,
+                "voucher_id": 770,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-NF-0023",
+                "opening_id": 598,
+                "voucher_id": 771,
+                "qty": 95
+            },
+            {
+                "item_code": "PLC-DMD-NF-0024",
+                "opening_id": 599,
+                "voucher_id": 772,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-NF-0025",
+                "opening_id": 600,
+                "voucher_id": 773,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-NF-0026",
+                "opening_id": 601,
+                "voucher_id": 774,
+                "qty": 50
+            },
+            {
+                "item_code": "PLC-DMD-NF-0027",
+                "opening_id": 602,
+                "voucher_id": 775,
+                "qty": 50
+            },
+            {
+                "item_code": "RM-BURFI-CLOT-WHITE",
+                "opening_id": 603,
+                "voucher_id": 776,
+                "qty": 100
+            },
+            {
+                "item_code": "RM-BURFI-CLOT-BLACK",
+                "opening_id": 604,
+                "voucher_id": 777,
+                "qty": 100
+            },
+            {
+                "item_code": "RM-BURFI-CLOT-BLUE",
+                "opening_id": 605,
+                "voucher_id": 778,
+                "qty": 100
+            },
+            {
+                "item_code": "RM-FOAM-CLOTH-WHITE",
+                "opening_id": 606,
+                "voucher_id": 779,
+                "qty": 100
+            },
+            {
+                "item_code": "RM-FOAM-CLOTH-BLACK",
+                "opening_id": 607,
+                "voucher_id": 780,
+                "qty": 100
+            },
+            {
+                "item_code": "RM-FOAM-CLOTH-BLUE",
+                "opening_id": 608,
+                "voucher_id": 781,
+                "qty": 100
+            },
+            {
+                "item_code": "RM-FOAM-9MM",
+                "opening_id": 609,
+                "voucher_id": 782,
+                "qty": 50
+            },
+            {
+                "item_code": "RM-FOAM-17MM",
+                "opening_id": 610,
+                "voucher_id": 783,
+                "qty": 50
+            },
+            {
+                "item_code": "RM-FOAM-25MM",
+                "opening_id": 611,
+                "voucher_id": 784,
+                "qty": 50
+            },
+            {
+                "item_code": "RM-GLUE-STICK-TRANSPARENT",
+                "opening_id": 612,
+                "voucher_id": 785,
+                "qty": 50
+            },
+            {
+                "item_code": "RM-THREADS-MIXED-COLOUR",
+                "opening_id": 613,
+                "voucher_id": 786,
+                "qty": 25
+            },
+            {
+                "item_code": "RM-THREADS-WHITE-REGULA",
+                "opening_id": 614,
+                "voucher_id": 787,
+                "qty": 25
+            },
+            {
+                "item_code": "RM-THREADS-POLYESTER-AQ",
+                "opening_id": 615,
+                "voucher_id": 788,
+                "qty": 25
+            },
+            {
+                "item_code": "IOT-GW-LORA-0001",
+                "opening_id": 616,
+                "voucher_id": 789,
+                "qty": 12
+            },
+            {
+                "item_code": "IOT-TAG-BLE-0001",
+                "opening_id": 617,
+                "voucher_id": 790,
+                "qty": 25
+            },
+            {
+                "item_code": "IOT-SEN-TH-0001",
+                "opening_id": 618,
+                "voucher_id": 791,
+                "qty": 18
+            },
+            {
+                "item_code": "IOT-EM-3PH-0001",
+                "opening_id": 619,
+                "voucher_id": 792,
+                "qty": 8
+            },
+            {
+                "item_code": "IOT-WL-DET-0001",
+                "opening_id": 620,
+                "voucher_id": 793,
+                "qty": 15
+            },
+            {
+                "item_code": "IOT-AC-IND-0001",
+                "opening_id": 621,
+                "voucher_id": 794,
+                "qty": 6
+            },
+            {
+                "item_code": "IOT-GW-CELL-0001",
+                "opening_id": 622,
+                "voucher_id": 795,
+                "qty": 7
+            },
+            {
+                "item_code": "IOT-RT-SENS-0001",
+                "opening_id": 623,
+                "voucher_id": 796,
+                "qty": 20
+            },
+            {
+                "item_code": "PCB-GW-LORA-0001",
+                "opening_id": 624,
+                "voucher_id": 797,
+                "qty": 30
+            },
+            {
+                "item_code": "PCB-SEN-TH-0001",
+                "opening_id": 625,
+                "voucher_id": 798,
+                "qty": 40
+            },
+            {
+                "item_code": "PCB-EM-3PH-0001",
+                "opening_id": 626,
+                "voucher_id": 799,
+                "qty": 20
+            },
+            {
+                "item_code": "PCB-TAG-BLE-0001",
+                "opening_id": 627,
+                "voucher_id": 800,
+                "qty": 50
+            },
+            {
+                "item_code": "PCB-GW-CELL-0001",
+                "opening_id": 628,
+                "voucher_id": 801,
+                "qty": 15
+            },
+            {
+                "item_code": "ASM-ANT-HAR-0001",
+                "opening_id": 629,
+                "voucher_id": 802,
+                "qty": 35
+            },
+            {
+                "item_code": "ASM-ENC-ABS-0001",
+                "opening_id": 630,
+                "voucher_id": 803,
+                "qty": 28
+            },
+            {
+                "item_code": "ASM-PWR-IN-0001",
+                "opening_id": 631,
+                "voucher_id": 804,
+                "qty": 40
+            },
+            {
+                "item_code": "ASM-BAT-PACK-0001",
+                "opening_id": 632,
+                "voucher_id": 805,
+                "qty": 45
+            },
+            {
+                "item_code": "CMP-MCU-ESP32S3-001",
+                "opening_id": 633,
+                "voucher_id": 806,
+                "qty": 120
+            },
+            {
+                "item_code": "CMP-MCU-STM32-001",
+                "opening_id": 634,
+                "voucher_id": 807,
+                "qty": 200
+            },
+            {
+                "item_code": "CMP-RAD-SX1262-001",
+                "opening_id": 635,
+                "voucher_id": 808,
+                "qty": 150
+            },
+            {
+                "item_code": "CMP-CELL-BG95-001",
+                "opening_id": 636,
+                "voucher_id": 809,
+                "qty": 80
+            },
+            {
+                "item_code": "CMP-SEN-SHT40-001",
+                "opening_id": 637,
+                "voucher_id": 810,
+                "qty": 300
+            },
+            {
+                "item_code": "CMP-SEN-ACC3-001",
+                "opening_id": 638,
+                "voucher_id": 811,
+                "qty": 250
+            },
+            {
+                "item_code": "CMP-CT-3PH-001",
+                "opening_id": 639,
+                "voucher_id": 812,
+                "qty": 100
+            },
+            {
+                "item_code": "CMP-IC-ENERGY-001",
+                "opening_id": 640,
+                "voucher_id": 813,
+                "qty": 120
+            },
+            {
+                "item_code": "CMP-ANT-BLE-001",
+                "opening_id": 641,
+                "voucher_id": 814,
+                "qty": 200
+            },
+            {
+                "item_code": "CMP-ANT-LORA-001",
+                "opening_id": 642,
+                "voucher_id": 815,
+                "qty": 180
+            },
+            {
+                "item_code": "CMP-ANT-LTE-001",
+                "opening_id": 643,
+                "voucher_id": 816,
+                "qty": 100
+            },
+            {
+                "item_code": "CMP-PCB-FR4-4L-001",
+                "opening_id": 644,
+                "voucher_id": 817,
+                "qty": 90
+            },
+            {
+                "item_code": "CMP-ENC-ABS-001",
+                "opening_id": 645,
+                "voucher_id": 818,
+                "qty": 80
+            },
+            {
+                "item_code": "CMP-ENC-PC-001",
+                "opening_id": 646,
+                "voucher_id": 819,
+                "qty": 60
+            },
+            {
+                "item_code": "CMP-ENC-DIN-001",
+                "opening_id": 647,
+                "voucher_id": 820,
+                "qty": 70
+            },
+            {
+                "item_code": "CMP-CON-USBC-001",
+                "opening_id": 648,
+                "voucher_id": 821,
+                "qty": 400
+            },
+            {
+                "item_code": "CMP-CON-TERM-001",
+                "opening_id": 649,
+                "voucher_id": 822,
+                "qty": 500
+            },
+            {
+                "item_code": "CMP-CON-JST-001",
+                "opening_id": 650,
+                "voucher_id": 823,
+                "qty": 500
+            },
+            {
+                "item_code": "CMP-PSU-12V2A-001",
+                "opening_id": 651,
+                "voucher_id": 824,
+                "qty": 90
+            },
+            {
+                "item_code": "BAT-LIION-37-001",
+                "opening_id": 652,
+                "voucher_id": 825,
+                "qty": 200
+            },
+            {
+                "item_code": "BAT-CR2477-001",
+                "opening_id": 653,
+                "voucher_id": 826,
+                "qty": 300
+            },
+            {
+                "item_code": "CMP-SCR-SS-001",
+                "opening_id": 654,
+                "voucher_id": 827,
+                "qty": 1000
+            },
+            {
+                "item_code": "CMP-GSK-SIL-001",
+                "opening_id": 655,
+                "voucher_id": 828,
+                "qty": 200
+            },
+            {
+                "item_code": "CMP-THP-PAD-001",
+                "opening_id": 656,
+                "voucher_id": 829,
+                "qty": 300
+            },
+            {
+                "item_code": "PKG-LBL-PROD-001",
+                "opening_id": 657,
+                "voucher_id": 830,
+                "qty": 1000
+            },
+            {
+                "item_code": "PKG-LBL-SER-001",
+                "opening_id": 658,
+                "voucher_id": 831,
+                "qty": 1000
+            },
+            {
+                "item_code": "PKG-DOC-UG-001",
+                "opening_id": 659,
+                "voucher_id": 832,
+                "qty": 500
+            },
+            {
+                "item_code": "PKG-CTN-CORR-001",
+                "opening_id": 660,
+                "voucher_id": 833,
+                "qty": 300
+            },
+            {
+                "item_code": "PKG-BAG-ESD-001",
+                "opening_id": 661,
+                "voucher_id": 834,
+                "qty": 800
+            },
+            {
+                "item_code": "PKG-POUCH-BB-001",
+                "opening_id": 662,
+                "voucher_id": 835,
+                "qty": 600
+            },
+            {
+                "item_code": "CON-SOLDER-WIRE-001",
+                "opening_id": 663,
+                "voucher_id": 836,
+                "qty": 40
+            },
+            {
+                "item_code": "CON-SOLDER-PASTE-001",
+                "opening_id": 664,
+                "voucher_id": 837,
+                "qty": 25
+            },
+            {
+                "item_code": "CON-IPA-001",
+                "opening_id": 665,
+                "voucher_id": 838,
+                "qty": 30
+            },
+            {
+                "item_code": "CON-COAT-CONF-001",
+                "opening_id": 666,
+                "voucher_id": 839,
+                "qty": 20
+            },
+            {
+                "item_code": "CON-HS-SLEEVE-001",
+                "opening_id": 667,
+                "voucher_id": 840,
+                "qty": 50
+            },
+            {
+                "item_code": "CON-CABLE-TIE-001",
+                "opening_id": 668,
+                "voucher_id": 841,
+                "qty": 100
+            },
+            {
+                "item_code": "SPR-ANT-REPL-001",
+                "opening_id": 669,
+                "voucher_id": 842,
+                "qty": 40
+            },
+            {
+                "item_code": "SPR-PSU-REPL-001",
+                "opening_id": 670,
+                "voucher_id": 843,
+                "qty": 25
+            },
+            {
+                "item_code": "SPR-ENC-COVER-001",
+                "opening_id": 671,
+                "voucher_id": 844,
+                "qty": 30
+            },
+            {
+                "item_code": "SPR-GSK-REPL-001",
+                "opening_id": 672,
+                "voucher_id": 845,
+                "qty": 40
+            }
+        ],
+        "batches": [
+            {
+                "item_code": "RM-BURFI-CLOT-WHITE",
+                "batch_id": 4,
+                "batch_no": "B2607LOTWHITE01"
+            },
+            {
+                "item_code": "RM-BURFI-CLOT-BLACK",
+                "batch_id": 5,
+                "batch_no": "B2607LOTBLACK01"
+            },
+            {
+                "item_code": "RM-BURFI-CLOT-BLUE",
+                "batch_id": 6,
+                "batch_no": "B2607CLOTBLUE01"
+            },
+            {
+                "item_code": "RM-FOAM-CLOTH-WHITE",
+                "batch_id": 7,
+                "batch_no": "B2607OTHWHITE01"
+            },
+            {
+                "item_code": "RM-FOAM-CLOTH-BLACK",
+                "batch_id": 8,
+                "batch_no": "B2607OTHBLACK01"
+            },
+            {
+                "item_code": "RM-FOAM-CLOTH-BLUE",
+                "batch_id": 9,
+                "batch_no": "B2607LOTHBLUE01"
+            },
+            {
+                "item_code": "RM-FOAM-9MM",
+                "batch_id": 10,
+                "batch_no": "B2607MFOAM9MM01"
+            },
+            {
+                "item_code": "RM-FOAM-17MM",
+                "batch_id": 11,
+                "batch_no": "B2607FOAM17MM01"
+            },
+            {
+                "item_code": "RM-FOAM-25MM",
+                "batch_id": 12,
+                "batch_no": "B2607FOAM25MM01"
+            },
+            {
+                "item_code": "RM-THREADS-MIXED-COLOUR",
+                "batch_id": 13,
+                "batch_no": "B2607EDCOLOUR01"
+            },
+            {
+                "item_code": "RM-THREADS-WHITE-REGULA",
+                "batch_id": 14,
+                "batch_no": "B2607TEREGULA01"
+            },
+            {
+                "item_code": "RM-THREADS-POLYESTER-AQ",
+                "batch_id": 15,
+                "batch_no": "B2607YESTERAQ01"
+            },
+            {
+                "item_code": "PCB-GW-LORA-0001",
+                "batch_id": 16,
+                "batch_no": "B2607LORA000101"
+            },
+            {
+                "item_code": "PCB-SEN-TH-0001",
+                "batch_id": 17,
+                "batch_no": "B2607ENTH000101"
+            },
+            {
+                "item_code": "PCB-EM-3PH-0001",
+                "batch_id": 18,
+                "batch_no": "B2607M3PH000101"
+            },
+            {
+                "item_code": "PCB-TAG-BLE-0001",
+                "batch_id": 19,
+                "batch_no": "B2607GBLE000101"
+            },
+            {
+                "item_code": "PCB-GW-CELL-0001",
+                "batch_id": 20,
+                "batch_no": "B2607CELL000101"
+            },
+            {
+                "item_code": "ASM-BAT-PACK-0001",
+                "batch_id": 21,
+                "batch_no": "B2607PACK000101"
+            },
+            {
+                "item_code": "CMP-MCU-ESP32S3-001",
+                "batch_id": 22,
+                "batch_no": "B2607P32S300101"
+            },
+            {
+                "item_code": "CMP-MCU-STM32-001",
+                "batch_id": 23,
+                "batch_no": "B2607STM3200101"
+            },
+            {
+                "item_code": "CMP-RAD-SX1262-001",
+                "batch_id": 24,
+                "batch_no": "B2607X126200101"
+            },
+            {
+                "item_code": "CMP-CELL-BG95-001",
+                "batch_id": 25,
+                "batch_no": "B2607LBG9500101"
+            },
+            {
+                "item_code": "CMP-SEN-SHT40-001",
+                "batch_id": 26,
+                "batch_no": "B2607SHT4000101"
+            },
+            {
+                "item_code": "CMP-SEN-ACC3-001",
+                "batch_id": 27,
+                "batch_no": "B2607NACC300101"
+            },
+            {
+                "item_code": "CMP-IC-ENERGY-001",
+                "batch_id": 28,
+                "batch_no": "B2607NERGY00101"
+            },
+            {
+                "item_code": "CMP-PCB-FR4-4L-001",
+                "batch_id": 29,
+                "batch_no": "B2607FR44L00101"
+            },
+            {
+                "item_code": "BAT-LIION-37-001",
+                "batch_id": 30,
+                "batch_no": "B2607ION3700101"
+            },
+            {
+                "item_code": "BAT-CR2477-001",
+                "batch_id": 31,
+                "batch_no": "B2607R247700101"
+            },
+            {
+                "item_code": "CON-SOLDER-WIRE-001",
+                "batch_id": 32,
+                "batch_no": "B2607RWIRE00101"
+            },
+            {
+                "item_code": "CON-SOLDER-PASTE-001",
+                "batch_id": 33,
+                "batch_no": "B2607PASTE00101"
+            },
+            {
+                "item_code": "CON-IPA-001",
+                "batch_id": 34,
+                "batch_no": "B2607ONIPA00101"
+            },
+            {
+                "item_code": "CON-COAT-CONF-001",
+                "batch_id": 35,
+                "batch_no": "B2607TCONF00101"
+            },
+            {
+                "item_code": "CON-HS-SLEEVE-001",
+                "batch_id": 36,
+                "batch_no": "B2607LEEVE00101"
+            },
+            {
+                "item_code": "CON-CABLE-TIE-001",
+                "batch_id": 37,
+                "batch_no": "B2607LETIE00101"
+            }
+        ],
+        "serials": [
+            {
+                "item_code": "IOT-GW-LORA-0001",
+                "serial_no": "ASGW26070001",
+                "serial_id": 4
+            },
+            {
+                "item_code": "IOT-GW-LORA-0001",
+                "serial_no": "ASGW26070002",
+                "serial_id": 5
+            },
+            {
+                "item_code": "IOT-GW-LORA-0001",
+                "serial_no": "ASGW26070003",
+                "serial_id": 6
+            },
+            {
+                "item_code": "IOT-GW-LORA-0001",
+                "serial_no": "ASGW26070004",
+                "serial_id": 7
+            },
+            {
+                "item_code": "IOT-GW-LORA-0001",
+                "serial_no": "ASGW26070005",
+                "serial_id": 8
+            },
+            {
+                "item_code": "IOT-TAG-BLE-0001",
+                "serial_no": "ETAG26070001",
+                "serial_id": 9
+            },
+            {
+                "item_code": "IOT-TAG-BLE-0001",
+                "serial_no": "ETAG26070002",
+                "serial_id": 10
+            },
+            {
+                "item_code": "IOT-TAG-BLE-0001",
+                "serial_no": "ETAG26070003",
+                "serial_id": 11
+            },
+            {
+                "item_code": "IOT-TAG-BLE-0001",
+                "serial_no": "ETAG26070004",
+                "serial_id": 12
+            },
+            {
+                "item_code": "IOT-TAG-BLE-0001",
+                "serial_no": "ETAG26070005",
+                "serial_id": 13
+            },
+            {
+                "item_code": "IOT-SEN-TH-0001",
+                "serial_no": "CLIM26070001",
+                "serial_id": 14
+            },
+            {
+                "item_code": "IOT-SEN-TH-0001",
+                "serial_no": "CLIM26070002",
+                "serial_id": 15
+            },
+            {
+                "item_code": "IOT-SEN-TH-0001",
+                "serial_no": "CLIM26070003",
+                "serial_id": 16
+            },
+            {
+                "item_code": "IOT-SEN-TH-0001",
+                "serial_no": "CLIM26070004",
+                "serial_id": 17
+            },
+            {
+                "item_code": "IOT-SEN-TH-0001",
+                "serial_no": "CLIM26070005",
+                "serial_id": 18
+            },
+            {
+                "item_code": "IOT-EM-3PH-0001",
+                "serial_no": "VGRD26070001",
+                "serial_id": 19
+            },
+            {
+                "item_code": "IOT-EM-3PH-0001",
+                "serial_no": "VGRD26070002",
+                "serial_id": 20
+            },
+            {
+                "item_code": "IOT-EM-3PH-0001",
+                "serial_no": "VGRD26070003",
+                "serial_id": 21
+            },
+            {
+                "item_code": "IOT-EM-3PH-0001",
+                "serial_no": "VGRD26070004",
+                "serial_id": 22
+            },
+            {
+                "item_code": "IOT-EM-3PH-0001",
+                "serial_no": "VGRD26070005",
+                "serial_id": 23
+            },
+            {
+                "item_code": "IOT-WL-DET-0001",
+                "serial_no": "AQWT26070001",
+                "serial_id": 24
+            },
+            {
+                "item_code": "IOT-WL-DET-0001",
+                "serial_no": "AQWT26070002",
+                "serial_id": 25
+            },
+            {
+                "item_code": "IOT-WL-DET-0001",
+                "serial_no": "AQWT26070003",
+                "serial_id": 26
+            },
+            {
+                "item_code": "IOT-WL-DET-0001",
+                "serial_no": "AQWT26070004",
+                "serial_id": 27
+            },
+            {
+                "item_code": "IOT-WL-DET-0001",
+                "serial_no": "AQWT26070005",
+                "serial_id": 28
+            },
+            {
+                "item_code": "IOT-AC-IND-0001",
+                "serial_no": "SEAC26070001",
+                "serial_id": 29
+            },
+            {
+                "item_code": "IOT-AC-IND-0001",
+                "serial_no": "SEAC26070002",
+                "serial_id": 30
+            },
+            {
+                "item_code": "IOT-AC-IND-0001",
+                "serial_no": "SEAC26070003",
+                "serial_id": 31
+            },
+            {
+                "item_code": "IOT-AC-IND-0001",
+                "serial_no": "SEAC26070004",
+                "serial_id": 32
+            },
+            {
+                "item_code": "IOT-AC-IND-0001",
+                "serial_no": "SEAC26070005",
+                "serial_id": 33
+            },
+            {
+                "item_code": "IOT-GW-CELL-0001",
+                "serial_no": "CLNK26070001",
+                "serial_id": 34
+            },
+            {
+                "item_code": "IOT-GW-CELL-0001",
+                "serial_no": "CLNK26070002",
+                "serial_id": 35
+            },
+            {
+                "item_code": "IOT-GW-CELL-0001",
+                "serial_no": "CLNK26070003",
+                "serial_id": 36
+            },
+            {
+                "item_code": "IOT-GW-CELL-0001",
+                "serial_no": "CLNK26070004",
+                "serial_id": 37
+            },
+            {
+                "item_code": "IOT-GW-CELL-0001",
+                "serial_no": "CLNK26070005",
+                "serial_id": 38
+            },
+            {
+                "item_code": "IOT-RT-SENS-0001",
+                "serial_no": "MPRS26070001",
+                "serial_id": 39
+            },
+            {
+                "item_code": "IOT-RT-SENS-0001",
+                "serial_no": "MPRS26070002",
+                "serial_id": 40
+            },
+            {
+                "item_code": "IOT-RT-SENS-0001",
+                "serial_no": "MPRS26070003",
+                "serial_id": 41
+            },
+            {
+                "item_code": "IOT-RT-SENS-0001",
+                "serial_no": "MPRS26070004",
+                "serial_id": 42
+            },
+            {
+                "item_code": "IOT-RT-SENS-0001",
+                "serial_no": "MPRS26070005",
+                "serial_id": 43
+            }
+        ],
+        "units": [
+            12
+        ],
+        "reorder_rules": []
+    },
+    "counts": {
+        "reorder_rules": 28,
+        "opening_stock_posts": 669,
+        "post": {
+            "inventory_items": 669,
+            "inventory_categories": 41,
+            "inventory_item_templates": 5,
+            "inventory_item_attributes": 38,
+            "inventory_product_families": 15,
+            "inventory_boms": 8,
+            "inventory_bom_versions": 8,
+            "inventory_stock_balances": 669,
+            "inventory_stock_ledger": 669,
+            "inventory_serial_numbers": 40,
+            "inventory_batches": 34,
+            "inventory_reorder_rules": 28,
+            "on_hand_qty": 61796,
+            "reserved_qty": 0
+        }
+    },
+    "errors": [],
+    "finished_at": "2026-07-30T04:15:52-05:00",
+    "error_count": 0
+}

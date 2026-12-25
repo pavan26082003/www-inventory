@@ -1,0 +1,921 @@
+﻿### ORG_ROOTS
+[
+    {
+        "brand_id": "1",
+        "root_count": "12",
+        "roots": "5:ACC,6:ADMIN,7:66,8:DEPT-APP-E2E-20260722-093359,9:DEPT-PERF-APP-E2E-20260722-093359,10:ENG,11:HR,12:PROD,13:TMDEMO-HR,14:TMDEMO-PROD,15:WH,23:AF-IOT"
+    },
+    {
+        "brand_id": "2",
+        "root_count": "6",
+        "roots": "17:ACC,18:ADMIN,19:HR,20:IT,21:PROD,22:WH"
+    }
+]
+
+### ORG_COMPANY_ROOTS
+[
+    {
+        "id": "23",
+        "brand_id": "1",
+        "code": "AF-IOT",
+        "name": "Arctic Fox IoT Technologies",
+        "status": "active"
+    }
+]
+
+### ORG_DUPLICATE_NAMES
+[]
+
+### ORG_ORPHAN_PARENTS
+[]
+
+### ORG_CROSS_BRAND_PARENT
+[]
+
+### IDENTITY_MISSING
+[]
+
+### DUP_FACTOR_MAPPING
+[
+    {
+        "factor_user_id": "351",
+        "c": "2",
+        "refs": "69:b2:active,318:b1:inactive"
+    }
+]
+
+### DUP_ERP_MAPPING
+[
+    {
+        "external_user_id": "351",
+        "c": "2",
+        "refs": "69:b2:active,318:b1:inactive"
+    }
+]
+
+### CROSS_BRAND_SAME_FACTOR
+[
+    {
+        "factor_user_id": "351",
+        "brands": "2",
+        "refs": "69:b2,318:b1"
+    }
+]
+
+### ERP_USERS_STATUS
+[
+    {
+        "id": "2",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "2"
+    },
+    {
+        "id": "74",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "74"
+    },
+    {
+        "id": "184",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "184"
+    },
+    {
+        "id": "217",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "217"
+    },
+    {
+        "id": "219",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "219"
+    },
+    {
+        "id": "240",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "240"
+    },
+    {
+        "id": "280",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "280"
+    },
+    {
+        "id": "339",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "339"
+    },
+    {
+        "id": "340",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "340"
+    },
+    {
+        "id": "344",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "344"
+    },
+    {
+        "id": "347",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "347"
+    },
+    {
+        "id": "351",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "351"
+    },
+    {
+        "id": "1002",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "1002"
+    },
+    {
+        "id": "9102",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "9102"
+    },
+    {
+        "id": "9103",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "9103"
+    },
+    {
+        "id": "9104",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "9104"
+    },
+    {
+        "id": "9105",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "9105"
+    },
+    {
+        "id": "9106",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "9106"
+    },
+    {
+        "id": "9107",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "9107"
+    },
+    {
+        "id": "9108",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "9108"
+    },
+    {
+        "id": "9109",
+        "status": "active",
+        "identity_source": "efactor",
+        "factor_id": "9109"
+    }
+]
+
+### FACTOR_USERS_STATUS
+[
+    {
+        "id": "2",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "74",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "184",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "217",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "219",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "240",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "280",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "339",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "340",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "344",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "347",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "351",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "1002",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "9102",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "9103",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "9104",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "9105",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "9106",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "9107",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "9108",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    },
+    {
+        "id": "9109",
+        "status": "active",
+        "deleted": "0",
+        "disable_login": "0",
+        "client_id": "0"
+    }
+]
+
+### EMP_NO_PRIMARY
+[
+    {
+        "id": "3",
+        "brand_id": "1",
+        "employee_code": "EMP002",
+        "display_name": "Harish Kumar"
+    },
+    {
+        "id": "4",
+        "brand_id": "1",
+        "employee_code": "EMP003",
+        "display_name": "Rahul Kumar"
+    },
+    {
+        "id": "5",
+        "brand_id": "1",
+        "employee_code": "EMP004",
+        "display_name": "Neha Reddy"
+    },
+    {
+        "id": "7",
+        "brand_id": "1",
+        "employee_code": "EMP006",
+        "display_name": "Meena Iyer"
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "employee_code": "EMP007",
+        "display_name": "Arjun Naik"
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "employee_code": "555",
+        "display_name": "Shiva Sai Thota"
+    },
+    {
+        "id": "41",
+        "brand_id": "1",
+        "employee_code": "EMP0077",
+        "display_name": "Balaji Kumar"
+    },
+    {
+        "id": "51",
+        "brand_id": "1",
+        "employee_code": "TM-DEMO-SYNC-001",
+        "display_name": "Naveen Worker"
+    },
+    {
+        "id": "53",
+        "brand_id": "1",
+        "employee_code": "TM-DEMO-EXIT-001",
+        "display_name": "Anita Joseph"
+    },
+    {
+        "id": "54",
+        "brand_id": "1",
+        "employee_code": "TMDEMO-SYNC-001",
+        "display_name": "Anil Kumar"
+    },
+    {
+        "id": "55",
+        "brand_id": "1",
+        "employee_code": "TMDEMO-EXIT-001",
+        "display_name": "Meena Rao"
+    },
+    {
+        "id": "91",
+        "brand_id": "1",
+        "employee_code": "EMP-2026-0001",
+        "display_name": "Test EMP"
+    },
+    {
+        "id": "65",
+        "brand_id": "2",
+        "employee_code": "MET-EMP-0339",
+        "display_name": "Keerthi Mupavarapu"
+    },
+    {
+        "id": "66",
+        "brand_id": "2",
+        "employee_code": "MET-EMP-0340",
+        "display_name": "Iswari Muthu"
+    },
+    {
+        "id": "67",
+        "brand_id": "2",
+        "employee_code": "MET-EMP-0344",
+        "display_name": "Swapna Chikky"
+    },
+    {
+        "id": "68",
+        "brand_id": "2",
+        "employee_code": "MET-EMP-0347",
+        "display_name": "Shruthi Achampeta"
+    },
+    {
+        "id": "69",
+        "brand_id": "2",
+        "employee_code": "MET-EMP-0351",
+        "display_name": "Adithya Panugatla"
+    }
+]
+
+### EMP_MULTI_PRIMARY
+[]
+
+### SEAT_MULTI_OCCUPANT
+[]
+
+### ASSIGN_TO_INACTIVE_POSITION
+[]
+
+### ASSIGN_TO_BAD_SEAT
+[]
+
+### POSITIONS_WITHOUT_SEATS
+[
+    {
+        "id": "5",
+        "brand_id": "1",
+        "position_code": "HR-HR-EXE",
+        "status": "inactive",
+        "approved_headcount": "5"
+    }
+]
+
+### SEAT_CAPACITY_MISMATCH
+[
+    {
+        "id": "5",
+        "position_code": "HR-HR-EXE",
+        "status": "inactive",
+        "approved_headcount": "5",
+        "countable_seats": "0"
+    }
+]
+
+### CROSS_BRAND_ASSIGN
+[]
+
+### BAD_EFFECTIVE_DATES
+[]
+
+### VACANT_ACTIVE_SEATS
+[]
+
+### USERS_MANAGER_COLS
+[]
+
+### ORG_HEADS
+[
+    {
+        "id": "5",
+        "brand_id": "1",
+        "code": "ACC",
+        "status": "inactive",
+        "head_employee_id": "5",
+        "display_name": "Neha Reddy",
+        "user_type": "employee",
+        "head_status": "active",
+        "head_brand": "1"
+    },
+    {
+        "id": "6",
+        "brand_id": "1",
+        "code": "ADMIN",
+        "status": "inactive",
+        "head_employee_id": "1",
+        "display_name": "Praful Shah",
+        "user_type": "brand_admin",
+        "head_status": "active",
+        "head_brand": "1"
+    },
+    {
+        "id": "7",
+        "brand_id": "1",
+        "code": "66",
+        "status": "inactive",
+        "head_employee_id": "41",
+        "display_name": "Balaji Kumar",
+        "user_type": "employee",
+        "head_status": "active",
+        "head_brand": "1"
+    },
+    {
+        "id": "8",
+        "brand_id": "1",
+        "code": "DEPT-APP-E2E-20260722-093359",
+        "status": "inactive",
+        "head_employee_id": "3",
+        "display_name": "Harish Kumar",
+        "user_type": "employee",
+        "head_status": "active",
+        "head_brand": "1"
+    },
+    {
+        "id": "9",
+        "brand_id": "1",
+        "code": "DEPT-PERF-APP-E2E-20260722-093359",
+        "status": "inactive",
+        "head_employee_id": "3",
+        "display_name": "Harish Kumar",
+        "user_type": "employee",
+        "head_status": "active",
+        "head_brand": "1"
+    },
+    {
+        "id": "11",
+        "brand_id": "1",
+        "code": "HR",
+        "status": "inactive",
+        "head_employee_id": "2",
+        "display_name": "John Doe",
+        "user_type": "employee",
+        "head_status": "resigned",
+        "head_brand": "1"
+    },
+    {
+        "id": "12",
+        "brand_id": "1",
+        "code": "PROD",
+        "status": "inactive",
+        "head_employee_id": "3",
+        "display_name": "Harish Kumar",
+        "user_type": "employee",
+        "head_status": "active",
+        "head_brand": "1"
+    },
+    {
+        "id": "17",
+        "brand_id": "2",
+        "code": "ACC",
+        "status": "active",
+        "head_employee_id": "66",
+        "display_name": "Iswari Muthu",
+        "user_type": "employee",
+        "head_status": "active",
+        "head_brand": "2"
+    },
+    {
+        "id": "18",
+        "brand_id": "2",
+        "code": "ADMIN",
+        "status": "active",
+        "head_employee_id": "59",
+        "display_name": "N Prasad Rao",
+        "user_type": "brand_admin",
+        "head_status": "active",
+        "head_brand": "2"
+    },
+    {
+        "id": "19",
+        "brand_id": "2",
+        "code": "HR",
+        "status": "active",
+        "head_employee_id": "65",
+        "display_name": "Keerthi Mupavarapu",
+        "user_type": "employee",
+        "head_status": "active",
+        "head_brand": "2"
+    },
+    {
+        "id": "20",
+        "brand_id": "2",
+        "code": "IT",
+        "status": "active",
+        "head_employee_id": "67",
+        "display_name": "Swapna Chikky",
+        "user_type": "employee",
+        "head_status": "active",
+        "head_brand": "2"
+    },
+    {
+        "id": "21",
+        "brand_id": "2",
+        "code": "PROD",
+        "status": "active",
+        "head_employee_id": "68",
+        "display_name": "Shruthi Achampeta",
+        "user_type": "employee",
+        "head_status": "active",
+        "head_brand": "2"
+    },
+    {
+        "id": "22",
+        "brand_id": "2",
+        "code": "WH",
+        "status": "active",
+        "head_employee_id": "69",
+        "display_name": "Adithya Panugatla",
+        "user_type": "employee",
+        "head_status": "active",
+        "head_brand": "2"
+    },
+    {
+        "id": "23",
+        "brand_id": "1",
+        "code": "AF-IOT",
+        "status": "active",
+        "head_employee_id": "1",
+        "display_name": "Praful Shah",
+        "user_type": "brand_admin",
+        "head_status": "active",
+        "head_brand": "1"
+    },
+    {
+        "id": "24",
+        "brand_id": "1",
+        "code": "AF-EXEC",
+        "status": "active",
+        "head_employee_id": "1",
+        "display_name": "Praful Shah",
+        "user_type": "brand_admin",
+        "head_status": "active",
+        "head_brand": "1"
+    }
+]
+
+### POSITION_REPORTING
+[]
+
+### SELF_REPORT_POSITIONS
+[]
+
+### DEPT_MANAGERS
+[
+    {
+        "id": "1",
+        "brand_id": "1",
+        "department_name": "Production",
+        "manager_user_id": "3",
+        "status": "active",
+        "user_type": "employee",
+        "mgr_brand": "1"
+    },
+    {
+        "id": "2",
+        "brand_id": "1",
+        "department_name": "HR",
+        "manager_user_id": "2",
+        "status": "resigned",
+        "user_type": "employee",
+        "mgr_brand": "1"
+    },
+    {
+        "id": "3",
+        "brand_id": "1",
+        "department_name": "Accounts",
+        "manager_user_id": "5",
+        "status": "active",
+        "user_type": "employee",
+        "mgr_brand": "1"
+    },
+    {
+        "id": "5",
+        "brand_id": "1",
+        "department_name": "Administration",
+        "manager_user_id": "1",
+        "status": "active",
+        "user_type": "brand_admin",
+        "mgr_brand": "1"
+    },
+    {
+        "id": "6",
+        "brand_id": "1",
+        "department_name": "cleanning",
+        "manager_user_id": "41",
+        "status": "active",
+        "user_type": "employee",
+        "mgr_brand": "1"
+    },
+    {
+        "id": "12",
+        "brand_id": "2",
+        "department_name": "Administration",
+        "manager_user_id": "59",
+        "status": "active",
+        "user_type": "brand_admin",
+        "mgr_brand": "2"
+    },
+    {
+        "id": "13",
+        "brand_id": "2",
+        "department_name": "HR",
+        "manager_user_id": "65",
+        "status": "active",
+        "user_type": "employee",
+        "mgr_brand": "2"
+    },
+    {
+        "id": "14",
+        "brand_id": "2",
+        "department_name": "Production",
+        "manager_user_id": "68",
+        "status": "active",
+        "user_type": "employee",
+        "mgr_brand": "2"
+    },
+    {
+        "id": "15",
+        "brand_id": "2",
+        "department_name": "Accounts",
+        "manager_user_id": "66",
+        "status": "active",
+        "user_type": "employee",
+        "mgr_brand": "2"
+    },
+    {
+        "id": "16",
+        "brand_id": "2",
+        "department_name": "Warehouse",
+        "manager_user_id": "69",
+        "status": "active",
+        "user_type": "employee",
+        "mgr_brand": "2"
+    },
+    {
+        "id": "17",
+        "brand_id": "2",
+        "department_name": "IT Support",
+        "manager_user_id": "67",
+        "status": "active",
+        "user_type": "employee",
+        "mgr_brand": "2"
+    },
+    {
+        "id": "38",
+        "brand_id": "1",
+        "department_name": "E2E Appraisals ╬ô├ç├╢ APP-E2E-20260722-093359",
+        "manager_user_id": "3",
+        "status": "active",
+        "user_type": "employee",
+        "mgr_brand": "1"
+    },
+    {
+        "id": "39",
+        "brand_id": "1",
+        "department_name": "E2E Perf ╬ô├ç├╢ APP-E2E-20260722-093359",
+        "manager_user_id": "3",
+        "status": "active",
+        "user_type": "employee",
+        "mgr_brand": "1"
+    }
+]
+
+### BRANDS
+[
+    {
+        "id": "1",
+        "brand_name": "Arctic Fox IoT Technologies",
+        "brand_code": "EFACTOR",
+        "status": "active"
+    },
+    {
+        "id": "2",
+        "brand_name": "Metronix",
+        "brand_code": "METRONIX",
+        "status": "active"
+    }
+]
+
+### WORKFORCE_AUTHORITY
+[
+    {
+        "brand_id": "1",
+        "authority_source": "legacy_headcount",
+        "activated_at": "2026-07-24 06:33:34",
+        "activated_by_user_id": "1",
+        "activation_reason": "WRV1 harness temporary activate",
+        "rolled_back_at": "2026-07-24 06:33:34",
+        "rolled_back_by_user_id": "1",
+        "rollback_reason": "WRV1 harness rollback",
+        "updated_by_user_id": "1",
+        "created_at": "2026-07-24 06:29:36",
+        "updated_at": "2026-07-24 06:33:34"
+    }
+]
+
+### HEADCOUNT_PLAN_COLS
+[
+    {
+        "COLUMN_NAME": "id"
+    },
+    {
+        "COLUMN_NAME": "brand_id"
+    },
+    {
+        "COLUMN_NAME": "branch_id"
+    },
+    {
+        "COLUMN_NAME": "department_id"
+    },
+    {
+        "COLUMN_NAME": "designation_id"
+    },
+    {
+        "COLUMN_NAME": "employment_type"
+    },
+    {
+        "COLUMN_NAME": "required_headcount"
+    },
+    {
+        "COLUMN_NAME": "minimum_headcount"
+    },
+    {
+        "COLUMN_NAME": "planned_headcount"
+    },
+    {
+        "COLUMN_NAME": "effective_from"
+    },
+    {
+        "COLUMN_NAME": "effective_to"
+    },
+    {
+        "COLUMN_NAME": "reason"
+    },
+    {
+        "COLUMN_NAME": "notes"
+    },
+    {
+        "COLUMN_NAME": "status"
+    },
+    {
+        "COLUMN_NAME": "created_by_user_id"
+    },
+    {
+        "COLUMN_NAME": "updated_by_user_id"
+    },
+    {
+        "COLUMN_NAME": "created_at"
+    },
+    {
+        "COLUMN_NAME": "updated_at"
+    }
+]
+
+### FIELD_ASSIGNMENTS_94
+[
+    {
+        "id": "8",
+        "status": "completed"
+    },
+    {
+        "id": "9",
+        "status": "manager_review"
+    },
+    {
+        "id": "10",
+        "status": "rejected"
+    },
+    {
+        "id": "11",
+        "status": "accepted"
+    },
+    {
+        "id": "7",
+        "status": "tracking_active"
+    },
+    {
+        "id": "12",
+        "status": "assigned"
+    }
+]
+
+### ATTENDANCE_PROFILE_94
+[
+    {
+        "id": "15",
+        "profile_type": "field_work",
+        "status": "active"
+    }
+]
+

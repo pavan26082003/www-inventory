@@ -1,0 +1,219 @@
+{
+    "run_id": "INV-UI-E2E-20260807-041756-4a618b",
+    "prefix": "INV-UI-E2E-20260807-041756-4a618b-",
+    "clone": "inventory_ui_e2e_20260807_041756",
+    "live": "inventory_db",
+    "live_before": {
+        "inventory_items": {
+            "count": 669
+        },
+        "inventory_warehouses": {
+            "count": 6
+        },
+        "inventory_locations": {
+            "count": 0
+        },
+        "inventory_stock_vouchers": {
+            "count": 697
+        },
+        "inventory_stock_voucher_lines": {
+            "count": 0
+        },
+        "inventory_stock_ledger": {
+            "count": 908
+        },
+        "inventory_stock_balances": {
+            "count": 783,
+            "on_hand": 61853,
+            "available": 61853
+        },
+        "inventory_batches": {
+            "count": 34
+        },
+        "inventory_serials": {
+            "count": 0
+        },
+        "inventory_reservations": {
+            "count": 0
+        },
+        "inventory_outbound_dispatches": {
+            "count": 1
+        },
+        "inventory_inbound_deliveries": {
+            "count": 4
+        },
+        "inventory_putaway_tasks": {
+            "count": 4
+        },
+        "inventory_requests": {
+            "count": 0
+        }
+    },
+    "cloned_tables": 126,
+    "override_path": "C:\\Program Files\\Ampps\\www\\writable\\inventory_ui_e2e_override.json",
+    "auth": {
+        "user_id": 177,
+        "email": "prafulsshah@yahoo.com",
+        "brand_id": 1,
+        "branch_id": 1,
+        "login_url": "http:\/\/localhost\/index.php\/signin",
+        "inventory_base_url": "http:\/\/localhost\/index.php\/inventory",
+        "role_hint": "inv_admin \/ inventory module access via ERP brand access"
+    },
+    "fixtures": {
+        "src_warehouse_id": 5,
+        "src_location_id": 12,
+        "src_outbound_staging_id": 66,
+        "dest_warehouse_id": 3,
+        "dest_receiving_id": 56,
+        "dest_location_id": 9,
+        "unit_id": 2,
+        "category_id": 40
+    },
+    "prepared_at": "2026-08-07T04:18:09+00:00",
+    "cleanup": {
+        "run_id": "INV-UI-E2E-20260807-041756-4a618b",
+        "clone_dropped": "inventory_ui_e2e_20260807_041756",
+        "live_unchanged": true,
+        "live_before": {
+            "inventory_items": {
+                "count": 669
+            },
+            "inventory_warehouses": {
+                "count": 6
+            },
+            "inventory_locations": {
+                "count": 0
+            },
+            "inventory_stock_vouchers": {
+                "count": 697
+            },
+            "inventory_stock_voucher_lines": {
+                "count": 0
+            },
+            "inventory_stock_ledger": {
+                "count": 908
+            },
+            "inventory_stock_balances": {
+                "count": 783,
+                "on_hand": 61853,
+                "available": 61853
+            },
+            "inventory_batches": {
+                "count": 34
+            },
+            "inventory_serials": {
+                "count": 0
+            },
+            "inventory_reservations": {
+                "count": 0
+            },
+            "inventory_outbound_dispatches": {
+                "count": 1
+            },
+            "inventory_inbound_deliveries": {
+                "count": 4
+            },
+            "inventory_putaway_tasks": {
+                "count": 4
+            },
+            "inventory_requests": {
+                "count": 0
+            }
+        },
+        "live_after": {
+            "inventory_items": {
+                "count": 669
+            },
+            "inventory_warehouses": {
+                "count": 6
+            },
+            "inventory_locations": {
+                "count": 0
+            },
+            "inventory_stock_vouchers": {
+                "count": 697
+            },
+            "inventory_stock_voucher_lines": {
+                "count": 0
+            },
+            "inventory_stock_ledger": {
+                "count": 908
+            },
+            "inventory_stock_balances": {
+                "count": 783,
+                "on_hand": 61853,
+                "available": 61853
+            },
+            "inventory_batches": {
+                "count": 34
+            },
+            "inventory_serials": {
+                "count": 0
+            },
+            "inventory_reservations": {
+                "count": 0
+            },
+            "inventory_outbound_dispatches": {
+                "count": 1
+            },
+            "inventory_inbound_deliveries": {
+                "count": 4
+            },
+            "inventory_putaway_tasks": {
+                "count": 4
+            },
+            "inventory_requests": {
+                "count": 0
+            }
+        },
+        "override_removed": true,
+        "finished_at": "2026-08-07T04:23:07+00:00"
+    },
+    "live_after": {
+        "inventory_items": {
+            "count": 669
+        },
+        "inventory_warehouses": {
+            "count": 6
+        },
+        "inventory_locations": {
+            "count": 0
+        },
+        "inventory_stock_vouchers": {
+            "count": 697
+        },
+        "inventory_stock_voucher_lines": {
+            "count": 0
+        },
+        "inventory_stock_ledger": {
+            "count": 908
+        },
+        "inventory_stock_balances": {
+            "count": 783,
+            "on_hand": 61853,
+            "available": 61853
+        },
+        "inventory_batches": {
+            "count": 34
+        },
+        "inventory_serials": {
+            "count": 0
+        },
+        "inventory_reservations": {
+            "count": 0
+        },
+        "inventory_outbound_dispatches": {
+            "count": 1
+        },
+        "inventory_inbound_deliveries": {
+            "count": 4
+        },
+        "inventory_putaway_tasks": {
+            "count": 4
+        },
+        "inventory_requests": {
+            "count": 0
+        }
+    }
+}

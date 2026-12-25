@@ -1,0 +1,16 @@
+<?php
+
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath((string) $_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+    http_response_code(404);
+    exit;
+}
+
+/**
+ * Copy to hrms_service.local.php on the Attendance System server.
+ * token_hash is password_hash() of the HRMS service token. Do not store the token itself.
+ */
+return array(
+    'enabled' => false,
+    'token_hash' => '',
+    'brand_ids' => array(1),
+);

@@ -1,0 +1,52 @@
+{
+    "run_id": "FINAL-E2E-20260723-091923",
+    "started_at": "2026-07-23T09:19:23+05:30",
+    "steps": [
+        {
+            "name": "baseline.attendance_coverage",
+            "status": "pass",
+            "at": "2026-07-23T09:19:23+05:30",
+            "message": "all selected employees have June attendance"
+        },
+        {
+            "name": "baseline.salary_structures",
+            "status": "pass",
+            "at": "2026-07-23T09:19:23+05:30",
+            "message": "salary structures present"
+        },
+        {
+            "name": "setup.rating_scale",
+            "status": "pass",
+            "at": "2026-07-23T09:19:23+05:30",
+            "message": "scale_id=10"
+        },
+        {
+            "name": "setup.weight_profile",
+            "status": "pass",
+            "at": "2026-07-23T09:19:23+05:30",
+            "message": "weight_profile_id=10"
+        },
+        {
+            "name": "setup.template",
+            "status": "fail",
+            "at": "2026-07-23T09:19:23+05:30",
+            "error": "Call to a member function query() on null"
+        }
+    ],
+    "summary": {
+        "pass": 4,
+        "fail": 1
+    },
+    "defects": [
+        {
+            "step": "setup.template",
+            "detail": "Call to a member function query() on null"
+        }
+    ],
+    "ids": {
+        "rating_scale_id": 10,
+        "weight_profile_id": 10
+    },
+    "finished_at": "2026-07-23T09:19:23+05:30",
+    "overall": "PASS_WITH_LIMITATIONS_OR_FAIL"
+}

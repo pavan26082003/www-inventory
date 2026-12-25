@@ -1,0 +1,2539 @@
+/* ─────────────────────────────────────────────────────────
+   EMS GLOBAL SHELL CSS
+   Scope:
+   - Reset
+   - Theme tokens
+   - Fixed sidebar
+   - Fixed navbar
+   - Main content shell
+   - Placeholder states
+   - Mobile drawer / responsive shell
+
+   Keep page-specific UI CSS inside each injected page partial.
+───────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────
+   1. Reset
+───────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ems-text);
+  background: var(--ems-body-bg);
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 0;
+  box-shadow: var(--ems-shadow-focus);
+}
+
+/* ─────────────────────────────────────────────────────────
+   2. Theme tokens - Inventory style mapped to HRMS
+───────────────────────────────────────────────────────── */
+:root,
+html[data-theme="light"],
+body[data-theme="light"] {
+  /* Layout */
+  --sidebar-w: 280px;
+  --ems-navbar-h: 78px;
+  --ems-navbar-mobile-h: 72px;
+
+  /* Inventory-like neutral light theme */
+  --ems-body-bg: #f3f6fa;
+  --ems-shell-bg: #f3f6fa;
+  --ems-main-bg: #f3f6fa;
+
+  --ems-surface: #ffffff;
+  --ems-surface-soft: #f8fafc;
+  --ems-control-bg: #ffffff;
+  --ems-control-hover-bg: #f8fafc;
+  --ems-sidebar-hover-bg: #f6f8fb;
+  --ems-placeholder-note-bg: #f8fafc;
+
+  /* Text */
+  --ems-text: #101828;
+  --ems-text-deep: #101828;
+  --ems-text-navy: #101828;
+  --ems-text-soft: #344054;
+  --ems-text-control: #344054;
+  --ems-text-muted: #667085;
+  --ems-muted: #667085;
+  --ems-muted-2: #98a2b3;
+  --ems-muted-3: #344054;
+  --ems-muted-4: #667085;
+  --ems-muted-5: #98a2b3;
+  --ems-muted-6: #98a2b3;
+  --ems-placeholder-note-text: #667085;
+
+  /* Borders */
+  --ems-border: #d9dee8;
+  --ems-border-soft: #d9dee8;
+  --ems-border-card: #d9dee8;
+  --ems-border-light: #eef2f7;
+  --ems-border-control: #c8d0dc;
+  --ems-border-control-hover: #b8c1ce;
+  --ems-border-focus: rgba(37, 99, 235, 0.28);
+
+  /* Brand / primary */
+  --ems-primary: #344054;
+  --ems-primary-dark: #1f2937;
+  --ems-primary-soft: #eef2f7;
+  --ems-primary-gradient: linear-gradient(135deg, #344054, #1f2937);
+  --ems-on-primary: #ffffff;
+  --ems-pro-gradient: linear-gradient(145deg, #344054, #1f2937);
+
+  /* Status colors from Inventory */
+  --ems-blue: #2563eb;
+  --ems-cyan: #0891b2;
+  --ems-green: #059669;
+  --ems-emerald: #059669;
+  --ems-red: #dc2626;
+  --ems-danger-dot: #dc2626;
+  --ems-orange: #d97706;
+  --ems-yellow: #d97706;
+  --ems-purple: #7c3aed;
+  --ems-pink: #ec4899;
+
+  /* Soft status backgrounds */
+  --ems-blue-soft: #eff6ff;
+  --ems-cyan-soft: #ecfeff;
+  --ems-green-soft: #ecfdf5;
+  --ems-emerald-soft: #ecfdf5;
+  --ems-red-soft: #fef2f2;
+  --ems-orange-soft: #fffbeb;
+  --ems-yellow-soft: #fffbeb;
+  --ems-purple-soft: #f5f3ff;
+  --ems-slate-soft: #f2f4f7;
+
+  /* Shadows */
+  --ems-shadow-sidebar: 10px 0 24px rgba(16, 24, 40, 0.04);
+  --ems-shadow-sidebar-mobile: 18px 0 46px rgba(15, 23, 42, 0.18);
+  --ems-shadow-navbar: none;
+  --ems-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --ems-shadow-card-hover: 0 12px 32px rgba(16, 24, 40, 0.08);
+  --ems-shadow-active: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --ems-shadow-active-child: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --ems-shadow-focus: 0 0 0 3px #eff6ff;
+  --ems-shadow-pro: 0 12px 32px rgba(16, 24, 40, 0.10);
+
+  /* Overlay + radius */
+  --ems-backdrop-bg: rgba(15, 23, 42, 0.42);
+  --ems-radius-xl: 8px;
+  --ems-radius-lg: 8px;
+  --ems-radius-md: 8px;
+  --ems-radius-sm: 6px;
+  --ems-radius-chip: 5px;
+
+  /* Aliases used by injected pages */
+  --surface: var(--ems-surface);
+  --surface-soft: var(--ems-surface-soft);
+  --text: var(--ems-text);
+  --muted: var(--ems-muted);
+  --muted-2: var(--ems-muted-2);
+  --border: var(--ems-border);
+  --primary: var(--ems-primary);
+  --primary-dark: var(--ems-primary-dark);
+  --primary-soft: var(--ems-primary-soft);
+  --blue: var(--ems-blue);
+  --cyan: var(--ems-cyan);
+  --green: var(--ems-green);
+  --emerald: var(--ems-emerald);
+  --red: var(--ems-red);
+  --orange: var(--ems-orange);
+  --yellow: var(--ems-yellow);
+  --purple: var(--ems-purple);
+  --pink: var(--ems-pink);
+  --shadow-card: var(--ems-shadow-card);
+  --radius-xl: var(--ems-radius-xl);
+  --radius-lg: var(--ems-radius-lg);
+  --radius-md: var(--ems-radius-md);
+}
+
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  --ems-body-bg: #0c111d;
+  --ems-shell-bg: #0c111d;
+  --ems-main-bg: #0c111d;
+
+  --ems-surface: #111827;
+  --ems-surface-soft: #172033;
+  --ems-control-bg: #111827;
+  --ems-control-hover-bg: #172033;
+  --ems-sidebar-hover-bg: #172033;
+  --ems-placeholder-note-bg: #172033;
+
+  --ems-text: #f9fafb;
+  --ems-text-deep: #f9fafb;
+  --ems-text-navy: #f9fafb;
+  --ems-text-soft: #e5e7eb;
+  --ems-text-control: #e5e7eb;
+  --ems-text-muted: #a3aab8;
+  --ems-muted: #a3aab8;
+  --ems-muted-2: #747f92;
+  --ems-muted-3: #e5e7eb;
+  --ems-muted-4: #a3aab8;
+  --ems-muted-5: #747f92;
+  --ems-muted-6: #747f92;
+  --ems-placeholder-note-text: #a3aab8;
+
+  --ems-border: #273244;
+  --ems-border-soft: #273244;
+  --ems-border-card: #273244;
+  --ems-border-light: #273244;
+  --ems-border-control: #344155;
+  --ems-border-control-hover: #40506a;
+  --ems-border-focus: rgba(37, 99, 235, 0.38);
+
+  --ems-primary: #e5e7eb;
+  --ems-primary-dark: #f9fafb;
+  --ems-primary-soft: rgba(255, 255, 255, 0.08);
+  --ems-primary-gradient: linear-gradient(135deg, #ffffff, #e5e7eb);
+  --ems-on-primary: #111827;
+  --ems-pro-gradient: linear-gradient(145deg, #2563eb, #1f2937);
+
+  --ems-blue: #60a5fa;
+  --ems-cyan: #22d3ee;
+  --ems-green: #34d399;
+  --ems-emerald: #34d399;
+  --ems-red: #fb7185;
+  --ems-danger-dot: #fb7185;
+  --ems-orange: #fbbf24;
+  --ems-yellow: #fbbf24;
+  --ems-purple: #a78bfa;
+  --ems-pink: #f472b6;
+
+  --ems-blue-soft: rgba(37, 99, 235, 0.14);
+  --ems-cyan-soft: rgba(8, 145, 178, 0.14);
+  --ems-green-soft: rgba(5, 150, 105, 0.14);
+  --ems-emerald-soft: rgba(5, 150, 105, 0.14);
+  --ems-red-soft: rgba(220, 38, 38, 0.14);
+  --ems-orange-soft: rgba(217, 119, 6, 0.14);
+  --ems-yellow-soft: rgba(217, 119, 6, 0.14);
+  --ems-purple-soft: rgba(124, 58, 237, 0.14);
+  --ems-slate-soft: rgba(148, 163, 184, 0.12);
+
+  --ems-shadow-sidebar: 10px 0 24px rgba(0, 0, 0, 0.28);
+  --ems-shadow-sidebar-mobile: 18px 0 46px rgba(0, 0, 0, 0.42);
+  --ems-shadow-navbar: none;
+  --ems-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --ems-shadow-card-hover: 0 18px 45px rgba(0, 0, 0, 0.28);
+  --ems-shadow-active: none;
+  --ems-shadow-active-child: none;
+  --ems-shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  --ems-shadow-pro: 0 18px 45px rgba(0, 0, 0, 0.28);
+
+  --ems-backdrop-bg: rgba(2, 6, 23, 0.58);
+}
+
+/* ─────────────────────────────────────────────────────────
+   3. App shell
+───────────────────────────────────────────────────────── */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background: var(--ems-shell-bg);
+}
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  background: var(--ems-main-bg);
+}
+
+/* ─────────────────────────────────────────────────────────
+   4. Sidebar
+───────────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed !important;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-w);
+  height: 100vh !important;
+  padding: 32px 24px 24px;
+  z-index: 1200 !important;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--ems-surface);
+  border-right: 1px solid var(--ems-border-soft);
+  box-shadow: var(--ems-shadow-sidebar);
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ems-surface);
+  border: 1px solid var(--ems-border-control);
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand-logo-letter {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ems-text);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.brand-logo svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.3;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-title {
+  color: var(--ems-text);
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.brand-subtitle {
+  margin-top: 5px;
+  color: var(--ems-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────────────────────
+   5. Sidebar navigation
+───────────────────────────────────────────────────────── */
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ems-border-light) transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--ems-border-light);
+  border-radius: 999px;
+}
+
+.nav-item {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ems-muted-3);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: left;
+  transition: background 0.17s ease, color 0.17s ease, transform 0.17s ease, box-shadow 0.17s ease;
+}
+
+.nav-item svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  stroke-width: 2.1;
+}
+
+.nav-item:hover {
+  color: var(--ems-primary);
+  background: var(--ems-sidebar-hover-bg);
+  transform: translateX(2px);
+}
+
+.nav-item.active:not(.nav-parent),
+.nav-parent.active,
+.nav-parent.active-parent {
+  color: var(--ems-surface);
+  background: var(--ems-primary-gradient);
+  box-shadow: var(--ems-shadow-active);
+  transform: none;
+}
+
+.nav-item.active:not(.nav-parent) svg,
+.nav-parent.active svg,
+.nav-parent.active-parent svg {
+  color: var(--ems-surface);
+  stroke: var(--ems-surface);
+}
+
+.nav-parent.open:not(.active):not(.active-parent) {
+  color: var(--ems-primary);
+  background: var(--ems-primary-soft);
+}
+
+.nav-parent.active:hover,
+.nav-parent.active-parent:hover {
+  color: var(--ems-surface);
+  background: var(--ems-primary-gradient);
+}
+
+.chevron {
+  width: 15px !important;
+  height: 15px !important;
+  margin-left: auto;
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: transform 0.18s ease;
+}
+
+.nav-parent.open .chevron {
+  transform: rotate(180deg);
+}
+
+.nav-sub {
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0 6px 50px;
+}
+
+.nav-sub.open {
+  display: flex;
+}
+
+.nav-sub a {
+  position: relative;
+  display: block;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: var(--ems-muted-4);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-sub a::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ems-border-light);
+  transform: translateY(-50%);
+}
+
+.nav-sub a:hover {
+  color: var(--ems-primary);
+  background: var(--ems-primary-soft);
+}
+
+.nav-sub a.active {
+  color: var(--ems-surface);
+  background: var(--ems-primary-gradient);
+  box-shadow: var(--ems-shadow-active-child);
+}
+
+.nav-sub a.active::before {
+  background: var(--ems-surface);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.22);
+}
+
+/* ─────────────────────────────────────────────────────────
+   6. Sidebar footer
+───────────────────────────────────────────────────────── */
+.sidebar-pro-card {
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  padding: 24px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--ems-surface);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 10% 18%, rgba(255, 255, 255, 0.15) 0 16%, transparent 17%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.16) 0 36%, transparent 37%),
+    var(--ems-pro-gradient);
+  box-shadow: var(--ems-shadow-pro);
+}
+
+.sidebar-pro-card .pro-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ems-primary);
+}
+
+.sidebar-pro-card strong {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.sidebar-pro-card span {
+  max-width: 160px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.sidebar-pro-card button {
+  min-width: 108px;
+  height: 34px;
+  margin-top: 4px;
+  border-radius: 8px;
+  color: var(--ems-primary);
+  background: var(--ems-surface);
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 10px 18px rgba(28, 31, 78, 0.10);
+  transition: transform 0.17s ease, box-shadow 0.17s ease;
+}
+
+.sidebar-pro-card button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 22px rgba(28, 31, 78, 0.16);
+}
+
+/* ─────────────────────────────────────────────────────────
+   7. Fixed top navbar
+───────────────────────────────────────────────────────── */
+.main-navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: var(--sidebar-w) !important;
+  right: 0 !important;
+  width: calc(100% - var(--sidebar-w)) !important;
+  height: var(--ems-navbar-h) !important;
+  padding: 0 28px;
+  /* z-index: 900 !important; */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--ems-surface);
+  border-bottom: 1px solid var(--ems-border-control);
+  box-shadow: var(--ems-shadow-navbar);
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.nav-center {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-right {
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.menu-button {
+  display: none;
+}
+
+/* ─────────────────────────────────────────────────────────
+   8. Navbar controls
+───────────────────────────────────────────────────────── */
+.icon-button,
+.date-pill,
+.language-pill,
+.admin-chip {
+  height: 46px;
+  border: 1px solid var(--ems-border-control);
+  border-radius: 16px;
+  background: var(--ems-surface);
+  color: var(--ems-text-deep);
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.icon-button:hover,
+.date-pill:hover,
+.language-pill:hover,
+.admin-chip:hover {
+  background: var(--ems-control-hover-bg);
+  border-color: var(--ems-border-control-hover);
+}
+
+.hrms-work-presence-chip {
+  min-height: 46px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border: 1px solid var(--ems-border-control);
+  border-radius: 16px;
+  background: var(--ems-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1.15;
+}
+.hrms-work-presence-chip strong {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.hrms-work-presence-chip span,
+.hrms-work-presence-chip small {
+  font-size: 12px;
+  color: var(--ems-text-muted, #64748b);
+}
+.hrms-work-presence-chip[data-wp-state="available"] span,
+.hrms-work-presence-chip[data-wp-state="remote"] span {
+  color: #15803d;
+}
+.hrms-work-presence-chip[data-wp-state="denied"],
+.hrms-work-presence-chip[data-wp-state="prompt"] span {
+  color: #b45309;
+}
+.hrms-work-presence-enable {
+  margin-top: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.hrms-work-presence-banner {
+  margin: 0 18px 10px;
+  padding: 12px 14px;
+  border: 1px solid #fde68a;
+  border-radius: 14px;
+  background: #fffbeb;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.hrms-work-presence-banner p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #92400e;
+}
+
+.icon-button {
+  width: 46px;
+  justify-content: center;
+  color: var(--ems-text-soft);
+}
+
+.icon-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.search-box {
+  width: min(100%, 460px);
+  height: 46px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--ems-border-control);
+  border-radius: 16px;
+  background: var(--ems-surface);
+  box-sizing: border-box;
+  color: var(--ems-text-muted);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box:focus-within {
+  background: var(--ems-surface);
+  border-color: var(--ems-border-focus);
+  box-shadow: var(--ems-shadow-focus);
+}
+
+.search-box svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+}
+
+.search-box input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ems-text-deep);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.search-box input::placeholder {
+  color: var(--ems-muted-5);
+}
+
+.date-pill {
+  min-width: 178px;
+  height: 56px;
+  padding: 0 14px;
+  justify-content: center;
+  gap: 11px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.date-main-icon,
+.date-pill svg,
+.language-pill svg {
+  width: 19px;
+  height: 19px;
+  color: var(--ems-text-control);
+}
+
+.date-main-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.date-pill-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.date-pill-copy strong {
+  color: var(--ems-text-muted);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.date-pill-copy small {
+  color: var(--ems-text-muted);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.language-pill {
+  padding: 0 13px;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.language-pill .language-text {
+  color: var(--ems-text-deep);
+}
+
+.language-pill small {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--ems-border-soft);
+  color: var(--ems-text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.chevron-icon {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--ems-muted-5) !important;
+}
+
+.notification {
+  position: relative;
+}
+
+.notification span {
+  position: absolute;
+  top: 10px;
+  right: 11px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--ems-surface);
+  border-radius: 999px;
+  background: var(--ems-danger-dot);
+}
+
+.admin-chip {
+  padding: 0 12px 0 8px;
+  gap: 10px;
+}
+
+.admin-avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #111827, #475569);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.admin-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+
+.admin-copy strong {
+  color: var(--ems-text-deep);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.admin-copy small {
+  margin-top: 3px;
+  color: var(--ems-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────────────────
+   9. Content + reusable shell cards
+───────────────────────────────────────────────────────── */
+.content {
+  flex: 1;
+  padding: 106px 32px 36px !important;
+  overflow-x: clip;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.card,
+.placeholder-card {
+  background: var(--ems-surface);
+  border: 1px solid var(--ems-border-card);
+  border-radius: var(--ems-radius-xl);
+  box-shadow: var(--ems-shadow-card);
+}
+
+.card {
+  padding: 22px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ems-shadow-card-hover);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  color: var(--ems-text);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.card-subtitle {
+  margin-top: 5px;
+  color: var(--ems-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* ─────────────────────────────────────────────────────────
+   10. Placeholder page
+───────────────────────────────────────────────────────── */
+.placeholder-page {
+  min-height: 560px;
+  display: grid;
+  place-items: center;
+}
+
+.placeholder-card {
+  width: min(720px, 100%);
+  padding: 42px;
+  text-align: center;
+}
+
+.placeholder-kicker {
+  height: 32px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  color: var(--ems-primary);
+  background: var(--ems-primary-soft);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.placeholder-card h2 {
+  margin-top: 18px;
+  color: var(--ems-text);
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.placeholder-card p {
+  max-width: 540px;
+  margin: 12px auto 0;
+  color: var(--ems-muted);
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.7;
+}
+
+.placeholder-note {
+  margin-top: 22px;
+  padding: 14px 16px;
+  color: var(--ems-placeholder-note-text);
+  background: var(--ems-placeholder-note-bg);
+  border: 1px solid var(--ems-border-light);
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 720;
+}
+
+/* ─────────────────────────────────────────────────────────
+   11. Mobile backdrop
+───────────────────────────────────────────────────────── */
+.mobile-backdrop {
+  display: none;
+}
+
+.mobile-backdrop.open {
+  position: fixed;
+  inset: 0;
+  z-index: 1100 !important;
+  display: block;
+  background: var(--ems-backdrop-bg);
+  backdrop-filter: blur(3px);
+}
+
+/* ─────────────────────────────────────────────────────────
+   12. Responsive shell
+───────────────────────────────────────────────────────── */
+@media (max-width: 1400px) {
+  .main-navbar {
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .content {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    padding-bottom: 32px !important;
+  }
+}
+
+@media (max-width: 1200px) {
+  .main-navbar {
+    padding: 0 20px;
+    gap: 12px;
+  }
+
+  .nav-center,
+  .nav-right {
+    width: 100%;
+  }
+
+  .nav-right {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1100px) {
+  .main-navbar {
+    padding: 0 18px;
+    gap: 14px;
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+  .date-pill span,
+  .language-pill small,
+  .admin-copy {
+    display: none;
+  }
+
+  .date-pill,
+  .language-pill {
+    width: 46px;
+    min-width: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .date-pill .chevron-icon,
+  .language-pill .chevron-icon {
+    display: none;
+  }
+}
+
+.menu-button.icon-button {
+  display: none !important;
+}
+
+@media (max-width: 980px) {
+  .menu-button.icon-button {
+    display: inline-flex !important;
+  }
+
+  .sidebar {
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    box-shadow: var(--ems-shadow-sidebar-mobile);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-area {
+    margin-left: 0 !important;
+  }
+
+  .main-navbar {
+    left: 0 !important;
+    width: 100% !important;
+    height: var(--ems-navbar-mobile-h) !important;
+    min-height: var(--ems-navbar-mobile-h) !important;
+  }
+
+  .content {
+    padding-top: 92px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-navbar {
+    height: var(--ems-navbar-mobile-h) !important;
+    min-height: var(--ems-navbar-mobile-h) !important;
+    padding: 14px 22px !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .nav-left,
+  .nav-right {
+    flex: 0 0 auto !important;
+  }
+
+  .nav-center {
+    display: none !important;
+  }
+
+  .nav-right {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+  }
+
+  .date-pill,
+  .language-pill,
+  .admin-copy,
+  .admin-chip .chevron-icon {
+    display: none !important;
+  }
+
+  .notification,
+  .admin-chip {
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    border-radius: 14px !important;
+  }
+
+  .search-box,
+  .hrms-global-search {
+    display: none !important;
+  }
+
+  .admin-chip {
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+
+  .admin-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 12px !important;
+  }
+
+  .content {
+    padding: 92px 20px 28px !important;
+  }
+
+  .placeholder-page {
+    min-height: calc(100vh - 120px) !important;
+  }
+
+  .placeholder-card {
+    padding: 34px 24px !important;
+    border-radius: 24px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .main-navbar {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .icon-button,
+  .notification,
+  .admin-chip {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────
+   Historical recruitment workspace base styles
+   Page partials use scoped .tmx CSS and EMS variables such as:
+   --ems-surface, --ems-text, --ems-muted, --ems-border-card,
+   --ems-primary, --ems-primary-soft, --ems-shadow-card.
+   Kept here as a reminder; no global color hard-coding required.
+───────────────────────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────
+   Sidebar fixed brand + edge scrollbar refinement
+   Updated: keeps logo/title fixed, scrolls only nav area,
+   uses soft scrollbar without top/bottom arrow buttons.
+───────────────────────────────────────────────────────── */
+.sidebar {
+  padding: 0 !important;
+  overflow: hidden !important;
+  scrollbar-width: none;
+}
+
+.brand-box {
+  flex: 0 0 auto !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 27px 19px 22px !important;
+  background: var(--ems-surface);
+  border-bottom: 1px solid transparent;
+  z-index: 2;
+}
+
+.sidebar-nav {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100%;
+  padding: 16px 0 14px 18px !important;
+  margin: 0 !important;
+  gap: 5px;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ems-primary) 24%, var(--ems-border-control) 76%) transparent;
+  scrollbar-gutter: auto;
+}
+
+/* Main menu items stop short of the edge rail, but the scroll container
+   itself reaches the sidebar border. No scrollbar gutter is reserved. */
+.sidebar-nav > .nav-item,
+.sidebar-nav > .nav-group {
+  width: calc(100% - 18px);
+  max-width: calc(100% - 18px);
+  flex-shrink: 0;
+}
+
+.sidebar-nav > .nav-group > .nav-item {
+  width: 100%;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  min-height: 42px;
+  border-radius: 999px;
+  background: var(--ems-border-control);
+  background: color-mix(in srgb, var(--ems-primary) 24%, var(--ems-border-control) 76%);
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: var(--ems-border-control-hover);
+  background: color-mix(in srgb, var(--ems-primary) 38%, var(--ems-border-control) 62%);
+}
+
+.sidebar-nav::-webkit-scrollbar-button,
+.sidebar-nav::-webkit-scrollbar-button:single-button,
+.sidebar-nav::-webkit-scrollbar-button:vertical:start:decrement,
+.sidebar-nav::-webkit-scrollbar-button:vertical:end:increment {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+}
+
+.sidebar-nav::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.nav-item {
+  min-height: 44px;
+  padding: 0 13px !important;
+  gap: 12px;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-sub {
+  padding: 3px 0 7px 44px !important;
+}
+
+.nav-sub a {
+  max-width: 100%;
+  padding: 8px 10px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-pro-card {
+  flex: 0 0 auto !important;
+  margin: 14px 20px 22px !important;
+}
+
+@media (max-width: 980px) {
+  .sidebar {
+    overflow: hidden !important;
+  }
+
+  .brand-box {
+    padding-top: 28px !important;
+  }
+
+  .sidebar-nav {
+    padding-top: 14px !important;
+  }
+}
+
+/* =========================================================
+   ERP Page Layout Standard — HRMS module pages
+   Scope: .erp-page (Appraisals, Work Hive, etc.)
+   ========================================================= */
+
+.erp-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  min-width: 0;
+  overflow-x: clip;
+  color: var(--ems-text);
+  display: grid;
+  gap: 1rem;
+  font-weight: 400;
+}
+
+.erp-page i[data-lucide],
+.erp-page svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.1;
+  flex: 0 0 auto;
+}
+
+.erp-page-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--ems-border-card);
+  border-radius: var(--ems-radius-md);
+  background: var(--ems-surface);
+  box-shadow: var(--ems-shadow-card);
+}
+
+.erp-page-hero-copy {
+  min-width: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.erp-page-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ems-muted);
+}
+
+.erp-page-title {
+  margin: 0;
+  color: var(--ems-text-deep);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.erp-page-desc {
+  margin: 0;
+  color: var(--ems-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.55;
+  max-width: 52rem;
+}
+
+.erp-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.erp-btn,
+.erp-pill {
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--ems-border-control);
+  border-radius: var(--ems-radius-sm);
+  background: var(--ems-surface);
+  color: var(--ems-text-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.erp-btn:hover {
+  background: var(--ems-control-hover-bg);
+}
+
+.erp-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.erp-btn.primary {
+  background: var(--ems-primary-gradient);
+  border-color: transparent;
+  color: var(--ems-surface);
+  box-shadow: var(--ems-shadow-pro);
+}
+
+.erp-btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ems-blue);
+  min-height: 2rem;
+  padding: 0 0.35rem;
+}
+
+.erp-pill {
+  min-height: 2rem;
+  font-weight: 500;
+  cursor: default;
+}
+
+.erp-pill.info {
+  color: var(--ems-blue);
+  background: var(--ems-primary-soft);
+  border-color: transparent;
+}
+
+.erp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.875rem;
+}
+
+.erp-kpi {
+  min-width: 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--ems-border-card);
+  border-radius: var(--ems-radius-md);
+  background: var(--ems-surface);
+  box-shadow: var(--ems-shadow-card);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.erp-kpi-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ems-muted);
+}
+
+.erp-kpi-value {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--ems-text-deep);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.erp-kpi-note {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ems-muted);
+}
+
+.erp-kpi.accent {
+  border-color: transparent;
+  background: var(--ems-primary-soft);
+}
+
+.erp-card {
+  min-width: 0;
+  border: 1px solid var(--ems-border-card);
+  border-radius: var(--ems-radius-md);
+  background: var(--ems-surface);
+  box-shadow: var(--ems-shadow-card);
+  padding: 1rem 1.125rem;
+  overflow: hidden;
+}
+
+.erp-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.875rem;
+}
+
+.erp-card-title {
+  margin: 0;
+  color: var(--ems-text-deep);
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.erp-card-note {
+  margin: 0.25rem 0 0;
+  color: var(--ems-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.erp-toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.625rem;
+  align-items: end;
+  padding: 0.875rem;
+  border: 1px solid var(--ems-border-card);
+  border-radius: var(--ems-radius-md);
+  background: var(--ems-surface);
+  box-shadow: var(--ems-shadow-card);
+}
+
+.erp-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.erp-field label {
+  color: var(--ems-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.erp-input,
+.erp-select,
+.erp-textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  border: 1px solid var(--ems-border-control);
+  border-radius: var(--ems-radius-sm);
+  background: var(--ems-control-bg);
+  color: var(--ems-text-deep);
+  padding: 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  outline: 0;
+}
+
+.erp-textarea {
+  min-height: 5rem;
+  padding: 0.625rem 0.75rem;
+  resize: vertical;
+}
+
+.erp-input:focus,
+.erp-select:focus,
+.erp-textarea:focus {
+  border-color: var(--ems-border-focus);
+  box-shadow: var(--ems-shadow-focus);
+  background: var(--ems-surface);
+}
+
+.erp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--ems-radius-chip, 5px);
+  border: 1px solid transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.erp-chip.emerald { color: var(--ems-green); background: var(--ems-success-soft); }
+.erp-chip.amber { color: var(--ems-orange); background: var(--ems-warning-soft); }
+.erp-chip.red { color: var(--ems-red); background: var(--ems-danger-soft); }
+.erp-chip.blue { color: var(--ems-blue); background: var(--ems-primary-soft); }
+.erp-chip.slate { color: var(--ems-muted); background: var(--ems-surface-soft); }
+.erp-chip.violet { color: var(--ems-purple); background: var(--ems-purple-soft, var(--ems-primary-soft)); }
+.erp-chip.cyan { color: var(--ems-cyan, var(--ems-blue)); background: var(--ems-cyan-soft, var(--ems-primary-soft)); }
+.erp-chip.orange { color: var(--ems-orange); background: var(--ems-warning-soft); }
+
+.erp-tabs {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  padding: 0.25rem;
+  border: 1px solid var(--ems-border-card);
+  border-radius: var(--ems-radius-sm);
+  background: var(--ems-surface-soft);
+}
+
+.erp-tab {
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ems-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.erp-tab.active {
+  background: var(--ems-surface);
+  color: var(--ems-text-deep);
+  box-shadow: var(--ems-shadow-card);
+}
+
+.erp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.erp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.erp-table th,
+.erp-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--ems-border-light);
+  text-align: left;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.erp-table th {
+  background: var(--ems-surface-soft);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ems-muted);
+}
+
+.erp-empty,
+.erp-alert {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-radius: var(--ems-radius-md);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.erp-empty {
+  color: var(--ems-muted);
+  background: var(--ems-surface-soft);
+  border: 1px dashed var(--ems-border-control);
+}
+
+.erp-alert {
+  color: var(--ems-orange);
+  background: var(--ems-warning-soft);
+  border: 1px solid var(--ems-border-card);
+}
+
+.erp-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2700;
+  max-width: 360px;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--ems-radius-sm);
+  border: 1px solid var(--ems-border-card);
+  background: var(--ems-surface);
+  color: var(--ems-text-deep);
+  box-shadow: var(--ems-shadow-card);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: 0.2s ease;
+}
+
+.erp-toast.show { opacity: 1; transform: translateY(0); }
+.erp-toast.error {
+  color: var(--ems-red);
+  background: var(--ems-danger-soft);
+  border-color: transparent;
+}
+
+.erp-modal-overlay,
+.erp-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: var(--ems-backdrop-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.erp-drawer-overlay {
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.erp-modal-overlay[hidden],
+.erp-drawer-overlay[hidden] {
+  display: none;
+}
+
+.erp-modal {
+  width: min(440px, 100%);
+  max-height: calc(100vh - 2rem);
+  border: 1px solid var(--ems-border-card);
+  border-radius: var(--ems-radius-md);
+  background: var(--ems-surface);
+  box-shadow: var(--ems-shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.erp-modal-head,
+.erp-modal-foot,
+.erp-drawer-head,
+.erp-drawer-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--ems-border-light);
+}
+
+.erp-modal-foot,
+.erp-drawer-foot {
+  border-bottom: 0;
+  border-top: 1px solid var(--ems-border-light);
+  justify-content: flex-end;
+}
+
+.erp-modal-head h3,
+.erp-drawer-head h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ems-text-deep);
+}
+
+.erp-modal-body,
+.erp-drawer-body {
+  padding: 1rem;
+  overflow: auto;
+}
+
+.erp-drawer-body { flex: 1; }
+
+.erp-drawer {
+  width: min(520px, 100vw);
+  height: 100%;
+  background: var(--ems-surface);
+  border-left: 1px solid var(--ems-border-card);
+  box-shadow: var(--ems-shadow-card);
+  transform: translateX(104%);
+  transition: transform 0.22s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.erp-drawer-overlay.open .erp-drawer {
+  transform: translateX(0);
+}
+
+.erp-icon-btn {
+  width: 2.125rem;
+  height: 2.125rem;
+  border: 1px solid var(--ems-border-control);
+  border-radius: var(--ems-radius-sm);
+  background: var(--ems-surface);
+  color: var(--ems-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .erp-page-hero {
+    flex-direction: column;
+  }
+
+  .erp-page-actions,
+  .erp-page-actions .erp-btn {
+    width: 100%;
+  }
+
+  .erp-page-actions .erp-btn {
+    justify-content: center;
+  }
+}
+
+/* Shared page loader. Same spinner the shell uses between routes. */
+.ems-route-loader {
+  width: 100%;
+  min-height: calc(100vh - var(--ems-navbar-h, 78px) - 48px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      color-mix(in srgb, var(--ems-primary) 10%, transparent),
+      transparent 44%
+    ),
+    var(--ems-body-bg);
+}
+
+.ems-route-loader.is-compact {
+  min-height: 220px;
+  padding: 28px 12px;
+  background: transparent;
+}
+
+.ems-route-spinner {
+  width: clamp(64px, 6.5vw, 80px);
+  height: clamp(64px, 6.5vw, 80px);
+  display: block;
+  color: color-mix(in srgb, var(--ems-muted) 22%, transparent);
+  animation: emsRouteSpin 0.95s linear infinite;
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--ems-primary) 22%, transparent));
+}
+
+.ems-route-loader.is-compact .ems-route-spinner,
+.ems-route-loader.is-inline .ems-route-spinner {
+  width: 52px;
+  height: 52px;
+}
+
+.ems-route-loader.is-inline {
+  min-height: 0;
+  width: auto;
+  padding: 16px 8px;
+  background: transparent;
+}
+
+.ems-route-loader.is-inline .ems-route-spinner {
+  width: 36px;
+  height: 36px;
+  filter: none;
+}
+
+.ems-route-spinner path[fill="currentFill"] {
+  fill: var(--ems-primary);
+}
+
+.ems-route-spinner-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes emsRouteSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+  .ems-route-loader {
+    min-height: calc(100vh - var(--ems-navbar-mobile-h, 72px) - 24px);
+    padding: 18px;
+  }
+
+  .ems-route-spinner {
+    width: clamp(56px, 14vw, 68px);
+    height: clamp(56px, 14vw, 68px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ems-route-spinner {
+    animation-duration: 2s;
+  }
+}
+
+
+
+/* =========================================================
+   HRMS Theme Toggle Roundness Refinement
+   Scope: topbar light/dark switch only. Intentional pill exception.
+   ========================================================= */
+.hrms-theme-switch {
+  border-radius: 999px !important;
+}
+
+.hrms-theme-track,
+.hrms-theme-option,
+.hrms-theme-thumb,
+#hrmsThemeToggle [data-theme-icon] {
+  border-radius: 999px !important;
+}
+
+.hrms-theme-option {
+  overflow: hidden;
+}
+
+/* =========================================================
+   HRMS Sidebar Submenu Bullet Refinement
+   Matches the Inventory sidebar style: soft left-side dots for
+   child items, clean active pill, and no JS/route changes.
+   ========================================================= */
+.sidebar .nav-sub {
+  gap: 3px !important;
+  min-width: 0;
+  max-width: 100%;
+  /* Balanced left/right indentation keeps the selected child pill centered
+     within the same navigation width used by the top-level menu items. */
+  padding: 4px 26px 8px !important;
+}
+
+.sidebar .nav-sub-label {
+  margin: 8px 10px 2px 0;
+  padding: 0 0 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ems-muted-3, var(--ems-muted, #64748b));
+  line-height: 1.2;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sidebar .nav-sub a {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  min-height: 34px;
+  display: flex !important;
+  align-items: center;
+  padding: 0 10px 0 24px !important;
+  border-radius: var(--ems-radius-md) !important;
+  color: var(--ems-muted-4);
+  overflow: hidden;
+}
+
+.sidebar .nav-sub a::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ems-border-control);
+  opacity: 1;
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 3px var(--ems-surface-soft);
+}
+
+.sidebar .nav-sub a:hover::before {
+  background: var(--ems-primary);
+  box-shadow: 0 0 0 3px var(--ems-primary-soft);
+}
+
+.sidebar .nav-sub a.active {
+  padding-left: 24px !important;
+  color: var(--ems-surface);
+  background: var(--ems-primary-gradient);
+}
+
+.sidebar .nav-sub a.active::before {
+  display: block;
+  background: var(--ems-on-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ems-on-primary) 18%, transparent);
+}
+
+html[data-theme="dark"] .sidebar .nav-sub a::before,
+body[data-theme="dark"] .sidebar .nav-sub a::before {
+  background: color-mix(in srgb, var(--ems-muted-2) 68%, transparent);
+}
+
+html[data-theme="dark"] .sidebar .nav-sub a:hover::before,
+body[data-theme="dark"] .sidebar .nav-sub a:hover::before {
+  background: var(--ems-primary-dark);
+}
+
+/* =========================================================
+   HRMS Drawer / Topbar Stacking Stabilization
+   Scope: global shell + ERP drawers only.
+   Keeps top navbar from blocking right drawers while preserving
+   sidebar/mobile behavior and theme-variable styling.
+   ========================================================= */
+:root,
+html[data-theme="light"],
+body[data-theme="light"] {
+  --ems-success-soft: var(--ems-green-soft);
+  --ems-warning-soft: var(--ems-orange-soft);
+  --ems-danger-soft: var(--ems-red-soft);
+  --ems-drawer-z: 2600;
+  --ems-toast-z: 2800;
+}
+
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  --ems-success-soft: var(--ems-green-soft);
+  --ems-warning-soft: var(--ems-orange-soft);
+  --ems-danger-soft: var(--ems-red-soft);
+}
+
+.main-navbar {
+  z-index: auto !important;
+}
+
+.erp-modal-overlay,
+.erp-drawer-overlay {
+  z-index: var(--ems-drawer-z) !important;
+}
+
+.erp-toast {
+  z-index: var(--ems-toast-z) !important;
+}
+
+.erp-drawer,
+.erp-modal {
+  min-height: 0;
+}
+
+.erp-drawer {
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+.erp-drawer-head,
+.erp-drawer-foot,
+.erp-modal-head,
+.erp-modal-foot {
+  flex: 0 0 auto;
+}
+
+.erp-drawer-body,
+.erp-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Global application scrollbar refinement
+   Keeps browser/page, sidebar, drawers, modals, tables, and
+   internal scroll regions visually consistent with the ERP shell.
+───────────────────────────────────────────────────────── */
+:root,
+html[data-theme="light"],
+body[data-theme="light"],
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  --ems-scrollbar-track: transparent;
+  --ems-scrollbar-thumb: var(--ems-border-control-hover);
+  --ems-scrollbar-thumb-hover: var(--ems-muted-2);
+}
+
+html,
+body {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ems-scrollbar-thumb) var(--ems-scrollbar-track);
+}
+
+body {
+  scrollbar-gutter: stable;
+}
+
+/* Apply the same compact scrollbar to every intentional scroll region. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ems-scrollbar-thumb) var(--ems-scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--ems-scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--ems-scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--ems-scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button:single-button,
+*::-webkit-scrollbar-button:vertical:start:decrement,
+*::-webkit-scrollbar-button:vertical:end:increment,
+*::-webkit-scrollbar-button:horizontal:start:decrement,
+*::-webkit-scrollbar-button:horizontal:end:increment {
+  width: 0;
+  height: 0;
+  display: none;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Main HRMS page scroll gets the same slim treatment as PMS. */
+.content {
+  scrollbar-gutter: stable;
+}
+
+/* =========================================================
+   HRMS Fixed Shell / Main-Content Scrolling V2
+   - Browser/body never scrolls.
+   - Sidebar and top navbar stay fixed.
+   - Only .content owns the primary page scrollbar.
+   - Sidebar navigation may still scroll internally when needed.
+   - Navbar always stacks above normal page content.
+   - Scrollbar arrow buttons are hidden explicitly.
+   ========================================================= */
+
+/* Lock the browser viewport so page content cannot move the shell. */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+/* The ERP shell itself is exactly one viewport tall. */
+.app-shell {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Main area is a fixed-height flex column. */
+.main-area {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Keep the fixed topbar above all normal page content.
+   Drawers/modals remain above it through --ems-drawer-z. */
+.main-navbar {
+  z-index: 1100 !important;
+  isolation: isolate;
+}
+
+/* Main HRMS page content is now the only primary scroll owner. */
+.content {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-y: contain;
+  overscroll-behavior-x: none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+/* Keep common page roots from creating a second page-level scrollbar. */
+.content > .erp-page,
+.content > [data-page],
+.content > .page,
+.content > main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Explicit primary-content scrollbar styling. */
+.content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ems-scrollbar-thumb) transparent;
+}
+
+.content::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--ems-scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: var(--ems-scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+/* Remove Windows/Chromium scrollbar arrow buttons. */
+.content::-webkit-scrollbar-button,
+.content::-webkit-scrollbar-button:single-button,
+.content::-webkit-scrollbar-button:vertical:start:decrement,
+.content::-webkit-scrollbar-button:vertical:end:increment,
+.content::-webkit-scrollbar-button:horizontal:start:decrement,
+.content::-webkit-scrollbar-button:horizontal:end:increment,
+.sidebar-nav::-webkit-scrollbar-button,
+.sidebar-nav::-webkit-scrollbar-button:single-button,
+.sidebar-nav::-webkit-scrollbar-button:vertical:start:decrement,
+.sidebar-nav::-webkit-scrollbar-button:vertical:end:increment {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+/* Firefox/browser page scrollbar must never reappear because body is locked. */
+html,
+body {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none;
+}
+
+/* Mobile keeps the same single-scroll-owner architecture. */
+@media (max-width: 980px) {
+  .main-area {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .content {
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* =========================================================
+   HRMS Fixed Shell / Main-Content Scrolling V3
+   Robust PMS-style shell architecture.
+   The top navbar stays in the shell grid; only .content scrolls.
+   ========================================================= */
+
+/* Keep the browser itself completely static. */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/*
+ * Use a two-row application grid instead of relying on a fixed navbar
+ * plus top padding. This guarantees that the content row has a real,
+ * constrained height and therefore can scroll independently.
+ */
+.main-area {
+  position: fixed !important;
+  inset: 0 0 0 var(--sidebar-w) !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin-left: 0 !important;
+  display: grid !important;
+  grid-template-rows: var(--ems-navbar-h) minmax(0, 1fr) !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  overflow: hidden !important;
+  background: var(--ems-main-bg);
+}
+
+/* Navbar occupies row 1 and never participates in page scrolling. */
+.main-navbar {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: var(--ems-navbar-h) !important;
+  min-height: var(--ems-navbar-h) !important;
+  grid-row: 1 !important;
+  grid-column: 1 !important;
+  z-index: 1100 !important;
+  isolation: isolate;
+  flex: none !important;
+}
+
+/* Main workspace occupies row 2 and is the only page-level scroll owner. */
+.content {
+  grid-row: 2 !important;
+  grid-column: 1 !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding-top: 28px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-y: contain;
+  overscroll-behavior-x: none;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+/* A visible modal or drawer owns vertical scrolling while it is open.
+   The shared scrollbar controller toggles this class automatically from
+   real dialog visibility, so the page behind an overlay cannot expose a
+   competing rail or move under wheel/touch input. */
+body.hrms-overlay-scroll-locked .content,
+body.hrms-overlay-scroll-locked .sidebar-nav {
+  overflow-y: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+/* Prevent injected page roots from taking over shell scrolling. */
+.content > .erp-page,
+.content > [data-page],
+.content > .page,
+.content > main {
+  width: 100%;
+  min-width: 0 !important;
+  min-height: 0;
+  max-width: 100%;
+}
+
+/* Explicitly keep the thin PMS-like scrollbar on the content region. */
+.content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ems-scrollbar-thumb) transparent;
+}
+
+.content::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--ems-scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: var(--ems-scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+/* Hide Chromium/Windows scrollbar arrow buttons everywhere that matters. */
+.content::-webkit-scrollbar-button,
+.content::-webkit-scrollbar-button:single-button,
+.content::-webkit-scrollbar-button:vertical:start:decrement,
+.content::-webkit-scrollbar-button:vertical:end:increment,
+.content::-webkit-scrollbar-button:horizontal:start:decrement,
+.content::-webkit-scrollbar-button:horizontal:end:increment,
+.sidebar-nav::-webkit-scrollbar-button,
+.sidebar-nav::-webkit-scrollbar-button:single-button,
+.sidebar-nav::-webkit-scrollbar-button:vertical:start:decrement,
+.sidebar-nav::-webkit-scrollbar-button:vertical:end:increment,
+.erp-drawer-body::-webkit-scrollbar-button,
+.erp-modal-body::-webkit-scrollbar-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  background: transparent !important;
+}
+
+/* Body never exposes a second scrollbar. */
+html,
+body {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+@media (max-width: 980px) {
+  .main-area {
+    inset: 0 !important;
+    grid-template-rows: var(--ems-navbar-mobile-h) minmax(0, 1fr) !important;
+  }
+
+  .main-navbar {
+    height: var(--ems-navbar-mobile-h) !important;
+    min-height: var(--ems-navbar-mobile-h) !important;
+  }
+
+  .content {
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    padding-top: 20px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* =========================================================
+   HRMS Payroll Secondary Navigation Removal V1
+   Payroll navigation belongs in the left HRMS sidebar.
+   This rule intentionally suppresses the old page-level
+   Overview / Salary Structure / Process / Review / Records bar
+   on every legacy Payroll partial while pages are reworked.
+   ========================================================= */
+.content .payroll-nav,
+.content nav.payroll-nav[aria-label="Payroll navigation"] {
+  display: none !important;
+}

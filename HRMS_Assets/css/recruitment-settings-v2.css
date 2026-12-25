@@ -1,0 +1,148 @@
+/* Recruitment Settings — attendance-settings-v2 / inventory language.
+   Loaded after the page's inline rs6 styles; uses --ems-* tokens only. */
+
+.rs6-page { gap: 14px; }
+
+/* Hero card */
+.rs6-page .rs6-head { display: flex; align-items: center; justify-content: flex-start; gap: 16px; flex-wrap: nowrap; padding: 18px 20px; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); }
+.rs6-head-icon { flex: 0 0 auto; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 8px; background: var(--ems-primary-soft); color: var(--ems-primary); }
+.rs6-head-icon i, .rs6-head-icon svg { width: 25px; height: 25px; }
+.rs6-head-copy { min-width: 0; }
+.rs6-page .rs6-eyebrow { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+.rs6-page .rs6-head h1 { margin: 4px 0 0; font-size: 25px; font-weight: 600; line-height: 1.15; letter-spacing: 0; }
+.rs6-page .rs6-head p { margin: 6px 0 0; max-width: 760px; font-size: 13px; line-height: 1.5; }
+
+.rs6-page .rs6-note { padding: 12px 14px; border-color: var(--ems-border-card); background: var(--ems-surface); font-size: 12.5px; line-height: 1.5; }
+.rs6-page .rs6-note i, .rs6-page .rs6-note svg { width: 17px; height: 17px; }
+
+/* Shell: no outer card, filled chip-strip tabs */
+.rs6-page .rs6-shell { border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+.rs6-page .rs6-tabs { gap: 6px; padding: 0 0 12px; border: 0; }
+.rs6-page .rs6-tab { min-height: 36px; padding: 0 14px; border: 1px solid var(--ems-border-card); border-radius: 6px; background: var(--ems-surface); color: var(--ems-muted); font-size: 13px; font-weight: 600; }
+.rs6-page .rs6-tab:hover { background: var(--ems-control-hover-bg); color: var(--ems-text-deep); }
+.rs6-page .rs6-tab.active { border-color: var(--ems-primary); background: var(--ems-primary); color: var(--ems-on-primary); }
+.rs6-page .rs6-tab.active:after { display: none; }
+.rs6-page .rs6-tab i, .rs6-page .rs6-tab svg { width: 15px; height: 15px; }
+
+.rs6-page .rs6-panel { padding: 0; }
+.rs6-page .rs6-panel.active { gap: 0; }
+.rs6-page .rs6-panel-card.active { gap: 14px; padding: 18px; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); }
+
+/* Two separate cards, 40 : 60, 14px gap */
+.rs6-split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px; align-items: stretch; }
+.rs6-pane { display: flex; flex-direction: column; min-width: 0; min-height: 520px; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); overflow: hidden; }
+.rs6-pane-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 15px; }
+.rs6-pane-head h2 { margin: 0; color: var(--ems-text-deep); font-size: 19px; font-weight: 600; letter-spacing: 0; }
+.rs6-pane-head p { margin: 4px 0 0; color: var(--ems-muted); font-size: 12.5px; line-height: 1.45; }
+.rs6-page .rs6-pane .rs6-filters { grid-template-columns: minmax(0, 1fr) 150px; margin: 0 15px 12px; padding: 0; border: 0; background: transparent; }
+.rs6-page .rs6-pane .rs6-input, .rs6-page .rs6-pane .rs6-select { min-height: 38px; font-size: 13px; }
+.rs6-pane-scroll { flex: 1 1 auto; min-height: 0; max-height: 640px; overflow-y: auto; overscroll-behavior: auto; padding: 0 15px 15px; }
+
+/* Record rows */
+.rs6-records { display: grid; gap: 9px; }
+.rs6-record { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 1px solid var(--ems-border-soft); border-radius: 8px; background: var(--ems-surface); color: var(--ems-text); font: inherit; text-align: left; cursor: pointer; }
+.rs6-record:hover { background: var(--ems-control-hover-bg); }
+.rs6-record.active { border-color: var(--ems-primary); box-shadow: inset 0 0 0 1px var(--ems-primary); background: var(--ems-primary-soft); }
+.rs6-record .rs6-icon { width: 40px; height: 40px; border-radius: 8px; }
+.rs6-record .rs6-icon i, .rs6-record .rs6-icon svg { width: 18px; height: 18px; }
+.rs6-record-main { display: grid; gap: 3px; min-width: 0; }
+.rs6-record-main strong { color: var(--ems-text-deep); font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rs6-record-main small { color: var(--ems-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rs6-page .rs6-chip { min-height: 22px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+.rs6-page .rs6-chip.required { border-color: var(--ems-primary); background: var(--ems-primary-soft); color: var(--ems-primary); }
+
+/* Detail pane */
+.rs6-detail-head { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; border-bottom: 1px solid var(--ems-border-soft); }
+.rs6-hero-icon { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 8px; background: var(--ems-primary-soft); color: var(--ems-primary); }
+.rs6-hero-icon i, .rs6-hero-icon svg { width: 22px; height: 22px; }
+.rs6-detail-title { flex: 1 1 auto; min-width: 0; }
+.rs6-detail-title h2 { margin: 0; color: var(--ems-text-deep); font-size: 19px; font-weight: 600; letter-spacing: 0; overflow-wrap: anywhere; }
+.rs6-detail-title p { margin: 4px 0 0; color: var(--ems-muted); font-size: 12.5px; line-height: 1.45; }
+.rs6-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.rs6-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.rs6-detail-body { flex: 1 1 auto; min-height: 0; overflow: visible; padding: 16px 20px 20px; display: grid; gap: 14px; align-content: start; counter-reset: rs6sec; }
+.rs6-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rs6-info { padding: 12px; border: 1px solid var(--ems-border-soft); border-radius: 8px; background: var(--ems-surface-soft); display: grid; gap: 4px; min-width: 0; }
+.rs6-info span { color: var(--ems-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.rs6-info b { color: var(--ems-text-deep); font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.rs6-sec { border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); overflow: hidden; }
+.rs6-sec-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--ems-border-soft); background: var(--ems-surface-soft); }
+.rs6-sec-head h3 { margin: 0; color: var(--ems-text-deep); font-size: 14px; font-weight: 600; }
+.rs6-sec-no { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--ems-primary-soft); color: var(--ems-primary); font-size: 12px; font-weight: 600; }
+.rs6-sec-no::before { counter-increment: rs6sec; content: counter(rs6sec); }
+.rs6-qlist { list-style: none; margin: 0; padding: 12px; display: grid; gap: 8px; }
+.rs6-qlist li { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--ems-border-soft); border-radius: 8px; background: var(--ems-surface); }
+.rs6-q-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.rs6-q-main strong { color: var(--ems-text-deep); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.rs6-q-main small { color: var(--ems-muted); font-size: 11.5px; overflow-wrap: anywhere; }
+.rs6-empty-inline { padding: 22px; text-align: center; color: var(--ems-muted); font-size: 13px; }
+.rs6-pane .rs6-empty, .rs6-pane .rs6-loading { min-height: 200px; font-size: 13px; }
+.rs6-pane-detail > .rs6-empty { flex: 1; }
+
+/* Buttons */
+.rs6-page .rs6-btn { min-height: 38px; padding: 0 14px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+.rs6-page .rs6-btn.icon { width: 38px; padding: 0; }
+.rs6-page .rs6-btn.primary { color: var(--ems-on-primary); }
+
+/* Email tab */
+.rs6-page .rs6-panel-card .rs6-section-head h2 { font-size: 19px; font-weight: 600; letter-spacing: 0; }
+.rs6-page .rs6-panel-card .rs6-section-head p { font-size: 12.5px; }
+.rs6-page .rs6-email-metric { padding: 14px; border-radius: 8px; }
+.rs6-page .rs6-email-metric > strong { font-size: 24px; font-weight: 600; }
+
+/* Right-side drawers instead of centered dialogs */
+.rs6-page dialog.rs6-dialog { margin: 0 0 0 auto; width: min(640px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; border: 0; border-left: 1px solid var(--ems-border-card); border-radius: 0; }
+.rs6-page dialog.rs6-dialog[open] { display: flex; flex-direction: column; animation: rs6-slide .22s ease-out both; }
+.rs6-page dialog.rs6-dialog::backdrop { background: color-mix(in srgb, var(--ems-text-deep) 38%, transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
+@keyframes rs6-slide { from { transform: translateX(28px); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rs6-page dialog.rs6-dialog[open] { animation: none; } }
+.rs6-page .rs6-dialog-head { padding: 14px 18px; }
+.rs6-page .rs6-dialog-head h3 { font-size: 19px; font-weight: 600; letter-spacing: 0; }
+.rs6-page .rs6-dialog-head p { font-size: 12.5px; }
+.rs6-page .rs6-dialog-body { flex: 1 1 auto; min-height: 0; max-height: none; padding: 16px 18px; }
+.rs6-page .rs6-dialog-foot { padding: 12px 18px; }
+.rs6-page .rs6-field label, .rs6-page .rs6-label { font-size: 12px; }
+.rs6-page .rs6-field small { font-size: 11.5px; }
+.rs6-page .rs6-input, .rs6-page .rs6-select, .rs6-page .rs6-textarea { font-size: 13px; min-height: 38px; }
+.rs6-page .rs6-check { font-size: 13px; }
+.rs6-page .rs6-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rs6-page .rs6-form-row .rs6-remove { justify-self: end; }
+.rs6-page .rs6-form-row .rs6-check { grid-column: 1; }
+
+/* In-page confirm (replaces window.confirm) */
+.rs6-page dialog.rs6-confirm { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100vw - 24px)); height: fit-content; padding: 0; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); color: var(--ems-text); box-shadow: var(--ems-shadow-card); }
+.rs6-page dialog.rs6-confirm::backdrop { background: color-mix(in srgb, var(--ems-text-deep) 38%, transparent); }
+.rs6-confirm-body { padding: 18px 18px 6px; }
+.rs6-confirm-body h3 { margin: 0 0 8px; color: var(--ems-text-deep); font-size: 17px; font-weight: 600; }
+.rs6-confirm-body p { margin: 0; color: var(--ems-muted); font-size: 13px; line-height: 1.5; }
+.rs6-confirm-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 18px 18px; }
+
+/* Toast */
+.rs6-page .rs6-toast { font-size: 13px; border-radius: 6px; }
+
+@media (max-width: 1100px) {
+  .rs6-split { grid-template-columns: 1fr; }
+  .rs6-pane { height: auto; }
+  .rs6-pane-scroll { max-height: 380px; }
+  .rs6-detail-body { overflow: visible; }
+}
+@media (max-width: 720px) {
+  .rs6-page .rs6-head { align-items: flex-start; padding: 14px; }
+  .rs6-head-icon { width: 44px; height: 44px; }
+  .rs6-page .rs6-head h1 { font-size: 21px; }
+  .rs6-info-grid { grid-template-columns: 1fr; }
+  .rs6-detail-head { flex-wrap: wrap; padding: 14px; }
+  .rs6-detail-actions { width: 100%; justify-content: flex-start; }
+  .rs6-detail-body { padding: 14px; }
+  .rs6-page .rs6-pane .rs6-filters { grid-template-columns: 1fr; }
+  .rs6-page .rs6-form-row { grid-template-columns: 1fr; }
+  .rs6-page .rs6-panel-card.active { padding: 14px; }
+}
+
+/* lucide swaps <i> for <svg>; keep the sizing/positioning rules working */
+.rs6-page .rs6-search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--ems-muted); pointer-events: none; }
+.rs6-page .rs6-btn svg, .rs6-page .rs6-tab svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.rs6-page .rs6-icon svg { width: 16px; height: 16px; }
+.rs6-page .rs6-empty-icon svg { width: 21px; height: 21px; }
+.rs6-page .rs6-note svg { flex: 0 0 auto; color: var(--ems-primary); }
+.rs6-page .rs6-textarea { min-height: 120px; }

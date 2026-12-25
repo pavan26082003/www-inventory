@@ -1,0 +1,136 @@
+{
+    "assignment_id": 146,
+    "status": "self_submitted",
+    "template_id": 6,
+    "self_section_count": 2,
+    "manager_section_count": 1,
+    "self_answered": 2,
+    "self_questions": 2,
+    "manager_answered": 0,
+    "manager_questions": 1,
+    "rating_scale": {
+        "type": "rating_10",
+        "min": 1,
+        "max": 10,
+        "labels": {
+            "1": "Critical Improvement",
+            "3": "Needs Development",
+            "5": "Meets Expectations",
+            "7": "Exceeds Expectations",
+            "9": "Outstanding"
+        },
+        "anchors": [
+            {
+                "value": 1,
+                "label": "Critical Improvement",
+                "description": "1-2",
+                "score_pct": 10
+            },
+            {
+                "value": 2,
+                "label": "Rating 2",
+                "description": "",
+                "score_pct": null
+            },
+            {
+                "value": 3,
+                "label": "Needs Development",
+                "description": "3-4",
+                "score_pct": 30
+            },
+            {
+                "value": 4,
+                "label": "Rating 4",
+                "description": "",
+                "score_pct": null
+            },
+            {
+                "value": 5,
+                "label": "Meets Expectations",
+                "description": "5-6",
+                "score_pct": 50
+            },
+            {
+                "value": 6,
+                "label": "Rating 6",
+                "description": "",
+                "score_pct": null
+            },
+            {
+                "value": 7,
+                "label": "Exceeds Expectations",
+                "description": "7-8",
+                "score_pct": 70
+            },
+            {
+                "value": 8,
+                "label": "Rating 8",
+                "description": "",
+                "score_pct": null
+            },
+            {
+                "value": 9,
+                "label": "Outstanding",
+                "description": "9-10",
+                "score_pct": 90
+            },
+            {
+                "value": 10,
+                "label": "Rating 10",
+                "description": "",
+                "score_pct": null
+            }
+        ],
+        "source": "cycle_snapshot",
+        "valid": true,
+        "error": "",
+        "cycle_status": "published"
+    },
+    "self_questions_detail": [
+        {
+            "section_name": "Production \/ Field Output",
+            "section_id": null,
+            "question_id": 19,
+            "question_text": "Enter planned output \/ route target, actual achieved, variance, and attach proof",
+            "question_type": "kra",
+            "audience": "employee",
+            "is_required": 1,
+            "has_answer": true,
+            "rating": 10,
+            "text": "Best",
+            "evidence": 1
+        },
+        {
+            "section_name": "Attendance & Field Exceptions",
+            "section_id": null,
+            "question_id": 20,
+            "question_text": "Explain delays, field issues, material\/tool issues, travel issues, or supervisor",
+            "question_type": "text",
+            "audience": "employee",
+            "is_required": 0,
+            "has_answer": true,
+            "rating": null,
+            "text": "Test Game",
+            "evidence": 1
+        }
+    ],
+    "manager_questions_detail": [
+        {
+            "section_name": "Manager Feedback",
+            "section_id": null,
+            "question_id": 21,
+            "question_text": "Rate quality, rework control, safety discipline, and route\/task completion relia",
+            "question_type": "rating_5",
+            "audience": "manager",
+            "is_required": 1,
+            "has_answer": true
+        }
+    ],
+    "self_section_names": [
+        "Production \/ Field Output",
+        "Attendance & Field Exceptions"
+    ],
+    "manager_section_names": [
+        "Manager Feedback"
+    ]
+}

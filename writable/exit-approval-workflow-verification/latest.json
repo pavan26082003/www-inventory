@@ -1,0 +1,284 @@
+{
+    "prefix": "EXIT-APR-VERIFY-20260829100518",
+    "real_case": "EXIT-2026-000650",
+    "counts": {
+        "PASS": 15,
+        "FAIL": 0
+    },
+    "results": [
+        {
+            "case": "REAL_CASE_FOUND",
+            "status": "PASS",
+            "message": "EXIT-2026-000650 snapshot captured",
+            "evidence": {
+                "hash": "e5708411c481f1cf5b660ffafc127296"
+            }
+        },
+        {
+            "case": "STEP_REQUEST_GUIDANCE",
+            "status": "PASS",
+            "message": "After create: next=Submit HR policy review; actor=HR",
+            "evidence": {
+                "guidance": {
+                    "current_stage": "Review",
+                    "workflow_status": "submitted",
+                    "next_actor": "HR",
+                    "next_action": "Submit HR policy review",
+                    "what_to_do": "HR records the policy review (manager input optional). Rehire classification is captured here and synced to the case.",
+                    "blocked": true,
+                    "blockers": [
+                        "HR policy review is not submitted.",
+                        "Approved last working date is not confirmed in the notice plan."
+                    ],
+                    "cta_key": "hr_review",
+                    "cta_label": "Open Review",
+                    "cta_tab": "review",
+                    "employee_statement": {
+                        "required": false,
+                        "submitted": false,
+                        "blocks_approval": false,
+                        "label": "Optional"
+                    },
+                    "rehire": {
+                        "owner": "HR (policy review; confirmable at final approval)",
+                        "value": "review_required",
+                        "blocks_approval": false
+                    },
+                    "approved_lwd": {
+                        "owner": "HR",
+                        "stage": "Notice plan (required before approval)",
+                        "set": false,
+                        "blocks_approval": true
+                    }
+                },
+                "blockers": [
+                    "HR policy review is not submitted.",
+                    "Approved last working date is not confirmed in the notice plan."
+                ]
+            }
+        },
+        {
+            "case": "NEG_MISSING_MANAGER_OPTIONAL",
+            "status": "PASS",
+            "message": "Manager review absent and non-blocking; HR\/LWD still required.",
+            "evidence": []
+        },
+        {
+            "case": "STEP_MANAGER_DONE",
+            "status": "PASS",
+            "message": "After manager: next=Submit HR policy review",
+            "evidence": {
+                "guidance": {
+                    "current_stage": "Review",
+                    "workflow_status": "manager_review",
+                    "next_actor": "HR",
+                    "next_action": "Submit HR policy review",
+                    "what_to_do": "HR records the policy review (manager input optional). Rehire classification is captured here and synced to the case.",
+                    "blocked": true,
+                    "blockers": [
+                        "HR policy review is not submitted.",
+                        "Approved last working date is not confirmed in the notice plan."
+                    ],
+                    "cta_key": "hr_review",
+                    "cta_label": "Open Review",
+                    "cta_tab": "review",
+                    "employee_statement": {
+                        "required": false,
+                        "submitted": false,
+                        "blocks_approval": false,
+                        "label": "Optional"
+                    },
+                    "rehire": {
+                        "owner": "HR (policy review; confirmable at final approval)",
+                        "value": "review_required",
+                        "blocks_approval": false
+                    },
+                    "approved_lwd": {
+                        "owner": "HR",
+                        "stage": "Notice plan (required before approval)",
+                        "set": false,
+                        "blocks_approval": true
+                    }
+                }
+            }
+        },
+        {
+            "case": "NEG_MANAGER_LOCKED",
+            "status": "PASS",
+            "message": "Submitted manager review is immutable without return.",
+            "evidence": []
+        },
+        {
+            "case": "NEG_MISSING_HR",
+            "status": "PASS",
+            "message": "Exit approval is blocked: HR policy review is not submitted. Approved last working date is not confirmed in the notice plan.",
+            "evidence": []
+        },
+        {
+            "case": "NEG_HR_EMPLOYEE_STATEMENT",
+            "status": "PASS",
+            "message": "Only exiting employee may submit statement.",
+            "evidence": []
+        },
+        {
+            "case": "OPTIONAL_STATEMENT_NO_BLOCK",
+            "status": "PASS",
+            "message": "Employee statement optional and absent without approval blocker.",
+            "evidence": []
+        },
+        {
+            "case": "STEP_HR_DONE_LWD_BLOCKS",
+            "status": "PASS",
+            "message": "After HR: status=approval_pending; guidance points to notice LWD; rehire synced and non-blocking.",
+            "evidence": {
+                "guidance": {
+                    "current_stage": "Notice plan (before approval)",
+                    "workflow_status": "approval_pending",
+                    "next_actor": "HR",
+                    "next_action": "Confirm notice plan and set approved last working date",
+                    "what_to_do": "Open the Notice tab, set Approved last working date, and save the notice plan. Approval stays blocked until the approved LWD is confirmed.",
+                    "blocked": true,
+                    "blockers": [
+                        "Approved last working date is not confirmed in the notice plan."
+                    ],
+                    "cta_key": "notice_plan",
+                    "cta_label": "Confirm notice plan",
+                    "cta_tab": "notice",
+                    "employee_statement": {
+                        "required": false,
+                        "submitted": false,
+                        "blocks_approval": false,
+                        "label": "Optional"
+                    },
+                    "rehire": {
+                        "owner": "HR (policy review; confirmable at final approval)",
+                        "value": "review_required",
+                        "blocks_approval": false
+                    },
+                    "approved_lwd": {
+                        "owner": "HR",
+                        "stage": "Notice plan (required before approval)",
+                        "set": false,
+                        "blocks_approval": true
+                    }
+                },
+                "blockers": [
+                    "Approved last working date is not confirmed in the notice plan."
+                ],
+                "status": "approval_pending"
+            }
+        },
+        {
+            "case": "NEG_MISSING_LWD",
+            "status": "PASS",
+            "message": "Exit approval is blocked: Approved last working date is not confirmed in the notice plan.",
+            "evidence": []
+        },
+        {
+            "case": "STEP_NOTICE_READY_FOR_APPROVAL",
+            "status": "PASS",
+            "message": "After notice plan: approval ready; next actor HR.",
+            "evidence": {
+                "guidance": {
+                    "current_stage": "Approval pending",
+                    "workflow_status": "approval_pending",
+                    "next_actor": "HR",
+                    "next_action": "Approve separation",
+                    "what_to_do": "HR review and notice plan are complete. Approve the exit to activate notice and unlock offboarding. Manager input is optional.",
+                    "blocked": false,
+                    "blockers": [],
+                    "cta_key": "approve",
+                    "cta_label": "Approve exit",
+                    "cta_tab": "review",
+                    "employee_statement": {
+                        "required": false,
+                        "submitted": false,
+                        "blocks_approval": false,
+                        "label": "Optional"
+                    },
+                    "rehire": {
+                        "owner": "HR (policy review; confirmable at final approval)",
+                        "value": "review_required",
+                        "blocks_approval": false
+                    },
+                    "approved_lwd": {
+                        "owner": "HR",
+                        "stage": "Notice plan (required before approval)",
+                        "set": true,
+                        "blocks_approval": false
+                    }
+                }
+            }
+        },
+        {
+            "case": "STEP_APPROVED",
+            "status": "PASS",
+            "message": "Approve advanced status to notice_active",
+            "evidence": {
+                "status": "notice_active",
+                "rehire": "eligible"
+            }
+        },
+        {
+            "case": "REAL_CASE_DIAGNOSIS",
+            "status": "PASS",
+            "message": "EXIT-2026-000650 status=completed; cta=none; blockers: ",
+            "evidence": {
+                "status": "completed",
+                "guidance": {
+                    "current_stage": "Completed",
+                    "workflow_status": "completed",
+                    "next_actor": "\u2014",
+                    "next_action": "Case closed",
+                    "what_to_do": "The separation is complete. No further Exit workflow action is available.",
+                    "blocked": false,
+                    "blockers": [],
+                    "cta_key": "none",
+                    "cta_label": "",
+                    "cta_tab": "overview",
+                    "employee_statement": {
+                        "required": false,
+                        "submitted": false,
+                        "blocks_approval": false,
+                        "label": "Optional"
+                    },
+                    "rehire": {
+                        "owner": "HR (policy review; confirmable at final approval)",
+                        "value": "eligible",
+                        "blocks_approval": false
+                    },
+                    "approved_lwd": {
+                        "owner": "HR",
+                        "stage": "Notice plan (required before approval)",
+                        "set": true,
+                        "blocks_approval": false
+                    }
+                },
+                "blockers": [],
+                "employee_optional": {
+                    "required": false,
+                    "submitted": false,
+                    "blocks_approval": false,
+                    "label": "Optional"
+                }
+            }
+        },
+        {
+            "case": "REAL_CASE_UNCHANGED",
+            "status": "PASS",
+            "message": "EXIT-2026-000650 hash unchanged",
+            "evidence": {
+                "before": "e5708411c481f1cf5b660ffafc127296",
+                "after": "e5708411c481f1cf5b660ffafc127296"
+            }
+        },
+        {
+            "case": "SYNTHETIC_CLEANUP",
+            "status": "PASS",
+            "message": "left users=0 exits=0",
+            "evidence": []
+        }
+    ],
+    "real_case_before_hash": "e5708411c481f1cf5b660ffafc127296",
+    "real_case_after_hash": "e5708411c481f1cf5b660ffafc127296"
+}

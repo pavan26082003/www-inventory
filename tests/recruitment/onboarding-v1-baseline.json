@@ -1,0 +1,6 @@
+{
+  "date": "2026-09-15",
+  "source": "app/Views/Hrms/pages/recruitment/onboarding.php",
+  "before_sha256": "9df4c7c344af0fde1ea6f8c1c5b53c6041775912684035c62a502a84298ce219",
+  "scope": "Current V1 Onboarding view only; existing unrelated work preserved. No database changes."
+}

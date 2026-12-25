@@ -1,0 +1,136 @@
+{
+    "generated_at": "2026-09-28T02:31:30-05:00",
+    "brand_id": 1,
+    "subject": {
+        "id": 51,
+        "display_name": "Naveen Varma",
+        "employee_code": "TM-DEMO-SYNC-001"
+    },
+    "manager": {
+        "id": 4,
+        "display_name": "Rahul Kumar",
+        "employee_code": "EMP003"
+    },
+    "hod": {
+        "id": 3,
+        "display_name": "Harish Kumar",
+        "employee_code": "EMP002"
+    },
+    "hr_verifier": {
+        "id": 41,
+        "display_name": "Balaji Kumar",
+        "role_key": "hr"
+    },
+    "performance_period": {
+        "id": 26,
+        "name": "PMSV2-TEST DEV FY 2026"
+    },
+    "framework": {
+        "id": 7,
+        "name": "Standard Appraisal Framework"
+    },
+    "review_id": 37,
+    "review_status": "finalized",
+    "kra_completion_percent": 100,
+    "attendance_percentage": 25.3,
+    "reviewer_counts": {
+        "peer": {
+            "assigned": 4,
+            "submitted": 4
+        },
+        "hod": {
+            "assigned": 1,
+            "submitted": 1
+        },
+        "manager": {
+            "assigned": 1,
+            "submitted": 1
+        },
+        "hr": {
+            "assigned": 1,
+            "submitted": 0
+        }
+    },
+    "source_scores": {
+        "team_cooperation": {
+            "score": 8.3,
+            "responses": 4
+        },
+        "learning": {
+            "score": 8.6,
+            "responses": 1
+        },
+        "manager_rating": {
+            "score": 8.7,
+            "responses": 1
+        }
+    },
+    "final_score": 7.9,
+    "final_percent": 78.96,
+    "performance_band": "Meets Expectations",
+    "hr_verification": {
+        "id": 1,
+        "brand_id": 1,
+        "review_id": 37,
+        "verifier_employee_id": 41,
+        "status": "verified",
+        "comments": "HR verified the professional demo Appraisal E2E without score adjustment.",
+        "indicators_json": "[{\"key\":\"peer_response_count_low\",\"message\":\"Peer response count is below the configured target.\",\"tone\":\"warning\"}]",
+        "original_final_score": "7.90",
+        "adjusted_final_score": null,
+        "adjustment_reason": null,
+        "verified_at": "2026-09-28 02:21:13",
+        "created_by_user_id": 41,
+        "updated_by_user_id": 41,
+        "created_at": "2026-09-28 02:21:13",
+        "updated_at": "2026-09-28 02:21:13"
+    },
+    "workbench_outcome": {
+        "id": 29,
+        "brand_id": 1,
+        "review_id": 37,
+        "recommendation_id": 29,
+        "employee_id": 51,
+        "outcome_type": "other",
+        "decision": "approved",
+        "approved_value": "Demo E2E workflow validated",
+        "comments": "Approved as a non-operational demo validation outcome.",
+        "decided_by_user_id": 41,
+        "decided_at": "2026-09-28 02:21:13",
+        "execution_status": "completed",
+        "execution_completed_at": "2026-09-28 02:21:13",
+        "execution_completed_by_user_id": 41,
+        "execution_notes": "Workbench execution verified; no Employee Master or Payroll mutation required.",
+        "created_at": "2026-09-28 02:21:13",
+        "updated_at": "2026-09-28 02:21:13",
+        "employee_name": "Naveen Varma",
+        "employee_code": "TM-DEMO-SYNC-001",
+        "employment_stage": "confirmed",
+        "decided_by_name": "Balaji Kumar",
+        "execution_completed_by_name": "Balaji Kumar",
+        "recommendation_type": "other",
+        "recommended_value": "Demo E2E workflow validated",
+        "recommendation_comments": "Created through the completed professional demo Appraisal workflow.",
+        "recommendation_status": "decided",
+        "manager_id": 4,
+        "source_type": "appraisal",
+        "recommendation_performance_period_id": 26,
+        "performance_score_snapshot": "78.96",
+        "employment_stage_snapshot": null,
+        "manager_name": "Rahul Kumar",
+        "review_type": "annual",
+        "review_status": "finalized",
+        "performance_band_snapshot": "Meets Expectations",
+        "objective_achievement_snapshot": "100.00",
+        "pms_score_snapshot": null,
+        "rating_scale_max_snapshot": null,
+        "quarter_count_snapshot": null,
+        "framework_id": 7,
+        "appraisal_score_snapshot": "7.90",
+        "appraisal_scale_max_snapshot": "10.00",
+        "appraisal_percent_snapshot": "78.96",
+        "appraisal_framework_name_snapshot": "Standard Appraisal Framework",
+        "effective_performance_period_id": 26,
+        "period_name": "PMSV2-TEST DEV FY 2026"
+    }
+}

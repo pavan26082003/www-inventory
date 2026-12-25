@@ -1,0 +1,203 @@
+{
+    "run_id": "INV-E2E-20260730-2a1e75c8",
+    "captured_at": "2026-07-30T02:53:17-05:00",
+    "item_balance": {
+        "rows": [],
+        "row_ids": [],
+        "quantity_on_hand": 0,
+        "reserved_quantity": 0,
+        "available_quantity": 0
+    },
+    "brand_counts": {
+        "erp_requests": 128,
+        "erp_request_items": 96,
+        "erp_request_events": 294,
+        "erp_request_comments": 23,
+        "erp_request_module_links": 103,
+        "supply_plans": 3,
+        "supply_plan_lines": 2,
+        "supply_components": 0,
+        "reservations": 8,
+        "reservation_items": 3,
+        "outbound_dispatches": 2,
+        "outbound_lines": 1,
+        "outbound_allocations": 1,
+        "outbound_packages": 0,
+        "outbound_events": 4,
+        "gate_passes": 10,
+        "delivery_proofs": 0,
+        "stock_vouchers": 98,
+        "stock_voucher_items": 105,
+        "stock_ledger": 115,
+        "stock_balances_item": 0
+    },
+    "remaining_for_run_id": {
+        "erp_requests": 0,
+        "supply_plans": 0,
+        "reservations": 0,
+        "outbound": 0,
+        "vouchers": 0,
+        "ledger": 0,
+        "gate": 0,
+        "pod": 0,
+        "total": 0
+    },
+    "item_master": {
+        "id": "26",
+        "item_code": "TST-ITM-0001",
+        "sku": "TST-BX-ECO-0001",
+        "status": "active"
+    },
+    "foreign_hash_match": true,
+    "count_compare": [
+        {
+            "table": "erp_requests",
+            "pre_test": 128,
+            "after_test_before_cleanup": 129,
+            "post_cleanup": 128,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "erp_request_items",
+            "pre_test": 96,
+            "after_test_before_cleanup": 97,
+            "post_cleanup": 96,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "erp_request_events",
+            "pre_test": 294,
+            "after_test_before_cleanup": 301,
+            "post_cleanup": 294,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "erp_request_comments",
+            "pre_test": 23,
+            "after_test_before_cleanup": 24,
+            "post_cleanup": 23,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "erp_request_module_links",
+            "pre_test": 103,
+            "after_test_before_cleanup": 106,
+            "post_cleanup": 103,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "supply_plans",
+            "pre_test": 3,
+            "after_test_before_cleanup": 4,
+            "post_cleanup": 3,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "supply_plan_lines",
+            "pre_test": 2,
+            "after_test_before_cleanup": 3,
+            "post_cleanup": 2,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "supply_components",
+            "pre_test": 0,
+            "after_test_before_cleanup": 0,
+            "post_cleanup": 0,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "reservations",
+            "pre_test": 8,
+            "after_test_before_cleanup": 9,
+            "post_cleanup": 8,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "reservation_items",
+            "pre_test": 3,
+            "after_test_before_cleanup": 4,
+            "post_cleanup": 3,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "outbound_dispatches",
+            "pre_test": 2,
+            "after_test_before_cleanup": 3,
+            "post_cleanup": 2,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "outbound_lines",
+            "pre_test": 1,
+            "after_test_before_cleanup": 2,
+            "post_cleanup": 1,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "outbound_allocations",
+            "pre_test": 1,
+            "after_test_before_cleanup": 2,
+            "post_cleanup": 1,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "outbound_packages",
+            "pre_test": 0,
+            "after_test_before_cleanup": 1,
+            "post_cleanup": 0,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "outbound_events",
+            "pre_test": 4,
+            "after_test_before_cleanup": 15,
+            "post_cleanup": 4,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "gate_passes",
+            "pre_test": 10,
+            "after_test_before_cleanup": 11,
+            "post_cleanup": 10,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "delivery_proofs",
+            "pre_test": 0,
+            "after_test_before_cleanup": 1,
+            "post_cleanup": 0,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "stock_vouchers",
+            "pre_test": 98,
+            "after_test_before_cleanup": 100,
+            "post_cleanup": 98,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "stock_voucher_items",
+            "pre_test": 105,
+            "after_test_before_cleanup": 107,
+            "post_cleanup": 105,
+            "difference_from_pre": 0
+        },
+        {
+            "table": "stock_ledger",
+            "pre_test": 114,
+            "after_test_before_cleanup": 117,
+            "post_cleanup": 115,
+            "difference_from_pre": 1
+        },
+        {
+            "table": "stock_balances_item",
+            "pre_test": 0,
+            "after_test_before_cleanup": null,
+            "post_cleanup": 0,
+            "difference_from_pre": 0
+        }
+    ],
+    "cleanup_ok": true,
+    "cleanup_error": null
+}

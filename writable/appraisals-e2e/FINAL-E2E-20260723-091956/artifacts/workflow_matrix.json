@@ -1,0 +1,101 @@
+[
+    {
+        "employee_user_id": 4,
+        "assignment_id": 167,
+        "scenario": "increment_and_promotion",
+        "self": "submitted",
+        "manager": "submitted",
+        "department": "approved",
+        "calibration": "finalized",
+        "calibration_id": 22,
+        "management": "approved",
+        "outcome_sync": {
+            "synced": true,
+            "package_id": 1,
+            "items": 2,
+            "approved_types": [
+                "salary_increment",
+                "promotion"
+            ]
+        },
+        "result_id": 10,
+        "final_score": "80.24",
+        "final_grade": "A",
+        "result_status": "finalized",
+        "visible_before_publish": false,
+        "published_locked_acked": true
+    },
+    {
+        "employee_user_id": 5,
+        "assignment_id": 165,
+        "scenario": "training",
+        "self": "submitted",
+        "manager": "submitted",
+        "department": "approved",
+        "calibration": "finalized",
+        "calibration_id": 23,
+        "management": "approved",
+        "outcome_sync": {
+            "synced": true,
+            "package_id": 2,
+            "items": 1,
+            "approved_types": [
+                "training"
+            ]
+        },
+        "result_id": 11,
+        "final_score": "81.16",
+        "final_grade": "A",
+        "result_status": "finalized",
+        "visible_before_publish": false,
+        "published_locked_acked": true
+    },
+    {
+        "employee_user_id": 7,
+        "assignment_id": 163,
+        "scenario": "no_change",
+        "self": "submitted",
+        "manager": "submitted",
+        "department": "approved",
+        "calibration": "finalized",
+        "calibration_id": 24,
+        "management": "approved",
+        "outcome_sync": {
+            "synced": true,
+            "package_id": 0,
+            "items": 0,
+            "message": "No approved executable outcomes."
+        },
+        "result_id": 12,
+        "final_score": "80.71",
+        "final_grade": "A",
+        "result_status": "finalized",
+        "visible_before_publish": false,
+        "published_locked_acked": true
+    },
+    {
+        "employee_user_id": 8,
+        "assignment_id": 161,
+        "scenario": "increment_only",
+        "self": "submitted",
+        "manager": "submitted",
+        "department": "approved",
+        "calibration": "finalized",
+        "calibration_id": 25,
+        "management": "approved",
+        "outcome_sync": {
+            "synced": true,
+            "package_id": 3,
+            "items": 1,
+            "approved_types": [
+                "salary_increment"
+            ]
+        },
+        "result_id": 13,
+        "final_score": "80.61",
+        "final_grade": "A",
+        "result_status": "finalized",
+        "visible_before_publish": false,
+        "published_locked_acked": true
+    }
+]

@@ -1,0 +1,178 @@
+{
+    "run_id": "INV-E2E-EXT-20260730-ea122aaa-CONCURRENCY",
+    "item_balance": {
+        "rows": [],
+        "row_ids": [],
+        "quantity_on_hand": 0,
+        "reserved_quantity": 0,
+        "available_quantity": 0
+    },
+    "brand_counts": {
+        "erp_requests": 162,
+        "erp_request_items": 102,
+        "erp_request_events": 306,
+        "erp_request_comments": 23,
+        "erp_request_module_links": 112,
+        "supply_plans": 7,
+        "supply_plan_lines": 13,
+        "reservations": 9,
+        "reservation_items": 4,
+        "outbound_dispatches": 3,
+        "outbound_lines": 2,
+        "outbound_allocations": 2,
+        "outbound_packages": 0,
+        "outbound_events": 6,
+        "outbound_returns": 0,
+        "outbound_return_lines": 0,
+        "gate_passes": 11,
+        "delivery_proofs": 0,
+        "stock_vouchers": 98,
+        "stock_voucher_items": 105,
+        "stock_ledger": 112,
+        "stock_balances_item": 0
+    },
+    "remaining_strict": 0,
+    "remaining_scan": {
+        "erp_requests": 0,
+        "vouchers": 0,
+        "vouchers_by_run": 0,
+        "total": 0
+    },
+    "count_compare": [
+        {
+            "table": "erp_requests",
+            "pre": 162,
+            "post": 162,
+            "diff": 0
+        },
+        {
+            "table": "erp_request_items",
+            "pre": 102,
+            "post": 102,
+            "diff": 0
+        },
+        {
+            "table": "erp_request_events",
+            "pre": 306,
+            "post": 306,
+            "diff": 0
+        },
+        {
+            "table": "erp_request_comments",
+            "pre": 23,
+            "post": 23,
+            "diff": 0
+        },
+        {
+            "table": "erp_request_module_links",
+            "pre": 112,
+            "post": 112,
+            "diff": 0
+        },
+        {
+            "table": "supply_plans",
+            "pre": 7,
+            "post": 7,
+            "diff": 0
+        },
+        {
+            "table": "supply_plan_lines",
+            "pre": 13,
+            "post": 13,
+            "diff": 0
+        },
+        {
+            "table": "reservations",
+            "pre": 9,
+            "post": 9,
+            "diff": 0
+        },
+        {
+            "table": "reservation_items",
+            "pre": 4,
+            "post": 4,
+            "diff": 0
+        },
+        {
+            "table": "outbound_dispatches",
+            "pre": 3,
+            "post": 3,
+            "diff": 0
+        },
+        {
+            "table": "outbound_lines",
+            "pre": 2,
+            "post": 2,
+            "diff": 0
+        },
+        {
+            "table": "outbound_allocations",
+            "pre": 2,
+            "post": 2,
+            "diff": 0
+        },
+        {
+            "table": "outbound_packages",
+            "pre": 0,
+            "post": 0,
+            "diff": 0
+        },
+        {
+            "table": "outbound_events",
+            "pre": 6,
+            "post": 6,
+            "diff": 0
+        },
+        {
+            "table": "outbound_returns",
+            "pre": 0,
+            "post": 0,
+            "diff": 0
+        },
+        {
+            "table": "outbound_return_lines",
+            "pre": 0,
+            "post": 0,
+            "diff": 0
+        },
+        {
+            "table": "gate_passes",
+            "pre": 11,
+            "post": 11,
+            "diff": 0
+        },
+        {
+            "table": "delivery_proofs",
+            "pre": 0,
+            "post": 0,
+            "diff": 0
+        },
+        {
+            "table": "stock_vouchers",
+            "pre": 98,
+            "post": 98,
+            "diff": 0
+        },
+        {
+            "table": "stock_voucher_items",
+            "pre": 105,
+            "post": 105,
+            "diff": 0
+        },
+        {
+            "table": "stock_ledger",
+            "pre": 112,
+            "post": 112,
+            "diff": 0
+        },
+        {
+            "table": "stock_balances_item",
+            "pre": 0,
+            "post": 0,
+            "diff": 0
+        }
+    ],
+    "cleanup_ok": true,
+    "balance_match": true,
+    "counts_match": true
+}

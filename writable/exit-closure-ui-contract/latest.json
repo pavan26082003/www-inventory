@@ -1,0 +1,142 @@
+{
+    "counts": {
+        "PASS": 15,
+        "FAIL": 0,
+        "NOT_RUN": 0
+    },
+    "results": [
+        {
+            "case": "WORKSPACE_HAS_CLOSURE_READINESS",
+            "status": "PASS",
+            "message": "closure_readiness present on getCaseWorkspace"
+        },
+        {
+            "case": "WORKSPACE_GATE_COUNT",
+            "status": "PASS",
+            "message": "gate_count=10"
+        },
+        {
+            "case": "SERVICE_MATCHES_WORKSPACE",
+            "status": "PASS",
+            "message": "ready=true"
+        },
+        {
+            "case": "LIVE_CASE_READY_TRUE",
+            "status": "PASS",
+            "message": "authoritative ready with 0 blockers"
+        },
+        {
+            "case": "LIVE_GATE_COUNT_NOT_ZERO",
+            "status": "PASS",
+            "message": "live gate count=10"
+        },
+        {
+            "case": "MISSING_PAYLOAD_ERROR",
+            "status": "PASS",
+            "message": "null payload is error, not 0\/0"
+        },
+        {
+            "case": "EMPTY_GATES_ERROR",
+            "status": "PASS",
+            "message": "empty gates is error, not blocked 0\/0"
+        },
+        {
+            "case": "BLOCKED_WITH_GATES",
+            "status": "PASS",
+            "message": "blocked payload preserves blockers"
+        },
+        {
+            "case": "READY_WITH_GATES",
+            "status": "PASS",
+            "message": "ready payload ok"
+        },
+        {
+            "case": "UI_HAS_NORMALIZE",
+            "status": "PASS",
+            "message": "normalizeClosureReadiness present"
+        },
+        {
+            "case": "UI_HAS_RETRY",
+            "status": "PASS",
+            "message": "retry control present"
+        },
+        {
+            "case": "UI_NO_EMPTY_FALLBACK",
+            "status": "PASS",
+            "message": "silent empty fallback removed"
+        },
+        {
+            "case": "UI_HAS_MARK_CLOSURE_READY",
+            "status": "PASS",
+            "message": "Mark Ready for Closure present"
+        },
+        {
+            "case": "UI_NO_AWAITING_DEAD_END",
+            "status": "PASS",
+            "message": "Awaiting Closure Ready removed"
+        },
+        {
+            "case": "REAL_CASE_UNCHANGED",
+            "status": "PASS",
+            "message": "EXIT-2026-000650 unchanged"
+        }
+    ],
+    "live_eval": {
+        "ready": true,
+        "gate_count": 10,
+        "blockers": [],
+        "gates": [
+            {
+                "key": "decision_approved",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "effective_date",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "mandatory_tasks",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "knowledge_transfer",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "settlement",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "assets",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "attendance_leave",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "documents",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "acknowledgements",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "employee_handoff",
+                "passed": true,
+                "message": "Ready"
+            }
+        ]
+    },
+    "finished_at": "2026-08-13T05:05:50+00:00"
+}

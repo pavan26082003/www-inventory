@@ -1,0 +1,185 @@
+{
+    "case": {
+        "id": "650",
+        "brand_id": "1",
+        "case_number": "EXIT-2026-000650",
+        "status": "offboarding_active",
+        "version_no": "7",
+        "updated_at": "2026-08-11 01:34:31"
+    },
+    "docs_count": 1,
+    "doc_rows": [
+        {
+            "id": "187",
+            "document_type": "exit_document",
+            "status": "not_required",
+            "version_no": "1"
+        }
+    ],
+    "doc_obligation_satisfied": true,
+    "kt_plan": {
+        "id": "38",
+        "status": "not_required"
+    },
+    "kt_items": 1,
+    "timeline": 31,
+    "settlement": {
+        "id": "2",
+        "status": "no_payment_due",
+        "source_mode": "standalone"
+    },
+    "clearances": [
+        {
+            "domain": "assets",
+            "status": "cleared"
+        },
+        {
+            "domain": "attendance_leave",
+            "status": "cleared"
+        }
+    ],
+    "service_evaluate": {
+        "ready": true,
+        "gate_count": 10,
+        "blocker_count": 0,
+        "gates": [
+            {
+                "key": "decision_approved",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "effective_date",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "mandatory_tasks",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "knowledge_transfer",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "settlement",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "assets",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "attendance_leave",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "documents",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "acknowledgements",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "employee_handoff",
+                "passed": true,
+                "message": "Ready"
+            }
+        ],
+        "blockers": [],
+        "top_keys": [
+            "ready",
+            "gates",
+            "blockers",
+            "actions"
+        ]
+    },
+    "workspace_closure_readiness_keys": [
+        "ready",
+        "gates",
+        "blockers",
+        "actions"
+    ],
+    "workspace_readiness_keys": [
+        "employee_input_submitted",
+        "employee_input_required",
+        "manager_review_submitted",
+        "manager_review_supports_approval",
+        "hr_review_submitted",
+        "hr_review_supports_approval",
+        "notice_ready",
+        "approval_ready",
+        "blockers",
+        "exit_type",
+        "rehire_eligibility",
+        "rehire_blocks_approval",
+        "guidance"
+    ],
+    "workspace_closure_readiness": {
+        "ready": true,
+        "gates": [
+            {
+                "key": "decision_approved",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "effective_date",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "mandatory_tasks",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "knowledge_transfer",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "settlement",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "assets",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "attendance_leave",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "documents",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "acknowledgements",
+                "passed": true,
+                "message": "Ready"
+            },
+            {
+                "key": "employee_handoff",
+                "passed": true,
+                "message": "Ready"
+            }
+        ],
+        "blockers": [],
+        "actions": []
+    },
+    "workspace_has_closure": true,
+    "workspace_has_readiness": true
+}

@@ -1,0 +1,16 @@
+{
+    "at": "2026-09-14T22:59:58-05:00",
+    "sql_sha256": "1fdf246e897fc337b40c0ac2915ba92d4a4706e7ed92ef49a7ab6879b5a29d3e",
+    "before_counts": {
+        "hrms_rec_v2_hiring_requests": 0,
+        "hrms_rec_v2_jobs": 0
+    },
+    "after_counts": {
+        "hrms_rec_v2_hiring_requests": 0,
+        "hrms_rec_v2_jobs": 0
+    },
+    "status": {
+        "ready": true,
+        "missing_tables": []
+    }
+}

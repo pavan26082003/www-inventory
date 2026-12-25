@@ -1,0 +1,23 @@
+{
+    "bridge": {
+        "request_id": 0,
+        "source_module": "finance",
+        "target_module": "inventory",
+        "request_key": "inventory.grn.accepted",
+        "reference_type": "inventory_document",
+        "reference_id": 0,
+        "request_status": "approved"
+    },
+    "payload": {
+        "finance_request_id": null,
+        "finance_request_code": "FIN-ACK-2026-00001",
+        "decision": "approved",
+        "decision_note": "Goods receipt valuation acknowledged (local fixture).",
+        "decided_at": "2026-07-30T04:44:02-05:00",
+        "decided_by": 177,
+        "amount_inr": 18500,
+        "currency": "INR",
+        "fixture_source": "local_development_integration_fixture",
+        "run_id": "ARTICFOX-INITIAL-INVENTORY-20260730-31cbd7a2"
+    }
+}

@@ -1,0 +1,189 @@
+#inventoryLogisticsPage,#inventoryLogisticsPage *{box-sizing:border-box}
+#inventoryLogisticsPage{display:grid;gap:14px;min-width:0;font-family:var(--inv-font);color:var(--inv-text)}
+#inventoryLogisticsPage .ilg-hero,#inventoryLogisticsPage .ilg-panel,#inventoryLogisticsPage .ilg-tabs,#inventoryLogisticsPage .ilg-metric,#inventoryLogisticsPage .ilg-shortcuts button{background:var(--inv-surface);border:1px solid var(--inv-border);border-radius:8px}
+#inventoryLogisticsPage .ilg-hero{min-height:106px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+#inventoryLogisticsPage .ilg-hero-copy{display:flex;align-items:center;gap:14px;min-width:0}
+#inventoryLogisticsPage .ilg-hero-icon{width:54px;height:54px;border-radius:10px;display:grid;place-items:center;background:var(--inv-primary-soft);color:var(--inv-primary);flex:0 0 54px}
+#inventoryLogisticsPage .ilg-hero-icon svg{width:26px;height:26px}
+#inventoryLogisticsPage .ilg-kicker{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--inv-muted);text-transform:uppercase;margin-bottom:4px}
+#inventoryLogisticsPage h1{margin:0;font-size:24px;line-height:1.1}
+#inventoryLogisticsPage .ilg-hero p{margin:6px 0 0;color:var(--inv-muted);font-size:12.5px}
+#inventoryLogisticsPage .ilg-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#inventoryLogisticsPage .ilg-btn{min-height:39px;padding:0 13px;border:1px solid var(--inv-border);border-radius:8px;background:var(--inv-surface);color:var(--inv-text);font:inherit;font-size:12px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;text-decoration:none}
+#inventoryLogisticsPage .ilg-btn:hover{border-color:var(--inv-primary);color:var(--inv-primary)}
+#inventoryLogisticsPage .ilg-btn.primary{background:var(--inv-primary);border-color:var(--inv-primary);color:#fff}
+#inventoryLogisticsPage .ilg-btn.primary:hover{color:#fff}
+#inventoryLogisticsPage .ilg-btn svg{width:15px;height:15px}
+#inventoryLogisticsPage .ilg-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#inventoryLogisticsPage .ilg-metric{height:83px;padding:14px 16px;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:default}
+#inventoryLogisticsPage .ilg-metric-icon{width:42px;height:42px;border-radius:10px;display:grid;place-items:center}
+#inventoryLogisticsPage .ilg-metric-icon svg{width:20px;height:20px}
+#inventoryLogisticsPage .ilg-metric-icon.purple{background:var(--inv-primary-soft);color:var(--inv-primary)}
+#inventoryLogisticsPage .ilg-metric-icon.amber{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#inventoryLogisticsPage .ilg-metric-icon.green{background:var(--inv-emerald-soft);color:var(--inv-emerald)}
+#inventoryLogisticsPage .ilg-metric-icon.blue{background:var(--inv-blue-soft);color:var(--inv-blue)}
+#inventoryLogisticsPage .ilg-metric span:not(.ilg-metric-icon):not(.ilg-mini-bars){display:block;color:var(--inv-muted);font-size:11px}
+#inventoryLogisticsPage .ilg-metric strong{display:block;font-size:24px;line-height:1;margin-top:3px}
+#inventoryLogisticsPage .ilg-metric small{display:block;color:var(--inv-muted);font-size:9.5px;margin-top:4px}
+#inventoryLogisticsPage button.ilg-metric{cursor:pointer}
+#inventoryLogisticsPage button.ilg-metric:hover{border-color:var(--inv-primary)}
+#inventoryLogisticsPage .ilg-mini-bars{height:38px;display:flex;align-items:end;gap:3px}
+#inventoryLogisticsPage .ilg-mini-bars i{display:block;width:5px;border-radius:4px;background:currentColor}
+#inventoryLogisticsPage .ilg-mini-bars i:nth-child(1){height:12px}
+#inventoryLogisticsPage .ilg-mini-bars i:nth-child(2){height:20px}
+#inventoryLogisticsPage .ilg-mini-bars i:nth-child(3){height:28px}
+#inventoryLogisticsPage .ilg-mini-bars i:nth-child(4){height:36px}
+#inventoryLogisticsPage .ilg-mini-bars i:nth-child(5){height:25px}
+#inventoryLogisticsPage .ilg-mini-bars.purple{color:var(--inv-primary)}
+#inventoryLogisticsPage .ilg-mini-bars.green{color:var(--inv-emerald)}
+#inventoryLogisticsPage .ilg-mini-bars.amber{color:var(--inv-amber)}
+#inventoryLogisticsPage .ilg-mini-bars.blue{color:var(--inv-blue)}
+#inventoryLogisticsPage .ilg-tabs{min-height:49px;padding:5px 7px;display:flex;align-items:center;gap:5px;overflow:auto}
+#inventoryLogisticsPage .ilg-tabs button{height:38px;border:0;border-radius:7px;padding:0 15px;background:transparent;color:var(--inv-muted);font:inherit;font-size:12px;font-weight:650;display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
+#inventoryLogisticsPage .ilg-tabs button svg{width:16px;height:16px}
+#inventoryLogisticsPage .ilg-tabs button.is-active{background:#23276b;color:#fff}
+#inventoryLogisticsPage .ilg-panel{display:none;overflow:hidden}
+#inventoryLogisticsPage .ilg-panel.is-active{display:block}
+#inventoryLogisticsPage .ilg-panel-head{min-height:76px;padding:15px 18px;border-bottom:1px solid var(--inv-border);display:flex;align-items:center;justify-content:space-between;gap:15px}
+#inventoryLogisticsPage .ilg-panel-head h2{margin:0;font-size:20px}
+#inventoryLogisticsPage .ilg-panel-head p{margin:5px 0 0;color:var(--inv-muted);font-size:11.5px}
+#inventoryLogisticsPage .ilg-count{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;border-radius:7px;background:var(--inv-emerald-soft);color:var(--inv-emerald);font-size:10.5px;font-weight:700}
+#inventoryLogisticsPage .ilg-toolbar{padding:10px 16px;display:grid;grid-template-columns:minmax(260px,1fr);gap:8px;border-bottom:1px solid var(--inv-border);background:transparent}
+#inventoryLogisticsPage .ilg-search{position:relative;display:block}
+#inventoryLogisticsPage .ilg-search svg{position:absolute;left:12px;top:12px;width:15px;height:15px;color:var(--inv-muted)}
+#inventoryLogisticsPage .ilg-search input{width:100%;padding-left:35px}
+#inventoryLogisticsPage .ilg-toolbar input,#inventoryLogisticsPage .ilg-toolbar select,#inventoryLogisticsPage .ilg-form input,#inventoryLogisticsPage .ilg-form select,#inventoryLogisticsPage .ilg-form textarea,#inventoryLogisticsPage .ilg-line-form input{width:100%;height:39px;min-height:39px;border:1px solid var(--inv-border);border-radius:8px;background:var(--inv-surface);color:var(--inv-text);font:inherit;font-size:11.5px;padding:0 11px;outline:none}
+#inventoryLogisticsPage .ilg-form textarea{height:auto;min-height:72px;padding:8px 11px}
+#inventoryLogisticsPage .ilg-toolbar input:focus,#inventoryLogisticsPage .ilg-form input:focus,#inventoryLogisticsPage .ilg-form select:focus,#inventoryLogisticsPage .ilg-form textarea:focus{border-color:var(--inv-primary);box-shadow:0 0 0 2px var(--inv-primary-soft)}
+#inventoryLogisticsPage .ilg-table-wrap{overflow-x:auto;max-width:100%}
+#inventoryLogisticsPage table{width:100%;border-collapse:collapse;min-width:860px}
+#inventoryLogisticsPage th,#inventoryLogisticsPage td{padding:11px 14px;border-bottom:1px solid var(--inv-border);text-align:left;vertical-align:middle;font-size:11.5px}
+#inventoryLogisticsPage th{background:var(--inv-surface-soft);color:var(--inv-muted);font-size:10px;text-transform:uppercase;letter-spacing:.03em}
+#inventoryLogisticsPage tbody tr{cursor:pointer}
+#inventoryLogisticsPage tbody tr:hover{background:var(--inv-primary-soft)}
+#inventoryLogisticsPage .ilg-sub{display:block;margin-top:3px;color:var(--inv-muted);font-size:9.8px}
+#inventoryLogisticsPage .ilg-chip{display:inline-flex;align-items:center;min-height:28px;padding:0 9px;border-radius:7px;background:var(--inv-slate-soft);color:var(--inv-slate);font-size:10.5px;font-weight:700}
+#inventoryLogisticsPage .ilg-chip.good{background:var(--inv-emerald-soft);color:var(--inv-emerald)}
+#inventoryLogisticsPage .ilg-chip.wait{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#inventoryLogisticsPage .ilg-chip.info{background:var(--inv-primary-soft);color:var(--inv-primary)}
+#inventoryLogisticsPage .ilg-empty{padding:28px;text-align:center;color:var(--inv-muted);font-size:11.5px}
+#inventoryLogisticsPage .ilg-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+#inventoryLogisticsPage .ilg-form .ilg-actions{justify-content:flex-end;margin-top:4px;padding-top:14px;border-top:1px solid var(--inv-border)}
+#inventoryLogisticsPage .ilg-form label{display:grid;gap:6px}
+#inventoryLogisticsPage .ilg-form label span{font-size:10.5px;font-weight:700;color:var(--inv-text-soft)}
+#inventoryLogisticsPage .ilg-form .full{grid-column:1/-1}
+#inventoryLogisticsPage .ilg-detail{display:grid;gap:14px}
+#inventoryLogisticsPage .ilg-back{min-height:39px}
+#inventoryLogisticsPage .ilg-error{margin:0;padding:10px 14px;border-radius:8px;background:var(--inv-amber-soft);color:var(--inv-amber);font-size:12px}
+#inventoryLogisticsPage .ilg-note{margin:0;padding:10px 16px;color:var(--inv-muted);font-size:12px}
+#inventoryLogisticsPage .ilg-results{display:grid;gap:4px;margin-top:6px}
+#inventoryLogisticsPage .ilg-results button{display:grid;gap:2px;text-align:left;padding:8px 10px;border:1px solid var(--inv-border);border-radius:8px;background:var(--inv-surface);color:var(--inv-text);cursor:pointer}
+#inventoryLogisticsPage .ilg-results button span{color:var(--inv-muted);font-size:11px}
+#inventoryLogisticsPage .ilg-btn:disabled{opacity:.55;cursor:wait}
+#inventoryLogisticsPage .ilg-chip.muted{background:var(--inv-surface-soft);color:var(--inv-muted)}
+#inventoryLogisticsPage .ilg-chip.bad{background:color-mix(in srgb,#b42318 14%,transparent);color:#b42318}
+#inventoryLogisticsPage .ilg-icon-btn{width:31px;height:31px;border:1px solid var(--inv-border);border-radius:7px;background:var(--inv-surface);color:var(--inv-text);display:grid;place-items:center;cursor:pointer}
+#inventoryLogisticsPage .ilg-icon-btn:hover{border-color:var(--inv-primary);color:var(--inv-primary)}
+#inventoryLogisticsPage .ilg-icon-btn svg{width:14px;height:14px}
+#inventoryLogisticsPage .ilg-actions{display:flex;gap:5px;flex-wrap:wrap}
+#inventoryLogisticsPage .ilg-table-footer{min-height:48px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;color:var(--inv-muted);font-size:10.5px}
+#inventoryLogisticsPage .ilg-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#inventoryLogisticsPage .ilg-shortcuts button{min-height:68px;padding:12px 14px;display:grid;grid-template-columns:38px 1fr 16px;align-items:center;gap:10px;text-align:left;color:var(--inv-text);font:inherit;cursor:pointer}
+#inventoryLogisticsPage .ilg-shortcuts button:hover{border-color:var(--inv-primary)}
+#inventoryLogisticsPage .ilg-shortcut-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+#inventoryLogisticsPage .ilg-shortcut-icon svg{width:17px;height:17px}
+#inventoryLogisticsPage .ilg-shortcut-icon.purple{background:var(--inv-primary-soft);color:var(--inv-primary)}
+#inventoryLogisticsPage .ilg-shortcut-icon.green{background:var(--inv-emerald-soft);color:var(--inv-emerald)}
+#inventoryLogisticsPage .ilg-shortcut-icon.amber{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#inventoryLogisticsPage .ilg-shortcut-icon.blue{background:var(--inv-blue-soft);color:var(--inv-blue)}
+#inventoryLogisticsPage .ilg-shortcuts strong{display:block;font-size:11.5px}
+#inventoryLogisticsPage .ilg-shortcuts small{display:block;margin-top:3px;color:var(--inv-muted);font-size:9.8px;line-height:1.35}
+#inventoryLogisticsPage .ilg-shortcuts>button>svg{width:14px;height:14px;color:var(--inv-muted)}
+#inventoryLogisticsPage .ilg-boards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#inventoryLogisticsPage .ilg-boards .ilg-panel{display:block}
+#inventoryLogisticsPage .ilg-boards table,#inventoryLogisticsPage .ilg-form table{min-width:0}
+#inventoryLogisticsPage .ilg-assign{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.7fr);gap:14px;padding:16px}
+#inventoryLogisticsPage .ilg-form-card,#inventoryLogisticsPage .ilg-guide{border:1px solid var(--inv-border);border-radius:8px;background:var(--inv-surface)}
+#inventoryLogisticsPage .ilg-form-card{padding:16px}
+#inventoryLogisticsPage .ilg-form-card .ilg-form{padding:0}
+#inventoryLogisticsPage .ilg-guide{padding:15px}
+#inventoryLogisticsPage .ilg-guide h3{margin:0 0 12px;display:flex;align-items:center;gap:7px;font-size:13px}
+#inventoryLogisticsPage .ilg-guide h3 svg{width:17px;height:17px;color:var(--inv-primary)}
+#inventoryLogisticsPage .ilg-guide>div{padding:12px 0;border-top:1px solid var(--inv-border)}
+#inventoryLogisticsPage .ilg-guide strong{font-size:11.5px}
+#inventoryLogisticsPage .ilg-guide p{margin:5px 0 0;color:var(--inv-muted);font-size:10.5px;line-height:1.45}
+#inventoryLogisticsPage .ilg-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#inventoryLogisticsPage .ilg-fact{padding:12px 14px;border-right:1px solid var(--inv-border);border-bottom:1px solid var(--inv-border)}
+#inventoryLogisticsPage .ilg-fact:nth-child(4n){border-right:0}
+#inventoryLogisticsPage .ilg-fact span{display:block;color:var(--inv-muted);font-size:9.5px}
+#inventoryLogisticsPage .ilg-fact strong{display:block;margin-top:4px;font-size:11.5px}
+#inventoryLogisticsPage .ilg-line-form{display:flex;align-items:center;gap:8px}
+#inventoryLogisticsPage .ilg-line-form input{min-width:90px}
+#inventoryLogisticsPage .ilg-code{font-weight:750;letter-spacing:.02em}
+#inventoryLogisticsPage .ilg-events{padding:8px 16px 16px}
+#inventoryLogisticsPage .ilg-events p{margin:0 0 8px;font-size:12px}
+#inventoryLogisticsPage .ilg-form small{color:var(--inv-muted);font-size:11px}
+#inventoryLogisticsPage .ilg-filters{min-height:49px;padding:5px 7px;display:flex;align-items:center;gap:5px;overflow:auto;background:var(--inv-surface);border:1px solid var(--inv-border);border-radius:8px}
+#inventoryLogisticsPage .ilg-filters button{height:38px;border:0;border-radius:7px;padding:0 15px;background:transparent;color:var(--inv-muted);font:inherit;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+#inventoryLogisticsPage .ilg-filters button.is-active{background:#23276b;color:#fff}
+#inventoryLogisticsPage .ilg-metric.is-unavailable strong{font-size:14px;font-weight:650;color:var(--inv-muted)}
+#inventoryLogisticsPage [hidden]{display:none !important}
+#inventoryLogisticsPage form.ilg-form.ilg-form-card{display:grid;grid-template-columns:1fr;gap:0;padding:16px}
+#inventoryLogisticsPage .ilg-block{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--inv-border)}
+#inventoryLogisticsPage .ilg-block:first-child{border-top:0;padding-top:0}
+#inventoryLogisticsPage .ilg-block h2{grid-column:1/-1;margin:0;font-size:13px}
+#inventoryLogisticsPage .ilg-block .full{grid-column:1/-1}
+#inventoryLogisticsPage .ilg-return{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:39px;padding:8px 12px;border:1px solid var(--inv-border);border-radius:8px;background:var(--inv-surface)}
+#inventoryLogisticsPage .ilg-return span{color:var(--inv-muted);font-size:10.5px;font-weight:700}
+#inventoryLogisticsPage .ilg-return strong{font-size:12px}
+#inventoryLogisticsPage .ilg-return.is-returnable strong{color:var(--inv-emerald)}
+#inventoryLogisticsPage .ilg-form label.ilg-check{display:flex;align-items:center;gap:8px}
+#inventoryLogisticsPage .ilg-form label.ilg-check span{font-size:12px;font-weight:650}
+#inventoryLogisticsPage .ilg-form input[type="checkbox"]{width:16px;height:16px;min-height:16px;padding:0;flex:0 0 16px}
+#inventoryLogisticsPage .ilg-employee{position:relative}
+#inventoryLogisticsPage .ilg-results{position:absolute;z-index:4;left:0;right:0;top:100%;max-height:160px;overflow:auto;margin:4px 0 0;padding:4px;border:1px solid var(--inv-border);border-radius:8px;background:var(--inv-surface)}
+#inventoryLogisticsPage .ilg-picked{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:39px;padding:6px 10px;border:1px solid var(--inv-border);border-radius:8px}
+#inventoryLogisticsPage .ilg-picked strong,#inventoryLogisticsPage .ilg-picked span{display:block}
+#inventoryLogisticsPage .ilg-picked span{color:var(--inv-muted);font-size:11px}
+#inventoryLogisticsPage .ilg-optional{border:1px solid var(--inv-border);border-radius:8px;padding:10px 12px}
+#inventoryLogisticsPage .ilg-optional summary{cursor:pointer;font-size:12px;font-weight:700}
+#inventoryLogisticsPage .ilg-optional-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+#inventoryLogisticsPage > .ilg-layer{position:fixed;inset:0;z-index:10450;pointer-events:none}
+#inventoryLogisticsPage .ilg-backdrop{position:absolute;inset:0;background:rgba(9,16,30,.54);pointer-events:auto}
+#inventoryLogisticsPage .ilg-drawer{position:absolute;top:0;right:0;bottom:0;z-index:1;width:min(720px,100vw);background:var(--inv-surface);border-left:1px solid var(--inv-border);box-shadow:var(--inv-shadow-lg);display:flex;flex-direction:column;pointer-events:auto}
+#inventoryLogisticsPage .ilg-drawer-head{padding:19px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--inv-border)}
+#inventoryLogisticsPage .ilg-drawer-head h2{margin:0 0 5px;font-size:20px;line-height:1.3}
+#inventoryLogisticsPage .ilg-drawer-head p{margin:0;color:var(--inv-muted);font-size:12px;line-height:1.5}
+#inventoryLogisticsPage .ilg-drawer-body{overflow:auto;flex:1;padding:16px 18px 8px}
+#inventoryLogisticsPage .ilg-drawer-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid var(--inv-border);background:var(--inv-surface)}
+#inventoryLogisticsPage .ilg-drawer form.ilg-form.ilg-form-card{padding:0;border:0;background:transparent;box-shadow:none}
+#inventoryLogisticsPage .ilg-drawer .ilg-block{border:1px solid var(--inv-border);border-radius:8px;padding:14px;margin:0 0 12px}
+#inventoryLogisticsPage .ilg-drawer .ilg-block:first-child{border-top:1px solid var(--inv-border);padding-top:14px}
+#inventoryLogisticsPage .ilg-drawer .ilg-block h2{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+#inventoryLogisticsPage .ilg-step{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--inv-primary-soft);color:var(--inv-primary);font-size:12px;font-weight:700;flex:none}
+#inventoryLogisticsPage .ilg-drawer .ilg-facts{grid-template-columns:1fr 1fr}
+#inventoryLogisticsPage .ilg-drawer .ilg-fact:nth-child(2n){border-right:0}
+#inventoryLogisticsPage .ilg-drawer .ilg-error{margin-bottom:12px}
+#inventoryLogisticsPage .ilg-drawer tbody tr{cursor:default}
+#inventoryLogisticsPage .ilg-drawer tbody tr:hover{background:transparent}
+#inventoryLogisticsPage .ilg-drawer .ilg-table-wrap table{min-width:560px}
+@media(max-width:1100px){
+  #inventoryLogisticsPage .ilg-shortcuts,#inventoryLogisticsPage .ilg-boards,#inventoryLogisticsPage .ilg-facts{grid-template-columns:1fr 1fr}
+  #inventoryLogisticsPage .ilg-assign{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  #inventoryLogisticsPage .ilg-hero{align-items:flex-start;flex-direction:column;padding:15px}
+  #inventoryLogisticsPage .ilg-metrics,#inventoryLogisticsPage .ilg-form,#inventoryLogisticsPage .ilg-toolbar,#inventoryLogisticsPage .ilg-shortcuts,#inventoryLogisticsPage .ilg-boards,#inventoryLogisticsPage .ilg-facts,#inventoryLogisticsPage .ilg-block,#inventoryLogisticsPage .ilg-optional-grid,#inventoryLogisticsPage .ilg-drawer .ilg-facts{grid-template-columns:1fr}
+  #inventoryLogisticsPage .ilg-drawer-foot{flex-wrap:wrap}
+  #inventoryLogisticsPage .ilg-drawer-body{padding:14px}
+  #inventoryLogisticsPage .ilg-fact{border-right:0}
+}
+
+/* Full-page Challan reuses the existing form controls without a drawer or scroll lock. */
+#inventoryLogisticsPage .ilg-inline-form{min-width:0;margin-top:16px}
+#inventoryLogisticsPage .ilg-inline-card{background:var(--inv-surface);border:1px solid var(--inv-border);border-radius:8px;overflow:hidden}
+#inventoryLogisticsPage .ilg-inline-card .ilg-drawer-body{overflow:visible;padding:18px}
+#inventoryLogisticsPage .ilg-inline-card .ilg-form-card{padding:0;border:0;box-shadow:none;background:transparent}
+#inventoryLogisticsPage .ilg-inline-card .ilg-block{border:1px solid var(--inv-border);border-radius:8px;padding:14px;margin:0 0 12px}
+#inventoryLogisticsPage .ilg-inline-card .ilg-block h2{display:flex;align-items:center;gap:8px;font-size:14px}
+#inventoryLogisticsPage .ilg-inline-card .ilg-table-wrap table{min-width:560px}

@@ -1,0 +1,1178 @@
+{
+  "date": "2026-09-10",
+  "algorithm": "SHA-256",
+  "baselineScope": [
+    "app/Models/HRMS/**/*.php",
+    "app/Services/HRMS/**/*.php",
+    "API/V1/HRMS/**/*.php",
+    "tests/hrms/**/*.php",
+    "three shared dependency files",
+    "app/Config/HRMS_Routes.php"
+  ],
+  "note": "Baseline covers 264 existing files, not the entire shared repository. Report generated after verification. Manifest itself is listed without a self-referential hash.",
+  "baseline": [
+    {
+      "path": "API/V1/HRMS/Appraisals/AppraisalDashboardApiController.php",
+      "sha256": "E22644672952235CA2482B0809085AE1BEFC6964BBDA47764B994E7BCFB112BA"
+    },
+    {
+      "path": "API/V1/HRMS/Appraisals/AppraisalsBaseApiController.php",
+      "sha256": "46CC8855859674D888A2CA7EB7B0FF425A67CCF6F277C9A9C302EC27794ABE32"
+    },
+    {
+      "path": "API/V1/HRMS/Appraisals/AppraisalSetupApiController.php",
+      "sha256": "2D30BAC6F147BC87B94119B4630453A3D22654CE4CE29BCB34C4F002F799112D"
+    },
+    {
+      "path": "API/V1/HRMS/Appraisals/MyAppraisalApiController.php",
+      "sha256": "CAFD8EE8A922175FF95899414CC12F3AA6892E91B659200319CDC395268EF856"
+    },
+    {
+      "path": "API/V1/HRMS/Appraisals/ReviewFinalizeApiController.php",
+      "sha256": "D2F372AB1038F659C3A6F938AB0176C8210B9D894D658108A939671D8CAFA731"
+    },
+    {
+      "path": "API/V1/HRMS/Appraisals/TeamAppraisalsApiController.php",
+      "sha256": "755BEB494A7AA9CF72F4D6E2D286D20AFD69E3F27403C54F7A499B2B236CD1E7"
+    },
+    {
+      "path": "API/V1/HRMS/Employees/EmployeeBaseApiController.php",
+      "sha256": "8E024787A7B1C13F09C780B5F423D5AEDAB28A2FF8D9F35BCD317046F6D57AC2"
+    },
+    {
+      "path": "API/V1/HRMS/Employees/EmployeeDirectoryApiController.php",
+      "sha256": "7230309430175CA88467884F774E17B1E0FDC1ED1326FB65C98B7CBFEFBBB470"
+    },
+    {
+      "path": "API/V1/HRMS/Employees/EmployeeMovementsApiController.php",
+      "sha256": "B03C8A1584579254B04A76D42E2D739C6C5D43AC470A22CF3F400A5F2129CFE7"
+    },
+    {
+      "path": "API/V1/HRMS/Employees/EmployeeSetupApiController.php",
+      "sha256": "49DFE1FA0966BE73EEF4FB1636A97223B68B2517C7BFD39F0630A6F5899B3841"
+    },
+    {
+      "path": "API/V1/HRMS/Employees/OrganizationApiController.php",
+      "sha256": "818E7AADBB4A2DA444B3EB610562D8C0CA4117BC4E954BB3EA135EF75687333C"
+    },
+    {
+      "path": "API/V1/HRMS/Employees/PositionsWorkforceApiController.php",
+      "sha256": "27137AEC2D2B6D3F99D08D85766245BBED4EAFD41558B657EBA6840D28311967"
+    },
+    {
+      "path": "API/V1/HRMS/ExitManagement/ExitBaseApiController.php",
+      "sha256": "1E253EB86254721016BD146D4F81CCD33A7E5D064CEDE8958F3809483C95C19A"
+    },
+    {
+      "path": "API/V1/HRMS/ExitManagement/ExitManagementApiController.php",
+      "sha256": "5B791CA69F99F50C591B381B0473EA4BC45E0610E71CA99B1A63E100FBB33C44"
+    },
+    {
+      "path": "API/V1/HRMS/HrCases/HrCasesApiController.php",
+      "sha256": "E6BAF3240DA9B238408C8DA867FB65EAB7C9D20B3FE4B4EB29B25FBEC8FA24E0"
+    },
+    {
+      "path": "API/V1/HRMS/HrCases/HrCasesBaseApiController.php",
+      "sha256": "E4C2617B35CDCF7427A5FAB345FB33464651C162CC007A285EBF930111EE86F4"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSAnnouncementsApiController.php",
+      "sha256": "37AE0F29EDBA73D3A4D78440194EAEA7893C09B3A2FF72ECA6DB6F91F4763086"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSAttendanceApiController.php",
+      "sha256": "BA5BDCAAA3A76ACC20D63C49C851CDB7AF611F86105C1B8457338DD9ACBC8F16"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSDashboardApiController.php",
+      "sha256": "79E290D2CE7835FA52D9EEA95F668A5BD770470BF446B2DDD6FCCF2489DA5985"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSEmployeesApiController.php",
+      "sha256": "44596CB66786C82DFDB7AF8EDDB8796943EE8AEECBEA2667C078DCDFEDBCFF82"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSEmployeeSelfServiceApiController.php",
+      "sha256": "8970B489C8D94D3817D80817FF261BD9EC6D718E0478474797EF13E8068B997B"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSFieldOperationsApiController.php",
+      "sha256": "290711EC582802791CDCC6AF75371C53FC562D84F0422886DC7C3566C81A80D7"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSLogsMonitoringApiController.php",
+      "sha256": "26EA7F23EA10C152FA934650BA26767AD6FCA765F1CF10667B40618C65014ECC"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSMessagesApiController.php",
+      "sha256": "A744096B5B4F1FD7668F616BDC51A7885C2F9AC12385F386C9DFB7F97DFF574B"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSOrganizationApiController.php",
+      "sha256": "C44E2FF4782287F511D1BEE8AD96B6B8DF83090C49B15DF3A2AA1AA4C98B48F8"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSPayrollApiController.php",
+      "sha256": "9873549BDC69837A812989EC3EA91F27D9A84F5CFB5DE513D0DA8A4A79996B98"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSPerformanceRulesApiController.php",
+      "sha256": "B6D4F03850A71AB97A52433D36E66FAA641D262FC7CB71603D37263652F99C1C"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSRequestsApiController.php",
+      "sha256": "96C1A57D2192076C01B8B5538DBAE7C681B9201C7371E6AA6FE61C81BD9F00C3"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSRolesApiController.php",
+      "sha256": "9787A9DD8B5664AA1609A999FD38C763ED39834BF124682A7C4C718D1FA4165E"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSSelfAttendanceApiController.php",
+      "sha256": "DFF612014616E7B1878B8A5B1B31B4AD2DB08F4E6E64FD7F085DB36773D0AD0E"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSSettingsApiController.php",
+      "sha256": "051EA6CA8CC13900028569377CCB8FDF070E7B2C29E65841330C4E275A9FAF3A"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSUserProfileApiController.php",
+      "sha256": "3BB11E35744B8FCCD12D82B70E30EBCBBE88F1168CB99012F55DE3520A5235DD"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSWorkHiveApiController.php",
+      "sha256": "8040774B020B2735B9172FD3A897A4BEB16A661A0814A3BB640B8C238AD257C2"
+    },
+    {
+      "path": "API/V1/HRMS/HRMSWorkPresenceApiController.php",
+      "sha256": "35C455D5CFE211362F37E647E7BDDD0B0EF284AB1C8888518F33B886459276D9"
+    },
+    {
+      "path": "API/V1/HRMS/Recruitment/CandidatePipelineApiController.php",
+      "sha256": "28C55594B324B01F79C5728EC6087ACDF157E4F1E8465D1A31EFA0EDA30BBF64"
+    },
+    {
+      "path": "API/V1/HRMS/Recruitment/HiringJobsApiController.php",
+      "sha256": "FBA253BB4716CDC127EA578FB5A80C43E0BA4E148F42B63294B37991E9D7966D"
+    },
+    {
+      "path": "API/V1/HRMS/Recruitment/RecruitmentBaseApiController.php",
+      "sha256": "E396B916160549A1D6AD2B0A15B8854DDFB8E574E9CCEC8481B5C55653D3EB32"
+    },
+    {
+      "path": "API/V1/HRMS/Recruitment/RecruitmentDashboardApiController.php",
+      "sha256": "9CD2837EC11B4FF5B685A41F60C46A49F9F780C07B861C2F14BA83B4F2FD76B2"
+    },
+    {
+      "path": "API/V1/HRMS/Recruitment/RecruitmentOnboardingApiController.php",
+      "sha256": "E49C920648492F6988DCE47976D7FF1E79CFA65EE8EEFBA966AF92B19A5CC7F7"
+    },
+    {
+      "path": "API/V1/HRMS/Recruitment/RecruitmentPublicApiController.php",
+      "sha256": "1B9008C41F0AB468512AA17E77A60D1E01397D8BF1B43697FCD569B2A8434CD5"
+    },
+    {
+      "path": "API/V1/HRMS/Recruitment/RecruitmentReferralApiController.php",
+      "sha256": "A95459A34F3224C4EC85DEDB0C606016C1DC30E18DD2065A12FEB5B0C4AD705E"
+    },
+    {
+      "path": "API/V1/HRMS/Recruitment/RecruitmentSetupApiController.php",
+      "sha256": "A61F2E4DD38DBE889848432DA113742EB82F12FE381788E7D2713CD652B9E0A0"
+    },
+    {
+      "path": "API/V1/HRMS/Recruitment/SelectionOffersApiController.php",
+      "sha256": "889D56971C605216F738C50BDDC182544ED77C2B9C8B015C8009B23DB5FFFFE1"
+    },
+    {
+      "path": "app/Config/AttendanceDevice_Database.php",
+      "sha256": "74E479958FB4ECEC6AFB234A6AE6632ABDE1E15F6D840563AFE42A4AACD2CF0D"
+    },
+    {
+      "path": "app/Config/HRMS_Routes.php",
+      "sha256": "399E7B7081FADA33C61BC3512646460C02E57136F941E00509175520505C1C67"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalBaseModel.php",
+      "sha256": "A1842C63AA91303B08E8E5CF6CD53BE822F2A6514A87776ECB85901B52FC3383"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalCalibrationModel.php",
+      "sha256": "DB44BD7492C3E7E78258D8455253C9A38E4730448944DF74AB7BF5F7C48D02D4"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalConfigurationModel.php",
+      "sha256": "576D76553B8F35B1AAFE55315D0FFCC2C2D48DCF55ED27AA0219AD13002DE976"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalCycleModel.php",
+      "sha256": "FB295A5C9A2162A2FE8514E1B86CA07461FCA7194056A53AEB614CAEC30B74B3"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalDashboardModel.php",
+      "sha256": "E217EA3C0DFE9FE5E88DDF01B2E47AAA63CCE19268DDECF44EFD29CD3B398C55"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalEmployeeResultModel.php",
+      "sha256": "16570E4929ABE305A701B44DEE8EDE98C4AF1148B91590FB85DF06A438D54194"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalEvidenceModel.php",
+      "sha256": "FCF323137117644A6093047AE58CD3CDB2242BCE06B050D5CDE485BC53F9390F"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalHistoryModel.php",
+      "sha256": "FD1A49C8762380777501C61DE743B1C6A4E87ADE13A0422AB8DF180C1B3EDB90"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalManagerReviewModel.php",
+      "sha256": "C4E8634A1AA04C3D0B09F6B2940951A3A4C32F65ACDC85E78F7699C7AF096286"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalOutcomeModel.php",
+      "sha256": "41B00CBFEDD3AE3BD2A95234B2296957E3E33347CC822E263781C999CE2B19C2"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalResultModel.php",
+      "sha256": "6A1EE865F0352435CC7F3A1FAD596B486A50E04C6F7C0FB130F811641C2A469C"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalReviewModel.php",
+      "sha256": "29B7739299D44A05BFDF809CE7A609CEB74C47B9E0593B499E7DB11B9F0D4BD8"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalTeamResultModel.php",
+      "sha256": "AE5E4443D28080CD9F86D9A545A82C67DEE23ADE8500D32DBE85C8413296E2B0"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalTemplateModel.php",
+      "sha256": "A5C2766FA3D76AC70C7CF04FA7B3EDC82E74D2172384F56B5E88A7332460B53D"
+    },
+    {
+      "path": "app/Models/HRMS/Appraisals/AppraisalWorkflowModel.php",
+      "sha256": "029B59B59ED31E0CF531DA99AFFA07A9957F4935427DA92F48EE36C64EFBB848"
+    },
+    {
+      "path": "app/Models/HRMS/Employees/EmployeeAssignmentModel.php",
+      "sha256": "797EF6E94379474DC7F399AA5B89B0CF293C6185656B61F50C4217F0D8E817B0"
+    },
+    {
+      "path": "app/Models/HRMS/Employees/EmployeeBaseModel.php",
+      "sha256": "24B74EB736CD0746A05EF8883AD9A67279C8D1F0BB8FBEB33552CDE5EE0D463D"
+    },
+    {
+      "path": "app/Models/HRMS/Employees/OrganizationModel.php",
+      "sha256": "7B1699E2D9B254433422202BCD3C4A0DE1A90E182D961E099260D378C2D02689"
+    },
+    {
+      "path": "app/Models/HRMS/Employees/OrgUnitModel.php",
+      "sha256": "86B94CAF8E1900E38112BC273F4E3AD6758FC137D4DB77440F53BC8D54820217"
+    },
+    {
+      "path": "app/Models/HRMS/Employees/PositionModel.php",
+      "sha256": "F78293EEDBD44AFEB45A3469941CDA9E91475F25CB4399B1C8538BC619EA0F54"
+    },
+    {
+      "path": "app/Models/HRMS/Employees/PositionSeatModel.php",
+      "sha256": "E258AD527C5EF2874A655F9E0FF65697049D53AFA7EED647ADA9B27BE143421D"
+    },
+    {
+      "path": "app/Models/HRMS/Employees/WorkforceAuthorityModel.php",
+      "sha256": "A99EDBB785F97DAC50BC70F7584F127D4A98EECA56F8FFA31324149D1B95F24C"
+    },
+    {
+      "path": "app/Models/HRMS/Employees/WorkforceExceptionModel.php",
+      "sha256": "61C069DF126C3C996BCB4E23FD6CF7816BCCA3ADCE80363173EB67AD522E6488"
+    },
+    {
+      "path": "app/Models/HRMS/ExitManagement/ExitCaseWorkspaceModel.php",
+      "sha256": "364E5417192A1267D2F45479A30E91276EA615B687BA10D71061490A44B44FB7"
+    },
+    {
+      "path": "app/Models/HRMS/ExitManagement/ExitManagementModel.php",
+      "sha256": "F837B396EE5554F45A84FF41B78FFAAD0065D4050D271B3372927C96E5F4156A"
+    },
+    {
+      "path": "app/Models/HRMS/HrCases/HrCaseModel.php",
+      "sha256": "A0F762550D76D714DA4854E275E732F0A303E367E6ABE54699AD923A1ACFEC1B"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSAnnouncementModel.php",
+      "sha256": "468CB426735BCFE8A0B3225D0E4394CEC76CB71CBBAA4A8EB7F21329DD035319"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSAppraisalsModel.php",
+      "sha256": "B8BDBBA0EB7FC99DCE3B2E3E94A790637DA7958710C4802EE65CDC5A3D3328B1"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSAttendanceModel.php",
+      "sha256": "A03545D197C60C140CDA54B81468B7596ED7F74A893DC9CE768DCF9EA343F08A"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSBaseModel.php",
+      "sha256": "374AE10995FA392BEA0D646600F3862983FDF046695891F68942C6A8F6F1DB35"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSDashboardModel.php",
+      "sha256": "8A74E6E4910D91E8B4B1F878B38A388E0076AC42F585A31A24E4FAF7C1715570"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSEmployeeModel.php",
+      "sha256": "814242E23085C3BFC75E9AD215DC3CFD93E015F2168E79E09E52440E7F86553A"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSExitChecklistModel.php",
+      "sha256": "F7B5A93C5D50FAE222ACCA7EEE2508EFA3B0DF77D4FF8647164564FC9526F763"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSFieldOperationsModel.php",
+      "sha256": "95AF76BD6E51569F05C916C709C4AF5240AD70219E10F18D47478FBF2A005F76"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSFieldTravelBudgetModel.php",
+      "sha256": "DDD37FC8345B4BEEB63E2A042D3014C8A3BD9EE7F71EEBFEBF12E4116DBF1AC9"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSLogsMonitoringModel.php",
+      "sha256": "38110390216E1FC7AB7F5060458982F6363E3B17F325E30D9F1E18F4B710DC45"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSMessageModel.php",
+      "sha256": "A7887E2E85664712B1BA162FCCC98BAEC8B8E12B5D53C3D4D4D862957EA1D86C"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSOnboardingChecklistModel.php",
+      "sha256": "797C11EC8C56888573B10A0131002B3AD05A867348A8D351D87BEA5BA227B9E3"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSOnboardingDocumentsModel.php",
+      "sha256": "F33DDB95040DBC8069A4EF585C61E9D3E63C79D112C75355007969838BBD5857"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSOrganizationModel.php",
+      "sha256": "94F068CD929397C4BD325550757C625ED92EEFF72CB6822B74DD9A66C384F3CC"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSPayrollModel.php",
+      "sha256": "BB0063B9314A3D75D3D4047817DB06C25B4EED8B4E402C981C736B6473246F90"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSPerformanceRulesModel.php",
+      "sha256": "964CB4C1C3212D51251CFF7AD883F5BE3ED6E65B47A236B48BCA8B02AA281F66"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSRecruitmentModel.php",
+      "sha256": "05305EE0E71978AD766FCC3F24634A1939FB931C4D770780292CF4C1CB447F23"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSRequestModel.php",
+      "sha256": "B4BCA827BB1AFD988E2D2D8FF62195C1BABA9C0BDE2879F64CA5DBBFAABBC5A9"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSRolesModel.php",
+      "sha256": "23E7FE3C089B79ED4BD77D69B0A854396836D74D44527758AAB7CF4E92418596"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSSelfAttendanceModel.php",
+      "sha256": "CCEFC48F3A27009E81B612147C576B7915FD8AE9BB2551FB6293440D04998596"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSSettingsModel.php",
+      "sha256": "B4A29F6664BF9D29E1539377EC8E17A3262ED4756D30049286AA74B56595280B"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSUserProfileModel.php",
+      "sha256": "C50B112524267E63C155E1444D6B7707CB44CA8BE4812B55ED1C0D484A32B8D1"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSWorkHiveModel.php",
+      "sha256": "B97B36D848883578E46E662F7C15EBC08AEBF16885E0374472E96D4679283113"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSWorkPresenceModel.php",
+      "sha256": "8179443D13393616CD7D69DF26B20A20FA5E396CD57D680EBFBE448B4B92D52B"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/ApplicationModel.php",
+      "sha256": "9DFBA315D746612AB3E99F9BED349E68A76E1BB9D46022E87AFD82BD66619476"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/CandidateModel.php",
+      "sha256": "D1CFEC8A87A10DFA6E658D2C64A38E56BF8F26361658894F62940B2B530C2DA7"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/CandidatePoolModel.php",
+      "sha256": "FF1620BA7245B1DD6B9DC490D20ED554F718D2B21BEC5C907A4222C87BDA5BE2"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/HiringRequestModel.php",
+      "sha256": "AADAC640AA62544CF5D9AC62DD8D4F6437F7D04BABFF4822F1D03F90FA6756C6"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/InterviewModel.php",
+      "sha256": "30730D3490BEC7CA8B7FA718786ABF5DE18D63D91CB06FF5CFFA02FF64C5AE00"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/JobOpeningModel.php",
+      "sha256": "D3E3BDD3EF8DF961D6D1761B0B0CFB8ED217792264C2170F7BDC4CD16787DA8C"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/OfferModel.php",
+      "sha256": "ED97F43A38373F9B10670D6922E638513A8E92E7F3769038286E97438B1B34FC"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/RecruitmentApplicationFormModel.php",
+      "sha256": "5909807598CC3791BD941A51C6A7EDB2555532BC42EF669D83DBF0202772884A"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/RecruitmentBaseModel.php",
+      "sha256": "31352DB68F17A0136068F75FC5959B073C30FE80D581B6A0B179C8AC7483DB45"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/RecruitmentDashboardModel.php",
+      "sha256": "E0B987166EA82025A92B12D79B6ABD67BA80A6F798A2BED49306798173E58275"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/RecruitmentOnboardingModel.php",
+      "sha256": "F17D876D6EDDA653B593E04CABB947058E5BF5F9503FEB4502631B2982392B16"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/RecruitmentPublicModel.php",
+      "sha256": "E02C4CF1F08C86FB0A11FB22954ABD50B3C8FBCB44C1499B1E597FC79F67ADE8"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/RecruitmentReferralModel.php",
+      "sha256": "C568CE6AC144D4C3E4DCD00A7E17079BCD596F7737D5C875977D5BDC6700BE6E"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/RecruitmentSetupModel.php",
+      "sha256": "72E9713A7F42C9E3ECEDB314B6B91EBFAD5105078DEE475911DD7104557C6B2F"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/RecruitmentSourcingModel.php",
+      "sha256": "F50F282D07608987370700D8A3CB6B75465B10318582C8E28228D0B8BC2F095F"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/SelectionDecisionModel.php",
+      "sha256": "D16D05F2CCCEED84811D5C2AC932764AC02B8E342DCEB101CDFDF10D1EA61CB3"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/WorkforcePlanModel.php",
+      "sha256": "5B7A817BC3505E93762C0748A5B951917EE8D8C9831D65DB97FCED1A44070F1F"
+    },
+    {
+      "path": "app/Services/Common/RichTextSanitizer.php",
+      "sha256": "C75FD770F22CC9C223BC4375AC7337F3ABA031BC452DC27F08242A2C85E6DC0E"
+    },
+    {
+      "path": "app/Services/ERP/ErpUniversalRequestService.php",
+      "sha256": "4C57E9F02349292A0C216D0D3F0D44F08755430C884F7522D8643EB408A693BE"
+    },
+    {
+      "path": "app/Services/HRMS/AppraisalActionRequestProcessor.php",
+      "sha256": "67D79C271927DC1CA94DEA56FCA9B744CC552A7DCDD748C282D55D0B41BB9A2B"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalActionService.php",
+      "sha256": "94141B5074ADAFB47BAEC6869E42A60D1C52A161DF7F8078D9CE82307EC830ED"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalCalibrationService.php",
+      "sha256": "2FCAB65BCB1CBCF73A578D7808010BCBC304902682B33D42BC54ECFDDFFA7DCD"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalCycleService.php",
+      "sha256": "D765FE7AB89FEC6499D01C59DBFE9DDF5005906099E2A256F8D3AFA26B9E39DE"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalDownstreamApplyService.php",
+      "sha256": "554ED89726C07EA5E262160C761642ADF68CD41C38338B9C87605BCDD14BC01B"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalEmployeeResultService.php",
+      "sha256": "8F1740602E14CE2C8BAAC612B4987C354E2D5C1E0CC1AA98B6161154F5C7B727"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalLetterService.php",
+      "sha256": "C9660F19C6A67A40221E14C3F831DED4E19E8818AD5CDAC6BE20FF1360E52728"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalManagerReviewService.php",
+      "sha256": "17B377DD90D2E50C12A90FE56EEC5132F80CA9C4B42012DDF7834246A0148C83"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalOutcomeService.php",
+      "sha256": "50D802065037364638670D0503BCF6697FE145CAF012BDA851551192EB2F1405"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalResultService.php",
+      "sha256": "63AD4CE8A5C1D9B13CEE334ED20CE9FDBD219AABE937A157F5DF035180C5D147"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalReviewService.php",
+      "sha256": "9C1480721418A54880B6836706123177600ECF67556D9DAA7891E9242A765D2C"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalWorkflowService.php",
+      "sha256": "1FE444BF15FF092E2F9BC4B3E4EC2577F9CCBFDB97D88EA0DFEFCB134DF76DAB"
+    },
+    {
+      "path": "app/Services/HRMS/Attendance/AttendanceApiClient.php",
+      "sha256": "4CE52CC4691A158AA8309D66D81A7A6BEB30DB517A16B6452D51D8A5E1A5A922"
+    },
+    {
+      "path": "app/Services/HRMS/Attendance/AttendanceApiRuntime.php",
+      "sha256": "647C3B0FA9CF09D2115B09DD384E2B1988F5BF94F423F2E8585D232B22E673BF"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/ArcticFoxOrgCutoverService.php",
+      "sha256": "4780D015533041DBBC95F91A915C518DA55E7522719C041739D3BA1287BAEA84"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/EmployeeAssignmentService.php",
+      "sha256": "847E5049685DF85E84EBC964BDD9BB22515533B914F5A7E1011B1D1D1A14ACA3"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/EmployeeFactorAssetAccessService.php",
+      "sha256": "A8272550A8732D51CFD8FE52532EF51448F1E4B08595841756C02CB28FB03395"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/EmployeeIdentityResolver.php",
+      "sha256": "19B7646291EC3589D0C51B28714BE827C3405A1E8D67A13626760EF1137BE0E4"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/EmployeeMasterReadinessService.php",
+      "sha256": "1B484DEA992CEACD10A7A1C4575297A638930F8D68B9AA29F9102B135BED6D0C"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/EmployeeMovementService.php",
+      "sha256": "04395575377D2D3D36BD1AB9E1286BFBCE85220BF1C04F1DB87A0E33C0AADFB9"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/EmployeePermissionResolver.php",
+      "sha256": "7EE611FD915AE4AAC7B185764E6A946A0E24EA91D839A3FFC8BEA349D2DCEB1D"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/EmployeeProfileService.php",
+      "sha256": "AD77F57C340D5EC7FDDE76F8573D3970BED23B2CCDEF52E2D647AFC65D75113B"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/EmployeeScopeResolver.php",
+      "sha256": "32A6D1EA3EFAFBCCBC18C2809FFB1C1F8C460BF37B3BC3D540FB7F60C763776E"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/ExitEmployeeHandoffService.php",
+      "sha256": "068ABD8F1394332BB4D352E8C40F927E80691C278C92D2CC420E50836ED4DF27"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/LegacyDepartmentReplacementService.php",
+      "sha256": "594ECEF60BD950BE5079910114C52E608646A319CA950B964657F234106B710A"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/OrganizationService.php",
+      "sha256": "22EED1453FE7ABB2D0987E7F999291877CDD9D740AA42896A54947115B10C6D4"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/PositionService.php",
+      "sha256": "09E07A10F2314949B9E6A0B0650B54BB793C082C0A219F66B6B3A343A176D8E1"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/RecruitmentEmployeeHandoffService.php",
+      "sha256": "7071B764FC95E27999965F8273DFD1A92AFB05985E2E3CFFFB3BE454C6ADDA08"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/WorkforceAuthorityService.php",
+      "sha256": "0FDD014EB8567324FF536EEEBA9FED6CFB0B57A3EF17053A21E92246ABC7D551"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/WorkforceDemandService.php",
+      "sha256": "F1A46FBB065AD51A918DD25CE166C0B3AB3FBE39B0DDA2EF1759ED345E57389F"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/WorkforceReconciliationService.php",
+      "sha256": "A3760A46F727457D2FFFFF8E5D455546657BE1AF427FBC1B4EE2B1A578256F65"
+    },
+    {
+      "path": "app/Services/HRMS/Employees/WorkforceService.php",
+      "sha256": "BACF186B5287CCC42D12F4B7B4290BCEE29173862168D8A4159568E9C94FF2FC"
+    },
+    {
+      "path": "app/Services/HRMS/ErpRequestsHttpClient.php",
+      "sha256": "F6094CC1C43FD0E6798FC7F1A6AA4984B2388EBE4272339B70C149C37988B87B"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitAccessService.php",
+      "sha256": "579B1035B1CFDB556BD378C41276EBF0C13FCADFEBED306AB278B34475CFFE8B"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitAuditService.php",
+      "sha256": "CF5B1A5D00BBD44799899E6E25385B108237F0804F2A2253E79859F7C38E505D"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitClearanceDomainService.php",
+      "sha256": "731D77937BC87DEFD6CD2D0435EA321480942038DE6937BD9481C9954BC77B75"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitDocumentService.php",
+      "sha256": "E6A3197AF1ED29524ADFA18612E44D9D7008D445971C4B2C550ED6A1C38B4625"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitInterviewService.php",
+      "sha256": "A4FF4097C88EA93DF65A327EC2F80A6E1EDB9A6D7343116BC05DCC26FF36BF5E"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitKnowledgeTransferService.php",
+      "sha256": "9957DFBFE329EEE44E180C0C18AF87FF878E1AC4CC8A0686A3437321E084D053"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitNotificationService.php",
+      "sha256": "B3B6D5F0193314729DE8303BC66F2EEAA1440E6378DA6B56A243205EA98DDE47"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitOffboardingService.php",
+      "sha256": "9F240068E59B0AC9387F1BB809BC0F8F1D927B989DEBDBC461AF13AA04A37831"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitPermissionResolver.php",
+      "sha256": "6975A86F4A5E7FAB78956B5F798122C996268E00F7C2D43FCE0D9858F04CC311"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitPermissionService.php",
+      "sha256": "938C5D6CAC75168DAE8058F6AD0D6FC1DB7E7342D4F9F6ACB1A9D5759DE4397B"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitReadinessService.php",
+      "sha256": "E15C12CB64862DA92C7089917EF0571CDD8DE8221EDD71A908EF5FEACF6E5BAA"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitRequestIntakeService.php",
+      "sha256": "C66FE03D143795EB09FCF4F549D5BA1A14992C5EF880470EAE668280697DF7D7"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitSettlementIntegrationService.php",
+      "sha256": "4A121A12BD8223D5169CAB9D81E7223FFE8E01E19E69B8C2D02598800AD583A9"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitSettlementService.php",
+      "sha256": "40DB08853B98E12829123DAA799F24C40D3108BF03A4062C4B440F4C5015317A"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitStateMachineService.php",
+      "sha256": "A735BEC7C25F1B48F9F3281C910784396EF09DFF003A58A30728007C5E41FA48"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitStatusCompatibility.php",
+      "sha256": "EC4B56CF25922F0CFA56067DC3FA80AC9C3430B517552E21BA784DAAF9A7DD44"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitTaskService.php",
+      "sha256": "2BD2AB0BFD6CB84E88E3F675C041CB9EE7A73780C1128613B27C96796B6320E5"
+    },
+    {
+      "path": "app/Services/HRMS/ExitManagement/ExitWithdrawalService.php",
+      "sha256": "C360AE2859A35021C2A843E65BE9149B52F843A0B530C5C00F4B44E7EC14C298"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseAuditService.php",
+      "sha256": "2F189112C24E6E76B373C18517FF4019441A1DB4E518990538B2A4625CDEEF31"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseDecisionService.php",
+      "sha256": "04B5BFAC113B45FA982EF2BC2C44158AE0D003E6E25AF0627469F98364C51D09"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseEscalationService.php",
+      "sha256": "467AA82BB6542EC36351F29721B4764612FE22DA5B858EA1EA4436D0A3272856"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseEvidenceStorageService.php",
+      "sha256": "05856B0E1147763EB6757A2FD5E5CA83543BE3DB398A9676D642ECF54ED62999"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseInvestigationService.php",
+      "sha256": "6027D21F23ACA9AD83EA817F7ED2367FDF6157581F6A75D34F7D3667183318C0"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseNotificationService.php",
+      "sha256": "0E37AE28CB3EA53977CA5DA4E0D43C6AE275B82A166B8FC6928C8FE8F1847760"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCasePermissionResolver.php",
+      "sha256": "4B344282E495FDC839CCC8624C38B91325B2A8B24FD87933F0FD67860CAB1FA0"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseReadinessService.php",
+      "sha256": "A002EA3435D2AF406F10224B9F7FA0FCCC1B7513BBBB6AB997FCD9A1C34F5FBD"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseReferralService.php",
+      "sha256": "7C3F1286D6FED055F096DBCB57F5A8E958EC1BE4644ACA7CD25CAA4881D1B758"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseRequestIntakeService.php",
+      "sha256": "EBB62E7F31D1A0405568CD38E3CE2C2FD9EA5B19C2A4AA3FDA23027880DAE52D"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseStateMachineService.php",
+      "sha256": "87182E05AC977254AF01A46AD119DFFE6B2F61522F71BA49BF3F17B3698CEA94"
+    },
+    {
+      "path": "app/Services/HRMS/HrCases/HrCaseVocabularyService.php",
+      "sha256": "AF96A432F7B3F79C6D1ED4238AD1540F77314181CDFB36085271C55570428DF9"
+    },
+    {
+      "path": "app/Services/HRMS/HrmsEmployeeSelfServiceNavService.php",
+      "sha256": "B0B082A012DC89A3A92613ABC21ED34187DEAD0D45402761565A0DB19F618F4B"
+    },
+    {
+      "path": "app/Services/HRMS/HrmsFinanceHttpClient.php",
+      "sha256": "F0B90DDEB23881164FAC9B0B97C9FF2136AF7848E175C351155BCCE199105B85"
+    },
+    {
+      "path": "app/Services/HRMS/HrmsFinancePayrollBridgeService.php",
+      "sha256": "5CCACA7C942D3674CC224E74EB22E456C7456815692DD2242CF12FB6F0DC3251"
+    },
+    {
+      "path": "app/Services/HRMS/HRMSStorageService.php",
+      "sha256": "74BBBAD4A1E7D581792089D6FCF01B26FB3012F44C315B0C6A75DAD4A7EE10BA"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/CandidateApplicationService.php",
+      "sha256": "E6CA77CE8C3972F77AC8BFAF5F9FCAC3709D230BBE59433006739815D941185C"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/CandidateDuplicateService.php",
+      "sha256": "539E9CA0C5D0AC138C0455B44659DD21480CCC6B38891245ABEFB4D574935AC9"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/CandidatePoolService.php",
+      "sha256": "5E50164558D9672D36A25AEC3D4F3F5C2915EE18C508DE541760D0593082255B"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/HiringRequestWorkflowService.php",
+      "sha256": "5B10280067B0F7E000A952F979A6B7D0E694538A6A3ADDE51BD0C3BEF7D5A56B"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/InterviewWorkflowService.php",
+      "sha256": "FE358960168FDED6B141C61D7CE3B4277307A21C4FE8569384B622B925800992"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/JobOpeningService.php",
+      "sha256": "FC383AC774D4EED1C326AFC99902204F261D0D886D16CA94F0B2BC98947FDC48"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/OfferDocumentService.php",
+      "sha256": "ABFAA71E17AFD01D2929FE09B0DE8C676558A78A58C64982829A336214B1F80E"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/OfferTemplateRenderer.php",
+      "sha256": "98D4F25883C9AD4899E8C65F22B9135C3EBAF2A84FA4002373E3AD8B88FFCDB9"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/OfferValidationException.php",
+      "sha256": "DE02B9271FEC40F0F94EE710EC141AF7473863E1A75FA3A40FBCAE5524820FC6"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/OfferWorkflowService.php",
+      "sha256": "35572817265462AD750173766C5C5F1622C70760179AB13BFE1AA286A30A108A"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/OnboardingAcknowledgementEvidence.php",
+      "sha256": "18891DCE461025864A794D035D97AE5508C10829DA9BEDE968B4CAAFDEC0C9F7"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/OnboardingAcknowledgementTemplateRenderer.php",
+      "sha256": "EECB52B6E22202F0A163BF3E643AAD8D57D6BFC054377328D32325DADB1F57D0"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentApplicationFormService.php",
+      "sha256": "96884FBD66BE98B1B24BDF386EEA1470C047651F8C667AB0BC9A1C35AEFC1D22"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentCommunicationOutboxService.php",
+      "sha256": "690448CC16718AEAF769CA0F7AA8E443501AFBC8C92891B3DAA5AF38312E588B"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentCommunicationService.php",
+      "sha256": "AE88CE5425CA1C62914B0B97DAD7FB9DA15FC7FA2A0F187C17509BCEB9777B79"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentDocumentStorage.php",
+      "sha256": "8F4030531DE0DEF565E18EC07E567F165888E0C3F483653028200DA0D6EE99A2"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentOnboardingWorkflowService.php",
+      "sha256": "51FA57C40926AE09302A6C96CFE3B097CEA3C0C2419820E4216FB5EC2CC7160C"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentPermissionResolver.php",
+      "sha256": "747F801ADC1CD486B2970F3E7B5E8BBEF38DEA37F2D2FAEA88B8FDD21516DE02"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentReadinessService.php",
+      "sha256": "0A58259A1A7FFE0FD2F2CC54DDCD477B1536C58E4574541547DD0AA58164F555"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentReferralService.php",
+      "sha256": "2A950C6149897AC6CC0CD4101C33BE4DC0D05277DF1BDAA43ABA75F633E34BE0"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentScopeResolver.php",
+      "sha256": "9B24BE8230460A94DDC38F91CA400E5F4F566C3A83261F26DD96C5796E89D0CF"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentTemplateFieldRegistry.php",
+      "sha256": "6661E73374A73F70D22C99DFE4FCDCC2C12DB0C26154FAB50A00B09921AAC590"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/SelectionDecisionService.php",
+      "sha256": "8A68ABA0BA2C88019043F9EA4B816ADD961444EE7AFF04A746D979D15D3DA63F"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/WorkforcePlanningService.php",
+      "sha256": "7123C8A74B736EC2C07E7E61F439EFAE4124EB6DD12DCF7480A01A1E0D0B48A6"
+    },
+    {
+      "path": "tests/hrms/apache_attendance_runtime_probe.php",
+      "sha256": "B1126F29B8A143B7C6B8C3E6184072A4481A0DC058045DD0523A6E2AE4CB2B96"
+    },
+    {
+      "path": "tests/hrms/attapi_e2e_mock_server.php",
+      "sha256": "7EDFA118A4A744637069F155DA30B5CE82F99F56EDB16B74A577ABFBF7339E64"
+    },
+    {
+      "path": "tests/hrms/attapi_e2e_runner.php",
+      "sha256": "35A77B919C8A886872442E0F0CD41A74B3C77634C3193974359DB173932C962A"
+    },
+    {
+      "path": "tests/hrms/attapi_e2e_verify_cleanup.php",
+      "sha256": "E133C93BB1B4B83F37825E4FE543B224760F674CCCB62050B47C3F7A9458B7E4"
+    },
+    {
+      "path": "tests/hrms/check_hrms_php74_compat.php",
+      "sha256": "BFABB1FDD4B86DD3DE29A0783D34F2DAA50E3F8CB4E4AC91203FBCE1909111F6"
+    },
+    {
+      "path": "tests/hrms/check_views.php",
+      "sha256": "1B6F0FEF53726337258C83609D1B2439173E14DA9693FA70FA4FBBD2615AFF9D"
+    },
+    {
+      "path": "tests/hrms/dump_view.php",
+      "sha256": "1CA52153ECC2CEA110F3EAC85CC04E7B96421A791D70C9323BC63D1AE81114B0"
+    },
+    {
+      "path": "tests/hrms/hrms_daily_attendance_render_test.php",
+      "sha256": "BA914FEEB024C44C6F700A9A8C5C671B8FA29B7118C46421324356ED52282C08"
+    },
+    {
+      "path": "tests/hrms/hrms_diagnostics_endpoint_test.php",
+      "sha256": "6E23C1901CF9B4CF55EB81A13901642404F494447784FAFF71568465013AA987"
+    },
+    {
+      "path": "tests/hrms/hrms_employee_directory_route_test.php",
+      "sha256": "AABAFD9401850A7A2E6AC14D330189DF84F2D0E2B83C70F082B77EC46E91E7B2"
+    },
+    {
+      "path": "tests/hrms/hrms_employee_payload_php74_scan.php",
+      "sha256": "71200F4BEFE18BC64F413739D6DD75136440D6CD57198C3DFCA60F8F89360875"
+    },
+    {
+      "path": "tests/hrms/hrms_employee_payload_substage_test.php",
+      "sha256": "ACFC9961C0ABFDFC662BCF2930ABB937832BF8DD2BCC482F52D9F7AC9268984A"
+    },
+    {
+      "path": "tests/hrms/hrms_live_php74_probe.php",
+      "sha256": "B80C483A49C0D82DCC67F13E87D4E98E5D4800C4CD21B4F707D9801245EEFF19"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_20260901.php",
+      "sha256": "BA54B6A9484B86EA6DDF3F06335AE3ED98B4299D7E0791E3EF8B1BE0DBC45EA6"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_cookie_probe.php",
+      "sha256": "A52F2BCCB3025E3503191DAA2C4EF8BD35EB692D303A5E23EA4CF4CB6AFF6DDE"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_employee_login_probe.php",
+      "sha256": "848852E320A76F5938D5C9CDF89D946D973020942F515404ECE8B93E71E84322"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_kiran_baseline.php",
+      "sha256": "05334F9502A6FED63FA9C754AE8B90951557E2DF6B53FDBE114BD987989F3512"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_login_probe.php",
+      "sha256": "E05ECA85C404A872D368DCC34E29B67E987C192C8B59AAADF97B9206EFEE2196"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_perm_probe.php",
+      "sha256": "3E26FD8FF460A836F0A57C056E1CD268D213602B7F22120A0798C4B773E110B5"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_probe_db.php",
+      "sha256": "9F048AE1A293871F116A7E761442E9255CE75267FFFF3042B18D23C6BFE4AC56"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_probe_factor.php",
+      "sha256": "F3C1F30A4FF954CCA734318A2B70EA587B50F3F5DC57D5036BFC1DB85B8CB3B0"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_profile_users.php",
+      "sha256": "7F338AB85218DDCFA3B3BF6E9C9521A90F3B9FD9365A95CD4D67D6CC74CF9355"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_profiles.php",
+      "sha256": "D9CB62232DCF034E4A6B5B436275709D5EB4B2D4FF82AA6E7422F709B5E43983"
+    },
+    {
+      "path": "tests/hrms/hrms_live_regression_self_eligible.php",
+      "sha256": "BEA171553307563D5575CDBE87AEA9343B1B716C297E8309740FC4F34D71AD66"
+    },
+    {
+      "path": "tests/hrms/hrms_server_deploy_audit_20260903.php",
+      "sha256": "4875DC7B1FA88D5A004609825C74AF2CEBB1C853136549B5F5596B7CAB0DAC65"
+    },
+    {
+      "path": "tests/hrms/hrms_tracking_auth_test.php",
+      "sha256": "70F28DB4478FB5DE4D70F4860B19A3FEA61AFB6004BA0A986F10085F746F2159"
+    },
+    {
+      "path": "tests/hrms/hrms_tracking_php74_scan.php",
+      "sha256": "5004877815BCE54345CB591C95E6D21FF9FD41938CF6B161D7670AB98178CA08"
+    },
+    {
+      "path": "tests/hrms/migrate_hrms_storage.php",
+      "sha256": "EFD413B9C46FB437E151DC60EF76FD56393FF977707D7F492D81DD43312802F0"
+    },
+    {
+      "path": "tests/hrms/mysql_compat_audit.php",
+      "sha256": "D981A2B26ECCE479DCF5275E5A48B968DCF307748E8BF0356C517BB8832FC42B"
+    },
+    {
+      "path": "tests/hrms/mysql_compat_convert.php",
+      "sha256": "63626E81E46FB05DA23ACAB75DDCEAE41F641F91C56D131F491839BDC3444903"
+    },
+    {
+      "path": "tests/hrms/mysql_compat_detail.php",
+      "sha256": "23F5C3F7E6BC61085056ABFE8E691CD3008ED58736DEB8627B0ED8F6B1670422"
+    },
+    {
+      "path": "tests/hrms/mysql_compat_emoji_test.php",
+      "sha256": "3B72DA47339BF1BFC5CA1647F74D452EC6A85382D6D27BC3C8AE5734B30D9CDA"
+    },
+    {
+      "path": "tests/hrms/mysql_compat_fix_remaining.php",
+      "sha256": "31FE71C0F9C7DD74C151CFAA52BA7D4DD3B64F4559DCADF94104A33965A08C64"
+    },
+    {
+      "path": "tests/hrms/mysql_compat_fix_view.php",
+      "sha256": "D7DA026626C18B2D66A6FCD1D9641DAE1EFFF0418E29AD8B93DF7B278F41E734"
+    },
+    {
+      "path": "tests/hrms/mysql_compat_fk_index.php",
+      "sha256": "162EE5D49F1C4D656A05731510552F07CB84534561550774FA9AE580397FEF52"
+    },
+    {
+      "path": "tests/hrms/pageload_refresh_discover.php",
+      "sha256": "7B95352BA1C9FCBFD257AE737F8D7A125B88DCD8D0A88D7F7407A52EA3D90BA3"
+    },
+    {
+      "path": "tests/hrms/pageload_refresh_e2e_runner.php",
+      "sha256": "FFE0F9C462954FE414E106845CD1E4749E7199DBC2B7C2CB3C673D9A415F3372"
+    },
+    {
+      "path": "tests/hrms/pageload_refresh_find_leftovers.php",
+      "sha256": "9213C05FCD4870102B88C7BD606DB9A0EE758B77AD44E4E6758D6333DFE2C147"
+    },
+    {
+      "path": "tests/hrms/pageload_refresh_find_login.php",
+      "sha256": "4BE7A4C3BD0E8033A512178B0CD7A740B98AE7BD90246D7559B9C086A484453E"
+    },
+    {
+      "path": "tests/hrms/pageload_refresh_finish_cleanup.php",
+      "sha256": "F67B2442AFA6AB476EA719E1CF024C6B490ADC917FF92DAAC517625CA1B1E77E"
+    },
+    {
+      "path": "tests/hrms/pageload_refresh_mock_server.php",
+      "sha256": "96786B34ECEEC8980D34E8D82AB01E09315773D7633F6754610D868D5BC696EA"
+    },
+    {
+      "path": "tests/hrms/payroll_overview_runtime_proof.php",
+      "sha256": "9A838A7B5386B542F4CE3213EA796DBD547B5CC0096C90D3B30ADB26CCD9E484"
+    },
+    {
+      "path": "tests/hrms/php74_compat_scan.php",
+      "sha256": "2BC30EF17B4860F3935185A7B6134A785E1FCD998BF8CCBE380BEFDD4403A786"
+    },
+    {
+      "path": "tests/hrms/php74_exit_autoload_smoke.php",
+      "sha256": "21A0051B774FBF429EF1B8DB7C710F8CB2CFDEDB6DF201D08CF0B17002ADCFEF"
+    },
+    {
+      "path": "tests/hrms/php74_mysqlnd_fallback_parity.php",
+      "sha256": "ECD2334D6DF8B343958265345D2C994ADFFF8D3142D99936EDA427ABCEFD6C6B"
+    },
+    {
+      "path": "tests/hrms/postman_existing_check.php",
+      "sha256": "859E1CF147AB730EF83270FA1E2DDE2CFC7987776BF453A55380E8AFDB5191E3"
+    },
+    {
+      "path": "tests/hrms/postman_existing_cleanup.php",
+      "sha256": "96FFA8E221E68DD8DCE3A20F780C8E63CE2E0A7E4EEED313A6BB6E34A92A5591"
+    },
+    {
+      "path": "tests/hrms/postman_existing_cleanup_verified.php",
+      "sha256": "521B05DB2C5814E6268803685F7996F4528BC01D84C3B147B0F8FED71713D2CB"
+    },
+    {
+      "path": "tests/hrms/postman_existing_collect_manifest.php",
+      "sha256": "299F8D6B1E0A1E9A3B7F220583F2DCDA9DD0706E176B9735958B9D739F2C2B27"
+    },
+    {
+      "path": "tests/hrms/postman_existing_discover.php",
+      "sha256": "F8EC9D203FB0C9AD64B78417CFE297FDE2CE588F039BEB2BE8411740BCAF226D"
+    },
+    {
+      "path": "tests/hrms/postman_existing_inspect_created.php",
+      "sha256": "992F29BEE3A308AFF34042A408CE5248DC06D266D5690B10FDD40345ADB11E9B"
+    },
+    {
+      "path": "tests/hrms/postman_existing_mock_server.php",
+      "sha256": "F7E7E7DF3A67B0D2F5EDF1811863B353DE62F3B1CBC78A89C2A911E58B21D9D5"
+    },
+    {
+      "path": "tests/hrms/postman_existing_seed_sync.php",
+      "sha256": "4F818E0BB4950FF4E5105956FF88D4DFCFC82627C8642E29EF3211B605E8568A"
+    },
+    {
+      "path": "tests/hrms/run_employee_contextual_nav_verify.php",
+      "sha256": "9FF1FAFCCFB4C41EFB8A45085BB228B24A2A5FF52A680E697A915909707E1296"
+    },
+    {
+      "path": "tests/hrms/run_field_travel_budget_mvp_verify.php",
+      "sha256": "7D0C8F2E2CD479633923D3BC1826B09D3F5EEC9D2A072DE72B3153856A31A2E9"
+    },
+    {
+      "path": "tests/hrms/run_field_travel_budget_ui_restructure_verify.php",
+      "sha256": "E53E1C8A1140C824FA8DBCE2D7A24A5029FF1CE5F2C88C491B2F537E8192AAC9"
+    },
+    {
+      "path": "tests/hrms/verify_apache_attendance_runtime.php",
+      "sha256": "C59FF7BD6220151705624B2A28D7C5A8F5ED39C253A29DDD4C5D51D237DFFBFF"
+    },
+    {
+      "path": "tests/hrms/verify_hrms_storage.php",
+      "sha256": "B459DF9ABF3C3B341C4C03A0D534C88EB3BF101A734849500CF38A40D4203FAD"
+    },
+    {
+      "path": "tests/hrms/verify_postman_live_demo.php",
+      "sha256": "B2877A2FB2E0304FA7463F880756CDF301715843E9FF53F6CF6AD58874809207"
+    }
+  ],
+  "changes": [
+    {
+      "path": "API/V1/HRMS/HRMSAttendanceApiController.php",
+      "before": "BA5BDCAAA3A76ACC20D63C49C851CDB7AF611F86105C1B8457338DD9ACBC8F16",
+      "after": "E39910006C86649D9BF63D99E9E4171C1DEB2AA68D483F7E3A64E8DB5D8A3CF4",
+      "type": "modified",
+      "scope": "HRMS runtime"
+    },
+    {
+      "path": "app/Models/HRMS/HRMSAttendanceModel.php",
+      "before": "A03545D197C60C140CDA54B81468B7596ED7F74A893DC9CE768DCF9EA343F08A",
+      "after": "33D0187D895EAADFC1C8886E5059FA34149AEE34F39B263D75711BD1B1693205",
+      "type": "modified",
+      "scope": "HRMS runtime"
+    },
+    {
+      "path": "app/Models/HRMS/Recruitment/RecruitmentSetupModel.php",
+      "before": "72E9713A7F42C9E3ECEDB314B6B91EBFAD5105078DEE475911DD7104557C6B2F",
+      "after": "A4B2BB6A8C110C175D23DCB1A0E5E3EA2B42EDA3EB6BCF351F0CBBB94A1FB773",
+      "type": "modified",
+      "scope": "HRMS runtime"
+    },
+    {
+      "path": "app/Services/HRMS/Appraisals/AppraisalDownstreamApplyService.php",
+      "before": "554ED89726C07EA5E262160C761642ADF68CD41C38338B9C87605BCDD14BC01B",
+      "after": "3D53833C95BEAECCD385685AE340F420D16B9C8965B19D659419552DC88AE38C",
+      "type": "modified",
+      "scope": "HRMS runtime"
+    },
+    {
+      "path": "app/Services/HRMS/Integrations/ErpUniversalRequestService.php",
+      "before": null,
+      "after": "63C3E8E920699631D401C156408410A787A1C7F0E34E18E79F6AB0DF4B6514F8",
+      "type": "new",
+      "scope": "HRMS runtime"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/OfferTemplateRenderer.php",
+      "before": "98D4F25883C9AD4899E8C65F22B9135C3EBAF2A84FA4002373E3AD8B88FFCDB9",
+      "after": "29EB1B7F538350E747AB1F30B7045D6D2A5C8683161171236F936BC7431069EA",
+      "type": "modified",
+      "scope": "HRMS runtime"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/OnboardingAcknowledgementTemplateRenderer.php",
+      "before": "EECB52B6E22202F0A163BF3E643AAD8D57D6BFC054377328D32325DADB1F57D0",
+      "after": "10F2838955B9C68CB8F153CA4F8A2D9C0E2C7808D38CDF50D3B7860A57491C2F",
+      "type": "modified",
+      "scope": "HRMS runtime"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentCommunicationOutboxService.php",
+      "before": "690448CC16718AEAF769CA0F7AA8E443501AFBC8C92891B3DAA5AF38312E588B",
+      "after": "EA8FB7A889B133030E204DC73AAFE097F6ADF7D47B67FFCDB9557508A98B62CB",
+      "type": "modified",
+      "scope": "HRMS runtime"
+    },
+    {
+      "path": "app/Services/HRMS/Recruitment/RecruitmentCommunicationService.php",
+      "before": "AE88CE5425CA1C62914B0B97DAD7FB9DA15FC7FA2A0F187C17509BCEB9777B79",
+      "after": "1A1FB4C9B30A255B535C764E7F01B72CE64E2FED1B3F685F68CD6997F2B8C826",
+      "type": "modified",
+      "scope": "HRMS runtime"
+    },
+    {
+      "path": "app/Services/HRMS/Support/RichTextSanitizer.php",
+      "before": null,
+      "after": "E62173C9D97F724A11799E38C5564131F823B8F3985104CD0506CA8AA4ACC960",
+      "type": "new",
+      "scope": "HRMS runtime"
+    },
+    {
+      "path": "tests/hrms/attapi_e2e_runner.php",
+      "before": "35A77B919C8A886872442E0F0CD41A74B3C77634C3193974359DB173932C962A",
+      "after": "97D1013B0962ACA0A0A90E18831994D52B33D258EA439545BEED2BFDA994FDD8",
+      "type": "modified",
+      "scope": "HRMS test"
+    },
+    {
+      "path": "tests/hrms/hrms_owned_dependencies_test.php",
+      "before": null,
+      "after": "0807FB7E4C83C2F762B700E11C920DC7E316EC7B5FA6B63D3F86D90321776B06",
+      "type": "new",
+      "scope": "HRMS test"
+    },
+    {
+      "path": "tests/hrms/pageload_refresh_e2e_runner.php",
+      "before": "FFE0F9C462954FE414E106845CD1E4749E7199DBC2B7C2CB3C673D9A415F3372",
+      "after": "01A0D134BFFF191642AD06F8D3829D2F81BCF794D34FB688264CD8A4610659ED",
+      "type": "modified",
+      "scope": "HRMS test"
+    },
+    {
+      "path": "docs/hrms/HRMS_OWNED_DEPENDENCIES_20260910.md",
+      "type": "new",
+      "scope": "HRMS report",
+      "before": null,
+      "after": "5857E963F08E4772623A3304BFAA066ADA29CE5CB4D7A4027DA607B17F4A499F"
+    },
+    {
+      "path": "docs/hrms/HRMS_OWNED_DEPENDENCIES_20260910.manifest.json",
+      "type": "new",
+      "scope": "HRMS manifest",
+      "before": null,
+      "after": null
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": "erp.universal.request.v1",
+  "identity": {
+    "erp_request_no": "ERP-REQ-20260702-0001",
+    "correlation_id": "ERP-CORR-20260702-0001",
+    "trace_id": "ERP-TRACE-20260702-0001",
+    "idempotency_key": "procurement-finance-vendor-invoice-002-v1"
+  },
+  "routing": {
+    "source_module": "procurement",
+    "target_module": "finance",
+    "request_key": "procurement.finance.vendor_invoice.approval_requested",
+    "request_type": "vendor_invoice_approval",
+    "business_object": "vendor_invoice"
+  },
+  "module_references": {
+    "source": {
+      "module": "procurement",
+      "reference_type": "vendor_invoice",
+      "reference_id": 2,
+      "reference_no": "PROC-INV-002"
+    },
+    "target": {
+      "module": "finance",
+      "reference_type": "finance_request",
+      "reference_id": null,
+      "reference_no": null
+    }
+  },
+  "tenant": {
+    "company_id": 1,
+    "brand_id": 1,
+    "branch_id": 1,
+    "department_id": 2
+  },
+  "actor": {
+    "requested_by_user_id": 177,
+    "requested_by_name": "Praful Shah",
+    "requested_by_email": "prafulsshah@yahoo.com",
+    "role": "procurement_manager"
+  },
+  "status": {
+    "request_status": "submitted",
+    "approval_status": "pending",
+    "fulfillment_status": "not_started",
+    "payment_status": "pending",
+    "document_status": "attached",
+    "attachment_status": "attached"
+  },
+  "business_context": {
+    "title": "Vendor invoice approval for Carton Box purchase",
+    "description": "Procurement vendor invoice sent to Finance for voucher, AP and bank payment.",
+    "purpose": "Vendor payment approval",
+    "needed_by_date": "2026-07-05"
+  },
+  "approval": {
+    "approval_required": true,
+    "approval_flow_key": "procurement_finance_approval",
+    "current_level": 1,
+    "approver_role": "finance_manager"
+  },
+  "amount_summary": {
+    "currency": "INR",
+    "subtotal_amount": 150000,
+    "tax_amount": 27000,
+    "gst_rate": 18,
+    "gst_type": "GST",
+    "total_amount": 177000,
+    "paid_amount": 0,
+    "balance_amount": 177000
+  },
+  "items": [
+    {
+      "line_no": 1,
+      "item_code": "ITM-00004",
+      "item_name": "Carton Box",
+      "description": "Procurement purchase item",
+      "uom": "Nos",
+      "requested_qty": 20,
+      "approved_qty": 20,
+      "unit_price": 7500,
+      "subtotal_amount": 150000,
+      "tax_amount": 27000,
+      "total_amount": 177000
+    }
+  ],
+  "documents": [
+    {
+      "document_type": "vendor_invoice",
+      "document_no": "INV-001",
+      "file_name": "vendor_invoice.pdf",
+      "file_path": "uploads/procurement/invoices/vendor_invoice.pdf",
+      "mime_type": "application/pdf",
+      "uploaded_by_module": "procurement",
+      "uploaded_by_user_id": 177,
+      "visibility": "source_and_target"
+    }
+  ],
+  "attachments": [
+    {
+      "attachment_type": "quotation",
+      "file_name": "quotation.pdf",
+      "file_path": "uploads/procurement/quotations/quotation.pdf",
+      "mime_type": "application/pdf",
+      "uploaded_by_module": "procurement"
+    }
+  ],
+  "callback": {
+    "reply_required": true,
+    "response_event_key": "finance.procurement.payment.completed",
+    "notify_source_module": true
+  },
+  "metadata": {
+    "created_from": "web",
+    "created_by_module": "procurement",
+    "created_by_user_id": 177,
+    "created_at": "2026-07-02 11:30:00",
+    "remarks": "Vendor invoice sent to Finance for approval and payment"
+  }
+}

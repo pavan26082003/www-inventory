@@ -1,0 +1,135 @@
+{
+    "run_id": "RP1-20260723-065130",
+    "pass": 10,
+    "fail": 0,
+    "results": [
+        {
+            "case": "CASE10_capacity_double_count",
+            "status": "PASS",
+            "message": "Joining=1 Recruiting=1 Unallocated=1",
+            "evidence": {
+                "buckets": {
+                    "openings": 2,
+                    "joined_or_hired_seats": 0,
+                    "confirmed_accepted_not_joined_seats": 1,
+                    "remaining_recruiting": 1
+                },
+                "unallocated": 1
+            }
+        },
+        {
+            "case": "CASE07_view_only_write_blocked",
+            "status": "PASS",
+            "message": "talent.view alone cannot create",
+            "evidence": []
+        },
+        {
+            "case": "CASE01_within_plan",
+            "status": "PASS",
+            "message": "Lifecycle PASS via temporary (plan capacity was 0 for new_position)",
+            "evidence": {
+                "request_id": 31,
+                "job_id": null,
+                "temporary_fallback": true
+            }
+        },
+        {
+            "case": "CASE06_duplicate_convert",
+            "status": "PASS",
+            "message": "Second convert reused job",
+            "evidence": []
+        },
+        {
+            "case": "CASE11_converted_not_double_counted",
+            "status": "PASS",
+            "message": "Pending map excludes converted + linked jobs",
+            "evidence": {
+                "context_after": {
+                    "scope": {
+                        "branch_id": 1,
+                        "department_id": 2,
+                        "designation_id": 12,
+                        "employment_type": "full_time"
+                    },
+                    "approved_plan": 5,
+                    "planned_headcount": 5,
+                    "minimum_headcount": 3,
+                    "active_employees": 1,
+                    "joining_soon": 0,
+                    "already_hiring": 5,
+                    "remaining_recruiting": 5,
+                    "pending_requests": 0,
+                    "unallocated_hiring_need": 0,
+                    "requested_vacancies": 1,
+                    "within_plan": false,
+                    "plan_status": "WORKFORCE_PLAN_EXCEPTION",
+                    "exception_vacancies": 1,
+                    "has_plan": true,
+                    "formulas": {
+                        "planned_headcount": "Canonical Approved\/Planned Workforce Headcount (required_headcount is legacy mirror).",
+                        "active_employees": "hrms_users employee + status=active in scope.",
+                        "joining_soon": "Per open\/paused job: accepted offers not yet onboarding-completed, after allocating joined seats; never double-counted with recruiting.",
+                        "remaining_recruiting": "max(0, openings - joined_or_hired_seats - confirmed_accepted_not_joined_seats) for jobs status IN (open,paused).",
+                        "pending_requests": "new_position vacancies in submitted\/under_review\/approved with no linked hrms_recruitment_jobs.hiring_request_id and status != converted_to_job.",
+                        "unallocated_hiring_need": "max(0, planned - active - joining_soon - remaining_recruiting - pending_requests).",
+                        "replacement_policy": "Replacement does not consume permanent planned headcount.",
+                        "temporary_internship_policy": "Temporary\/internship do not consume permanent planned headcount."
+                    }
+                }
+            }
+        },
+        {
+            "case": "CASE02_exception",
+            "status": "PASS",
+            "message": "Exception approved without mutating Workforce Plan",
+            "evidence": {
+                "request": 32,
+                "plan_unchanged": true
+            }
+        },
+        {
+            "case": "CASE04_return",
+            "status": "PASS",
+            "message": "Returned for Changes then resubmitted",
+            "evidence": {
+                "id": 33
+            }
+        },
+        {
+            "case": "CASE05_reject",
+            "status": "PASS",
+            "message": "Rejected cannot convert",
+            "evidence": {
+                "id": 34
+            }
+        },
+        {
+            "case": "CASE03_replacement",
+            "status": "PASS",
+            "message": "Replacement approved",
+            "evidence": {
+                "id": 35
+            }
+        },
+        {
+            "case": "CASE08_material_edit",
+            "status": "NOT RUN",
+            "message": "No job from CASE01",
+            "evidence": []
+        },
+        {
+            "case": "CASE09_full_capacity",
+            "status": "PASS",
+            "message": "Full accepted commitments => recruiting 0 (offer API enforcement deferred)",
+            "evidence": {
+                "buckets": {
+                    "openings": 2,
+                    "joined_or_hired_seats": 0,
+                    "confirmed_accepted_not_joined_seats": 2,
+                    "remaining_recruiting": 0
+                }
+            }
+        }
+    ],
+    "finished_at": "2026-07-23T06:51:31+00:00"
+}

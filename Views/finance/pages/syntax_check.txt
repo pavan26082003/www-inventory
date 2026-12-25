@@ -1,0 +1,11 @@
+accounts-payable.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/accounts-payable.php
+accounts-receivable.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/accounts-receivable.php
+assets.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/assets.php
+banking-cash.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/banking-cash.php
+budget-controls.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/budget-controls.php
+financial-reports.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/financial-reports.php
+general-ledger.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/general-ledger.php
+inventory.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/inventory.php
+payroll-finance.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/payroll-finance.php
+tax-management.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/tax-management.php
+settings.php: No syntax errors detected in /mnt/data/chart_internal_only_refine/settings.php

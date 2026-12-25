@@ -1,0 +1,52 @@
+:root {
+  --dms-erp-bg: #ffffff;
+  --dms-erp-soft: #f8fafc;
+  --dms-erp-border: #e5e7eb;
+  --dms-erp-text: #111827;
+  --dms-erp-muted: #64748b;
+  --dms-erp-accent: #5f27cd;
+  --dms-erp-danger: #b91c1c;
+  --dms-erp-ok: #166534;
+  --dms-erp-warning: #92400e;
+}
+.dms-erp-panel { background: var(--dms-erp-bg); border: 1px solid var(--dms-erp-border); border-radius: 8px; padding: 14px; color: var(--dms-erp-text); font-family: Outfit, Inter, Arial, sans-serif; box-shadow: 0 10px 30px rgba(15, 23, 42, .06); }
+.dms-erp-panel * { box-sizing: border-box; }
+.dms-erp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.dms-erp-head h3 { margin: 0; font-size: 16px; font-weight: 650; }
+.dms-erp-head p { margin: 3px 0 0; color: var(--dms-erp-muted); font-size: 12px; }
+.dms-erp-score { min-width: 78px; text-align: center; border: 1px solid var(--dms-erp-border); border-radius: 8px; padding: 8px; background: var(--dms-erp-soft); }
+.dms-erp-score strong { display: block; font-size: 18px; }
+.dms-erp-score span { color: var(--dms-erp-muted); font-size: 11px; }
+.dms-erp-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.dms-erp-metrics div { border: 1px solid var(--dms-erp-border); border-radius: 8px; padding: 9px 10px; background: var(--dms-erp-soft); }
+.dms-erp-metrics strong { display: block; font-size: 16px; }
+.dms-erp-metrics span { color: var(--dms-erp-muted); font-size: 11px; }
+.dms-erp-actions { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+.dms-erp-btn { border: 1px solid var(--dms-erp-border); background: var(--dms-erp-bg); border-radius: 6px; padding: 7px 11px; font-size: 12px; font-weight: 600; color: var(--dms-erp-text); text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.dms-erp-btn--primary { background: var(--dms-erp-accent); border-color: var(--dms-erp-accent); color: #fff; }
+.dms-erp-btn--ghost:hover { background: var(--dms-erp-soft); }
+.dms-erp-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 12px; }
+.dms-erp-grid h4 { margin: 0 0 8px; font-size: 13px; font-weight: 650; }
+.dms-erp-check-item, .dms-erp-doc { border: 1px solid var(--dms-erp-border); border-radius: 8px; padding: 9px; margin-bottom: 7px; background: var(--dms-erp-bg); }
+.dms-erp-check-item { display: flex; align-items: center; gap: 9px; }
+.dms-erp-check-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--dms-erp-muted); flex: 0 0 auto; }
+.dms-erp-check-dot.is-available { background: var(--dms-erp-ok); }
+.dms-erp-check-dot.is-missing { background: var(--dms-erp-danger); }
+.dms-erp-check-dot.is-optional { background: var(--dms-erp-warning); }
+.dms-erp-check-body { min-width: 0; flex: 1; }
+.dms-erp-check-body strong, .dms-erp-doc strong { display: block; font-size: 12px; font-weight: 650; }
+.dms-erp-check-body small, .dms-erp-doc span { color: var(--dms-erp-muted); font-size: 11px; }
+.dms-erp-chip { display: inline-flex; align-items: center; border: 1px solid var(--dms-erp-border); border-radius: 5px; padding: 2px 6px; font-size: 10px; font-weight: 650; background: var(--dms-erp-soft); color: var(--dms-erp-text); }
+.dms-erp-chip--available { color: var(--dms-erp-ok); }
+.dms-erp-chip--missing { color: var(--dms-erp-danger); }
+.dms-erp-chip--security { color: var(--dms-erp-accent); }
+.dms-erp-doc { display: flex; justify-content: space-between; gap: 10px; }
+.dms-erp-doc-main { min-width: 0; }
+.dms-erp-doc-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.dms-erp-doc-actions { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+.dms-erp-empty { border: 1px dashed var(--dms-erp-border); color: var(--dms-erp-muted); border-radius: 8px; padding: 14px; font-size: 12px; background: var(--dms-erp-soft); }
+.dms-erp-loading { display: flex; align-items: center; gap: 9px; color: var(--dms-erp-muted); font-size: 13px; }
+.dms-erp-spinner { width: 16px; height: 16px; border: 2px solid var(--dms-erp-border); border-top-color: var(--dms-erp-accent); border-radius: 999px; animation: dmsErpSpin .9s linear infinite; }
+.dms-erp-panel--error { border-color: rgba(185, 28, 28, .3); color: var(--dms-erp-danger); }
+@keyframes dmsErpSpin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) { .dms-erp-grid, .dms-erp-metrics { grid-template-columns: 1fr; } .dms-erp-head, .dms-erp-doc { flex-direction: column; } .dms-erp-actions { justify-content: flex-start; } }

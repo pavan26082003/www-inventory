@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-08-07T09:52:00+00:00",
+  "prefix": "EXIT-BROWSER-UAT-20260807",
+  "urls": {
+    "signin": "http://localhost/index.php/signin",
+    "sign_out": "http://localhost/index.php/signin/sign_out",
+    "hrms_admin": "http://localhost/index.php/hrms/admin",
+    "exit_dashboard": "http://localhost/index.php/hrms/admin/page/exit-dashboard"
+  },
+  "clicks": [],
+  "privacy": {},
+  "defects": [],
+  "nav": {}
+}

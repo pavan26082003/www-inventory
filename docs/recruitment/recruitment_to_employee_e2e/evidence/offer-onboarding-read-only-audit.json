@@ -1,0 +1,128 @@
+{
+    "generated_at": "2026-07-31T09:23:21+00:00",
+    "php_version": "8.2.31",
+    "mode": "read-only",
+    "counts": {
+        "PASS": 14,
+        "FAIL": 0,
+        "NOT_RUN": 2,
+        "KNOWN_EXCEPTION": 1
+    },
+    "results": [
+        {
+            "case": "TEMPLATE_SANITIZER",
+            "status": "PASS",
+            "message": "Dangerous elements, attributes, URLs, and styles were removed.",
+            "evidence": {
+                "clean_html": "<p style=\"color:#123\">Hello {{candidate_name}}</p><a>bad</a>"
+            }
+        },
+        {
+            "case": "MERGE_ESCAPING",
+            "status": "PASS",
+            "message": "Candidate-controlled merge values are HTML escaped.",
+            "evidence": []
+        },
+        {
+            "case": "ACTIVE_TEMPLATE_MERGE_FIELDS",
+            "status": "PASS",
+            "message": "The active today and initial-employment-stage merge fields render deterministically.",
+            "evidence": []
+        },
+        {
+            "case": "UNKNOWN_MERGE_FIELD",
+            "status": "PASS",
+            "message": "Unsupported merge fields are rejected.",
+            "evidence": []
+        },
+        {
+            "case": "VIEW_ONLY_WRITE_DENIAL",
+            "status": "PASS",
+            "message": "talent.view alone cannot mutate onboarding or convert a candidate.",
+            "evidence": []
+        },
+        {
+            "case": "EXPLICIT_CONVERSION_PERMISSION",
+            "status": "PASS",
+            "message": "Conversion requires its explicit permission (or Recruitment administrator authority).",
+            "evidence": []
+        },
+        {
+            "case": "ROUTE_DECLARATIONS",
+            "status": "PASS",
+            "message": "Admin document, public response, and centralized readiness routes are declared.",
+            "evidence": []
+        },
+        {
+            "case": "PUBLIC_RESPONSE_HEADERS",
+            "status": "PASS",
+            "message": "Public offer response endpoint declares no-store and browser isolation headers.",
+            "evidence": []
+        },
+        {
+            "case": "NO_NATIVE_PROMPT_WORKFLOWS",
+            "status": "PASS",
+            "message": "Operational actions use governed forms/dialogs rather than prompt-driven writes.",
+            "evidence": []
+        },
+        {
+            "case": "BRAND_SCOPED_READ_SOURCES",
+            "status": "PASS",
+            "message": "Onboarding and checklist reads include current-brand ownership joins.",
+            "evidence": []
+        },
+        {
+            "case": "OFFER_TEMPLATE_GOVERNANCE",
+            "status": "PASS",
+            "message": "Template preview, duplicate, merge-field discovery, brand-scoped updates, and status preservation are present.",
+            "evidence": []
+        },
+        {
+            "case": "GOVERNED_SCHEMA",
+            "status": "PASS",
+            "message": "Reviewed governed schema is present.",
+            "evidence": {
+                "required_columns_present": 21,
+                "required_columns_expected": 21,
+                "versions_tables_present": 2,
+                "versions_tables_expected": 2
+            }
+        },
+        {
+            "case": "LIVE_LINEAGE_INVARIANTS",
+            "status": "PASS",
+            "message": "No duplicate onboarding offer or cross-brand offer lineage rows detected.",
+            "evidence": {
+                "duplicate_onboarding_by_offer": 0,
+                "offer_lineage_mismatch": 0
+            }
+        },
+        {
+            "case": "LIVE_LEGACY_EXCEPTIONS",
+            "status": "KNOWN_EXCEPTION",
+            "message": "Pre-existing accepted-offer and legacy-onboarding exceptions require owner review; no automatic repair was attempted.",
+            "evidence": {
+                "accepted_offers_without_handoff": 5,
+                "onboarding_without_accepted_offer": 2
+            }
+        },
+        {
+            "case": "GOVERNED_FIXTURE_E2E",
+            "status": "NOT_RUN",
+            "message": "Write-mode fixture execution is not enabled by this read-only audit harness.",
+            "evidence": []
+        },
+        {
+            "case": "REVIEWED_SQL_SET",
+            "status": "PASS",
+            "message": "Precheck, apply, verify, and deliberately guarded rollback scripts are present.",
+            "evidence": []
+        },
+        {
+            "case": "PHP_7_4_33_RUNTIME",
+            "status": "NOT_RUN",
+            "message": "Exact PHP 7.4.33 is unavailable; current CLI is 8.2.31.",
+            "evidence": []
+        }
+    ]
+}

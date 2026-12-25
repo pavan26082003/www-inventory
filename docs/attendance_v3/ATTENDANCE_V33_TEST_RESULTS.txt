@@ -1,0 +1,39 @@
+Attendance V3.3 local probe
+Command: php tests/hrms/attendance_v33_external_api_probe.php
+Host: http://127.0.0.1/index.php
+Date: 2026-11-12
+No enrollment, revocation, or punch was written.
+attendance_events stayed 4. Active enrollment for attendance user 2 stayed 7.
+
+PASSED
+- Missing token on face-images: HTTP 401 MISSING_API_TOKEN JSON
+- Invalid token on photo: HTTP 401 INVALID_API_TOKEN JSON
+- Read-only token face image: HTTP 403 PERMISSION_DENIED
+- Read-only token revoke: HTTP 403 PERMISSION_DENIED
+- brand_id override on face-images: HTTP 403 OUT_OF_SCOPE
+- GET face status for 3302: HTTP 200, sample_count 3, no path or descriptor
+- GET face-images for 3302: HTTP 200, samples 1, 2, 3, no storage path
+- GET face-images/1, /2, /3: HTTP 200 image/jpeg, sizes 58083, 58526, 58806, JPEG magic bytes
+- Face JPEG Cache-Control: no-store
+- Sample 9: HTTP 422 VALIDATION_FAILED
+- Unknown employee photo: HTTP 404 EMPLOYEE_NOT_IN_SCOPE JSON
+- Employee 3302 profile photo: HTTP 404 application/json (no managed photo; not an HTML login page)
+- GET punches 2026-11-11 employee 3302: HTTP 200 punch_event, 2 rows, only employee 3302
+- Punch range over 31 days: HTTP 422 DATE_RANGE_TOO_LARGE
+- Windows image path on enroll: HTTP 422 VALIDATION_FAILED
+- Stored-template verify: HTTP 200 matched, punch_recorded false
+- Admin employees without cookie: HTTP 401
+- Device employees without key: HTTP 401
+- Additional route checks without a token: register, revoke, employees, and records returned HTTP 401 JSON
+- Enrollment id and punch count unchanged
+
+FAILED
+- None.
+
+UNTESTED
+- Authorized DELETE revoke. It would revoke employee 3302.
+- A successful punch and a repeated client_event_id write. The existing punch service still enforces that idempotency; this probe did not create a punch.
+- POST register with a valid token. It was not called, so no registration row was rewritten.
+- replace true enrollment.
+- HTTPS_REQUIRED on a non-local host.
+- Clean URL without /index.php. Apache still returns the AMPPS HTML 404 for that form. Use /index.php locally.

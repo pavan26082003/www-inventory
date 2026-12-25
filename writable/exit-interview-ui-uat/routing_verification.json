@@ -1,0 +1,102 @@
+{
+    "prefix": "EXIT-INTERVIEW-UI-UAT-20260811-044422-",
+    "counts": {
+        "PASS": 14,
+        "FAIL": 0,
+        "NOT_RUN": 0
+    },
+    "results": [
+        {
+            "case": "SHELL_ROUTE_EXIT_CASE_INTERVIEW",
+            "status": "PASS",
+            "message": "hrms.js ROUTES registers exit-case-interview (prevents #dashboard fallback).",
+            "evidence": []
+        },
+        {
+            "case": "SHELL_ROUTE_TITLE_EXIT_INTERVIEW",
+            "status": "PASS",
+            "message": "Shell route title uses Exit Interview.",
+            "evidence": []
+        },
+        {
+            "case": "SHELL_ALL_CASE_ROUTES",
+            "status": "PASS",
+            "message": "All case workspace hashes registered in ROUTES.",
+            "evidence": []
+        },
+        {
+            "case": "PARTIAL_MAP_ALL_CASE_ROUTES",
+            "status": "PASS",
+            "message": "All case hashes map to exit\/dashboard partial.",
+            "evidence": []
+        },
+        {
+            "case": "TAB_LABEL_EXIT_INTERVIEW",
+            "status": "PASS",
+            "message": "Case workspace tab label renamed to Exit Interview.",
+            "evidence": []
+        },
+        {
+            "case": "PANEL_HEADING_EXIT_INTERVIEW",
+            "status": "PASS",
+            "message": "Interview panel heading uses Exit Interview.",
+            "evidence": []
+        },
+        {
+            "case": "CASE_TAB_CLICK_STOPS_SHELL",
+            "status": "PASS",
+            "message": "Case-tab clicks preventDefault\/stopPropagation and sync hash via replaceState.",
+            "evidence": []
+        },
+        {
+            "case": "SYSTEM_CONTROLLED_CTA_COPY",
+            "status": "PASS",
+            "message": "System-controlled clearance tasks show non-interactive status instead of Complete.",
+            "evidence": []
+        },
+        {
+            "case": "SETTLEMENT_DRAFT_NO_MARK_SETTLED",
+            "status": "PASS",
+            "message": "Mark settled is gated to approved settlement status in UI.",
+            "evidence": []
+        },
+        {
+            "case": "SETTLEMENT_NO_DEFAULT_PAID",
+            "status": "PASS",
+            "message": "Settlement payment form does not default outcome to Paid or mode to Bank transfer.",
+            "evidence": []
+        },
+        {
+            "case": "SETTLEMENT_CLEARANCE_HINT",
+            "status": "PASS",
+            "message": "UI explains intentional separate payroll clearance confirmation after settlement.",
+            "evidence": []
+        },
+        {
+            "case": "CONTROLLER_INTERVIEW_ACL",
+            "status": "PASS",
+            "message": "exit-case-interview page ACL includes case view permissions.",
+            "evidence": []
+        },
+        {
+            "case": "INTERVIEW_PRIVACY_REDACT",
+            "status": "PASS",
+            "message": "Employee-safe redaction strips HR-only fields.",
+            "evidence": []
+        },
+        {
+            "case": "REAL_CASE_READ_ONLY",
+            "status": "PASS",
+            "message": "Harness did not mutate EXIT-2026-000650 (status=offboarding_active, interview_rows=1).",
+            "evidence": {
+                "case": {
+                    "id": 650,
+                    "status": "offboarding_active",
+                    "version_no": 7,
+                    "updated_at": "2026-08-11 01:34:31"
+                }
+            }
+        }
+    ],
+    "finished_at": "2026-08-13T04:44:22+00:00"
+}

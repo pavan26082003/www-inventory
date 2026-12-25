@@ -1,0 +1,13 @@
+-- Exit Request intake verify
+
+SELECT COLUMN_TYPE AS request_status_enum
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = DATABASE()
+  AND TABLE_NAME = 'hrms_requests'
+  AND COLUMN_NAME = 'status';
+
+SELECT INDEX_NAME, NON_UNIQUE, COLUMN_NAME
+FROM INFORMATION_SCHEMA.STATISTICS
+WHERE TABLE_SCHEMA = DATABASE()
+  AND TABLE_NAME = 'hrms_exit_records'
+  AND INDEX_NAME = 'uq_hrms_exit_source_request';

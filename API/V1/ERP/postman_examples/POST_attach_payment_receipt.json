@@ -1,0 +1,25 @@
+{
+  "module": "finance",
+  "uploaded_by_user_id": 177,
+  "documents": [
+    {
+      "document_type": "payment_receipt",
+      "document_no": "RCP-20260702-0001",
+      "file_name": "RCP-20260702-0001.pdf",
+      "file_path": "uploads/finance/receipts/RCP-20260702-0001.pdf",
+      "mime_type": "application/pdf",
+      "uploaded_by_module": "finance",
+      "uploaded_by_user_id": 177,
+      "visibility": "source_and_target"
+    }
+  ],
+  "attachments": [
+    {
+      "attachment_type": "bank_confirmation",
+      "file_name": "bank_confirmation.json",
+      "file_path": "uploads/finance/bank/bank_confirmation.json",
+      "mime_type": "application/json",
+      "uploaded_by_module": "finance"
+    }
+  ]
+}

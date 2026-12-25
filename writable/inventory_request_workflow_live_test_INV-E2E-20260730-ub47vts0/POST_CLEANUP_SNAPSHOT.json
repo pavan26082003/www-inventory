@@ -1,0 +1,18 @@
+﻿{
+    "run_id":  "INV-E2E-20260730-ub47vts0",
+    "captured_at":  "2026-07-30T12:28:36.6553606+05:30",
+    "note":  "No cleanup required — no test mutations occurred.",
+    "brand_counts":  {
+                         "erp_requests":  128,
+                         "supply_plans":  3,
+                         "reservations":  8,
+                         "outbound":  1,
+                         "vouchers":  98,
+                         "voucher_items":  105,
+                         "ledger":  111,
+                         "allocations":  0,
+                         "packages":  0
+                     },
+    "difference_from_pre_test":  "all zeros (no operations)",
+    "remaining_test_record_count":  0
+}

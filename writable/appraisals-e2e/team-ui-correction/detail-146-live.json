@@ -1,0 +1,436 @@
+{
+    "id": 146,
+    "brand_id": 1,
+    "branch_id": 1,
+    "department_id": 1,
+    "designation_id": 1,
+    "cycle_id": 4,
+    "employee_user_id": 41,
+    "reviewer_user_id": 1,
+    "hr_owner_user_id": 1,
+    "status": "self_submitted",
+    "self_submitted_at": "2026-07-22 00:12:49",
+    "manager_submitted_at": null,
+    "finalized_at": null,
+    "published_at": null,
+    "created_at": "2026-07-22 00:11:00",
+    "updated_at": "2026-07-22 00:12:49",
+    "workflow_revision": 1,
+    "revision_no": 1,
+    "supersedes_id": null,
+    "superseded_by_id": null,
+    "superseded_at": null,
+    "superseded_by_user_id": null,
+    "reopen_reason": null,
+    "cycle_code": "APP-CYC-ENT-E2E-TEST2",
+    "cycle_name": "New Test",
+    "cycle_type": "half_yearly",
+    "review_period_start": "2026-07-21",
+    "review_period_end": "2026-07-25",
+    "self_review_start": "2026-07-22",
+    "self_review_due": "2026-07-23",
+    "manager_review_start": "2026-07-24",
+    "manager_review_due": "2026-07-25",
+    "cycle_status": "published",
+    "template_id": 6,
+    "template_code": "APP-ENT-PRODUCTION-FIELD-V1",
+    "template_name": "Enterprise Production \/ Field Staff Review",
+    "template_description": "Production and field employee appraisal with output, quality, safety, attendance, evidence, and manager calibration.",
+    "rating_scale_json": "{\"max\": 5, \"min\": 1, \"type\": \"rating_5\", \"anchor_source\": \"settings\", \"anchor_profile\": \"default\"}",
+    "employee_name": "Balaji Kumar",
+    "employee_code": "EMP0077",
+    "work_email": "balasai006@gmail.com",
+    "reviewer_name": "Praful Shah",
+    "department_name": "Production",
+    "designation_name": "Production Manager",
+    "employee_external_user_id": 0,
+    "employee_factor_user_id": 0,
+    "status_label": "Self Submitted",
+    "cycle_type_label": "Half Yearly",
+    "can_review": true,
+    "review_period_start_label": "Jul 21, 2026",
+    "review_period_end_label": "Jul 25, 2026",
+    "self_review_due_label": "Jul 23, 2026",
+    "manager_review_start_label": "Jul 24, 2026",
+    "manager_review_due_label": "Jul 25, 2026",
+    "self_submitted_at_label": "Jul 22, 2026 12:12 AM",
+    "manager_submitted_at_label": "Not set",
+    "self_review_submitted_at_label": "Not set",
+    "manager_review_submitted_at_label": "Not set",
+    "published_at_label": "Not set",
+    "created_at_label": "Jul 22, 2026 12:11 AM",
+    "updated_at_label": "Jul 22, 2026 12:12 AM",
+    "is_overdue": false,
+    "self_review": {
+        "id": 41,
+        "brand_id": 1,
+        "cycle_id": 4,
+        "assignment_id": 146,
+        "review_type": "self",
+        "reviewer_user_id": 41,
+        "overall_rating": "10.00",
+        "overall_score": "10.00",
+        "strengths": "",
+        "improvement_areas": "",
+        "comments": "",
+        "recommendation_json": "[]",
+        "status": "submitted",
+        "submitted_at": "2026-07-22 00:12:49",
+        "created_at": "2026-07-22 00:12:06",
+        "updated_at": "2026-07-22 00:12:49",
+        "workflow_revision": 1,
+        "revision_no": 1,
+        "supersedes_id": null,
+        "superseded_by_id": null,
+        "superseded_at": null,
+        "superseded_by_user_id": null
+    },
+    "manager_review": {
+        "id": 0,
+        "status": "not_started",
+        "overall_rating": null,
+        "overall_score": null,
+        "comments": "",
+        "strengths": "",
+        "improvement_areas": "",
+        "recommendation_json": []
+    },
+    "rating_scale": {
+        "type": "rating_10",
+        "min": 1,
+        "max": 10,
+        "labels": {
+            "1": "Critical Improvement",
+            "3": "Needs Development",
+            "5": "Meets Expectations",
+            "7": "Exceeds Expectations",
+            "9": "Outstanding"
+        },
+        "anchors": [
+            {
+                "value": 1,
+                "label": "Critical Improvement",
+                "description": "1-2",
+                "score_pct": 10
+            },
+            {
+                "value": 2,
+                "label": "Rating 2",
+                "description": "",
+                "score_pct": null
+            },
+            {
+                "value": 3,
+                "label": "Needs Development",
+                "description": "3-4",
+                "score_pct": 30
+            },
+            {
+                "value": 4,
+                "label": "Rating 4",
+                "description": "",
+                "score_pct": null
+            },
+            {
+                "value": 5,
+                "label": "Meets Expectations",
+                "description": "5-6",
+                "score_pct": 50
+            },
+            {
+                "value": 6,
+                "label": "Rating 6",
+                "description": "",
+                "score_pct": null
+            },
+            {
+                "value": 7,
+                "label": "Exceeds Expectations",
+                "description": "7-8",
+                "score_pct": 70
+            },
+            {
+                "value": 8,
+                "label": "Rating 8",
+                "description": "",
+                "score_pct": null
+            },
+            {
+                "value": 9,
+                "label": "Outstanding",
+                "description": "9-10",
+                "score_pct": 90
+            },
+            {
+                "value": 10,
+                "label": "Rating 10",
+                "description": "",
+                "score_pct": null
+            }
+        ],
+        "source": "cycle_snapshot",
+        "valid": true,
+        "error": "",
+        "cycle_status": "published"
+    },
+    "manager_overall_rating_required": true,
+    "lock_reason": {
+        "code": "editable",
+        "title": "Ready for Manager Review",
+        "message": "The employee self review is submitted and the manager review is open."
+    },
+    "self_sections": [
+        {
+            "section_id": null,
+            "section_key": "name:production \/ field output",
+            "section_name": "Production \/ Field Output",
+            "section_order": 0,
+            "question_count": 1,
+            "total_weight": 25,
+            "questions": [
+                {
+                    "template_question_id": 19,
+                    "question_id": 19,
+                    "section_name": "Production \/ Field Output",
+                    "question_key": "APP-ENT-PROD-OUTPUT-TARGET",
+                    "question_text": "Enter planned output \/ route target, actual achieved, variance, and attach proof.",
+                    "question_type": "kra",
+                    "question_type_label": "Kra",
+                    "audience": "employee",
+                    "is_required": 1,
+                    "weight_pct": 25,
+                    "sort_order": 10,
+                    "options": [],
+                    "meta": {
+                        "section_type": "kra_goals",
+                        "target_label": "Planned output \/ route",
+                        "measurement_unit": "units \/ tasks \/ visits",
+                        "evidence_required": 1
+                    },
+                    "section_type": "kra_goals",
+                    "evidence_required": 1,
+                    "answer": {
+                        "rating_value": 10,
+                        "answer_text": "Best",
+                        "answer_json": {
+                            "actual_value": "122",
+                            "variance_note": "100",
+                            "evidence_count": 1,
+                            "evidence_files": [
+                                {
+                                    "id": 3,
+                                    "brand_id": 1,
+                                    "cycle_id": 4,
+                                    "assignment_id": 146,
+                                    "review_id": 0,
+                                    "employee_user_id": 41,
+                                    "factor_user_id": 2,
+                                    "question_id": 19,
+                                    "file_uuid": "fe7fbf1e-18e2-484d-9a46-48dc7be3669c",
+                                    "original_name": "HRMS User Manual.docx",
+                                    "stored_name": "evidence_q19_20260722001201_fe7fbf1e18e2.docx",
+                                    "file_path": "files\/users\/2\/hrms\/appraisals\/evidence\/146\/19\/evidence_q19_20260722001201_fe7fbf1e18e2.docx",
+                                    "file_url": "files\/users\/2\/hrms\/appraisals\/evidence\/146\/19\/evidence_q19_20260722001201_fe7fbf1e18e2.docx",
+                                    "mime_type": "application\/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                    "extension": "docx",
+                                    "size_bytes": 17050,
+                                    "size_label": "16.7 KB",
+                                    "uploaded_by_user_id": 41,
+                                    "uploaded_at": "2026-07-22 00:12:01",
+                                    "status": "active"
+                                }
+                            ]
+                        }
+                    },
+                    "is_answered": true,
+                    "evidence_files": [
+                        {
+                            "id": 3,
+                            "brand_id": 1,
+                            "cycle_id": 4,
+                            "assignment_id": 146,
+                            "review_id": 0,
+                            "employee_user_id": 41,
+                            "factor_user_id": 2,
+                            "question_id": 19,
+                            "file_uuid": "fe7fbf1e-18e2-484d-9a46-48dc7be3669c",
+                            "original_name": "HRMS User Manual.docx",
+                            "stored_name": "evidence_q19_20260722001201_fe7fbf1e18e2.docx",
+                            "file_path": "files\/users\/2\/hrms\/appraisals\/evidence\/146\/19\/evidence_q19_20260722001201_fe7fbf1e18e2.docx",
+                            "file_url": "files\/users\/2\/hrms\/appraisals\/evidence\/146\/19\/evidence_q19_20260722001201_fe7fbf1e18e2.docx",
+                            "mime_type": "application\/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                            "extension": "docx",
+                            "size_bytes": 17050,
+                            "size_label": "16.7 KB",
+                            "uploaded_by_user_id": 41,
+                            "uploaded_at": "2026-07-22 00:12:01",
+                            "status": "active"
+                        }
+                    ],
+                    "evidence_count": 1
+                }
+            ]
+        },
+        {
+            "section_id": null,
+            "section_key": "name:attendance & field exceptions",
+            "section_name": "Attendance & Field Exceptions",
+            "section_order": 1,
+            "question_count": 1,
+            "total_weight": 15,
+            "questions": [
+                {
+                    "template_question_id": 20,
+                    "question_id": 20,
+                    "section_name": "Attendance & Field Exceptions",
+                    "question_key": "APP-ENT-PROD-DELAY-REASON",
+                    "question_text": "Explain delays, field issues, material\/tool issues, travel issues, or supervisor approvals.",
+                    "question_type": "text",
+                    "question_type_label": "Text",
+                    "audience": "employee",
+                    "is_required": 0,
+                    "weight_pct": 15,
+                    "sort_order": 20,
+                    "options": [],
+                    "meta": {
+                        "section_type": "attendance",
+                        "evidence_required": 1
+                    },
+                    "section_type": "attendance",
+                    "evidence_required": 1,
+                    "answer": {
+                        "rating_value": null,
+                        "answer_text": "Test Game",
+                        "answer_json": {
+                            "evidence_note": "dsfasdf",
+                            "evidence_count": 1,
+                            "evidence_files": [
+                                {
+                                    "id": 4,
+                                    "brand_id": 1,
+                                    "cycle_id": 4,
+                                    "assignment_id": 146,
+                                    "review_id": 41,
+                                    "employee_user_id": 41,
+                                    "factor_user_id": 2,
+                                    "question_id": 20,
+                                    "file_uuid": "8a8ba49d-b537-4194-b7a4-e315f28e37ac",
+                                    "original_name": "HRMS Appraisals Module.docx",
+                                    "stored_name": "evidence_q20_20260722001229_8a8ba49db537.docx",
+                                    "file_path": "files\/users\/2\/hrms\/appraisals\/evidence\/146\/20\/evidence_q20_20260722001229_8a8ba49db537.docx",
+                                    "file_url": "files\/users\/2\/hrms\/appraisals\/evidence\/146\/20\/evidence_q20_20260722001229_8a8ba49db537.docx",
+                                    "mime_type": "application\/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                                    "extension": "docx",
+                                    "size_bytes": 25185,
+                                    "size_label": "24.6 KB",
+                                    "uploaded_by_user_id": 41,
+                                    "uploaded_at": "2026-07-22 00:12:29",
+                                    "status": "active"
+                                }
+                            ]
+                        }
+                    },
+                    "is_answered": true,
+                    "evidence_files": [
+                        {
+                            "id": 4,
+                            "brand_id": 1,
+                            "cycle_id": 4,
+                            "assignment_id": 146,
+                            "review_id": 41,
+                            "employee_user_id": 41,
+                            "factor_user_id": 2,
+                            "question_id": 20,
+                            "file_uuid": "8a8ba49d-b537-4194-b7a4-e315f28e37ac",
+                            "original_name": "HRMS Appraisals Module.docx",
+                            "stored_name": "evidence_q20_20260722001229_8a8ba49db537.docx",
+                            "file_path": "files\/users\/2\/hrms\/appraisals\/evidence\/146\/20\/evidence_q20_20260722001229_8a8ba49db537.docx",
+                            "file_url": "files\/users\/2\/hrms\/appraisals\/evidence\/146\/20\/evidence_q20_20260722001229_8a8ba49db537.docx",
+                            "mime_type": "application\/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                            "extension": "docx",
+                            "size_bytes": 25185,
+                            "size_label": "24.6 KB",
+                            "uploaded_by_user_id": 41,
+                            "uploaded_at": "2026-07-22 00:12:29",
+                            "status": "active"
+                        }
+                    ],
+                    "evidence_count": 1
+                }
+            ]
+        }
+    ],
+    "manager_sections": [
+        {
+            "section_id": null,
+            "section_key": "name:manager feedback",
+            "section_name": "Manager Feedback",
+            "section_order": 0,
+            "question_count": 1,
+            "total_weight": 30,
+            "questions": [
+                {
+                    "template_question_id": 21,
+                    "question_id": 21,
+                    "section_name": "Manager Feedback",
+                    "question_key": "APP-ENT-PROD-MGR-QUALITY",
+                    "question_text": "Rate quality, rework control, safety discipline, and route\/task completion reliability.",
+                    "question_type": "rating_5",
+                    "question_type_label": "Rating 5",
+                    "audience": "manager",
+                    "is_required": 1,
+                    "weight_pct": 30,
+                    "sort_order": 30,
+                    "options": [],
+                    "meta": {
+                        "section_type": "manager_feedback",
+                        "evidence_required": 0
+                    },
+                    "section_type": "manager_feedback",
+                    "evidence_required": 0,
+                    "answer": {
+                        "rating_value": null,
+                        "answer_text": "",
+                        "answer_json": []
+                    },
+                    "is_answered": false
+                }
+            ]
+        }
+    ],
+    "manager_question_count": 1,
+    "manager_answered_count": 0,
+    "self_answered_count": 2,
+    "self_question_count": 2,
+    "can_submit_to_hr": true,
+    "progress_pct": 0,
+    "attendance_evidence": {
+        "has_data": false,
+        "source": "",
+        "period_start": "2026-07-21",
+        "period_end": "2026-07-25",
+        "period_label": "Jul 21, 2026 \u2013 Jul 25, 2026",
+        "working_days": 0,
+        "total_days": 0,
+        "present_days": 0,
+        "late_days": 0,
+        "absent_days": 0,
+        "leave_days": 0,
+        "half_day_days": 0,
+        "missed_punch_days": 0,
+        "manual_days": 0,
+        "correction_days": 0,
+        "week_off_days": 0,
+        "holiday_days": 0,
+        "work_hours": 0,
+        "overtime_hours": 0,
+        "late_hours": 0,
+        "attendance_percentage": 0,
+        "punctuality_score": 0,
+        "absence_score": 0,
+        "punch_accuracy_score": 0,
+        "attendance_evidence_score": 0,
+        "risk_level": "none",
+        "message": "No attendance records found for this appraisal period."
+    }
+}

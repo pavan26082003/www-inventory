@@ -1,0 +1,323 @@
+{
+    "run_id": "INV-SUP-E2E-20261002-115932-3c45cf",
+    "prefix": "INV-SUP-E2E-3c45cf-",
+    "started_at": "2026-10-02T11:59:32-05:00",
+    "finished_at": "2026-10-02T12:01:19-05:00",
+    "clones": {
+        "inventory": "inventory_sup_e2e_20261002_115932"
+    },
+    "live_databases": [
+        "inventory_db"
+    ],
+    "commands": [
+        "cmd \/c \"\"C:\\Program Files\\Ampps\\mysql\\bin\\mysqldump.exe\" -h127.0.0.1 -uroot -pmysql --single-transaction --routines --triggers --set-gtid-purged=OFF inventory_db > \"C:\\Users\\ADMIN\\AppData\\Local\\Temp\\inventory_sup_e2e_20261002_115932.sql\"\"",
+        "cmd \/c \"\"C:\\Program Files\\Ampps\\mysql\\bin\\mysql.exe\" -h127.0.0.1 -uroot -pmysql inventory_sup_e2e_20261002_115932 < \"C:\\Users\\ADMIN\\AppData\\Local\\Temp\\inventory_sup_e2e_20261002_115932.sql\"\""
+    ],
+    "live_before": {
+        "inventory": {
+            "schema": "inventory_db",
+            "inventory_stock_vouchers": {
+                "count": 3722
+            },
+            "inventory_stock_voucher_items": {
+                "count": 3840
+            },
+            "inventory_stock_ledger": {
+                "count": 3934
+            },
+            "inventory_items": {
+                "count": 1335
+            },
+            "inventory_batches": {
+                "count": 34
+            },
+            "inventory_serial_numbers": {
+                "count": 111
+            },
+            "inventory_inbound_deliveries": {
+                "count": 4
+            },
+            "inventory_outbound_dispatches": {
+                "count": 2
+            },
+            "inventory_outbound_demands": {
+                "count": 0
+            },
+            "inventory_reservations": {
+                "count": 1
+            },
+            "inventory_outbound_execution_allocations": {
+                "count": 1
+            },
+            "inventory_putaway_tasks": {
+                "count": 4
+            },
+            "inventory_putaway_allocations": {
+                "count": 5
+            },
+            "inventory_stock_balances": {
+                "count": 1333,
+                "on_hand": 208375,
+                "reserved": 1,
+                "available": 208360
+            }
+        }
+    },
+    "live_after": {
+        "inventory": {
+            "schema": "inventory_db",
+            "inventory_stock_vouchers": {
+                "count": 3722
+            },
+            "inventory_stock_voucher_items": {
+                "count": 3840
+            },
+            "inventory_stock_ledger": {
+                "count": 3934
+            },
+            "inventory_items": {
+                "count": 1335
+            },
+            "inventory_batches": {
+                "count": 34
+            },
+            "inventory_serial_numbers": {
+                "count": 111
+            },
+            "inventory_inbound_deliveries": {
+                "count": 4
+            },
+            "inventory_outbound_dispatches": {
+                "count": 2
+            },
+            "inventory_outbound_demands": {
+                "count": 0
+            },
+            "inventory_reservations": {
+                "count": 1
+            },
+            "inventory_outbound_execution_allocations": {
+                "count": 1
+            },
+            "inventory_putaway_tasks": {
+                "count": 4
+            },
+            "inventory_putaway_allocations": {
+                "count": 5
+            },
+            "inventory_stock_balances": {
+                "count": 1333,
+                "on_hand": 208375,
+                "reserved": 1,
+                "available": 208360
+            }
+        }
+    },
+    "cleanup": [
+        "DROP DATABASE IF EXISTS inventory_sup_e2e_20261002_115932"
+    ],
+    "scenarios": [
+        {
+            "id": "OS-02-A",
+            "title": "Batch-controlled opening stock + idempotency + no duplicate custody",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "voucher_id": 3910,
+                "batch_id": 38,
+                "batch_no": "INV-SUP-E2E-3c45cf-LOT-A1",
+                "on_hand": 12
+            }
+        },
+        {
+            "id": "OS-02-B",
+            "title": "Expiry-controlled opening + invalid\/missing\/expired rejection",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "voucher_id": 3912,
+                "batch_id": 39,
+                "expiry_date": "2027-03-31",
+                "already_expired_policy": "rejected during opening-stock posting"
+            }
+        },
+        {
+            "id": "OS-02-C",
+            "title": "Serial-controlled opening stock + uniqueness + validation",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "voucher_id": 3913,
+                "serial_ids": [
+                    171,
+                    172,
+                    173
+                ],
+                "serials": [
+                    "INV-SUP-E2E-3c45cf-S1",
+                    "INV-SUP-E2E-3c45cf-S2",
+                    "INV-SUP-E2E-3c45cf-S3"
+                ]
+            }
+        },
+        {
+            "id": "OS-02-RECON",
+            "title": "Tracked opening stock reconciliation",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "voucher_without_lines": 0,
+                "line_without_ledger": 0,
+                "tracked_balance_without_identity": 0,
+                "serial_available_without_stock": 0,
+                "duplicate_serials": 0,
+                "expired_available": 0,
+                "opening_idempotent_dup_vouchers": 0
+            }
+        },
+        {
+            "id": "TR-02",
+            "title": "Controlled inter-warehouse transfer full custody chain + partial wave",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "demand_id": 2,
+                "dispatch_id": 66,
+                "dispatch2_id": 67,
+                "stock_out_voucher_id": 3916,
+                "inbound_id": 95,
+                "inbound2_id": 96,
+                "putaway_task_id": 5,
+                "source_before": 20,
+                "source_after": 10,
+                "dest_before": 0,
+                "dest_after": 10,
+                "same_warehouse_rejected_or_deferred": false
+            }
+        },
+        {
+            "id": "TR-02-RECON",
+            "title": "Controlled transfer reconciliation",
+            "classification": "runtime_e2e",
+            "status": "PASS",
+            "detail": "",
+            "evidence": {
+                "negative_stock": 0,
+                "duplicate_source_stockout": 0,
+                "orphan_inbound": 0,
+                "inbound_without_stockout": 0,
+                "open_reservation_after_complete": 0
+            }
+        }
+    ],
+    "runtime_e2e_passed": [
+        {
+            "id": "OS-02-A",
+            "title": "Batch-controlled opening stock + idempotency + no duplicate custody",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "OS-02-B",
+            "title": "Expiry-controlled opening + invalid\/missing\/expired rejection",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "OS-02-C",
+            "title": "Serial-controlled opening stock + uniqueness + validation",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "OS-02-RECON",
+            "title": "Tracked opening stock reconciliation",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "TR-02",
+            "title": "Controlled inter-warehouse transfer full custody chain + partial wave",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "TR-02-RECON",
+            "title": "Controlled transfer reconciliation",
+            "status": "PASS",
+            "detail": ""
+        }
+    ],
+    "runtime_e2e_failed": [],
+    "structural_passed": [],
+    "not_executed": [],
+    "failures": [],
+    "reconciliation": [],
+    "evidence": {
+        "OS-02-A": {
+            "voucher_id": 3910,
+            "batch_id": 38,
+            "batch_no": "INV-SUP-E2E-3c45cf-LOT-A1",
+            "on_hand": 12
+        },
+        "OS-02-B": {
+            "voucher_id": 3912,
+            "batch_id": 39,
+            "expiry_date": "2027-03-31",
+            "already_expired_policy": "rejected during opening-stock posting"
+        },
+        "OS-02-C": {
+            "voucher_id": 3913,
+            "serial_ids": [
+                171,
+                172,
+                173
+            ],
+            "serials": [
+                "INV-SUP-E2E-3c45cf-S1",
+                "INV-SUP-E2E-3c45cf-S2",
+                "INV-SUP-E2E-3c45cf-S3"
+            ]
+        },
+        "OS-02-RECON": {
+            "voucher_without_lines": 0,
+            "line_without_ledger": 0,
+            "tracked_balance_without_identity": 0,
+            "serial_available_without_stock": 0,
+            "duplicate_serials": 0,
+            "expired_available": 0,
+            "opening_idempotent_dup_vouchers": 0
+        },
+        "TR-02": {
+            "demand_id": 2,
+            "dispatch_id": 66,
+            "dispatch2_id": 67,
+            "stock_out_voucher_id": 3916,
+            "inbound_id": 95,
+            "inbound2_id": 96,
+            "putaway_task_id": 5,
+            "source_before": 20,
+            "source_after": 10,
+            "dest_before": 0,
+            "dest_after": 10,
+            "same_warehouse_rejected_or_deferred": false
+        },
+        "TR-02-RECON": {
+            "negative_stock": 0,
+            "duplicate_source_stockout": 0,
+            "orphan_inbound": 0,
+            "inbound_without_stockout": 0,
+            "open_reservation_after_complete": 0
+        }
+    },
+    "verdict": "Inventory automated custody coverage complete \u2014 ready for operator UAT",
+    "fixtures": {
+        "cloned_tables": 129
+    },
+    "live_unchanged": true
+}

@@ -1,0 +1,655 @@
+/**
+ * Finance → AMS enterprise visual parity (ams-enterprise-refactor).
+ * Loaded last. Presentation only.
+ */
+
+html,
+body,
+.finance-app-shell,
+button,
+input,
+select,
+textarea {
+  font-family: var(--erp-font, Inter, "Segoe UI", Roboto, Arial, sans-serif) !important;
+}
+
+body,
+.finance-app-shell {
+  background: var(--erp-page-bg) !important;
+  color: var(--erp-text) !important;
+  box-shadow: none !important;
+}
+
+.finance-sidebar {
+  background: var(--erp-sidebar-glass, #ffffff) !important;
+  border-right: 1px solid var(--erp-line) !important;
+  box-shadow: none !important;
+}
+
+.finance-brand,
+.finance-brand-card,
+.finance-company-card,
+.finance-company-switcher {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--erp-radius-card) !important;
+}
+
+.finance-brand-mark,
+.finance-user-avatar,
+.finance-company-avatar,
+.finance-company-option-mark {
+  background: var(--erp-primary) !important;
+  color: var(--erp-on-primary) !important;
+  border-radius: var(--erp-radius-control) !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+/* ---- Nav: AMS lime accent + soft blue active ---- */
+.finance-nav-section-title {
+  color: var(--erp-muted) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.finance-nav-link {
+  border: 1px solid transparent !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  color: var(--erp-muted) !important;
+  font-weight: 500 !important;
+  min-height: 36px !important;
+  box-shadow: none !important;
+}
+
+.finance-nav-link svg {
+  color: var(--erp-muted) !important;
+}
+
+.finance-nav-link:hover {
+  background: var(--erp-surface-hover) !important;
+  color: var(--erp-text) !important;
+  border-color: var(--erp-line) !important;
+  border-left-color: var(--erp-line) !important;
+}
+
+.finance-nav-link:hover svg {
+  color: var(--erp-text) !important;
+}
+
+.finance-nav-link.is-active,
+.finance-nav-link.active,
+.finance-nav-link[aria-current="page"] {
+  background: var(--erp-nav-active-bg, #e8f0fe) !important;
+  color: var(--erp-text) !important;
+  border-color: var(--erp-line) !important;
+  border-left-color: var(--erp-nav-active-accent, #c9e81a) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.finance-nav-link.is-active svg,
+.finance-nav-link.active svg,
+.finance-nav-link[aria-current="page"] svg {
+  color: var(--erp-text) !important;
+}
+
+.finance-topbar {
+  background: var(--erp-topbar-glass, #ffffff) !important;
+  border-bottom: 1px solid var(--erp-line) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.finance-top-icon-btn,
+.finance-context-chip,
+.finance-user-chip,
+.finance-profile,
+.finance-context-field select,
+.finance-context-field .finance-select {
+  background: var(--erp-surface) !important;
+  border: 1px solid var(--erp-line) !important;
+  color: var(--erp-text) !important;
+  border-radius: var(--erp-radius-control) !important;
+  box-shadow: none !important;
+}
+
+.finance-top-icon-btn:hover,
+.finance-context-chip:hover,
+.finance-user-chip:hover,
+.finance-profile:hover {
+  background: var(--erp-surface-hover) !important;
+  border-color: var(--erp-line-strong) !important;
+}
+
+.finance-main-content,
+.finance-content-frame,
+.finance-page-host,
+.finance-page {
+  background: var(--erp-page-bg) !important;
+}
+
+/* ---- Loading ---- */
+.finance-global-state {
+  border: 1px solid var(--erp-line) !important;
+  background: var(--erp-surface) !important;
+  border-radius: var(--erp-radius-card) !important;
+  box-shadow: none !important;
+}
+
+.finance-loader-ring,
+.finance-page-loader .finance-loader-ring,
+[class*="loader-ring"],
+[class*="spinner"] {
+  width: 36px !important;
+  height: 36px !important;
+  border-width: 3px !important;
+  border-style: solid !important;
+  border-color: var(--erp-line) !important;
+  border-top-color: var(--erp-primary) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.finance-state-icon {
+  background: var(--erp-primary-soft) !important;
+  color: var(--erp-primary) !important;
+  border-radius: var(--erp-radius-control) !important;
+}
+
+.finance-error-state .finance-state-icon {
+  background: var(--erp-danger-soft) !important;
+  color: var(--erp-danger) !important;
+}
+
+/* ---- Primary buttons (slate, white text) ---- */
+.finance-page :is(
+  .gl-primary-btn,
+  .vc-primary-btn,
+  .ap-primary-btn,
+  .ar-primary-btn,
+  .bc-primary-btn,
+  .inv-primary-btn,
+  .as-primary-btn,
+  .tx-primary-btn,
+  .pay-primary-btn,
+  .fr-btn.fr-btn-primary,
+  .fr-btn-primary,
+  .req-btn-primary,
+  .req-btn.req-btn-primary,
+  .as-btn-primary,
+  button.primary,
+  .btn-primary,
+  [class*="-btn-primary"],
+  [data-gl-action="create"],
+  [data-vc-action="create"],
+  [data-ap-action="create"],
+  [data-ar-action="create"],
+  [data-bc-action="create"],
+  [data-inv-action="create"],
+  [data-as-action="create"],
+  [data-tax-action="create"],
+  [data-budget-action="create"],
+  [data-pay-action="create"]
+),
+.finance-app-shell .req-btn-primary,
+.finance-app-shell .fr-btn-primary {
+  min-height: 32px !important;
+  padding: 0 16px !important;
+  border-radius: var(--erp-radius-control) !important;
+  border: 1px solid var(--erp-primary) !important;
+  background: var(--erp-primary) !important;
+  background-image: none !important;
+  color: var(--erp-on-primary) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.finance-page :is(
+  .gl-primary-btn,
+  .vc-primary-btn,
+  .ap-primary-btn,
+  .ar-primary-btn,
+  .bc-primary-btn,
+  .inv-primary-btn,
+  .as-primary-btn,
+  .tx-primary-btn,
+  .pay-primary-btn,
+  .fr-btn.fr-btn-primary,
+  .fr-btn-primary,
+  .req-btn-primary
+):hover,
+.finance-app-shell .req-btn-primary:hover,
+.finance-app-shell .fr-btn-primary:hover {
+  background: var(--erp-primary-hover) !important;
+  border-color: var(--erp-primary-hover) !important;
+  color: var(--erp-on-primary) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.finance-page :is(
+  .gl-secondary-btn,
+  .vc-secondary-btn,
+  .ap-secondary-btn,
+  .ar-secondary-btn,
+  .bc-secondary-btn,
+  .inv-secondary-btn,
+  .as-secondary-btn,
+  .fr-btn-secondary,
+  .req-btn-secondary,
+  .btn-secondary,
+  [class*="-btn-secondary"]
+),
+.finance-app-shell .req-btn-secondary,
+.finance-app-shell .fr-btn-secondary {
+  min-height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: var(--erp-radius-control) !important;
+  border: 1px solid var(--erp-line-strong) !important;
+  background: var(--erp-surface) !important;
+  color: var(--erp-text) !important;
+  box-shadow: none !important;
+}
+
+/* ---- Forms ---- */
+.finance-page :is(input, select, textarea),
+.finance-app-shell :is(input, select, textarea),
+.finance-page .req-field input,
+.finance-page .req-field select,
+.finance-page .req-field textarea,
+.finance-page [class*="-field"] input,
+.finance-page [class*="-field"] select,
+.finance-page [class*="-field"] textarea {
+  border: 1px solid var(--erp-line) !important;
+  border-radius: var(--erp-radius-control) !important;
+  background: var(--erp-surface) !important;
+  color: var(--erp-text) !important;
+  box-shadow: none !important;
+  min-height: 32px !important;
+  font-size: 13px !important;
+}
+
+.finance-page :is(input, select, textarea):focus,
+.finance-app-shell :is(input, select, textarea):focus {
+  outline: none !important;
+  border-color: var(--erp-primary) !important;
+  box-shadow: 0 0 0 2px var(--erp-primary-soft) !important;
+}
+
+.finance-page label,
+.finance-page .req-field > label,
+.finance-page [class*="-field"] > label {
+  color: var(--erp-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* ---- Cards / panels ---- */
+.finance-page :is(
+  .gl-card,
+  .vc-card,
+  .ap-card,
+  .ar-card,
+  .bc-card,
+  .inv-card,
+  .as-card,
+  .tx-card,
+  .pay-card,
+  .fr-card,
+  .req-card,
+  .req-panel,
+  .req-kpi,
+  .dash-kpi-card,
+  .fc-kpi-card,
+  .dash-panel,
+  .fc-panel,
+  [class*="-card"],
+  [class*="-panel"]
+) {
+  background: var(--erp-surface) !important;
+  border: 1px solid var(--erp-line) !important;
+  border-radius: var(--erp-radius-card) !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+.finance-page table thead th {
+  color: var(--erp-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--erp-line) !important;
+}
+
+.finance-page table tbody td {
+  border-bottom: 1px solid var(--erp-line) !important;
+  color: var(--erp-text) !important;
+}
+
+/* ---- Semantic KPI icon colors (like AMS info/ok/warn/crit) ---- */
+.finance-page :is(.dash-kpi-icon, .fc-kpi-icon, .gl-kpi-icon, .vc-kpi-icon, .ap-kpi-icon, .ar-kpi-icon, .bc-kpi-icon, .inv-kpi-icon, .as-kpi-icon, .tx-kpi-icon, .pay-kpi-icon, .req-kpi-icon) {
+  border-radius: var(--erp-radius-control) !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+.finance-page :is(.fc-kpi-icon.blue, .gl-kpi-icon.blue, .ap-kpi-icon.blue, .req-kpi-icon.blue, .dash-kpi-icon.blue) {
+  background: var(--erp-info-soft) !important;
+  color: var(--erp-info) !important;
+}
+
+.finance-page :is(.fc-kpi-icon.green, .gl-kpi-icon.green, .ap-kpi-icon.green, .req-kpi-icon.green, .dash-kpi-icon.green) {
+  background: var(--erp-success-soft) !important;
+  color: var(--erp-success) !important;
+}
+
+.finance-page :is(.fc-kpi-icon.orange, .gl-kpi-icon.orange, .req-kpi-icon.orange, .dash-kpi-icon.orange) {
+  background: var(--erp-warning-soft) !important;
+  color: var(--erp-warning) !important;
+}
+
+.finance-page :is(.fc-kpi-icon.red, .gl-kpi-icon.red, .req-kpi-icon.red, .dash-kpi-icon.red) {
+  background: var(--erp-danger-soft) !important;
+  color: var(--erp-danger) !important;
+}
+
+.finance-page :is(.fc-kpi-icon.purple, .req-kpi-icon.purple, .dash-kpi-icon.purple) {
+  background: var(--erp-primary-soft) !important;
+  color: var(--erp-primary) !important;
+}
+
+/* Default KPI icon when no semantic class */
+.finance-page :is(.dash-kpi-icon, .fc-kpi-icon):not(.blue):not(.green):not(.orange):not(.red):not(.purple) {
+  background: var(--erp-primary-soft) !important;
+  color: var(--erp-primary) !important;
+}
+
+/* ---- Badges ---- */
+.finance-page :is(.req-badge.is-purple, .req-badge.is-info, [class*="badge"].is-purple, [class*="badge"].is-info) {
+  background: var(--erp-primary-soft) !important;
+  color: var(--erp-primary) !important;
+  border-color: var(--erp-primary-border) !important;
+}
+
+.finance-page :is(.req-badge.is-success, [class*="badge"].is-success) {
+  background: var(--erp-success-soft) !important;
+  color: var(--erp-success) !important;
+}
+
+.finance-page :is(.req-badge.is-warning, [class*="badge"].is-warning) {
+  background: var(--erp-warning-soft) !important;
+  color: var(--erp-warning) !important;
+}
+
+.finance-page :is(.req-badge.is-danger, [class*="badge"].is-danger) {
+  background: var(--erp-danger-soft) !important;
+  color: var(--erp-danger) !important;
+}
+
+/* ---- Drawers / modals ---- */
+.finance-app-shell :is(.req-drawer, .req-modal, [class*="-drawer"], [class*="-modal"]) {
+  background: var(--erp-surface) !important;
+  border: 1px solid var(--erp-line) !important;
+  border-radius: var(--erp-radius-card) !important;
+  box-shadow: none !important;
+}
+
+.finance-page :is(
+  .req-drawer-header,
+  .req-modal-header,
+  [class*="-drawer-header"],
+  [class*="-modal-header"]
+) {
+  border-bottom: 1px solid var(--erp-line) !important;
+  background: var(--erp-surface) !important;
+}
+
+.finance-page :is(
+  .req-drawer-footer,
+  .fr-drawer-footer,
+  [class*="-drawer-footer"],
+  [class*="-modal-footer"]
+) {
+  border-top: 1px solid var(--erp-line) !important;
+  background: var(--erp-surface-soft) !important;
+}
+
+/* ---- Links: slate primary, not purple ---- */
+.finance-page a,
+.finance-app-shell .req-link,
+.finance-page .req-link,
+.finance-page .dash-panel a,
+.finance-page .fc-panel a,
+.finance-page [class*="chart"] a,
+.finance-page a.dash-open,
+.finance-page .dash-open-link {
+  color: var(--erp-primary) !important;
+}
+
+.finance-page a:hover,
+.finance-app-shell .req-link:hover {
+  color: var(--erp-primary-hover) !important;
+}
+
+/* Flat surfaces — kill leftover gradients/shadows */
+.finance-page :is(
+  .gl-primary-btn,
+  .vc-primary-btn,
+  .ap-primary-btn,
+  .ar-primary-btn,
+  .bc-primary-btn,
+  .inv-primary-btn,
+  .as-primary-btn,
+  .tx-primary-btn,
+  .pay-primary-btn,
+  .fr-btn-primary,
+  .dash-kpi-card,
+  .fc-kpi-card
+) {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+.financeSoftToast,
+.finance-soft-toast,
+[class*="toast"] {
+  border-radius: var(--erp-radius-control) !important;
+}
+
+/* Dashboard injected page — beat inline purple/orange leftovers */
+.fincore-dashboard-page .dash-mini-btn {
+  color: var(--erp-primary) !important;
+}
+.fincore-dashboard-page .dash-kpi-icon.blue {
+  background: var(--erp-info-soft) !important;
+  color: var(--erp-info) !important;
+}
+.fincore-dashboard-page .dash-kpi-icon.green {
+  background: var(--erp-success-soft) !important;
+  color: var(--erp-success) !important;
+}
+.fincore-dashboard-page .dash-kpi-icon.orange {
+  background: var(--erp-warning-soft) !important;
+  color: var(--erp-warning) !important;
+}
+.fincore-dashboard-page .dash-kpi-icon.red {
+  background: var(--erp-danger-soft) !important;
+  color: var(--erp-danger) !important;
+}
+.fincore-dashboard-page .dash-kpi-icon.purple {
+  background: var(--erp-primary-soft) !important;
+  color: var(--erp-primary) !important;
+}
+.fincore-dashboard-page :is(.dash-kpi-card, .dash-card, .dash-module-card) {
+  border-radius: var(--erp-radius-card) !important;
+  box-shadow: none !important;
+  border-color: var(--erp-line) !important;
+}
+.fincore-dashboard-page .dash-kpi-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ---- Tables (AMS admin-dashboard) ---- */
+.finance-page table,
+.finance-page .gl-table,
+.finance-page .req-table,
+.finance-page [class*="-table"] {
+  width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+.finance-page table thead th,
+.finance-page [class*="-table"] thead th {
+  padding: 0 9px 9px !important;
+  border-bottom: 1px solid var(--erp-line) !important;
+  color: var(--erp-muted) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.075em !important;
+  text-align: left !important;
+  text-transform: uppercase !important;
+  background: transparent !important;
+}
+
+.finance-page table tbody td,
+.finance-page [class*="-table"] tbody td {
+  padding: 10px 9px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--erp-line) 72%, transparent) !important;
+  color: var(--erp-text) !important;
+  font-size: 12px !important;
+  vertical-align: middle !important;
+}
+
+.finance-page table tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+.finance-page table tbody tr:hover td {
+  background: var(--erp-surface-hover) !important;
+}
+
+/* ---- AMS loader + skeleton ---- */
+.finance-global-state {
+  min-height: 260px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  gap: 7px !important;
+}
+
+.finance-global-state strong {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--erp-text) !important;
+}
+
+.finance-global-state span,
+.finance-global-state small {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--erp-muted) !important;
+}
+
+.finance-loader-ring {
+  width: 26px !important;
+  height: 26px !important;
+  border-width: 3px !important;
+  border-color: var(--erp-line) !important;
+  border-top-color: var(--erp-primary) !important;
+}
+
+.finance-skeleton,
+.ams-ad-skeleton,
+.dash-skeleton {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 118px !important;
+  border-radius: 6px !important;
+  background: var(--erp-surface-muted, #f1f3f4) !important;
+}
+
+.finance-skeleton::after,
+.ams-ad-skeleton::after,
+.dash-skeleton::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  transform: translateX(-100%) !important;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--erp-surface) 65%, transparent), transparent) !important;
+  animation: financeAmsShimmer 1.2s ease infinite !important;
+}
+
+@keyframes financeAmsShimmer {
+  100% { transform: translateX(100%); }
+}
+
+.dash-kpi-row .dash-skeleton,
+.dash-kpi-row .finance-skeleton {
+  min-height: 88px !important;
+  border-radius: 0 !important;
+  background: var(--erp-surface) !important;
+}
+
+/* ---- Appearance tokens (accent / density / radius / motion / header / contrast) ---- */
+html[data-finance-accent="slate"] { --erp-primary: #537D96; --erp-primary-hover: #456a80; --erp-primary-dark: #3f6176; --erp-primary-soft: #e8f0fe; --erp-primary-border: #a8c7fa; --erp-accent: #537D96; --erp-brand-gradient: #537D96; --erp-nav-active-bg: #e8f0fe; }
+html[data-finance-accent="teal"] { --erp-primary: #2d9f94; --erp-primary-hover: #248880; --erp-primary-dark: #1f736c; --erp-primary-soft: #e6f7f4; --erp-primary-border: #9ee0d6; --erp-accent: #2d9f94; --erp-brand-gradient: #2d9f94; --erp-nav-active-bg: #e6f7f4; }
+html[data-finance-accent="cyan"] { --erp-primary: #0891b2; --erp-primary-hover: #0e7490; --erp-primary-soft: #e0f7fb; --erp-primary-border: #67e8f9; --erp-accent: #0891b2; --erp-brand-gradient: #0891b2; --erp-nav-active-bg: #e0f7fb; }
+html[data-finance-accent="blue"] { --erp-primary: #2563eb; --erp-primary-hover: #1d4ed8; --erp-primary-soft: #eff6ff; --erp-primary-border: #93c5fd; --erp-accent: #2563eb; --erp-brand-gradient: #2563eb; --erp-nav-active-bg: #eff6ff; }
+html[data-finance-accent="indigo"] { --erp-primary: #4f46e5; --erp-primary-hover: #4338ca; --erp-primary-soft: #eef2ff; --erp-primary-border: #a5b4fc; --erp-accent: #4f46e5; --erp-brand-gradient: #4f46e5; --erp-nav-active-bg: #eef2ff; }
+html[data-finance-accent="purple"] { --erp-primary: #7c3aed; --erp-primary-hover: #6d28d9; --erp-primary-soft: #f3e8ff; --erp-primary-border: #c4b5fd; --erp-accent: #7c3aed; --erp-brand-gradient: #7c3aed; --erp-nav-active-bg: #f3e8ff; }
+html[data-finance-accent="green"] { --erp-primary: #16a34a; --erp-primary-hover: #15803d; --erp-primary-soft: #e8f8ee; --erp-primary-border: #86efac; --erp-accent: #16a34a; --erp-brand-gradient: #16a34a; --erp-nav-active-bg: #e8f8ee; }
+html[data-finance-accent="lime"] { --erp-primary: #65a30d; --erp-primary-hover: #4d7c0f; --erp-primary-soft: #f7fee7; --erp-primary-border: #bef264; --erp-accent: #65a30d; --erp-brand-gradient: #65a30d; --erp-nav-active-bg: #f7fee7; }
+html[data-finance-accent="orange"] { --erp-primary: #ea580c; --erp-primary-hover: #c2410c; --erp-primary-soft: #fff7ed; --erp-primary-border: #fdba74; --erp-accent: #ea580c; --erp-brand-gradient: #ea580c; --erp-nav-active-bg: #fff7ed; }
+html[data-finance-accent="brown"] { --erp-primary: #92400e; --erp-primary-hover: #78350f; --erp-primary-soft: #fef3c7; --erp-primary-border: #fcd34d; --erp-accent: #92400e; --erp-brand-gradient: #92400e; --erp-nav-active-bg: #fef3c7; }
+html[data-finance-accent="gray"] { --erp-primary: #475569; --erp-primary-hover: #334155; --erp-primary-soft: #f1f5f9; --erp-primary-border: #cbd5e1; --erp-accent: #475569; --erp-brand-gradient: #475569; --erp-nav-active-bg: #f1f5f9; }
+html[data-finance-accent="yellow"] { --erp-primary: #ca8a04; --erp-primary-hover: #a16207; --erp-primary-soft: #fefce8; --erp-primary-border: #fde047; --erp-accent: #ca8a04; --erp-brand-gradient: #ca8a04; --erp-nav-active-bg: #fefce8; }
+html[data-finance-accent="red"] { --erp-primary: #dc2626; --erp-primary-hover: #b91c1c; --erp-primary-soft: #fef2f2; --erp-primary-border: #fca5a5; --erp-accent: #dc2626; --erp-brand-gradient: #dc2626; --erp-nav-active-bg: #fef2f2; }
+html[data-finance-accent="black"] { --erp-primary: #111827; --erp-primary-hover: #030712; --erp-primary-soft: #f3f4f6; --erp-primary-border: #9ca3af; --erp-accent: #111827; --erp-brand-gradient: #111827; --erp-nav-active-bg: #f3f4f6; }
+
+html[data-finance-accent="lime"],
+html[data-finance-accent="yellow"] {
+  --erp-on-primary: #202124;
+}
+html[data-radius="sharp"] { --erp-radius-chip: 0px; --erp-radius-control: 0px; --erp-radius-card: 0px; }
+html[data-radius="soft"] { --erp-radius-chip: 4px; --erp-radius-control: 8px; --erp-radius-card: 8px; }
+html[data-radius="round"] { --erp-radius-chip: 999px; --erp-radius-control: 999px; --erp-radius-card: 16px; }
+
+html[data-density="compact"] .finance-main-content { padding: 12px !important; }
+html[data-density="compact"] .finance-page :is(input, select, textarea, button) { min-height: 28px !important; font-size: 12px !important; }
+html[data-density="spacious"] .finance-main-content { padding: 24px !important; }
+html[data-density="spacious"] .finance-page :is(.dash-kpi-card, .fc-kpi-card, .gl-kpi) { min-height: 108px !important; padding: 18px 16px !important; }
+
+html[data-motion="reduced"],
+html[data-motion="reduced"] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-header="glass"] .finance-topbar {
+  background: rgba(255, 255, 255, 0.78) !important;
+  background: color-mix(in srgb, var(--erp-surface) 78%, transparent) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+html[data-contrast="high"] {
+  --erp-text: #000000;
+  --erp-muted: #3c4043;
+  --erp-line: #9aa0a6;
+}
+
+.finance-main-content,
+.fincore-dashboard-page {
+  visibility: visible !important;
+  opacity: 1 !important;
+}

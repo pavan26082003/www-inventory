@@ -1,0 +1,289 @@
+{
+    "pass": 47,
+    "fail": 0,
+    "results": [
+        {
+            "id": "7a",
+            "label": "OT policy normalize exists",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "7b",
+            "label": "OT legacy aliases resolve centrally",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "7c",
+            "label": "Raw OT uses normalizeOvertimePolicyConfig",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "7d",
+            "label": "Raw OT reads canonical minimum_overtime_minutes",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "18a",
+            "label": "Unlock blocked under protected Payroll message",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "15a",
+            "label": "Holiday\/week-off punch preserves calendar status",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "2a",
+            "label": "Monthly leave aggregation uses leave_day_units",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "10a",
+            "label": "Close as No Payable OT method exists",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "2b",
+            "label": "leaveImpact supports half-day sessions",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "6a",
+            "label": "Duplicate approval guarded with row lock",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "2c",
+            "label": "Request create accepts leave_session",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "22a",
+            "label": "Exit Settlement uses PayrollAttendanceMoneyHelper",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "20a",
+            "label": "Payroll uses PayrollAttendanceMoneyHelper",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "2d",
+            "label": "Request UI exposes half-day duration",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "14a",
+            "label": "Full-Day OT no-stack helper text in Requests UI",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "9a",
+            "label": "Monthly KPI labels approved OT",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "9b",
+            "label": "Monthly UI distinguishes Detected OT",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "10b",
+            "label": "Workbench UI Close as No Payable OT",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "14b",
+            "label": "Full-Day OT no-stack helper in Workbench",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "22",
+            "label": "Exit Settlement same per-day rate as Payroll",
+            "pass": true,
+            "detail": "{\"monthly_gross\":60000,\"working_days\":26,\"per_day\":2307.692308,\"per_minute\":4.80769231}"
+        },
+        {
+            "id": "23",
+            "label": "Same hourly OT rate",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "24",
+            "label": "Same full-day OT rate",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "19",
+            "label": "LOP uses shared per-day rate",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "18-approved",
+            "label": "Protected payroll status: approved",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "18-locked",
+            "label": "Protected payroll status: locked",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "18-sent_to_erp",
+            "label": "Protected payroll status: sent_to_erp",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "18-erp_processing",
+            "label": "Protected payroll status: erp_processing",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "18-paid",
+            "label": "Protected payroll status: paid",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "18-completed",
+            "label": "Protected payroll status: completed",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "17a",
+            "label": "Draft payroll is not protected",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "17b",
+            "label": "Calculated payroll is not protected",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "7",
+            "label": "Hourly OT raw policy min \u2192 zero",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "8",
+            "label": "Hourly OT raw rounding down",
+            "pass": true,
+            "detail": "89\u219260"
+        },
+        {
+            "id": "8b",
+            "label": "Hourly OT max\/day capped",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "9",
+            "label": "Hourly OT payable rounding",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "2",
+            "label": "CL half-day paid unit = 0.5",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "3",
+            "label": "SL half-day paid unit = 0.5",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "4",
+            "label": "Unpaid half-day = 0.5 LOP unit",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "schema1",
+            "label": "Column leave_session exists",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "schema2",
+            "label": "Column leave_day_units exists",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "8-legacy",
+            "label": "Legacy leave policies table not destructively removed",
+            "pass": true,
+            "detail": "present"
+        },
+        {
+            "id": "12",
+            "label": "Full-Day OT write path present",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "12b",
+            "label": "Full-Day OT product documented",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "25",
+            "label": "Exit Settlement cuts attendance through LWD",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "10c",
+            "label": "Route for Close as No Payable OT",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "10d",
+            "label": "API action for Close as No Payable OT",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "id": "8",
+            "label": "Legacy leave policies deprecation documented",
+            "pass": true,
+            "detail": ""
+        }
+    ],
+    "generated_at": "2026-09-30T06:47:13+00:00"
+}

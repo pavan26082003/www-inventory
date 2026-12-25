@@ -1,0 +1,82 @@
+{
+    "PASS": 15,
+    "FAIL": 0,
+    "tag": "FIXCREATE_20261027060502",
+    "results": [
+        {
+            "id": "PREFLIGHT_ORG",
+            "status": "PASS",
+            "detail": "dept=67 desig=50 actor=1"
+        },
+        {
+            "id": "A_UNVERIFIED_CREATE",
+            "status": "PASS",
+            "detail": "{\"msg\":\"Employee created successfully without a linked eFactor identity.\",\"emp\":3362,\"factor\":-1,\"identity\":\"unverified\",\"err\":\"\"}"
+        },
+        {
+            "id": "A_PRIMARY_BRANCH",
+            "status": "PASS",
+            "detail": "primary_rows=1 err="
+        },
+        {
+            "id": "F_DUPLICATE_SAVE",
+            "status": "PASS",
+            "detail": "{\"created_flag\":false,\"success\":true,\"emp\":3362,\"rows\":1,\"msg\":\"This employee was already created.\"}"
+        },
+        {
+            "id": "C_TWO_BRANCHES",
+            "status": "PASS",
+            "detail": "primary:BH26NDX76FG5,additional:BH2694RPE5FP,additional:BH26DLHS95Z5 msg=Employee created successfully without a linked eFactor identity."
+        },
+        {
+            "id": "G_BAD_DESIGNATION",
+            "status": "PASS",
+            "detail": "Designation is required."
+        },
+        {
+            "id": "G_BAD_BRANCH",
+            "status": "PASS",
+            "detail": "Branch is not valid for the current brand."
+        },
+        {
+            "id": "D_CREATE_WITH_EMAIL",
+            "status": "PASS",
+            "detail": "Employee created successfully without a linked eFactor identity."
+        },
+        {
+            "id": "I_INVITE_FAIL_KEEPS_EMP",
+            "status": "PASS",
+            "detail": "{\"mail_ok\":false,\"mail_msg\":\"Enter a valid employee email address before sending the invitation.\",\"emp_rows\":1}"
+        },
+        {
+            "id": "B_LINK_EXISTING_FACTOR",
+            "status": "PASS",
+            "detail": "{\"create\":\"Employee created successfully without a linked eFactor identity.\",\"link\":\"eFactor identity verified and linked successfully.\",\"factor\":351}"
+        },
+        {
+            "id": "H_ACCESS_FAIL_PATH",
+            "status": "PASS",
+            "detail": "An authenticated HRMS administrator is required."
+        },
+        {
+            "id": "E_ENABLE_HRMS_ACCESS",
+            "status": "PASS",
+            "detail": "{\"status\":\"employee_self_service\",\"grant\":{\"id\":\"11078\",\"access_level\":\"viewer\",\"access_status\":\"active\",\"branch_id\":\"BH26NDX76FG5\"}}"
+        },
+        {
+            "id": "H_SAFE_RETRY_ACCESS",
+            "status": "PASS",
+            "detail": "{\"emp_rows\":1,\"level\":\"viewer\",\"status\":\"employee_self_service\"}"
+        },
+        {
+            "id": "POSTCREATE_ACCESS_ISOLATION",
+            "status": "PASS",
+            "detail": "Controller catches DomainException/Throwable after createEmployee success; invitation failure is non-transactional"
+        },
+        {
+            "id": "CLEANUP",
+            "status": "PASS",
+            "detail": "left_emps=0 grants=17 removed=emp#3362,emp#3363,emp#3364,emp#3365,grant#11078"
+        }
+    ]
+}

@@ -1,0 +1,334 @@
+/* Item Details workspace — Inventory tokens with the compact HRMS page language. */
+#inventoryItemsPage{
+  --sid-surface:var(--inv-surface);
+  --sid-soft:var(--inv-surface-soft);
+  --sid-border:var(--inv-border);
+  --sid-control-border:var(--inv-control-border);
+  --sid-text:var(--inv-text);
+  --sid-text-soft:var(--inv-text-soft);
+  --sid-muted:var(--inv-muted);
+  --sid-primary:var(--inv-primary);
+  --sid-primary-soft:var(--inv-primary-soft);
+  --sid-on-primary:var(--inv-on-primary);
+}
+#inventoryItemsPage .sid-detail-page{display:none;min-width:0;color:var(--sid-text)}
+#inventoryItemsPage.is-detail-mode .inv-config-workbench{display:none!important}
+#inventoryItemsPage.is-detail-mode .sid-detail-page{display:block}
+
+/* Performance/KRA reference: page header, operational KPIs and action shortcuts. */
+#inventoryItemsPage .sid-page-head{min-height:112px;padding:18px 20px;border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-surface);box-shadow:var(--inv-shadow-sm);display:flex;align-items:center;justify-content:space-between;gap:18px}
+#inventoryItemsPage .sid-page-head-main{min-width:0;display:flex;align-items:center;gap:14px}
+#inventoryItemsPage .sid-page-icon{width:48px;height:48px;flex:0 0 48px;border-radius:8px;background:var(--sid-primary-soft);color:var(--sid-primary);display:grid;place-items:center}
+#inventoryItemsPage .sid-page-icon svg{width:22px;height:22px;stroke-width:2}
+#inventoryItemsPage .sid-page-copy{min-width:0;display:grid;gap:4px}
+#inventoryItemsPage .sid-page-eyebrow{color:var(--sid-primary);font-size:10.5px;font-weight:600;letter-spacing:.075em;text-transform:uppercase}
+#inventoryItemsPage .sid-page-title-row{min-width:0;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#inventoryItemsPage .sid-page-title-row h2{max-width:min(690px,55vw);margin:0;color:var(--sid-text);font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemsPage .sid-page-copy p{margin:0;color:var(--sid-muted);font-size:12px;font-weight:500;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemsPage .sid-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+#inventoryItemsPage .sid-kpi{min-width:0;min-height:116px;padding:17px 16px;border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-surface);box-shadow:var(--inv-shadow-sm);display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:12px}
+#inventoryItemsPage .sid-kpi-icon{width:42px;height:42px;border-radius:8px;display:grid;place-items:center;background:var(--sid-primary-soft);color:var(--sid-primary)}
+#inventoryItemsPage .sid-kpi-icon svg{width:19px;height:19px;stroke-width:2}
+#inventoryItemsPage .sid-kpi.green .sid-kpi-icon{background:var(--inv-emerald-soft);color:var(--inv-emerald)}
+#inventoryItemsPage .sid-kpi.purple .sid-kpi-icon{background:var(--inv-violet-soft);color:var(--inv-violet)}
+#inventoryItemsPage .sid-kpi.orange .sid-kpi-icon{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#inventoryItemsPage .sid-kpi div{min-width:0}
+#inventoryItemsPage .sid-kpi div>span{display:block;color:var(--sid-text-soft);font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemsPage .sid-kpi strong{display:block;margin-top:5px;color:var(--sid-text);font-size:25px;font-weight:600;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#inventoryItemsPage .sid-kpi small{display:block;margin-top:8px;color:var(--sid-muted);font-size:10.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemsPage .sid-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+#inventoryItemsPage .sid-shortcut{min-width:0;min-height:72px;padding:12px 13px;border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-surface);color:var(--sid-text);box-shadow:var(--inv-shadow-sm);display:grid;grid-template-columns:36px minmax(0,1fr) 15px;align-items:center;gap:10px;text-align:left;font:inherit;cursor:pointer}
+#inventoryItemsPage .sid-shortcut:hover{border-color:var(--inv-border-strong);background:var(--sid-soft)}
+#inventoryItemsPage .sid-shortcut-icon{width:36px;height:36px;border-radius:8px;background:var(--sid-primary-soft);color:var(--sid-primary);display:grid;place-items:center}
+#inventoryItemsPage .sid-shortcut-icon svg{width:17px;height:17px;stroke-width:2}
+#inventoryItemsPage .sid-shortcut-icon.green{background:var(--inv-emerald-soft);color:var(--inv-emerald)}
+#inventoryItemsPage .sid-shortcut-icon.purple{background:var(--inv-violet-soft);color:var(--inv-violet)}
+#inventoryItemsPage .sid-shortcut-icon.orange{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#inventoryItemsPage .sid-shortcut>span:nth-child(2){min-width:0;display:grid;gap:3px}
+#inventoryItemsPage .sid-shortcut strong{color:var(--sid-text);font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemsPage .sid-shortcut small{color:var(--sid-muted);font-size:10px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemsPage .sid-shortcut>svg{width:14px;height:14px;color:var(--sid-text-soft);stroke-width:2}
+
+/* Breadcrumb */
+#inventoryItemsPage .sid-breadcrumb{min-height:28px;display:flex;align-items:center;gap:7px;margin:0 0 10px;color:var(--sid-muted);font-size:11.5px;font-weight:500}
+#inventoryItemsPage .sid-breadcrumb button{min-height:28px;padding:0 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--sid-primary);font:inherit;font-weight:600;cursor:pointer}
+#inventoryItemsPage .sid-breadcrumb button:hover{border-color:var(--sid-border);background:var(--sid-surface)}
+#inventoryItemsPage .sid-breadcrumb i{width:12px;height:12px;stroke-width:2}
+#inventoryItemsPage .sid-breadcrumb strong{color:var(--sid-text-soft);font-weight:600}
+
+/* HRMS-style page hero */
+#inventoryItemsPage .sid-hero{border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-surface);box-shadow:var(--inv-shadow-sm);overflow:hidden}
+#inventoryItemsPage .sid-hero-top{min-height:92px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+#inventoryItemsPage .sid-identity{display:flex;align-items:center;gap:12px;min-width:0}
+#inventoryItemsPage .sid-avatar{width:48px;height:48px;flex:0 0 48px;border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-primary-soft);display:grid;place-items:center;color:var(--sid-primary);font-size:14px;font-weight:600;letter-spacing:.02em}
+#inventoryItemsPage .sid-title{min-width:0}
+#inventoryItemsPage .sid-title h2{margin:0;color:var(--sid-text);font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemsPage .sid-title-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
+#inventoryItemsPage .sid-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:600;color:var(--sid-text-soft)}
+#inventoryItemsPage .sid-status{min-height:23px;padding:3px 7px;border-radius:5px;background:var(--inv-emerald-soft);color:var(--inv-emerald);display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600}
+#inventoryItemsPage .sid-status.inactive{background:var(--inv-slate-soft);color:var(--inv-slate)}
+#inventoryItemsPage .sid-status svg{width:8px;height:8px;fill:currentColor;stroke-width:0}
+#inventoryItemsPage .sid-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+#inventoryItemsPage .sid-btn{min-height:37px;padding:0 12px;border:1px solid var(--sid-control-border);border-radius:6px;background:var(--sid-surface);color:var(--sid-text);display:inline-flex;align-items:center;justify-content:center;gap:7px;font:600 12px/1 var(--inv-font);cursor:pointer;white-space:nowrap}
+#inventoryItemsPage .sid-btn:hover{border-color:var(--inv-border-strong);background:var(--sid-soft)}
+#inventoryItemsPage .sid-btn.primary{border-color:var(--sid-primary);background:var(--sid-primary);color:var(--sid-on-primary)}
+#inventoryItemsPage .sid-btn i{width:15px;height:15px;stroke-width:2}
+#inventoryItemsPage .sid-hero-meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--sid-border);background:var(--sid-soft)}
+#inventoryItemsPage .sid-meta-item{min-width:0;padding:11px 14px;border-left:1px solid var(--sid-border)}
+#inventoryItemsPage .sid-meta-item:first-child{border-left:0}
+#inventoryItemsPage .sid-meta-item span{display:block;color:var(--sid-muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.035em}
+#inventoryItemsPage .sid-meta-item strong{display:block;margin-top:4px;color:var(--sid-text);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemsPage .sid-meta-item .stock-good{color:var(--inv-emerald);font-size:13px}
+
+/* Contained workspace navigation for the item sub-pages. */
+#inventoryItemsPage .sid-tabs{width:100%;max-width:100%;min-height:70px;margin:12px 0;padding:7px;border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-surface);display:flex;align-items:stretch;gap:6px;overflow-x:auto;overflow-y:hidden;box-shadow:var(--inv-shadow-sm);scrollbar-width:none;overscroll-behavior-inline:contain}
+#inventoryItemsPage .sid-tabs::-webkit-scrollbar{display:none}
+#inventoryItemsPage .sid-tab{flex:1 0 138px;min-width:138px;min-height:54px;padding:7px 9px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--sid-text);display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:9px;text-align:left;font-family:var(--inv-font);white-space:nowrap;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+#inventoryItemsPage .sid-tab:hover{border-color:var(--sid-border);background:var(--sid-soft)}
+#inventoryItemsPage .sid-tab:focus-visible{outline:2px solid var(--sid-primary);outline-offset:1px}
+#inventoryItemsPage .sid-tab.is-active{border-color:var(--inv-border-strong);background:var(--sid-primary-soft);color:var(--sid-primary)}
+#inventoryItemsPage .sid-tab-icon{width:32px;height:32px;border-radius:7px;background:var(--sid-soft);color:var(--sid-text-soft);display:grid;place-items:center}
+#inventoryItemsPage .sid-tab-icon svg{width:15px;height:15px;stroke-width:2}
+#inventoryItemsPage .sid-tab.is-active .sid-tab-icon{background:var(--sid-primary);color:var(--sid-on-primary)}
+#inventoryItemsPage .sid-tab-copy{min-width:0;display:grid;gap:3px}
+#inventoryItemsPage .sid-tab-copy strong{overflow:hidden;color:inherit;font-size:11.5px;font-weight:600;line-height:1.1;text-overflow:ellipsis}
+#inventoryItemsPage .sid-tab-copy small{overflow:hidden;color:var(--sid-muted);font-size:9.5px;font-weight:500;line-height:1.1;text-overflow:ellipsis}
+#inventoryItemsPage .sid-tab.is-active .sid-tab-copy small{color:var(--sid-text-soft)}
+
+/* Content surfaces */
+#inventoryItemsPage .sid-content{min-width:0;margin-top:0;padding:0;border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-surface);box-shadow:var(--inv-shadow-sm);overflow:hidden}
+#inventoryItemsPage .sid-content>.sid-grid{padding:14px}
+#inventoryItemsPage .sid-content>.sid-card{margin:14px}
+#inventoryItemsPage .sid-content>.sid-stock-kpis{margin:14px 14px 10px}
+#inventoryItemsPage .sid-content>.sid-stock-kpis+.sid-card{margin:0 14px 14px}
+#inventoryItemsPage .sid-content .sid-card{box-shadow:none}
+
+/* HRMS record-detail component used by the Overview tab. */
+#inventoryItemsPage .sid-detail-panel{min-width:0;background:var(--sid-surface)}
+#inventoryItemsPage .sid-detail-panel-head{min-height:72px;padding:14px 16px;border-bottom:1px solid var(--sid-border);display:flex;align-items:center;justify-content:space-between;gap:14px}
+#inventoryItemsPage .sid-detail-panel-head h3{margin:0;color:var(--sid-text);font-size:15px;font-weight:600}
+#inventoryItemsPage .sid-detail-panel-head p{margin:4px 0 0;color:var(--sid-muted);font-size:11px;font-weight:500;line-height:1.4}
+#inventoryItemsPage .sid-detail-panel-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+#inventoryItemsPage .sid-detail-section{margin:14px;border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-surface);overflow:hidden}
+#inventoryItemsPage .sid-detail-section+.sid-detail-section{margin-top:0}
+#inventoryItemsPage .sid-detail-section-head{min-height:58px;padding:10px 13px;border-bottom:1px solid var(--sid-border);background:var(--sid-soft);display:flex;align-items:center;justify-content:space-between;gap:12px}
+#inventoryItemsPage .sid-detail-section-head>div:first-child{min-width:0;display:flex;align-items:center;gap:10px}
+#inventoryItemsPage .sid-detail-section-head h4{margin:0;color:var(--sid-text);font-size:12px;font-weight:600}
+#inventoryItemsPage .sid-detail-section-head p{margin:3px 0 0;color:var(--sid-muted);font-size:10px;font-weight:500;line-height:1.35}
+#inventoryItemsPage .sid-detail-section-icon{width:34px;height:34px;flex:0 0 34px;border-radius:7px;background:var(--sid-primary-soft);color:var(--sid-primary);display:grid;place-items:center}
+#inventoryItemsPage .sid-detail-section-icon svg{width:16px;height:16px;stroke-width:2}
+#inventoryItemsPage .sid-detail-section-icon.purple{background:var(--inv-violet-soft);color:var(--inv-violet)}
+#inventoryItemsPage .sid-detail-section-icon.orange{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#inventoryItemsPage .sid-detail-count{min-height:23px;padding:3px 7px;border-radius:5px;background:var(--inv-slate-soft);color:var(--inv-slate);display:inline-flex;align-items:center;font-size:9.5px;font-weight:600;white-space:nowrap}
+#inventoryItemsPage .sid-text-action{min-height:30px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--sid-primary);display:inline-flex;align-items:center;gap:5px;font:600 10.5px/1 var(--inv-font);cursor:pointer;white-space:nowrap}
+#inventoryItemsPage .sid-text-action:hover{background:var(--sid-primary-soft)}
+#inventoryItemsPage .sid-text-action svg{width:13px;height:13px;stroke-width:2}
+#inventoryItemsPage .sid-detail-panel .sid-info-grid{background:var(--sid-surface)}
+#inventoryItemsPage .sid-detail-panel .sid-info{min-height:67px;padding:11px 13px;border-top:1px solid var(--sid-border);border-left:1px solid var(--sid-border)}
+#inventoryItemsPage .sid-detail-panel .sid-info-grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+#inventoryItemsPage .sid-detail-panel .sid-info-grid-four .sid-info:nth-child(-n+4){border-top:0}
+#inventoryItemsPage .sid-detail-panel .sid-info-grid-four .sid-info:nth-child(4n+1){border-left:0}
+#inventoryItemsPage .sid-detail-panel .sid-info-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#inventoryItemsPage .sid-detail-panel .sid-info-grid-three .sid-info:nth-child(-n+3){border-top:0}
+#inventoryItemsPage .sid-detail-panel .sid-info-grid-three .sid-info:nth-child(3n+1){border-left:0}
+#inventoryItemsPage .sid-detail-panel .sid-info span{font-size:9.5px;font-weight:500}
+#inventoryItemsPage .sid-detail-panel .sid-info strong{margin-top:5px;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#inventoryItemsPage .sid-description-section{margin-bottom:14px}
+#inventoryItemsPage .sid-description-text{min-height:64px;padding:13px 14px;color:var(--sid-text-soft);font-size:11.5px;font-weight:500;line-height:1.55}
+#inventoryItemsPage .sid-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:10px;align-items:start}
+#inventoryItemsPage .sid-main,#inventoryItemsPage .sid-rail{display:grid;gap:10px;min-width:0}
+#inventoryItemsPage .sid-card{min-width:0;overflow:hidden;border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-surface);box-shadow:var(--inv-shadow-sm)}
+#inventoryItemsPage .sid-card-head{min-height:52px;padding:11px 14px;border-bottom:1px solid var(--sid-border);background:var(--sid-surface);display:flex;align-items:center;justify-content:space-between;gap:12px}
+#inventoryItemsPage .sid-card-head h3{margin:0;color:var(--sid-text);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+#inventoryItemsPage .sid-card-head h3 i{width:16px;height:16px;color:var(--sid-primary);stroke-width:2}
+#inventoryItemsPage .sid-card-head p{margin:3px 0 0;color:var(--sid-muted);font-size:10.5px;font-weight:500;line-height:1.4}
+#inventoryItemsPage .sid-card-body{padding:14px;color:var(--sid-text-soft);font-size:12px;line-height:1.55}
+#inventoryItemsPage .sid-span-all{grid-column:1/-1}
+#inventoryItemsPage .sid-full-width{width:100%}
+
+/* Tracking configuration */
+#inventoryItemsPage .sid-config-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--sid-soft)}
+#inventoryItemsPage .sid-config-item{min-height:72px;padding:11px 12px;border-left:1px solid var(--sid-border);display:grid;grid-template-columns:31px minmax(0,1fr);align-items:center;gap:9px;min-width:0}
+#inventoryItemsPage .sid-config-item:first-child{border-left:0}
+#inventoryItemsPage .sid-config-icon{width:31px;height:31px;border-radius:7px;background:var(--sid-primary-soft);display:grid;place-items:center;color:var(--sid-primary)}
+#inventoryItemsPage .sid-config-icon i{width:15px;height:15px;stroke-width:2}
+#inventoryItemsPage .sid-config-item span{display:block;color:var(--sid-muted);font-size:9.5px;font-weight:600}
+#inventoryItemsPage .sid-config-item strong{display:block;margin-top:3px;color:var(--sid-text);font-size:11px;font-weight:600;line-height:1.35}
+#inventoryItemsPage .sid-pill{width:max-content;max-width:100%;min-height:21px;padding:3px 6px;border-radius:5px;background:var(--inv-slate-soft);color:var(--inv-slate)!important;display:inline-flex!important;align-items:center;font-size:9.5px!important;font-weight:600!important}
+#inventoryItemsPage .sid-pill.good{background:var(--inv-emerald-soft);color:var(--inv-emerald)!important}
+#inventoryItemsPage .sid-pill.warn{background:var(--inv-amber-soft);color:var(--inv-amber)!important}
+#inventoryItemsPage .sid-pill.info{background:var(--sid-primary-soft);color:var(--sid-primary)!important}
+
+/* Subtabs and data tables */
+#inventoryItemsPage .sid-subtabs{min-height:43px;padding:6px 12px 0;border-bottom:1px solid var(--sid-border);display:flex;align-items:flex-end;gap:4px;overflow:auto;scrollbar-width:none}
+#inventoryItemsPage .sid-subtabs::-webkit-scrollbar{display:none}
+#inventoryItemsPage .sid-subtab{min-height:32px;padding:0 10px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--sid-muted);font:600 10.5px/1 var(--inv-font);cursor:pointer;white-space:nowrap}
+#inventoryItemsPage .sid-subtab.is-active{border-bottom-color:var(--sid-primary);background:transparent;color:var(--sid-primary)}
+#inventoryItemsPage .sid-table-wrap{max-width:100%;max-height:330px;overflow:auto}
+#inventoryItemsPage .sid-table{width:100%;min-width:760px;border-collapse:collapse}
+#inventoryItemsPage .sid-table th,#inventoryItemsPage .sid-table td{padding:10px 12px;border-bottom:1px solid var(--sid-border);text-align:left;vertical-align:middle;font-size:11px}
+#inventoryItemsPage .sid-table th{position:sticky;top:0;z-index:1;background:var(--sid-soft);color:var(--sid-muted);font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+#inventoryItemsPage .sid-table tr:last-child td{border-bottom:0}
+#inventoryItemsPage .sid-table strong{font-size:11px;font-weight:600}
+#inventoryItemsPage .sid-table small{display:block;margin-top:2px;color:var(--sid-muted);font-size:9.5px}
+#inventoryItemsPage .sid-row-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px}
+#inventoryItemsPage .sid-icon-btn{width:30px;height:30px;padding:0;border:1px solid var(--sid-control-border);border-radius:6px;background:var(--sid-surface);color:var(--sid-muted);display:grid;place-items:center;cursor:pointer}
+#inventoryItemsPage .sid-icon-btn:hover{border-color:var(--inv-border-strong);background:var(--sid-soft);color:var(--sid-text)}
+#inventoryItemsPage .sid-icon-btn i{width:14px;height:14px}
+#inventoryItemsPage .sid-empty{padding:24px 14px;color:var(--sid-muted);font-size:11px;font-weight:500;line-height:1.45;text-align:center}
+
+/* Right rail */
+#inventoryItemsPage .sid-label-preview{padding:12px}
+#inventoryItemsPage .sid-label-toggle{display:flex;justify-content:flex-end;gap:5px;margin-bottom:9px}
+#inventoryItemsPage .sid-label-toggle button{min-height:29px;padding:0 9px;border:1px solid var(--sid-control-border);border-radius:6px;background:var(--sid-surface);color:var(--sid-muted);font:600 10px/1 var(--inv-font);cursor:pointer}
+#inventoryItemsPage .sid-label-toggle button.is-active{border-color:var(--sid-primary);background:var(--sid-primary-soft);color:var(--sid-primary)}
+#inventoryItemsPage .sid-label-sheet{min-height:142px;padding:13px 11px;border:1px dashed var(--sid-border);border-radius:8px;background:var(--sid-soft);display:grid;place-items:center;text-align:center}
+#inventoryItemsPage .sid-label-title{color:var(--sid-text);font-size:13px;font-weight:600}
+#inventoryItemsPage .sid-barcode-bars{width:min(100%,210px);height:54px;margin:10px auto 7px;background:repeating-linear-gradient(90deg,var(--sid-text) 0 2px,transparent 2px 4px,var(--sid-text) 4px 5px,transparent 5px 8px,var(--sid-text) 8px 11px,transparent 11px 13px)}
+#inventoryItemsPage .sid-qr-placeholder{width:88px;height:88px;margin:10px auto 7px;border:7px solid var(--sid-text);background:repeating-conic-gradient(var(--sid-text) 0 25%,transparent 0 50%) 50%/16px 16px}
+#inventoryItemsPage .sid-label-code{color:var(--sid-text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;font-weight:600;word-break:break-all}
+#inventoryItemsPage .sid-label-actions{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#inventoryItemsPage .sid-quick-grid{padding:10px;display:grid;grid-template-columns:1fr;gap:6px}
+#inventoryItemsPage .sid-quick{min-height:38px;padding:0 10px;border:1px solid var(--sid-border);border-radius:7px;background:var(--sid-surface);color:var(--sid-text-soft);display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;font:600 10.5px/1 var(--inv-font);cursor:pointer}
+#inventoryItemsPage .sid-quick:nth-child(2),#inventoryItemsPage .sid-quick:nth-child(3){background:var(--sid-surface);color:var(--sid-text-soft)}
+#inventoryItemsPage .sid-quick:hover{background:var(--sid-soft);color:var(--sid-primary)}
+#inventoryItemsPage .sid-quick i{width:15px;height:15px;color:var(--sid-primary)}
+#inventoryItemsPage .sid-summary-grid{padding:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+#inventoryItemsPage .sid-summary-cell{min-height:58px;padding:9px;border:1px solid var(--sid-border);border-radius:7px;background:var(--sid-soft);text-align:left}
+#inventoryItemsPage .sid-summary-cell span{display:block;color:var(--sid-muted);font-size:9px;line-height:1.25}
+#inventoryItemsPage .sid-summary-cell strong{display:block;margin-top:5px;color:var(--sid-primary);font-size:17px;font-weight:600}
+#inventoryItemsPage .sid-summary-cell.good strong{color:var(--inv-emerald)}
+
+/* Overview, stock and activity */
+#inventoryItemsPage .sid-overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#inventoryItemsPage .sid-info-grid{display:grid;grid-template-columns:1fr 1fr}
+#inventoryItemsPage .sid-info{min-height:62px;padding:11px 13px;border-top:1px solid var(--sid-border);border-left:1px solid var(--sid-border)}
+#inventoryItemsPage .sid-info:nth-child(-n+2){border-top:0}
+#inventoryItemsPage .sid-info:nth-child(odd){border-left:0}
+#inventoryItemsPage .sid-info span{display:block;color:var(--sid-muted);font-size:9.5px;font-weight:500}
+#inventoryItemsPage .sid-info strong{display:block;margin-top:4px;color:var(--sid-text);font-size:11.5px;font-weight:600;word-break:break-word}
+#inventoryItemsPage .sid-stock-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:10px}
+#inventoryItemsPage .sid-stock-kpi{min-height:72px;padding:12px;border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-surface);box-shadow:var(--inv-shadow-sm)}
+#inventoryItemsPage .sid-stock-kpi span{color:var(--sid-muted);font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.035em}
+#inventoryItemsPage .sid-stock-kpi strong{display:block;margin-top:6px;color:var(--sid-text);font-size:19px;font-weight:600}
+#inventoryItemsPage .sid-history{display:grid;max-height:330px;overflow:auto}
+#inventoryItemsPage .sid-history-row{min-width:620px;padding:10px 13px;border-top:1px solid var(--sid-border);display:grid;grid-template-columns:135px minmax(0,1fr) minmax(130px,.65fr) 100px;gap:12px;align-items:center;font-size:10.5px}
+#inventoryItemsPage .sid-history-row:first-child{border-top:0}
+#inventoryItemsPage .sid-history-row span{color:var(--sid-muted)}
+#inventoryItemsPage .sid-history-row strong{font-size:10.5px;font-weight:600}
+#inventoryItemsPage .sid-activity-list{display:grid;max-height:380px;overflow:auto}
+#inventoryItemsPage .sid-activity-row{padding:11px 13px;border-top:1px solid var(--sid-border);display:grid;grid-template-columns:135px minmax(0,1fr) 100px;gap:12px;align-items:center;font-size:10.5px}
+#inventoryItemsPage .sid-activity-row:first-child{border-top:0}
+#inventoryItemsPage .sid-activity-row small{display:block;margin-top:2px;color:var(--sid-muted)}
+#inventoryItemsPage .sid-loading{min-height:260px;border:1px solid var(--sid-border);border-radius:8px;background:var(--sid-surface);display:grid;place-items:center;color:var(--sid-muted);font-size:12px}
+
+@media(max-width:1180px){
+  #inventoryItemsPage .sid-kpis,#inventoryItemsPage .sid-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #inventoryItemsPage .sid-grid{grid-template-columns:1fr}
+  #inventoryItemsPage .sid-rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #inventoryItemsPage .sid-config-grid{grid-template-columns:repeat(3,1fr)}
+  #inventoryItemsPage .sid-config-item:nth-child(4){border-left:0;border-top:1px solid var(--sid-border)}
+  #inventoryItemsPage .sid-config-item:nth-child(5){border-top:1px solid var(--sid-border)}
+}
+@media(max-width:900px){
+  #inventoryItemsPage .sid-page-head{align-items:flex-start;flex-direction:column}
+  #inventoryItemsPage .sid-page-title-row h2{max-width:calc(100vw - 190px)}
+  #inventoryItemsPage .sid-page-head .sid-actions{justify-content:flex-start}
+  #inventoryItemsPage .sid-hero-top{grid-template-columns:1fr}
+  #inventoryItemsPage .sid-actions{justify-content:flex-start}
+  #inventoryItemsPage .sid-hero-meta{grid-template-columns:repeat(2,1fr)}
+  #inventoryItemsPage .sid-meta-item{border-top:1px solid var(--sid-border)}
+  #inventoryItemsPage .sid-meta-item:nth-child(odd){border-left:0}
+  #inventoryItemsPage .sid-rail{grid-template-columns:1fr}
+  #inventoryItemsPage .sid-detail-panel .sid-info-grid-four,#inventoryItemsPage .sid-detail-panel .sid-info-grid-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #inventoryItemsPage .sid-detail-panel .sid-info-grid-four .sid-info,#inventoryItemsPage .sid-detail-panel .sid-info-grid-three .sid-info{border-top:1px solid var(--sid-border);border-left:1px solid var(--sid-border)}
+  #inventoryItemsPage .sid-detail-panel .sid-info-grid-four .sid-info:nth-child(-n+2),#inventoryItemsPage .sid-detail-panel .sid-info-grid-three .sid-info:nth-child(-n+2){border-top:0}
+  #inventoryItemsPage .sid-detail-panel .sid-info-grid-four .sid-info:nth-child(odd),#inventoryItemsPage .sid-detail-panel .sid-info-grid-three .sid-info:nth-child(odd){border-left:0}
+}
+@media(max-width:640px){
+  #inventoryItemsPage .sid-page-head{padding:15px}
+  #inventoryItemsPage .sid-page-head-main{align-items:flex-start}
+  #inventoryItemsPage .sid-page-icon{width:42px;height:42px;flex-basis:42px}
+  #inventoryItemsPage .sid-page-title-row h2{max-width:calc(100vw - 150px);font-size:20px}
+  #inventoryItemsPage .sid-kpis,#inventoryItemsPage .sid-shortcuts{grid-template-columns:1fr}
+  #inventoryItemsPage .sid-kpi{min-height:96px}
+  #inventoryItemsPage .sid-tabs{padding:6px;gap:5px}
+  #inventoryItemsPage .sid-content{padding:10px}
+  #inventoryItemsPage .sid-avatar{width:42px;height:42px;flex-basis:42px}
+  #inventoryItemsPage .sid-title h2{font-size:18px}
+  #inventoryItemsPage .sid-actions{display:grid;grid-template-columns:1fr 1fr}
+  #inventoryItemsPage .sid-actions .sid-btn{width:100%}
+  #inventoryItemsPage .sid-actions .primary{grid-column:1/-1}
+  #inventoryItemsPage .sid-hero-meta,#inventoryItemsPage .sid-overview-grid,#inventoryItemsPage .sid-stock-kpis,#inventoryItemsPage .sid-info-grid,#inventoryItemsPage .sid-config-grid{grid-template-columns:1fr}
+  #inventoryItemsPage .sid-meta-item,#inventoryItemsPage .sid-config-item{border-left:0;border-top:1px solid var(--sid-border)}
+  #inventoryItemsPage .sid-meta-item:first-child,#inventoryItemsPage .sid-config-item:first-child{border-top:0}
+  #inventoryItemsPage .sid-info{border-left:0}
+  #inventoryItemsPage .sid-info:nth-child(2){border-top:1px solid var(--sid-border)}
+  #inventoryItemsPage .sid-tabs{width:100%}
+  #inventoryItemsPage .sid-tab{flex-basis:132px;min-width:132px}
+  #inventoryItemsPage .sid-detail-panel-head{align-items:flex-start;flex-direction:column}
+  #inventoryItemsPage .sid-detail-panel-actions{justify-content:flex-start}
+  #inventoryItemsPage .sid-detail-section{margin:10px}
+  #inventoryItemsPage .sid-detail-section+.sid-detail-section{margin-top:0}
+  #inventoryItemsPage .sid-detail-section-head{align-items:flex-start}
+  #inventoryItemsPage .sid-detail-panel .sid-info-grid-four,#inventoryItemsPage .sid-detail-panel .sid-info-grid-three{grid-template-columns:1fr}
+  #inventoryItemsPage .sid-detail-panel .sid-info-grid-four .sid-info,#inventoryItemsPage .sid-detail-panel .sid-info-grid-three .sid-info{border-left:0;border-top:1px solid var(--sid-border)}
+  #inventoryItemsPage .sid-detail-panel .sid-info-grid-four .sid-info:first-child,#inventoryItemsPage .sid-detail-panel .sid-info-grid-three .sid-info:first-child{border-top:0}
+}
+
+/* Codes & Labels page language for the item record. */
+#inventoryItemsPage .sid-page-head{min-height:106px;padding:20px 22px;border-radius:8px;box-shadow:none}
+#inventoryItemsPage .sid-page-icon{width:54px;height:54px;flex-basis:54px;border-radius:10px}
+#inventoryItemsPage .sid-page-icon svg{width:26px;height:26px}
+#inventoryItemsPage .sid-page-eyebrow{color:var(--sid-muted);font-size:10px;font-weight:700;letter-spacing:.08em}
+#inventoryItemsPage .sid-page-title-row h2{font-size:24px;font-weight:650;letter-spacing:-.02em}
+#inventoryItemsPage .sid-page-copy p{margin-top:2px;font-size:12.5px}
+#inventoryItemsPage .sid-btn{min-height:39px;border-radius:8px;font-weight:650}
+#inventoryItemsPage .sid-kpis{gap:12px}
+#inventoryItemsPage .sid-kpi{height:83px;min-height:83px;padding:14px 16px;align-items:center;grid-template-columns:42px minmax(0,1fr) auto;overflow:hidden}
+#inventoryItemsPage .sid-kpi strong{margin-top:3px;font-size:24px;font-weight:650}
+#inventoryItemsPage .sid-kpi small{margin-top:4px;font-size:9.5px}
+#inventoryItemsPage .sid-mini-bars{height:34px;width:34px;display:flex;align-items:flex-end;justify-content:flex-end;gap:3px;color:var(--sid-primary)}
+#inventoryItemsPage .sid-mini-bars i{display:block;width:5px;border-radius:4px 4px 1px 1px;background:currentColor}
+#inventoryItemsPage .sid-mini-bars i:nth-child(1){height:11px}
+#inventoryItemsPage .sid-mini-bars i:nth-child(2){height:18px}
+#inventoryItemsPage .sid-mini-bars i:nth-child(3){height:26px}
+#inventoryItemsPage .sid-mini-bars i:nth-child(4){height:32px}
+#inventoryItemsPage .sid-mini-bars i:nth-child(5){height:22px}
+#inventoryItemsPage .sid-kpi.green .sid-mini-bars{color:var(--inv-emerald)}
+#inventoryItemsPage .sid-kpi.purple .sid-mini-bars{color:var(--inv-violet)}
+#inventoryItemsPage .sid-kpi.orange .sid-mini-bars{color:var(--inv-amber)}
+#inventoryItemsPage .sid-shortcuts{gap:12px}
+#inventoryItemsPage .sid-shortcut{min-height:68px;box-shadow:none}
+#inventoryItemsPage .sid-tabs{min-height:49px;margin-top:12px;padding:5px 7px;gap:5px;box-shadow:none}
+#inventoryItemsPage .sid-tab{flex:1 1 0;min-width:0;height:38px;min-height:38px;padding:0 12px;border:0;border-radius:7px;display:flex;align-items:center;gap:7px}
+#inventoryItemsPage .sid-tab-copy small{display:none}
+#inventoryItemsPage .sid-tab-icon{width:16px;height:16px;background:transparent;color:var(--sid-muted)}
+#inventoryItemsPage .sid-tab.is-active{background:color-mix(in srgb,var(--inv-primary) 30%,var(--inv-text));color:#fff;border-color:transparent}
+#inventoryItemsPage .sid-tab.is-active .sid-tab-icon{background:transparent;color:#fff}
+#inventoryItemsPage .sid-detail-panel-head h3{font-size:20px;font-weight:650;letter-spacing:-.02em}
+#inventoryItemsPage .sid-detail-panel-head p{font-size:11.5px}
+#inventoryItemsPage .sid-table{min-width:0;table-layout:fixed}
+#inventoryItemsPage .sid-table th,#inventoryItemsPage .sid-table td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inventoryItemsPage .sid-history-row{min-width:0;grid-template-columns:minmax(120px,150px) minmax(0,1fr) minmax(0,1fr) 90px}
+
+/* Enterprise UI forces every active "*-tab" label to --inv-text. That color matches this dark pill, so the label disappears. */
+body.inv-premium-ui .inv-page-content #inventoryItemsPage .sid-tab.is-active{
+  background:color-mix(in srgb,var(--inv-primary) 42%,#171a2b) !important;
+  color:#fff !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+body.inv-premium-ui .inv-page-content #inventoryItemsPage .sid-tab.is-active .sid-tab-copy,
+body.inv-premium-ui .inv-page-content #inventoryItemsPage .sid-tab.is-active .sid-tab-copy strong,
+body.inv-premium-ui .inv-page-content #inventoryItemsPage .sid-tab.is-active .sid-tab-icon,
+body.inv-premium-ui .inv-page-content #inventoryItemsPage .sid-tab.is-active .sid-tab-icon svg{
+  color:#fff !important;
+}
+body.inv-premium-ui .inv-page-content #inventoryItemsPage .sid-subtab.is-active{
+  background:transparent !important;
+  color:var(--sid-primary) !important;
+  box-shadow:none !important;
+}
+#inventoryItemsPage .sid-card-head h3{font-size:16px;font-weight:650;letter-spacing:-.02em}
+#inventoryItemsPage .sid-note{margin:0;padding:16px 18px 18px;color:var(--sid-text);font-size:13px;font-weight:500;line-height:1.55}

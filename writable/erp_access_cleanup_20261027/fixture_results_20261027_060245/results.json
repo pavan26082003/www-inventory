@@ -1,0 +1,82 @@
+{
+    "PASS": 8,
+    "FAIL": 7,
+    "tag": "FIXCREATE_20261027060245",
+    "results": [
+        {
+            "id": "PREFLIGHT_ORG",
+            "status": "PASS",
+            "detail": "dept=67 desig=50 actor=1"
+        },
+        {
+            "id": "A_UNVERIFIED_CREATE",
+            "status": "PASS",
+            "detail": "{\"msg\":\"Employee created successfully without a linked eFactor identity.\",\"emp\":3355,\"factor\":-1,\"identity\":\"unverified\",\"err\":\"\"}"
+        },
+        {
+            "id": "A_PRIMARY_BRANCH",
+            "status": "PASS",
+            "detail": "primary_rows=1 err="
+        },
+        {
+            "id": "F_DUPLICATE_SAVE",
+            "status": "FAIL",
+            "detail": "{\"created_flag\":false,\"emp\":0,\"rows\":1,\"msg\":\"An employee with this code already exists in this company.\"}"
+        },
+        {
+            "id": "C_TWO_BRANCHES",
+            "status": "PASS",
+            "detail": "primary:BH26NDX76FG5,additional:BH2694RPE5FP,additional:BH26DLHS95Z5 msg=Employee created successfully without a linked eFactor identity."
+        },
+        {
+            "id": "G_BAD_DESIGNATION",
+            "status": "PASS",
+            "detail": "Designation is required."
+        },
+        {
+            "id": "G_BAD_BRANCH",
+            "status": "PASS",
+            "detail": "Branch is not valid for the current brand."
+        },
+        {
+            "id": "D_CREATE_WITH_EMAIL",
+            "status": "FAIL",
+            "detail": "An employee with this mobile number already exists in this company."
+        },
+        {
+            "id": "I_INVITE_FAIL_KEEPS_EMP",
+            "status": "FAIL",
+            "detail": "{\"mail_ok\":false,\"mail_msg\":\"Enter a valid employee email address before sending the invitation.\",\"emp_rows\":0}"
+        },
+        {
+            "id": "B_LINK_EXISTING_FACTOR",
+            "status": "FAIL",
+            "detail": "{\"create\":\"Employee created successfully without a linked eFactor identity.\",\"link\":\"No matching eFactor account was found.\",\"factor\":0}"
+        },
+        {
+            "id": "E_ENABLE_HRMS_ACCESS",
+            "status": "FAIL",
+            "detail": "skipped \u2014 link B failed"
+        },
+        {
+            "id": "H_ACCESS_FAIL_PATH",
+            "status": "FAIL",
+            "detail": "skipped \u2014 link B failed"
+        },
+        {
+            "id": "H_SAFE_RETRY_ACCESS",
+            "status": "FAIL",
+            "detail": "skipped \u2014 link B failed"
+        },
+        {
+            "id": "POSTCREATE_ACCESS_ISOLATION",
+            "status": "PASS",
+            "detail": "Controller catches DomainException/Throwable after createEmployee success; invitation failure is non-transactional"
+        },
+        {
+            "id": "CLEANUP",
+            "status": "PASS",
+            "detail": "left_emps=0 grants=17 removed=emp#3355,emp#3356,emp#3357"
+        }
+    ]
+}

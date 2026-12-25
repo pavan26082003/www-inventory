@@ -1,0 +1,23 @@
+{
+    "case": {
+        "id": 650,
+        "brand_id": 1,
+        "case_number": "EXIT-2026-000650",
+        "status": "offboarding_active",
+        "version_no": 7,
+        "updated_at": "2026-08-11 01:34:31",
+        "current_stage": "offboarding_active",
+        "next_action": "Complete mandatory workstreams",
+        "user_id": 1627
+    },
+    "timeline": 31,
+    "timeline_max": 3029,
+    "primary_assignments": 0,
+    "system_tasks": {
+        "cutoff_rows": "1",
+        "cutoff_done": "0",
+        "conf_rows": "1",
+        "conf_done": "0"
+    },
+    "hrms_cutoff_executed": 0
+}

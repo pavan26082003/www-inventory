@@ -1,0 +1,125 @@
+[
+    {
+        "employee_id": 9,
+        "name": "Shiva Sai Thota",
+        "employee_class": "ACTIVE_REAL",
+        "current": {
+            "branch": "",
+            "department": "",
+            "designation": ""
+        },
+        "proposed_org_unit": null,
+        "proposed_position": null,
+        "proposed_seat": null,
+        "mapping_rule": "none",
+        "classification": "NO_ORG_MATCH",
+        "confidence": "MEDIUM",
+        "recommended_action": "REQUIRES_HR_REVIEW",
+        "reasons": [
+            "KNOWN_IDENTITY_CONFLICT",
+            "No org unit mapped for department_id=0"
+        ]
+    },
+    {
+        "employee_id": 41,
+        "name": "Balaji Kumar",
+        "employee_class": "ACTIVE_REAL",
+        "current": {
+            "branch": "Main Factory",
+            "department": "Production",
+            "designation": "Production Manager"
+        },
+        "proposed_org_unit": null,
+        "proposed_position": null,
+        "proposed_seat": null,
+        "mapping_rule": "none",
+        "classification": "NO_POSITION_MATCH",
+        "confidence": "MEDIUM",
+        "recommended_action": "REQUIRES_HR_REVIEW",
+        "reasons": [
+            "KNOWN_IDENTITY_CONFLICT",
+            "No position for department+designation"
+        ]
+    },
+    {
+        "employee_id": 90,
+        "name": "Violet Evergarden",
+        "employee_class": "ACTIVE_REAL",
+        "current": {
+            "branch": "Main Factory",
+            "department": "Engineering",
+            "designation": "Engineer"
+        },
+        "proposed_org_unit": null,
+        "proposed_position": null,
+        "proposed_seat": null,
+        "mapping_rule": "none",
+        "classification": "NO_POSITION_MATCH",
+        "confidence": "MEDIUM",
+        "recommended_action": "REQUIRES_HR_REVIEW",
+        "reasons": [
+            "No position for department+designation"
+        ]
+    },
+    {
+        "employee_id": 92,
+        "name": "Hari kumar",
+        "employee_class": "ACTIVE_REAL",
+        "current": {
+            "branch": "Main Factory",
+            "department": "Production",
+            "designation": "Production Manager"
+        },
+        "proposed_org_unit": null,
+        "proposed_position": null,
+        "proposed_seat": null,
+        "mapping_rule": "none",
+        "classification": "NO_POSITION_MATCH",
+        "confidence": "MEDIUM",
+        "recommended_action": "REQUIRES_HR_REVIEW",
+        "reasons": [
+            "No position for department+designation"
+        ]
+    },
+    {
+        "employee_id": 93,
+        "name": "Kiran",
+        "employee_class": "ACTIVE_REAL",
+        "current": {
+            "branch": "Corporate Office",
+            "department": "Engineering",
+            "designation": "Production Manager"
+        },
+        "proposed_org_unit": null,
+        "proposed_position": null,
+        "proposed_seat": null,
+        "mapping_rule": "none",
+        "classification": "NO_POSITION_MATCH",
+        "confidence": "MEDIUM",
+        "recommended_action": "REQUIRES_HR_REVIEW",
+        "reasons": [
+            "No position for department+designation"
+        ]
+    },
+    {
+        "employee_id": 94,
+        "name": "Levi Ackerman",
+        "employee_class": "ACTIVE_REAL",
+        "current": {
+            "branch": "Warehouse Branch",
+            "department": "Warehouse",
+            "designation": "Warehouse Supervisor"
+        },
+        "proposed_org_unit": null,
+        "proposed_position": null,
+        "proposed_seat": null,
+        "mapping_rule": "none",
+        "classification": "NO_POSITION_MATCH",
+        "confidence": "MEDIUM",
+        "recommended_action": "REQUIRES_HR_REVIEW",
+        "reasons": [
+            "KNOWN_IDENTITY_CONFLICT",
+            "No position for department+designation"
+        ]
+    }
+]

@@ -1,0 +1,384 @@
+﻿MODE: dry_run
+SUCCESS: yes
+
+--- PREFLIGHT ---
+{
+    "ok": true,
+    "errors": [],
+    "checks": {
+        "company_roots": 1,
+        "duplicate_unit_codes": 0,
+        "multi_primary": 0,
+        "shared_seats": 0,
+        "workforce_authority": "legacy_headcount"
+    }
+}
+
+--- CLASSIFICATION ---
+REAL_ASSIGNED (4)
+  #90 Violet Evergarden [EMP0184]
+  #92 Hari kumar [EMP-2026-0002]
+  #93 Kiran [EMP-2026-0003]
+  #94 Levi Ackerman [EMP-2026-0004]
+REAL_UNASSIGNED (0)
+AMBIGUOUS (1)
+  #41 Balaji Kumar [EMP0077]
+      - HRMS mobile "9000000001" does not match upstream identity phone "8919313309".
+DEMO_TEST (6)
+  #3 Harish Kumar [EMP002]
+      - Seeded demo identity address "harish.kumar@demo.hrms".
+      - Upstream eFactor job title is "payroll demo user".
+  #4 Rahul Kumar [EMP003]
+      - Seeded demo identity address "rahul@demo.com".
+      - Upstream eFactor job title is "payroll demo user".
+  #5 Neha Reddy [EMP004]
+      - Seeded demo identity address "neha@demo.com".
+      - Upstream eFactor job title is "payroll demo user".
+  #7 Meena Iyer [EMP006]
+      - Seeded demo identity address "meena@demo.com".
+      - Upstream eFactor job title is "payroll demo user".
+  #8 Arjun Naik [EMP007]
+      - Seeded demo identity address "arjun@demo.com".
+      - Upstream eFactor job title is "payroll demo user".
+  #9 Shiva Sai Thota [555]
+      - Seeded demo identity address "hrms-demo-user-9@efactor-payroll-demo.local".
+      - Upstream eFactor job title is "payroll demo user".
+HISTORICAL (11)
+  #2 John Doe [EMP001]
+      - Employment status is resigned; historical record retained for history only.
+  #51 Naveen Worker [TM-DEMO-SYNC-001]
+      - Employment status is inactive; historical record retained for history only.
+  #52 Karthik Rao [TM-DEMO-EXITED-001]
+      - Employment status is resigned; historical record retained for history only.
+  #53 Anita Joseph [TM-DEMO-EXIT-001]
+      - Employment status is inactive; historical record retained for history only.
+  #54 Anil Kumar [TMDEMO-SYNC-001]
+      - Employment status is inactive; historical record retained for history only.
+  #55 Meena Rao [TMDEMO-EXIT-001]
+      - Employment status is inactive; historical record retained for history only.
+  #56 Ravi Kiran [TMDEMO-OLD-001]
+      - Employment status is resigned; historical record retained for history only.
+  #91 Test EMP [EMP-2026-0001]
+      - Employment status is inactive; historical record retained for history only.
+  #316 FoundVal Test [FV-053425-353-CLEANED]
+      - Employment status is inactive; historical record retained for history only.
+  #317 FoundVal Test [FV-EDIT-053609-CLEANED]
+      - Employment status is inactive; historical record retained for history only.
+  #318 FoundVal Test [FV-EDIT-053741-CLEANED]
+      - Employment status is inactive; historical record retained for history only.
+NON_EMPLOYEE (1)
+  #1 Praful Shah []
+      - Non-employee account (brand_admin); never consumes an employee seat.
+IDENTITY_CONFLICT (0)
+
+--- PLAN ---
+{
+    "units": [
+        {
+            "code": "AF-PE-ENG",
+            "name": "Engineering",
+            "parent_code": "AF-PE",
+            "status": "active",
+            "sort_order": 10,
+            "legacy_source": "Engineering (dept 9)",
+            "action": "create",
+            "existing_id": 0
+        },
+        {
+            "code": "AF-OPS-PROD",
+            "name": "Production",
+            "parent_code": "AF-OPS",
+            "status": "active",
+            "sort_order": 10,
+            "legacy_source": "Production (dept 1)",
+            "action": "create",
+            "existing_id": 0
+        },
+        {
+            "code": "AF-OPS-WH",
+            "name": "Warehouse",
+            "parent_code": "AF-OPS",
+            "status": "active",
+            "sort_order": 20,
+            "legacy_source": "Warehouse (dept 4)",
+            "action": "create",
+            "existing_id": 0
+        },
+        {
+            "code": "AF-CORP-HR",
+            "name": "Human Resources",
+            "parent_code": "AF-CORP",
+            "status": "active",
+            "sort_order": 10,
+            "legacy_source": "HR (dept 2)",
+            "action": "create",
+            "existing_id": 0
+        },
+        {
+            "code": "AF-CORP-FIN",
+            "name": "Finance & Accounts",
+            "parent_code": "AF-CORP",
+            "status": "active",
+            "sort_order": 20,
+            "legacy_source": "Accounts (dept 3)",
+            "action": "create",
+            "existing_id": 0
+        },
+        {
+            "code": "AF-CORP-ADM",
+            "name": "Administration",
+            "parent_code": "AF-CORP",
+            "status": "active",
+            "sort_order": 30,
+            "legacy_source": "Administration (dept 5)",
+            "action": "create",
+            "existing_id": 0
+        },
+        {
+            "code": "AF-CORP-FAC",
+            "name": "Facilities & Administration",
+            "parent_code": "AF-CORP",
+            "status": "planned",
+            "sort_order": 40,
+            "legacy_source": "cleanning (dept 6) - test\/typo row only, no active employees",
+            "action": "create",
+            "existing_id": 0
+        }
+    ],
+    "compatibility_departments": [
+        {
+            "unit_id": 28,
+            "unit_code": "AF-CORP",
+            "department_name": "Corporate Services",
+            "department_code": "AF-CORP",
+            "action": "create",
+            "existing_id": 0,
+            "current_legacy_department_id": 5
+        },
+        {
+            "unit_id": 27,
+            "unit_code": "AF-CSOL",
+            "department_name": "Customer Solutions",
+            "department_code": "AF-CSOL",
+            "action": "create",
+            "existing_id": 0,
+            "current_legacy_department_id": 4
+        },
+        {
+            "unit_id": 26,
+            "unit_code": "AF-OPS",
+            "department_name": "Operations & Supply Chain",
+            "department_code": "AF-OPS",
+            "action": "create",
+            "existing_id": 0,
+            "current_legacy_department_id": 1
+        },
+        {
+            "unit_id": 25,
+            "unit_code": "AF-PE",
+            "department_name": "Product & Engineering",
+            "department_code": "AF-PE",
+            "action": "create",
+            "existing_id": 0,
+            "current_legacy_department_id": 9
+        }
+    ],
+    "compatibility_designations": [
+        {
+            "position_id": 8,
+            "position_code": "AF-CORP-PAC",
+            "designation_code": "AF-CORP-PAC",
+            "designation_name": "People & Administration Coordinator",
+            "unit_code": "AF-CORP",
+            "unit_name": "Corporate Services",
+            "current_designation_id": 44,
+            "current_designation_status": "inactive",
+            "action": "create",
+            "existing_id": 0
+        },
+        {
+            "position_id": 11,
+            "position_code": "AF-CSOL-FE",
+            "designation_code": "AF-CSOL-FE",
+            "designation_name": "Field Employee",
+            "unit_code": "AF-CSOL",
+            "unit_name": "Customer Solutions",
+            "current_designation_id": 47,
+            "current_designation_status": "inactive",
+            "action": "create",
+            "existing_id": 0
+        },
+        {
+            "position_id": 9,
+            "position_code": "AF-OPS-OTL",
+            "designation_code": "AF-OPS-OTL",
+            "designation_name": "Operations Team Lead",
+            "unit_code": "AF-OPS",
+            "unit_name": "Operations & Supply Chain",
+            "current_designation_id": 45,
+            "current_designation_status": "inactive",
+            "action": "create",
+            "existing_id": 0
+        },
+        {
+            "position_id": 10,
+            "position_code": "AF-PE-IOTSE",
+            "designation_code": "AF-PE-IOTSE",
+            "designation_name": "IoT Software Engineer",
+            "unit_code": "AF-PE",
+            "unit_name": "Product & Engineering",
+            "current_designation_id": 46,
+            "current_designation_status": "inactive",
+            "action": "create",
+            "existing_id": 0
+        }
+    ],
+    "unit_legacy_links": [],
+    "position_designation_links": [],
+    "employee_compatibility_mirrors": [
+        {
+            "employee_id": 90,
+            "display_name": "Violet Evergarden",
+            "org_unit_code": "AF-CORP",
+            "position_code": "AF-CORP-PAC",
+            "seat_code": "AF-CORP-PAC-S001",
+            "from_department_id": 5,
+            "from_department_status": "inactive",
+            "from_designation_id": 44,
+            "from_designation_status": "inactive",
+            "action": "mirror_from_authoritative_assignment"
+        },
+        {
+            "employee_id": 92,
+            "display_name": "Hari kumar",
+            "org_unit_code": "AF-OPS",
+            "position_code": "AF-OPS-OTL",
+            "seat_code": "AF-OPS-OTL-S001",
+            "from_department_id": 1,
+            "from_department_status": "inactive",
+            "from_designation_id": 45,
+            "from_designation_status": "inactive",
+            "action": "mirror_from_authoritative_assignment"
+        },
+        {
+            "employee_id": 93,
+            "display_name": "Kiran",
+            "org_unit_code": "AF-PE",
+            "position_code": "AF-PE-IOTSE",
+            "seat_code": "AF-PE-IOTSE-S001",
+            "from_department_id": 9,
+            "from_department_status": "inactive",
+            "from_designation_id": 46,
+            "from_designation_status": "inactive",
+            "action": "mirror_from_authoritative_assignment"
+        },
+        {
+            "employee_id": 94,
+            "display_name": "Levi Ackerman",
+            "org_unit_code": "AF-CSOL",
+            "position_code": "AF-CSOL-FE",
+            "seat_code": "AF-CSOL-FE-S001",
+            "from_department_id": 4,
+            "from_department_status": "inactive",
+            "from_designation_id": 47,
+            "from_designation_status": "inactive",
+            "action": "mirror_from_authoritative_assignment"
+        }
+    ],
+    "workforce_exceptions": [
+        {
+            "employee_id": 41,
+            "display_name": "Balaji Kumar",
+            "exception_type": "identity_review",
+            "reason": "HRMS mobile \"9000000001\" does not match upstream identity phone \"8919313309\".",
+            "bucket": "ambiguous"
+        },
+        {
+            "employee_id": 3,
+            "display_name": "Harish Kumar",
+            "exception_type": "demo_test_quarantine",
+            "reason": "Seeded demo identity address \"harish.kumar@demo.hrms\". Upstream eFactor job title is \"payroll demo user\".",
+            "bucket": "demo_test"
+        },
+        {
+            "employee_id": 4,
+            "display_name": "Rahul Kumar",
+            "exception_type": "demo_test_quarantine",
+            "reason": "Seeded demo identity address \"rahul@demo.com\". Upstream eFactor job title is \"payroll demo user\".",
+            "bucket": "demo_test"
+        },
+        {
+            "employee_id": 5,
+            "display_name": "Neha Reddy",
+            "exception_type": "demo_test_quarantine",
+            "reason": "Seeded demo identity address \"neha@demo.com\". Upstream eFactor job title is \"payroll demo user\".",
+            "bucket": "demo_test"
+        },
+        {
+            "employee_id": 7,
+            "display_name": "Meena Iyer",
+            "exception_type": "demo_test_quarantine",
+            "reason": "Seeded demo identity address \"meena@demo.com\". Upstream eFactor job title is \"payroll demo user\".",
+            "bucket": "demo_test"
+        },
+        {
+            "employee_id": 8,
+            "display_name": "Arjun Naik",
+            "exception_type": "demo_test_quarantine",
+            "reason": "Seeded demo identity address \"arjun@demo.com\". Upstream eFactor job title is \"payroll demo user\".",
+            "bucket": "demo_test"
+        },
+        {
+            "employee_id": 9,
+            "display_name": "Shiva Sai Thota",
+            "exception_type": "demo_test_quarantine",
+            "reason": "Seeded demo identity address \"hrms-demo-user-9@efactor-payroll-demo.local\". Upstream eFactor job title is \"payroll demo user\".",
+            "bucket": "demo_test"
+        }
+    ],
+    "assignments": [],
+    "skipped": [
+        "No owner-approved employee assignment mappings are present; no seats or assignments were created."
+    ]
+}
+
+--- LOG ---
+DRY RUN: no rows were written.
+
+--- RECONCILIATION BEFORE ---
+{
+    "org_units_total": 7,
+    "org_units_active": 6,
+    "org_units_planned": 1,
+    "departments_active": 0,
+    "departments_retired": 11,
+    "designations_active": 0,
+    "positions_active": 4,
+    "seats_active": 4,
+    "assignments_active_primary": 4,
+    "employees_active": 11,
+    "employees_active_mirroring_retired_masters": 11,
+    "vacant_active_seats": 0,
+    "workforce_exceptions_active": 0,
+    "workforce_authority": "legacy_headcount",
+    "headcount_plans": 1
+}
+
+--- RECONCILIATION AFTER ---
+{
+    "org_units_total": 7,
+    "org_units_active": 6,
+    "org_units_planned": 1,
+    "departments_active": 0,
+    "departments_retired": 11,
+    "designations_active": 0,
+    "positions_active": 4,
+    "seats_active": 4,
+    "assignments_active_primary": 4,
+    "employees_active": 11,
+    "employees_active_mirroring_retired_masters": 11,
+    "vacant_active_seats": 0,
+    "workforce_exceptions_active": 0,
+    "workforce_authority": "legacy_headcount",
+    "headcount_plans": 1
+}

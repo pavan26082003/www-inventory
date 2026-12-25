@@ -1,0 +1,534 @@
+{
+    "started": "2026-07-24T06:10:23+00:00",
+    "out_dir": "C:\\Program Files\\Ampps\\www\/writable\/employee-positions-workforce-v1\/harness-20260724-061022",
+    "pass": 28,
+    "fail": 0,
+    "ready": true,
+    "label": "POSITIONS, SEATS & ASSIGNMENTS V1 \u2014 READY",
+    "tests": [
+        {
+            "name": "tables_ready",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "name": "org_unit_available",
+            "status": "PASS",
+            "detail": {
+                "org_unit_id": 12
+            }
+        },
+        {
+            "name": "position_create",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "position_id": 1,
+                "position": {
+                    "id": 1,
+                    "brand_id": 1,
+                    "org_unit_id": 12,
+                    "designation_id": null,
+                    "branch_id": null,
+                    "position_code": "PWV1TEST-061022-ENG",
+                    "position_name": "PWV1 Engineer",
+                    "description": null,
+                    "reports_to_position_id": null,
+                    "employment_type": null,
+                    "level_name": null,
+                    "pay_grade": null,
+                    "approved_headcount": 2,
+                    "minimum_headcount": null,
+                    "status": "active",
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 06:10:22",
+                    "updated_at": null,
+                    "org_unit_name": "Production",
+                    "org_unit_code": "PROD",
+                    "designation_name": null,
+                    "designation_code": null,
+                    "branch_name": null,
+                    "reports_to_name": null,
+                    "reports_to_code": null
+                },
+                "seats_created": 2,
+                "message": "Position created."
+            }
+        },
+        {
+            "name": "position_details_counts",
+            "status": "PASS",
+            "detail": {
+                "found": true,
+                "position": {
+                    "id": 1,
+                    "brand_id": 1,
+                    "org_unit_id": 12,
+                    "designation_id": null,
+                    "branch_id": null,
+                    "position_code": "PWV1TEST-061022-ENG",
+                    "position_name": "PWV1 Engineer",
+                    "description": null,
+                    "reports_to_position_id": null,
+                    "employment_type": null,
+                    "level_name": null,
+                    "pay_grade": null,
+                    "approved_headcount": 2,
+                    "minimum_headcount": null,
+                    "status": "active",
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 06:10:22",
+                    "updated_at": null,
+                    "org_unit_name": "Production",
+                    "org_unit_code": "PROD",
+                    "designation_name": null,
+                    "designation_code": null,
+                    "branch_name": null,
+                    "reports_to_name": null,
+                    "reports_to_code": null,
+                    "filled_count": 0,
+                    "seat_count": 2,
+                    "vacant_count": 2
+                },
+                "seats": [
+                    {
+                        "id": 1,
+                        "brand_id": 1,
+                        "position_id": 1,
+                        "seat_code": "PWV1TEST-061022-ENG-S001",
+                        "control_status": "active",
+                        "effective_from": "2026-07-24",
+                        "effective_to": null,
+                        "created_by_user_id": 1,
+                        "updated_by_user_id": 1,
+                        "created_at": "2026-07-24 06:10:22",
+                        "updated_at": null,
+                        "position_code": "PWV1TEST-061022-ENG",
+                        "position_name": "PWV1 Engineer",
+                        "active_assignment_id": null,
+                        "occupant_employee_id": null,
+                        "occupant_display_name": null,
+                        "occupant_employee_code": null,
+                        "occupancy": "vacant"
+                    },
+                    {
+                        "id": 2,
+                        "brand_id": 1,
+                        "position_id": 1,
+                        "seat_code": "PWV1TEST-061022-ENG-S003",
+                        "control_status": "active",
+                        "effective_from": "2026-07-24",
+                        "effective_to": null,
+                        "created_by_user_id": 1,
+                        "updated_by_user_id": 1,
+                        "created_at": "2026-07-24 06:10:22",
+                        "updated_at": null,
+                        "position_code": "PWV1TEST-061022-ENG",
+                        "position_name": "PWV1 Engineer",
+                        "active_assignment_id": null,
+                        "occupant_employee_id": null,
+                        "occupant_display_name": null,
+                        "occupant_employee_code": null,
+                        "occupancy": "vacant"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "position_update",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "position_id": 1,
+                "position": {
+                    "id": 1,
+                    "brand_id": 1,
+                    "org_unit_id": 12,
+                    "designation_id": null,
+                    "branch_id": null,
+                    "position_code": "PWV1TEST-061022-ENG",
+                    "position_name": "PWV1 Engineer Updated",
+                    "description": null,
+                    "reports_to_position_id": null,
+                    "employment_type": null,
+                    "level_name": null,
+                    "pay_grade": null,
+                    "approved_headcount": 2,
+                    "minimum_headcount": null,
+                    "status": "active",
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 06:10:22",
+                    "updated_at": "2026-07-24 06:10:22",
+                    "org_unit_name": "Production",
+                    "org_unit_code": "PROD",
+                    "designation_name": null,
+                    "designation_code": null,
+                    "branch_name": null,
+                    "reports_to_name": null,
+                    "reports_to_code": null
+                },
+                "headcount_adjust": null,
+                "message": "Position updated."
+            }
+        },
+        {
+            "name": "reporting_link_ok",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "position_id": 1,
+                "position": {
+                    "id": 1,
+                    "brand_id": 1,
+                    "org_unit_id": 12,
+                    "designation_id": null,
+                    "branch_id": null,
+                    "position_code": "PWV1TEST-061022-ENG",
+                    "position_name": "PWV1 Engineer Updated",
+                    "description": null,
+                    "reports_to_position_id": 2,
+                    "employment_type": null,
+                    "level_name": null,
+                    "pay_grade": null,
+                    "approved_headcount": 2,
+                    "minimum_headcount": null,
+                    "status": "active",
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 06:10:22",
+                    "updated_at": "2026-07-24 06:10:22",
+                    "org_unit_name": "Production",
+                    "org_unit_code": "PROD",
+                    "designation_name": null,
+                    "designation_code": null,
+                    "branch_name": null,
+                    "reports_to_name": "PWV1 Manager",
+                    "reports_to_code": "PWV1TEST-061022-MGR"
+                },
+                "headcount_adjust": null,
+                "message": "Position updated."
+            }
+        },
+        {
+            "name": "reporting_cycle_prevention",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Reporting position would create a cycle."
+            }
+        },
+        {
+            "name": "reporting_self_prevention",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "A position cannot report to itself."
+            }
+        },
+        {
+            "name": "headcount_increase_creates_seats",
+            "status": "PASS",
+            "detail": {
+                "0": {
+                    "success": true,
+                    "position": {
+                        "id": 1,
+                        "brand_id": 1,
+                        "org_unit_id": 12,
+                        "designation_id": null,
+                        "branch_id": null,
+                        "position_code": "PWV1TEST-061022-ENG",
+                        "position_name": "PWV1 Engineer Updated",
+                        "description": null,
+                        "reports_to_position_id": 2,
+                        "employment_type": null,
+                        "level_name": null,
+                        "pay_grade": null,
+                        "approved_headcount": 3,
+                        "minimum_headcount": null,
+                        "status": "active",
+                        "effective_from": null,
+                        "effective_to": null,
+                        "created_by_user_id": 1,
+                        "updated_by_user_id": 1,
+                        "created_at": "2026-07-24 06:10:22",
+                        "updated_at": "2026-07-24 06:10:22",
+                        "org_unit_name": "Production",
+                        "org_unit_code": "PROD",
+                        "designation_name": null,
+                        "designation_code": null,
+                        "branch_name": null,
+                        "reports_to_name": "PWV1 Manager",
+                        "reports_to_code": "PWV1TEST-061022-MGR"
+                    },
+                    "created": 1,
+                    "abolished": 0,
+                    "message": "Approved headcount updated."
+                },
+                "seatCount": 3
+            }
+        },
+        {
+            "name": "assignment_primary",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "assignment_id": 1,
+                "assignment": {
+                    "id": 1,
+                    "brand_id": 1,
+                    "employee_id": 3,
+                    "position_id": 1,
+                    "seat_id": 1,
+                    "assignment_type": "hire",
+                    "is_primary": 1,
+                    "effective_from": "2026-07-24",
+                    "effective_to": null,
+                    "status": "active",
+                    "reason": "Harness assign",
+                    "source_type": null,
+                    "source_id": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 06:10:22",
+                    "updated_at": null
+                },
+                "legacy_sync": {
+                    "synced": true,
+                    "fields": {
+                        "department_id": 1
+                    }
+                },
+                "message": "Employee assigned to position seat."
+            }
+        },
+        {
+            "name": "double_primary_employee_rejected",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Employee already has an active primary seat assignment."
+            }
+        },
+        {
+            "name": "double_seat_assignment_rejected",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Seat already has an active primary employee assignment."
+            }
+        },
+        {
+            "name": "filled_vacant_derivation",
+            "status": "PASS",
+            "detail": {
+                "filled": 1,
+                "vacant": 2
+            }
+        },
+        {
+            "name": "occupied_seat_decrease_rejected",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Cannot decrease approved headcount: would require removing occupied seats. Free seats or end assignments first."
+            }
+        },
+        {
+            "name": "safe_decrease_abolishes_vacant",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "position": {
+                    "id": 1,
+                    "brand_id": 1,
+                    "org_unit_id": 12,
+                    "designation_id": null,
+                    "branch_id": null,
+                    "position_code": "PWV1TEST-061022-ENG",
+                    "position_name": "PWV1 Engineer Updated",
+                    "description": null,
+                    "reports_to_position_id": 2,
+                    "employment_type": null,
+                    "level_name": null,
+                    "pay_grade": null,
+                    "approved_headcount": 2,
+                    "minimum_headcount": null,
+                    "status": "active",
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 06:10:22",
+                    "updated_at": "2026-07-24 06:10:22",
+                    "org_unit_name": "Production",
+                    "org_unit_code": "PROD",
+                    "designation_name": null,
+                    "designation_code": null,
+                    "branch_name": null,
+                    "reports_to_name": "PWV1 Manager",
+                    "reports_to_code": "PWV1TEST-061022-MGR"
+                },
+                "created": 0,
+                "abolished": 1,
+                "message": "Approved headcount updated."
+            }
+        },
+        {
+            "name": "cross_brand_org_unit_rejected",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Org unit must belong to the current brand."
+            }
+        },
+        {
+            "name": "cross_brand_designation_rejected",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Designation must belong to the current brand."
+            }
+        },
+        {
+            "name": "cross_brand_reports_to_rejected",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "reports_to_position must belong to the current brand."
+            }
+        },
+        {
+            "name": "cross_brand_seat_assignment_rejected",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Seat must belong to the current brand."
+            }
+        },
+        {
+            "name": "cross_brand_employee_assignment_rejected",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Employee must belong to the current brand."
+            }
+        },
+        {
+            "name": "posted_brand_id_ignored",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "position_id": 4,
+                "position": {
+                    "id": 4,
+                    "brand_id": 1,
+                    "org_unit_id": 12,
+                    "designation_id": null,
+                    "branch_id": null,
+                    "position_code": "PWV1TEST-061022-IGNBR",
+                    "position_name": "Ignore Brand",
+                    "description": null,
+                    "reports_to_position_id": null,
+                    "employment_type": null,
+                    "level_name": null,
+                    "pay_grade": null,
+                    "approved_headcount": 1,
+                    "minimum_headcount": null,
+                    "status": "active",
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 06:10:22",
+                    "updated_at": null,
+                    "org_unit_name": "Production",
+                    "org_unit_code": "PROD",
+                    "designation_name": null,
+                    "designation_code": null,
+                    "branch_name": null,
+                    "reports_to_name": null,
+                    "reports_to_code": null
+                },
+                "seats_created": 1,
+                "message": "Position created."
+            }
+        },
+        {
+            "name": "bootstrap_runs",
+            "status": "PASS",
+            "detail": {
+                "first": 1,
+                "class1": {
+                    "AUTO_MAPPED": 0,
+                    "NEEDS_REVIEW": 0,
+                    "NO_POSITION_MATCH": 14,
+                    "OVER_CAPACITY": 0,
+                    "AMBIGUOUS": 0,
+                    "SKIPPED": 2
+                }
+            }
+        },
+        {
+            "name": "bootstrap_idempotent_positions",
+            "status": "PASS",
+            "detail": {
+                "second_created": 0,
+                "second_skipped": 1
+            }
+        },
+        {
+            "name": "migration_classification_present",
+            "status": "PASS",
+            "detail": {
+                "AUTO_MAPPED": 0,
+                "NEEDS_REVIEW": 0,
+                "NO_POSITION_MATCH": 14,
+                "OVER_CAPACITY": 0,
+                "AMBIGUOUS": 0,
+                "SKIPPED": 2
+            }
+        },
+        {
+            "name": "vacancy_derivation_list",
+            "status": "PASS",
+            "detail": {
+                "count": 8
+            }
+        },
+        {
+            "name": "legacy_fields_intact",
+            "status": "PASS",
+            "detail": {
+                "deptCount": 17,
+                "planCount": 1,
+                "userCols": 1
+            }
+        },
+        {
+            "name": "organization_still_present",
+            "status": "PASS",
+            "detail": {
+                "org_units": 11
+            }
+        },
+        {
+            "name": "cleanup_test_fixtures",
+            "status": "PASS",
+            "detail": {
+                "remaining": 0
+            }
+        }
+    ]
+}

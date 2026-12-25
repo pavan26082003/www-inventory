@@ -1,0 +1,208 @@
+/* Performance › all pages except Overview and KRAs & KPIs (which have their own sheets).
+   Brings Team Performance, Employee profile, Appraisals, Appraisal detail, Reviewer task,
+   Workbench, Workbench detail and Settings to the same UI language as Exit V2, Employee Relations V2,
+   Attendance Settings V2, Inventory Codes & Labels and the KRAs & KPIs page:
+   hero card with kicker, icon-tile KPI cards (no meter bars), filled chip-strip tabs, register panels,
+   uppercase table heads, 6px controls, 5px chips. Presentation only — markup, data and rules are unchanged.
+   All colours come from --ems-* tokens. Loaded after the page sheets so it wins on specificity. */
+
+/* ---------- Cards ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-card {
+  border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); min-width: 0;
+}
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-card:hover { border-color: var(--ems-border-card); box-shadow: var(--ems-shadow-card); transform: none; }
+
+/* ---------- Hero ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero {
+  display: flex; align-items: center; gap: 15px; margin: 0; padding: 20px; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); overflow: visible;
+}
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero-main { flex: 1; align-items: center; gap: 15px; min-width: 0; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero-icon { width: 54px; height: 54px; min-width: 54px; border-radius: 8px; background: var(--ems-purple-soft); color: var(--ems-purple); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero-icon svg { width: 27px; height: 27px; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero-eyebrow { margin: 0 0 4px; color: var(--ems-text-muted); font-size: 11px; font-weight: 500; letter-spacing: .06em; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero h1 { margin: 0; font-size: 25px; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: var(--ems-text); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero p { margin: 6px 0 0; font-size: 12px; color: var(--ems-text-muted); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Detail-page heads (appraisal / workbench record / profile toolbar) */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-page-head { padding: 20px; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-page-head h1 { margin: 4px 0 3px; font-size: 25px; font-weight: 600; line-height: 1.2; color: var(--ems-text); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-page-head p { margin: 4px 0 0; font-size: 12px; color: var(--ems-text-muted); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-eyebrow { color: var(--ems-text-muted); font-size: 11px; font-weight: 500; letter-spacing: .06em; }
+
+/* ---------- Buttons and controls ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-btn { min-height: 38px; padding: 9px 12px; border: 1px solid var(--ems-border-control); border-radius: 6px; background: var(--ems-control-bg); color: var(--ems-text); font-weight: 500; gap: 7px; text-decoration: none; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-btn:not(:disabled):hover { background: var(--ems-control-hover-bg); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-btn.primary { background: var(--ems-primary); border-color: var(--ems-primary); color: var(--ems-on-primary); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-btn.primary:not(:disabled):hover { background: var(--ems-primary); filter: brightness(.94); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-input,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-field input,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-field select,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-field textarea { border: 1px solid var(--ems-border-control); border-radius: 6px; background: var(--ems-control-bg); color: var(--ems-text); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-input:focus,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-field input:focus,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-field select:focus,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-field textarea:focus { border-color: var(--ems-border-focus); box-shadow: var(--ems-shadow-focus); outline: 0; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-field > span { color: var(--ems-text-soft); font-size: 12px; font-weight: 500; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-search,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-filter { border: 1px solid var(--ems-border-control); border-radius: 6px; background: var(--ems-control-bg); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-filter select { background: transparent; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-search:focus-within { border-color: var(--ems-border-focus); box-shadow: var(--ems-shadow-focus); }
+
+/* ---------- Tabs → filled chip strip ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-tabs,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-tabs,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-filters {
+  display: flex; align-items: stretch; gap: 6px; margin: 0; padding: 7px; overflow-x: auto; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); scrollbar-width: thin;
+}
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-tabs button,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-tabs button,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-filters button,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-tabs button {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--ems-text-soft); font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-tabs button svg,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-tabs button svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-tabs button:hover:not(.active),
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-tabs button:hover:not(.active),
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-filters button:hover:not(.active),
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-tabs button:hover:not(.active) { background: var(--ems-control-hover-bg); color: var(--ems-text); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-tabs button.active,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-tabs button.active,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-filters button.active,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-tabs button.active { border-color: var(--ems-primary); background: var(--ems-primary); color: var(--ems-on-primary); font-weight: 600; }
+/* Team register tabs live inside the register card: keep them as an inset chip row */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-tabs { display: flex; gap: 6px; padding: 10px 14px; overflow-x: auto; border-bottom: 1px solid var(--ems-border); scrollbar-width: thin; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-tabs button small,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-filters button small,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-tabs button small { padding: 1px 6px; border-radius: 5px; background: var(--ems-surface-soft); color: var(--ems-text-muted); font-size: 11px; font-weight: 500; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-tabs button.active small,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-filters button.active small,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-tabs button.active small { background: color-mix(in srgb, var(--ems-on-primary) 18%, transparent); color: var(--ems-on-primary); }
+
+/* ---------- KPI cards: icon tile + label + number + note, no meter bars ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stat,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-stat,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-grid.kpis .pv-kpi,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-stat,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-tp3-stat { min-height: 0; padding: 14px; align-items: center; box-shadow: var(--ems-shadow-card); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stats,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-cards { gap: 12px; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-meter { display: none; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stat-icon,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-stat-icon { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 8px; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stat-icon svg,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-stat-icon svg { width: 20px; height: 20px; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stat.blue .pv-team2-stat-icon { background: var(--ems-blue-soft); color: var(--ems-blue); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stat.green .pv-team2-stat-icon { background: var(--ems-green-soft); color: var(--ems-green); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stat.orange .pv-team2-stat-icon { background: var(--ems-orange-soft); color: var(--ems-orange); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stat.purple .pv-team2-stat-icon { background: var(--ems-purple-soft); color: var(--ems-purple); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-stat:nth-child(1) .pv-work-v3-stat-icon { background: var(--ems-blue-soft); color: var(--ems-blue); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-stat:nth-child(2) .pv-work-v3-stat-icon { background: var(--ems-green-soft); color: var(--ems-green); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-stat:nth-child(3) .pv-work-v3-stat-icon { background: var(--ems-orange-soft); color: var(--ems-orange); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-stat:nth-child(4) .pv-work-v3-stat-icon { background: var(--ems-purple-soft); color: var(--ems-purple); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stat-main > span,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-stat > div span { color: var(--ems-text-muted); font-size: 12px; font-weight: 400; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stat-main > strong,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-stat > div strong { color: var(--ems-text); font-size: 25px; font-weight: 600; line-height: 1.2; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stat-main > small,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-stat > div small { color: var(--ems-text-muted); font-size: 12px; line-height: 1.4; }
+
+/* ---------- Shortcut cards ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-shortcut { min-height: 64px; padding: 10px 12px; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-shortcut:hover { background: var(--ems-surface-soft); border-color: var(--ems-border-card); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-shortcut-icon { flex-basis: 40px; width: 40px; height: 40px; border-radius: 8px; background: var(--ems-blue-soft); color: var(--ems-blue); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-shortcut:nth-child(2) .pv-team2-shortcut-icon { background: var(--ems-orange-soft); color: var(--ems-orange); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-shortcut:nth-child(3) .pv-team2-shortcut-icon { background: var(--ems-green-soft); color: var(--ems-green); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-shortcut:nth-child(4) .pv-team2-shortcut-icon { background: var(--ems-purple-soft); color: var(--ems-purple); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-shortcut strong { font-size: 13px; font-weight: 600; color: var(--ems-text); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-shortcut small { font-size: 12px; color: var(--ems-text-muted); }
+
+/* ---------- Register panels: head, toolbar ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-register-head,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-register-head,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-card-head { padding: 15px; border-bottom: 1px solid var(--ems-border); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-register-head h2,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-register-head h2 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--ems-text); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-card-head h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ems-text); line-height: 1.4; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-register-head p,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-register-head p,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-card-head p { margin: 3px 0 0; font-size: 12px; line-height: 1.5; color: var(--ems-text-muted); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-visible { padding: 3px 8px; border: 1px solid var(--ems-border); border-radius: 5px; background: var(--ems-green-soft); color: var(--ems-green); font-size: 11px; font-weight: 600; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-filters { padding: 12px 14px; border-bottom: 1px solid var(--ems-border); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-register-head { padding-bottom: 15px; border-bottom: 0; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-info { background: var(--ems-surface-soft); }
+
+/* ---------- Tables ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-table th { padding: 10px 12px; background: var(--ems-surface-soft); border-bottom: 1px solid var(--ems-border); color: var(--ems-text-muted); font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-table td { padding: 11px 12px; border-bottom: 1px solid var(--ems-border-light); color: var(--ems-text); font-size: 13px; vertical-align: middle; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-table tbody tr:hover { background: color-mix(in srgb, var(--ems-primary) 6%, transparent); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-table tbody tr:last-child td { border-bottom: 0; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-table td,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-table th { font-size: 13px; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-table th { font-size: 11px; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-table td small,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-table td small { font-size: 12px; color: var(--ems-text-muted); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-person strong { font-size: 13px; font-weight: 600; color: var(--ems-text); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-person small { font-size: 12px; color: var(--ems-text-muted); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-avatar,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-avatar { border: 1px solid var(--ems-border); border-radius: 8px; background: var(--ems-surface-soft); color: var(--ems-text-soft); font-weight: 600; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-table .pv-team2-open,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-table .pv-btn { min-height: 32px; padding: 6px 10px; font-size: 12px; }
+
+/* ---------- Chips, flags, progress ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-chip { padding: 3px 7px; border: 1px solid var(--ems-border); border-radius: 5px; background: var(--ems-surface-soft); color: var(--ems-text-soft); font-size: 11px; font-weight: 500; line-height: 1.3; white-space: nowrap; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-chip.good { background: var(--ems-green-soft); color: var(--ems-green); border-color: transparent; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-chip.warn,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-chip.warning { background: var(--ems-orange-soft); color: var(--ems-orange); border-color: transparent; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-chip.bad { background: var(--ems-red-soft); color: var(--ems-red); border-color: transparent; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-flag { padding: 3px 7px; border-radius: 5px; font-size: 11px; font-weight: 500; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-flag.warning { background: var(--ems-orange-soft); color: var(--ems-orange); border-color: transparent; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-track,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-progress { background: var(--ems-border-light); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-track span { background: var(--ems-primary); }
+
+/* ---------- Detail pages: stat tiles, notes ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-stat { border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-stat span { color: var(--ems-text-muted); font-size: 12px; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-stat strong { font-size: 22px; font-weight: 600; color: var(--ems-text); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-stat small { color: var(--ems-text-muted); font-size: 12px; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-notice,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-outcome-note,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-safety { border: 1px solid var(--ems-border); border-radius: 8px; background: var(--ems-surface-soft); color: var(--ems-text-soft); font-size: 12px; }
+
+/* ---------- Page rhythm ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-page,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3,
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-detail-page { gap: 14px; }
+
+@media (max-width: 1180px) {
+  .performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stats,
+  .performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero { flex-wrap: wrap; align-items: flex-start; }
+  .performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero-actions { width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-team2-stats,
+  .performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-v3-cards { grid-template-columns: minmax(0, 1fr); }
+  .performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero { padding: 16px; }
+  .performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-performance-hero h1 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .performance-v1 * { scroll-behavior: auto !important; } }
+
+/* Count badges inside filter tabs (workbench uses <b>) */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-filters button b { display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; min-width: 0; padding: 1px 6px; border: 0; border-radius: 5px; background: var(--ems-surface-soft); color: var(--ems-text-muted); font-size: 11px; font-weight: 500; line-height: 1.4; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-work-filters button.active b { background: color-mix(in srgb, var(--ems-on-primary) 18%, transparent); color: var(--ems-on-primary); }
+
+
+/* ---------- Settings heads ---------- */
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-simple-settings-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; padding: 20px; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-simple-settings-head h1 { margin: 0; font-size: 25px; font-weight: 600; line-height: 1.2; color: var(--ems-text); letter-spacing: 0; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-simple-settings-head p { margin: 6px 0 0; font-size: 12px; color: var(--ems-text-muted); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-settings-eyebrow { display: block; margin-bottom: 4px; color: var(--ems-text-muted); font-size: 11px; font-weight: 500; letter-spacing: .06em; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-general-hero { padding: 20px; min-height: 0; border: 1px solid var(--ems-border-card); background: var(--ems-surface); box-shadow: var(--ems-shadow-card); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-general-hero h1 { font-size: 25px; font-weight: 600; letter-spacing: 0; }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-general-hero p { font-size: 12px; color: var(--ems-text-muted); }
+.performance-v1:not([data-initial-section="overview"]):not([data-initial-section="objectives"]) .pv-settings-local-nav { border-color: var(--ems-border-card); box-shadow: var(--ems-shadow-card); }

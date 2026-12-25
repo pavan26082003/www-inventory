@@ -1,0 +1,530 @@
+{
+    "prefix": "HRCASE-REAL-UAT-20260808-",
+    "counts": {
+        "PASS": 19,
+        "FAIL": 21,
+        "scenario": {
+            "CASE_01": {
+                "status": "FAIL",
+                "detail": "HR Case was not found."
+            },
+            "CASE_02": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_03": {
+                "status": "FAIL",
+                "detail": "Issue the disciplinary warning through the governed Issue warning action."
+            },
+            "CASE_04": {
+                "status": "FAIL",
+                "detail": "Issue the disciplinary warning through the governed Issue warning action."
+            },
+            "CASE_05": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_06": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_07": {
+                "status": "FAIL",
+                "detail": "Use the dedicated PIP or Exit referral action. A second corrective-action row is not required."
+            },
+            "CASE_08": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_09": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_10": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_11": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_12": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_13": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_14": {
+                "status": "FAIL",
+                "detail": "HR Case was not found."
+            },
+            "CASE_15": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_16": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_17": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_18": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_19": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_20": {
+                "status": "PASS",
+                "detail": "Hold\/resume restored investigation; unauthorized blocked at access layer"
+            },
+            "CASE_21": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_22": {
+                "status": "FAIL",
+                "detail": "Use the dedicated PIP or Exit referral action. A second corrective-action row is not required."
+            },
+            "CASE_23": {
+                "status": "FAIL",
+                "detail": "Choose a case participant or enter an external recipient."
+            },
+            "CASE_24": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_25": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_26": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_27": {
+                "status": "FUTURE_ENHANCEMENT",
+                "detail": "Anonymous\/unknown reporter not supported in current schema"
+            },
+            "CASE_28": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_29": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_30": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_31": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_32": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_33": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_34": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_35": {
+                "status": "FAIL",
+                "detail": ""
+            },
+            "CASE_36": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_37": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_38": {
+                "status": "FAIL",
+                "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+            },
+            "CASE_39": {
+                "status": "PASS",
+                "detail": ""
+            },
+            "CASE_40": {
+                "status": "PASS",
+                "detail": ""
+            }
+        }
+    },
+    "type_coverage": {
+        "grievance": {
+            "created": true,
+            "triaged": true,
+            "investigated": true,
+            "decision": true,
+            "approval": true,
+            "outcome": "partially_substantiated \/ coaching",
+            "exit_pip": "",
+            "result": "PARTIAL"
+        },
+        "workplace_conflict": {
+            "created": true,
+            "triaged": true,
+            "investigated": true,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PARTIAL"
+        },
+        "bullying": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PARTIAL"
+        },
+        "harassment": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PARTIAL"
+        },
+        "manager_conduct": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PARTIAL"
+        },
+        "employee_conduct": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PARTIAL"
+        },
+        "disciplinary": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PARTIAL"
+        },
+        "policy_violation": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PARTIAL"
+        },
+        "retaliation": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "attendance_behaviour": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PARTIAL"
+        },
+        "absconding_investigation": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PARTIAL"
+        },
+        "workplace_environment": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "",
+            "exit_pip": "",
+            "result": "PASS"
+        },
+        "other_hr_concern": {
+            "created": true,
+            "triaged": false,
+            "investigated": false,
+            "decision": false,
+            "approval": false,
+            "outcome": "cancelled",
+            "exit_pip": "",
+            "result": "PASS"
+        }
+    },
+    "outcome_coverage": {
+        "duplicate": "PASS",
+        "cancelled": "PASS"
+    },
+    "defects": [
+        {
+            "severity": "P1",
+            "scenario": "CASE_01",
+            "actual": "HR Case was not found."
+        },
+        {
+            "severity": "P1",
+            "scenario": "CASE_02",
+            "actual": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "severity": "P0",
+            "scenario": "CASE_04",
+            "actual": "Issue the disciplinary warning through the governed Issue warning action."
+        }
+    ],
+    "cleanup": {
+        "cases": 0,
+        "exits": 0,
+        "requests": 0,
+        "users": 0
+    },
+    "results": [
+        {
+            "name": "C1_GRIEVANCE_CLOSED_NO_EXIT_PIP",
+            "ok": false,
+            "detail": "HR Case was not found."
+        },
+        {
+            "name": "C2_TOXIC_COLLEAGUE",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C3_BULLYING_WARNING_NO_EXIT",
+            "ok": false,
+            "detail": "Issue the disciplinary warning through the governed Issue warning action."
+        },
+        {
+            "name": "C4_HC_ACCESS_CONTROL",
+            "ok": false,
+            "detail": "Issue the disciplinary warning through the governed Issue warning action."
+        },
+        {
+            "name": "C5_MANAGER_SUBJECT_DENIED",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C6_FINAL_WARNING_NO_EXIT",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C7_TERMINATION_EXIT_AFTER_APPROVAL",
+            "ok": false,
+            "detail": "Use the dedicated PIP or Exit referral action. A second corrective-action row is not required."
+        },
+        {
+            "name": "C8_UNSUBSTANTIATED_NO_ACTION",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C9_MEDIATION_NO_EXIT",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C10_RETALIATION_LINKED_SEPARATE",
+            "ok": true,
+            "detail": "A=5517 B=5518"
+        },
+        {
+            "name": "C11_RELATED_CASES_INDEPENDENT",
+            "ok": true,
+            "detail": "[5519,5520,5521]"
+        },
+        {
+            "name": "C12_DUPLICATE_CANCEL_LINK",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C13_AWAITING_RESPONSE_CONTINUE",
+            "ok": true,
+            "detail": "investigation"
+        },
+        {
+            "name": "C14_WITNESS_STATEMENTS",
+            "ok": false,
+            "detail": "HR Case was not found."
+        },
+        {
+            "name": "C15_COI_REASSIGN_DENY_SELF_APPROVE",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C16_19_APPROVALS",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C20_HOLD_RESUME",
+            "ok": true,
+            "detail": "prior=investigation unauth_block=1"
+        },
+        {
+            "name": "C21_SLA_ESCALATION",
+            "ok": true,
+            "detail": "esc=7 delivery="
+        },
+        {
+            "name": "C22_ABSCONDING_EXIT",
+            "ok": false,
+            "detail": "Use the dedicated PIP or Exit referral action. A second corrective-action row is not required."
+        },
+        {
+            "name": "C23_ABSCONDING_RETURN_NO_EXIT",
+            "ok": false,
+            "detail": "Choose a case participant or enter an external recipient."
+        },
+        {
+            "name": "C24_PIP_COORDINATION_PENDING",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C25_COACHING_NO_PIP_EXIT",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C26_EXIT_INTERVIEW_HR_CASE",
+            "ok": true,
+            "detail": "existing=5534 new=5535"
+        },
+        {
+            "name": "C27_ANONYMOUS_DOCUMENTED",
+            "ok": true,
+            "detail": "FUTURE_ENHANCEMENT"
+        },
+        {
+            "name": "C28_MULTI_SUBJECT_PARTICIPANTS",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C29_MULTI_AFFECTED",
+            "ok": true,
+            "detail": "affected=2"
+        },
+        {
+            "name": "C30_CROSS_BRAND_DENY",
+            "ok": true,
+            "detail": "create_denied=1 add_denied=1"
+        },
+        {
+            "name": "C31_EXIT_REFERRAL_IDEMPOTENT",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C32_REQUEST_CONVERT_IDEMPOTENT",
+            "ok": true,
+            "detail": "case=5540"
+        },
+        {
+            "name": "C33_CANCELLED_TERMINAL",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C34_CLOSED_ILLEGAL_UPDATES",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C35_EXEC_HC_LIST_DIRECT",
+            "ok": false,
+            "detail": "{\"list\":false,\"direct\":false,\"conf\":false}"
+        },
+        {
+            "name": "C36_REASSIGN_AUDIT",
+            "ok": true,
+            "detail": "events=2"
+        },
+        {
+            "name": "C37_INCONCLUSIVE_MONITORING",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C38_PARTIAL_FINDING_SEPARATE_ACTION",
+            "ok": false,
+            "detail": "Record a submitted statement, evidence reference, or contact attempt before recording a finding, or explicitly explain why no additional investigation material is required."
+        },
+        {
+            "name": "C39_EVIDENCE_MULTI_STAGE",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "C40_LINK_EXIT_NO_TYPE_CHANGE",
+            "ok": true,
+            "detail": "exit_type=resignation"
+        },
+        {
+            "name": "UI_WORKFLOW_SURFACE_PRESENT",
+            "ok": true,
+            "detail": "{\"case_type\":true,\"severity\":true,\"confidentiality\":true,\"next_action\":true,\"findings\":true,\"approvals\":true,\"refer_exit\":true,\"refer_pip\":true,\"overdue\":true}"
+        },
+        {
+            "name": "DATA_INTEGRITY_PREFIX_SWEEP",
+            "ok": true,
+            "detail": "clean"
+        },
+        {
+            "name": "CLEANUP_ZERO",
+            "ok": true,
+            "detail": "cases=0 exits=0 req=0 users=0"
+        }
+    ]
+}

@@ -1,0 +1,233 @@
+{
+    "success": true,
+    "log": [
+        "Created Field Operations unit #38",
+        "Created dept AF-PE-ENG #66",
+        "Linked AF-PE-ENG.legacy_department_id -> 66",
+        "Created dept AF-OPS-PROD #67",
+        "Linked AF-OPS-PROD.legacy_department_id -> 67",
+        "Created dept AF-OPS-WH #68",
+        "Linked AF-OPS-WH.legacy_department_id -> 68",
+        "Reuse dept AF-CORP-HR #65",
+        "Created dept AF-CORP-FIN #69",
+        "Linked AF-CORP-FIN.legacy_department_id -> 69",
+        "Created dept AF-CORP-ADM #70",
+        "Linked AF-CORP-ADM.legacy_department_id -> 70",
+        "Created dept AF-CSOL-FO #71",
+        "Linked AF-CSOL-FO.legacy_department_id -> 71",
+        "Moved AF-CORP-PAC -> AF-CORP-ADM (#35)",
+        "Designation #48 -> dept AF-CORP-ADM (#70)",
+        "Moved AF-OPS-OTL -> AF-OPS-PROD (#31)",
+        "Designation #50 -> dept AF-OPS-PROD (#67)",
+        "Moved AF-PE-IOTSE -> AF-PE-ENG (#30)",
+        "Designation #51 -> dept AF-PE-ENG (#66)",
+        "Moved AF-CSOL-FE -> AF-CSOL-FO (#38)",
+        "Designation #49 -> dept AF-CSOL-FO (#71)",
+        "Synced mirrors for Violet Evergarden (#90) dept=70 desig=48",
+        "Synced mirrors for Hari kumar (#92) dept=67 desig=50",
+        "Synced mirrors for Kiran (#93) dept=66 desig=51",
+        "Synced mirrors for Levi Ackerman (#94) dept=71 desig=49",
+        "Synced mirrors for Balaji Kumar (#41) dept=65 desig=90",
+        "Head AF-CORP-ADM -> #90: ok",
+        "Head AF-OPS-PROD -> #92: ok",
+        "Head AF-PE-ENG -> #93: ok",
+        "Head AF-CSOL-FO -> #94: ok",
+        "OK head AF-CORP-HR already #41",
+        "Levi mobile already aligned or ERP phone empty",
+        "Deactivated demo employee #3 Harish Kumar",
+        "Quarantine exception #3: ok",
+        "Deactivated demo employee #4 Rahul Kumar",
+        "Quarantine exception #4: ok",
+        "Deactivated demo employee #5 Neha Reddy",
+        "Quarantine exception #5: ok",
+        "Deactivated demo employee #7 Meena Iyer",
+        "Quarantine exception #7: ok",
+        "Deactivated demo employee #8 Arjun Naik",
+        "Quarantine exception #8: ok",
+        "Deactivated demo employee #9 Shiva Sai Thota",
+        "Quarantine exception #9: ok",
+        "Quarantine exception #51: ok",
+        "Quarantine exception #53: ok",
+        "Quarantine exception #54: ok",
+        "Quarantine exception #55: ok",
+        "Quarantine exception #91: ok",
+        "Quarantine exception #316: ok",
+        "Quarantine exception #317: ok",
+        "Quarantine exception #318: ok",
+        "Retired division-named dept #40",
+        "Retired division-named dept #41",
+        "Retired division-named dept #42",
+        "Retired division-named dept #43",
+        "Deleted bootstrap reviews affected=19",
+        "Hard-deleted nested test org unit HR #37"
+    ],
+    "verify": {
+        "active_employees": [
+            {
+                "id": 41,
+                "employee_code": "EMP0077",
+                "display_name": "Balaji Kumar",
+                "status": "active",
+                "department_id": 65,
+                "designation_id": 90
+            },
+            {
+                "id": 90,
+                "employee_code": "EMP0184",
+                "display_name": "Violet Evergarden",
+                "status": "active",
+                "department_id": 70,
+                "designation_id": 48
+            },
+            {
+                "id": 92,
+                "employee_code": "EMP-2026-0002",
+                "display_name": "Hari kumar",
+                "status": "active",
+                "department_id": 67,
+                "designation_id": 50
+            },
+            {
+                "id": 93,
+                "employee_code": "EMP-2026-0003",
+                "display_name": "Kiran",
+                "status": "active",
+                "department_id": 66,
+                "designation_id": 51
+            },
+            {
+                "id": 94,
+                "employee_code": "EMP-2026-0004",
+                "display_name": "Levi Ackerman",
+                "status": "active",
+                "department_id": 71,
+                "designation_id": 49
+            }
+        ],
+        "assignments": [
+            {
+                "display_name": "Balaji Kumar",
+                "position_code": "AF-CORP-HR-EXE",
+                "unit_code": "AF-CORP-HR",
+                "unit_type": "department",
+                "department_name": "Human Resources"
+            },
+            {
+                "display_name": "Violet Evergarden",
+                "position_code": "AF-CORP-PAC",
+                "unit_code": "AF-CORP-ADM",
+                "unit_type": "department",
+                "department_name": "Administration"
+            },
+            {
+                "display_name": "Hari kumar",
+                "position_code": "AF-OPS-OTL",
+                "unit_code": "AF-OPS-PROD",
+                "unit_type": "department",
+                "department_name": "Production"
+            },
+            {
+                "display_name": "Kiran",
+                "position_code": "AF-PE-IOTSE",
+                "unit_code": "AF-PE-ENG",
+                "unit_type": "department",
+                "department_name": "Engineering"
+            },
+            {
+                "display_name": "Levi Ackerman",
+                "position_code": "AF-CSOL-FE",
+                "unit_code": "AF-CSOL-FO",
+                "unit_type": "department",
+                "department_name": "Field Operations"
+            }
+        ],
+        "active_departments": [
+            {
+                "id": 70,
+                "department_code": "AF-CORP-ADM",
+                "department_name": "Administration"
+            },
+            {
+                "id": 66,
+                "department_code": "AF-PE-ENG",
+                "department_name": "Engineering"
+            },
+            {
+                "id": 71,
+                "department_code": "AF-CSOL-FO",
+                "department_name": "Field Operations"
+            },
+            {
+                "id": 69,
+                "department_code": "AF-CORP-FIN",
+                "department_name": "Finance & Accounts"
+            },
+            {
+                "id": 65,
+                "department_code": "AF-CORP-HR",
+                "department_name": "Human Resources"
+            },
+            {
+                "id": 67,
+                "department_code": "AF-OPS-PROD",
+                "department_name": "Production"
+            },
+            {
+                "id": 68,
+                "department_code": "AF-OPS-WH",
+                "department_name": "Warehouse"
+            }
+        ],
+        "active_org_departments": [
+            {
+                "code": "AF-CORP-ADM",
+                "name": "Administration",
+                "status": "active",
+                "head_employee_id": 90
+            },
+            {
+                "code": "AF-CORP-FAC",
+                "name": "Facilities & Administration",
+                "status": "planned",
+                "head_employee_id": null
+            },
+            {
+                "code": "AF-CORP-FIN",
+                "name": "Finance & Accounts",
+                "status": "active",
+                "head_employee_id": null
+            },
+            {
+                "code": "AF-CORP-HR",
+                "name": "Human Resources",
+                "status": "active",
+                "head_employee_id": 41
+            },
+            {
+                "code": "AF-CSOL-FO",
+                "name": "Field Operations",
+                "status": "active",
+                "head_employee_id": 94
+            },
+            {
+                "code": "AF-OPS-PROD",
+                "name": "Production",
+                "status": "active",
+                "head_employee_id": 92
+            },
+            {
+                "code": "AF-OPS-WH",
+                "name": "Warehouse",
+                "status": "active",
+                "head_employee_id": null
+            },
+            {
+                "code": "AF-PE-ENG",
+                "name": "Engineering",
+                "status": "active",
+                "head_employee_id": 93
+            }
+        ],
+        "demo_still_active": []
+    }
+}

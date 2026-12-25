@@ -1,0 +1,284 @@
+{
+    "suite_id": "INV-E2E-EXT-20260730-ea122aaa",
+    "run_id": "INV-E2E-EXT-20260730-ea122aaa-PARTIAL",
+    "scenario": "PARTIAL",
+    "status": "PASS",
+    "created_at": "2026-07-30T03:33:30-05:00",
+    "ids": {
+        "inventory_stock_vouchers": [
+            {
+                "id": 164,
+                "role": "stock"
+            },
+            {
+                "id": 165,
+                "role": "stock"
+            }
+        ],
+        "inventory_stock_voucher_items": [
+            {
+                "id": 171,
+                "role": "stock"
+            },
+            {
+                "id": 172,
+                "role": "stock"
+            }
+        ],
+        "inventory_stock_ledger": [
+            {
+                "id": 214,
+                "role": "stock"
+            },
+            {
+                "id": 216,
+                "role": "stock"
+            }
+        ],
+        "inventory_stock_balances": [
+            {
+                "id": 55,
+                "role": "stock_post"
+            }
+        ],
+        "erp_requests": [
+            {
+                "id": 209,
+                "role": "test_request"
+            }
+        ],
+        "erp_request_items": [
+            {
+                "id": 187,
+                "role": "test_request_item"
+            }
+        ],
+        "erp_request_events": [
+            {
+                "id": 513,
+                "role": ""
+            },
+            {
+                "id": 514,
+                "role": ""
+            },
+            {
+                "id": 515,
+                "role": ""
+            }
+        ],
+        "erp_request_comments": [
+            {
+                "id": 64,
+                "role": ""
+            }
+        ],
+        "inventory_request_supply_plans": [
+            {
+                "id": 45,
+                "role": ""
+            }
+        ],
+        "inventory_request_supply_plan_lines": [
+            {
+                "id": 56,
+                "role": ""
+            }
+        ],
+        "inventory_reservations": [
+            {
+                "id": 49,
+                "role": ""
+            }
+        ],
+        "inventory_reservation_items": [
+            {
+                "id": 44,
+                "role": ""
+            }
+        ],
+        "inventory_outbound_dispatches": [
+            {
+                "id": 32,
+                "role": ""
+            }
+        ],
+        "inventory_outbound_dispatch_lines": [
+            {
+                "id": 31,
+                "role": ""
+            }
+        ],
+        "inventory_outbound_reservation_allocations": [
+            {
+                "id": 31,
+                "role": ""
+            }
+        ],
+        "inventory_outbound_events": [
+            {
+                "id": 183,
+                "role": ""
+            },
+            {
+                "id": 184,
+                "role": ""
+            },
+            {
+                "id": 185,
+                "role": ""
+            },
+            {
+                "id": 186,
+                "role": ""
+            },
+            {
+                "id": 187,
+                "role": ""
+            },
+            {
+                "id": 188,
+                "role": ""
+            },
+            {
+                "id": 189,
+                "role": ""
+            },
+            {
+                "id": 190,
+                "role": ""
+            },
+            {
+                "id": 191,
+                "role": ""
+            },
+            {
+                "id": 192,
+                "role": ""
+            },
+            {
+                "id": 193,
+                "role": ""
+            },
+            {
+                "id": 194,
+                "role": ""
+            }
+        ],
+        "inventory_outbound_packages": [
+            {
+                "id": 12,
+                "role": ""
+            }
+        ],
+        "inventory_gate_passes": [
+            {
+                "id": 20,
+                "role": ""
+            }
+        ],
+        "inventory_delivery_proofs": [
+            {
+                "id": 9,
+                "role": ""
+            }
+        ]
+    },
+    "steps": [
+        {
+            "step": "pre_test_snapshot",
+            "ok": true,
+            "detail": {
+                "available": 0
+            },
+            "at": "2026-07-30T03:33:30-05:00"
+        },
+        {
+            "step": "stock_setup",
+            "ok": true,
+            "detail": {
+                "voucher_id": 164,
+                "posted_via": "official_InventoryStockControlModel"
+            },
+            "at": "2026-07-30T03:33:30-05:00"
+        },
+        {
+            "step": "create_approve",
+            "ok": true,
+            "detail": {
+                "request_id": 209
+            },
+            "at": "2026-07-30T03:33:30-05:00"
+        },
+        {
+            "step": "plan_reserve",
+            "ok": true,
+            "detail": {
+                "stock_alloc": 60,
+                "shortage": 40
+            },
+            "at": "2026-07-30T03:33:30-05:00"
+        },
+        {
+            "step": "create_outbound",
+            "ok": true,
+            "detail": {
+                "dispatch_id": 32,
+                "qty": 60
+            },
+            "at": "2026-07-30T03:33:31-05:00"
+        },
+        {
+            "step": "deliver_partial",
+            "ok": true,
+            "detail": {
+                "request": {
+                    "request_status": "partially_fulfilled",
+                    "fulfillment_status": "partially_delivered"
+                },
+                "line": {
+                    "delivered_qty": "60.0000",
+                    "returned_qty": "0.0000"
+                }
+            },
+            "at": "2026-07-30T03:33:31-05:00"
+        },
+        {
+            "step": "foreign_scope",
+            "ok": true,
+            "detail": {
+                "foreign_id": 131,
+                "message": "This request does not belong to Inventory."
+            },
+            "at": "2026-07-30T03:33:31-05:00"
+        }
+    ],
+    "errors": [],
+    "item": {
+        "id": "26",
+        "item_code": "TST-ITM-0001",
+        "sku": "TST-BX-ECO-0001",
+        "item_name": "Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box",
+        "unit_id": "1",
+        "is_stockable": "1",
+        "status": "active",
+        "brand_id": "1"
+    },
+    "warehouse_id": 1,
+    "location_id": 1,
+    "branch_id": 2,
+    "cleanup_log": [
+        {
+            "phase": "start",
+            "at": "2026-07-30T03:33:31-05:00"
+        },
+        {
+            "phase": "delete_zero_balance",
+            "id": 55
+        },
+        {
+            "phase": "end",
+            "at": "2026-07-30T03:33:31-05:00"
+        }
+    ]
+}

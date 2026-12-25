@@ -1,0 +1,14 @@
+/* Requests V2 / New Request only. Scoped to the builder; no shared tab or shell changes. */
+#simplifiedRequestCenter .src-request-builder { gap: 14px; }
+#simplifiedRequestCenter .src-request-builder .src-builder-cart { box-shadow: var(--inv-shadow-sm); }
+#simplifiedRequestCenter .src-request-builder .src-builder-cart-heading { padding-top: 13px; padding-bottom: 13px; }
+#simplifiedRequestCenter .src-request-builder .src-builder-item:focus-within,
+#simplifiedRequestCenter .src-request-builder .src-builder-cart .src-qty-stepper:focus-within {
+    outline: 2px solid var(--inv-primary);
+    outline-offset: 2px;
+}
+#simplifiedRequestCenter .src-request-builder .src-builder-cart-bottom { gap: 12px; flex-wrap: wrap; }
+#simplifiedRequestCenter .src-request-builder .src-shortage-message.has-shortage { border-color: var(--inv-border); }
+@media (max-width: 760px) {
+    #simplifiedRequestCenter .src-request-builder .src-builder-cart-bottom > div { gap: 10px; }
+}

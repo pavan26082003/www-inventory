@@ -1,0 +1,931 @@
+{
+    "run_id": "INV-E2E-20260730-2a1e75c8",
+    "status": "PASS",
+    "created_at": "2026-07-30T02:53:15-05:00",
+    "ids": {
+        "inventory_stock_vouchers": [
+            {
+                "id": 113,
+                "role": "stock"
+            },
+            {
+                "id": 114,
+                "role": "stock"
+            },
+            {
+                "id": 115,
+                "role": "stock"
+            }
+        ],
+        "inventory_stock_voucher_items": [
+            {
+                "id": 120,
+                "role": "stock"
+            },
+            {
+                "id": 121,
+                "role": "stock"
+            },
+            {
+                "id": 122,
+                "role": "stock"
+            }
+        ],
+        "inventory_stock_ledger": [
+            {
+                "id": 129,
+                "role": "stock"
+            },
+            {
+                "id": 131,
+                "role": "stock"
+            },
+            {
+                "id": 132,
+                "role": "stock"
+            }
+        ],
+        "inventory_stock_balances": [
+            {
+                "id": 34,
+                "role": "stock_post"
+            }
+        ],
+        "erp_requests": [
+            {
+                "id": 171,
+                "role": "test_request"
+            }
+        ],
+        "erp_request_items": [
+            {
+                "id": 146,
+                "role": "test_request_item"
+            }
+        ],
+        "erp_request_events": [
+            {
+                "id": 310,
+                "role": ""
+            },
+            {
+                "id": 311,
+                "role": ""
+            },
+            {
+                "id": 312,
+                "role": ""
+            },
+            {
+                "id": 313,
+                "role": ""
+            },
+            {
+                "id": 314,
+                "role": ""
+            },
+            {
+                "id": 315,
+                "role": ""
+            },
+            {
+                "id": 316,
+                "role": ""
+            }
+        ],
+        "inventory_request_supply_plans": [
+            {
+                "id": 8,
+                "role": ""
+            }
+        ],
+        "inventory_request_supply_plan_lines": [
+            {
+                "id": 8,
+                "role": ""
+            }
+        ],
+        "inventory_reservations": [
+            {
+                "id": 15,
+                "role": ""
+            }
+        ],
+        "inventory_reservation_items": [
+            {
+                "id": 10,
+                "role": ""
+            }
+        ],
+        "inventory_outbound_dispatches": [
+            {
+                "id": 10,
+                "role": ""
+            }
+        ],
+        "inventory_outbound_dispatch_lines": [
+            {
+                "id": 9,
+                "role": ""
+            }
+        ],
+        "inventory_outbound_reservation_allocations": [
+            {
+                "id": 9,
+                "role": ""
+            }
+        ],
+        "inventory_outbound_packages": [
+            {
+                "id": 2,
+                "role": ""
+            }
+        ],
+        "inventory_gate_passes": [
+            {
+                "id": 11,
+                "role": ""
+            }
+        ],
+        "inventory_delivery_proofs": [
+            {
+                "id": 1,
+                "role": ""
+            }
+        ],
+        "inventory_outbound_events": [
+            {
+                "id": 25,
+                "role": ""
+            },
+            {
+                "id": 26,
+                "role": ""
+            },
+            {
+                "id": 27,
+                "role": ""
+            },
+            {
+                "id": 28,
+                "role": ""
+            },
+            {
+                "id": 29,
+                "role": ""
+            },
+            {
+                "id": 30,
+                "role": ""
+            },
+            {
+                "id": 31,
+                "role": ""
+            },
+            {
+                "id": 32,
+                "role": ""
+            },
+            {
+                "id": 33,
+                "role": ""
+            },
+            {
+                "id": 34,
+                "role": ""
+            },
+            {
+                "id": 35,
+                "role": ""
+            }
+        ],
+        "erp_request_comments": [
+            {
+                "id": 29,
+                "role": ""
+            }
+        ],
+        "erp_request_module_links": [
+            {
+                "id": 113,
+                "role": ""
+            },
+            {
+                "id": 114,
+                "role": ""
+            },
+            {
+                "id": 115,
+                "role": ""
+            }
+        ]
+    },
+    "steps": [
+        {
+            "step": "resolve_item",
+            "ok": true,
+            "detail": {
+                "id": 26,
+                "item_code": "TST-ITM-0001",
+                "sku": "TST-BX-ECO-0001",
+                "item_name": "Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box",
+                "unit_id": 1
+            },
+            "at": "2026-07-30T02:53:15-05:00"
+        },
+        {
+            "step": "pre_test_snapshot",
+            "ok": true,
+            "detail": {
+                "available": 0
+            },
+            "at": "2026-07-30T02:53:15-05:00"
+        },
+        {
+            "step": "stock_setup",
+            "ok": true,
+            "detail": {
+                "qty_in": 100,
+                "voucher_id": 113,
+                "available": 100,
+                "posted_via": "official_InventoryStockControlModel"
+            },
+            "at": "2026-07-30T02:53:16-05:00"
+        },
+        {
+            "step": "create_submit_request",
+            "ok": true,
+            "detail": {
+                "request_id": 171,
+                "request_no": "REQ-00047"
+            },
+            "at": "2026-07-30T02:53:16-05:00"
+        },
+        {
+            "step": "approve",
+            "ok": true,
+            "detail": {
+                "request_status": "approved"
+            },
+            "at": "2026-07-30T02:53:16-05:00"
+        },
+        {
+            "step": "supply_plan",
+            "ok": true,
+            "detail": {
+                "plan_id": 8,
+                "stock_allocation": 60
+            },
+            "at": "2026-07-30T02:53:16-05:00"
+        },
+        {
+            "step": "reserve",
+            "ok": true,
+            "detail": {
+                "balance": {
+                    "rows": [
+                        {
+                            "id": "34",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "100.0000",
+                            "reserved_quantity": "60.0000",
+                            "available_quantity": "40.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        34
+                    ],
+                    "quantity_on_hand": 100,
+                    "reserved_quantity": 60,
+                    "available_quantity": 40
+                },
+                "result": {
+                    "request_id": 171,
+                    "plan_id": 8,
+                    "reservation_id": 15,
+                    "target_qty": 60,
+                    "reserved_now_qty": 60,
+                    "lines": [
+                        {
+                            "erp_request_item_id": 146,
+                            "item_id": 26,
+                            "target_qty": 60,
+                            "previously_reserved_qty": 0,
+                            "reserved_now_qty": 60,
+                            "open_reserved_qty": 60,
+                            "status": "reserved"
+                        }
+                    ],
+                    "plan": {
+                        "status": "planned",
+                        "schema": {
+                            "ready": true,
+                            "missing_tables": [],
+                            "schema_version": "request_outbound_reservation_link_v1"
+                        },
+                        "plan": {
+                            "id": 8,
+                            "brand_id": 1,
+                            "branch_id": 2,
+                            "erp_request_id": 171,
+                            "request_no": "REQ-00047",
+                            "plan_no": "SPL-000171",
+                            "plan_status": "ready",
+                            "planning_version": 1,
+                            "item_count": 1,
+                            "stock_ready_lines": 1,
+                            "manufacturing_lines": 0,
+                            "procurement_component_lines": 0,
+                            "blocked_lines": 0,
+                            "component_readiness_percent": "0.00",
+                            "procurement_child_request_id": null,
+                            "snapshot_json": "{\"request_id\":171,\"request_no\":\"REQ-00047\",\"planning_version\":1,\"generated_at\":\"2026-07-30 02:53:16\",\"summary\":{\"item_count\":1,\"stock_ready_lines\":1,\"manufacturing_lines\":0,\"procurement_component_lines\":0,\"blocked_lines\":0,\"total_component_required_qty\":0,\"total_component_allocated_qty\":0},\"lines\":[{\"erp_request_item_id\":146,\"item_id\":26,\"route\":\"stock\",\"stock_allocation_qty\":60,\"allocation_warehouse_id\":1,\"shortage_qty\":0,\"production_qty\":0,\"bom_id\":null,\"bom_version_id\":null,\"component_readiness_percent\":0}]}",
+                            "generated_by_user_id": 177,
+                            "generated_at": "2026-07-30 02:53:16",
+                            "created_at": "2026-07-30 02:53:16",
+                            "updated_at": "2026-07-30 02:53:16",
+                            "snapshot": {
+                                "request_id": 171,
+                                "request_no": "REQ-00047",
+                                "planning_version": 1,
+                                "generated_at": "2026-07-30 02:53:16",
+                                "summary": {
+                                    "item_count": 1,
+                                    "stock_ready_lines": 1,
+                                    "manufacturing_lines": 0,
+                                    "procurement_component_lines": 0,
+                                    "blocked_lines": 0,
+                                    "total_component_required_qty": 0,
+                                    "total_component_allocated_qty": 0
+                                },
+                                "lines": [
+                                    {
+                                        "erp_request_item_id": 146,
+                                        "item_id": 26,
+                                        "route": "stock",
+                                        "stock_allocation_qty": 60,
+                                        "allocation_warehouse_id": 1,
+                                        "shortage_qty": 0,
+                                        "production_qty": 0,
+                                        "bom_id": null,
+                                        "bom_version_id": null,
+                                        "component_readiness_percent": 0
+                                    }
+                                ]
+                            },
+                            "supply_route": "stock",
+                            "outbound_status": "not_started",
+                            "next_action": "Reserve finished stock"
+                        },
+                        "lines": [
+                            {
+                                "id": 8,
+                                "plan_id": 8,
+                                "brand_id": 1,
+                                "erp_request_id": 171,
+                                "erp_request_item_id": 146,
+                                "item_id": 26,
+                                "item_code": "TST-ITM-0001",
+                                "item_name": "Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box",
+                                "requested_qty": "60.0000",
+                                "approved_qty": "60.0000",
+                                "open_demand_qty": "60.0000",
+                                "available_finished_qty": "100.0000",
+                                "stock_allocation_qty": "60.0000",
+                                "allocation_warehouse_id": 1,
+                                "shortage_qty": "0.0000",
+                                "supply_policy": "make_or_buy",
+                                "is_manufacturable": 1,
+                                "is_purchasable": 1,
+                                "fulfillment_route": "stock",
+                                "bom_id": null,
+                                "bom_version_id": null,
+                                "bom_status": "not_required",
+                                "production_qty": "0.0000",
+                                "component_required_count": 0,
+                                "component_shortage_count": 0,
+                                "component_readiness_percent": "0.00",
+                                "manufacturing_handoff_status": "not_required",
+                                "manufacturing_mir_id": null,
+                                "procurement_handoff_status": "not_required",
+                                "procurement_child_request_id": null,
+                                "outbound_status": "reserved",
+                                "notes": null,
+                                "snapshot_json": "{\"request_item\":{\"id\":146,\"request_id\":171,\"brand_id\":1,\"line_no\":1,\"item_source_module\":\"inventory\",\"item_reference_type\":\"inventory_item\",\"item_reference_id\":26,\"item_code\":\"TST-ITM-0001\",\"item_name\":\"Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box\",\"item_description\":null,\"category_id\":null,\"unit_id\":1,\"unit_name\":null,\"requested_qty\":\"60.000\",\"approved_qty\":\"60.000\",\"available_qty\":\"0.000\",\"reserved_qty\":\"0.000\",\"issued_qty\":\"0.000\",\"shortage_qty\":\"0.000\",\"estimated_unit_price\":\"0.00\",\"estimated_total\":\"0.00\",\"currency_code\":\"INR\",\"item_status\":\"pending\",\"item_snapshot_json\":\"{\\\"item_source_module\\\":\\\"inventory\\\",\\\"item_reference_type\\\":\\\"inventory_item\\\",\\\"item_reference_id\\\":26,\\\"item_code\\\":\\\"TST-ITM-0001\\\",\\\"item_name\\\":\\\"Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box\\\",\\\"unit_id\\\":1,\\\"requested_qty\\\":60,\\\"warehouse_id\\\":1,\\\"remarks\\\":\\\"INV-E2E-20260730-2a1e75c8\\\",\\\"delivery_warehouse_id\\\":1,\\\"preferred_warehouse_id\\\":1,\\\"delivery_warehouse_name\\\":\\\"Main Warehouse\\\",\\\"warehouse_name\\\":\\\"Main Warehouse\\\",\\\"warehouse_code\\\":\\\"WH-MAIN\\\",\\\"warehouse_type\\\":\\\"main\\\",\\\"delivery_address\\\":\\\"Demo Industrial Area, Hyderabad, Telangana, 500001, India\\\",\\\"warehouse_address\\\":\\\"Demo Industrial Area, Hyderabad, Telangana, 500001, India\\\"}\",\"status\":\"active\",\"created_at\":\"2026-07-30 02:53:16\",\"updated_at\":\"2026-07-30 02:53:16\",\"subtotal_amount\":\"0.00\",\"tax_amount\":\"0.00\",\"gst_rate\":\"0.00\",\"gst_type\":\"not_applicable\",\"total_amount\":\"0.00\",\"warehouse_id\":null,\"warehouse_name\":null,\"delivery_address\":null,\"line_payload_json\":null},\"inventory_item\":{\"id\":26,\"brand_id\":1,\"item_code\":\"TST-ITM-0001\",\"sku\":\"TST-BX-ECO-0001\",\"item_name\":\"Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box\",\"category_id\":18,\"unit_id\":1,\"item_type\":\"finished_goods\",\"hsn_code\":null,\"barcode_value\":null,\"description\":\"Seed batch E2E-ITEMDEF-20260730. Source: Packaging boxes(1).xlsx / Sheet2 row 2. Item definition only; no opening stock or BOM has been created.\",\"standard_cost\":\"0.0000\",\"standard_selling_price\":\"0.0000\",\"reorder_level\":\"0.0000\",\"minimum_order_quantity\":\"0.0000\",\"maximum_stock_level\":\"0.0000\",\"lead_time_days\":0,\"batch_tracking_enabled\":0,\"serial_tracking_enabled\":0,\"expiry_tracking_enabled\":0,\"warranty_tracking_enabled\":0,\"is_asset_item\":0,\"valuation_method\":\"weighted_average\",\"status\":\"active\",\"created_by_user_id\":177,\"updated_by_user_id\":177,\"created_at\":\"2026-07-30 10:38:54\",\"updated_at\":\"2026-07-30 10:55:05\",\"template_id\":1,\"product_family_id\":1,\"parent_item_id\":null,\"variant_signature\":\"e2e-box-type=RINGS BOX|e2e-design=ECO-RED CREAM PAPER + CREAM VELVET|e2e-product-size=SMALL|e2e-series=ECO|e2e-value-range=REGULAR RANGE\",\"variant_label\":\"ECO / Regular / SMALL / RINGS BOX\",\"supply_policy\":\"make_or_buy\",\"is_stockable\":1,\"is_purchasable\":1,\"is_saleable\":1,\"is_manufacturable\":1,\"is_returnable\":1,\"is_qc_required\":1,\"safety_stock\":\"0.0000\",\"order_multiple\":\"0.0000\",\"tax_category\":null,\"weight_kg\":null,\"length_cm\":null,\"width_cm\":null,\"height_cm\":null,\"unit_name\":\"Piece\",\"unit_short_name\":\"PCS\"},\"bom\":[]}",
+                                "created_at": "2026-07-30 02:53:16",
+                                "updated_at": "2026-07-30 02:53:16",
+                                "components": [],
+                                "current_open_demand_qty": 60,
+                                "reservation_target_qty": 60,
+                                "open_reserved_qty": 60,
+                                "outbound_linked_open_qty": 0,
+                                "outbound_unlinked_reserved_qty": 60,
+                                "outbound_dispatchable_qty": 60,
+                                "outbound_action_status": "ready_to_create"
+                            }
+                        ],
+                        "components": []
+                    }
+                }
+            },
+            "at": "2026-07-30T02:53:16-05:00"
+        },
+        {
+            "step": "create_outbound",
+            "ok": true,
+            "detail": {
+                "dispatch_id": 10,
+                "allocs": 1,
+                "second_already_exists": true,
+                "allocated_after_retry": 60,
+                "released_after_retry": 0
+            },
+            "at": "2026-07-30T02:53:16-05:00"
+        },
+        {
+            "step": "pick",
+            "ok": true,
+            "detail": {
+                "picked": "60.0000"
+            },
+            "at": "2026-07-30T02:53:16-05:00"
+        },
+        {
+            "step": "pack",
+            "ok": true,
+            "detail": {
+                "packed": "60.0000",
+                "package_id": 2
+            },
+            "at": "2026-07-30T02:53:17-05:00"
+        },
+        {
+            "step": "stock_out",
+            "ok": true,
+            "detail": {
+                "voucher_id": 114,
+                "balance": {
+                    "rows": [
+                        {
+                            "id": "34",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "40.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "40.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        34
+                    ],
+                    "quantity_on_hand": 40,
+                    "reserved_quantity": 0,
+                    "available_quantity": 40
+                },
+                "request": {
+                    "request_status": "in_progress",
+                    "fulfillment_status": "dispatched"
+                }
+            },
+            "at": "2026-07-30T02:53:17-05:00"
+        },
+        {
+            "step": "stock_out_retry",
+            "ok": true,
+            "detail": {
+                "rejected_or_idempotent": true,
+                "message": "Reservation links cannot be changed after stock-out.",
+                "voucher_count": 1
+            },
+            "at": "2026-07-30T02:53:17-05:00"
+        },
+        {
+            "step": "gate_out",
+            "ok": true,
+            "detail": {
+                "gate_pass_id": 11,
+                "dispatch": {
+                    "workflow_stage": "gate_out",
+                    "dispatch_status": "dispatched"
+                }
+            },
+            "at": "2026-07-30T02:53:17-05:00"
+        },
+        {
+            "step": "pod_completion",
+            "ok": true,
+            "detail": {
+                "request": {
+                    "request_status": "completed",
+                    "fulfillment_status": "fully_delivered"
+                },
+                "line": {
+                    "delivered_qty": "60.0000",
+                    "returned_qty": "0.0000",
+                    "dispatched_qty": "60.0000"
+                },
+                "dispatch": {
+                    "workflow_stage": "delivered",
+                    "dispatch_status": "delivered"
+                }
+            },
+            "at": "2026-07-30T02:53:17-05:00"
+        },
+        {
+            "step": "foreign_scope_guard",
+            "ok": true,
+            "detail": {
+                "foreign_id": 131,
+                "message": "This request does not belong to Inventory."
+            },
+            "at": "2026-07-30T02:53:17-05:00"
+        }
+    ],
+    "validations": [],
+    "errors": [],
+    "item": {
+        "id": 26,
+        "item_code": "TST-ITM-0001",
+        "sku": "TST-BX-ECO-0001",
+        "item_name": "Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box",
+        "unit_id": 1
+    },
+    "warehouse_id": 1,
+    "location_id": 1,
+    "branch_id": 2,
+    "foreign_request": {
+        "id": 131,
+        "hash_before": "df1ab92a580de7bc1e0e1e0425687021",
+        "row_before": {
+            "id": "131",
+            "brand_id": "1",
+            "branch_id": null,
+            "department_id": null,
+            "request_no": "ERP-REQ-HRMS-PAY-202607-B1-R12",
+            "request_title": "Payroll payment - PAY-202607-3D8E83",
+            "request_description": "Salary disbursement request from HRMS payroll.",
+            "request_type": "payroll_payment",
+            "request_category": "payroll_run",
+            "source_module": "hrms",
+            "source_reference_type": "payroll_run",
+            "source_reference_id": "12",
+            "source_reference_no": "PAY-202607-3D8E83",
+            "target_module": "finance",
+            "target_reference_type": "finance_payroll_request",
+            "target_reference_id": null,
+            "target_reference_no": null,
+            "workflow_instance_id": null,
+            "requested_by_user_id": "1",
+            "assigned_to_user_id": null,
+            "assigned_role_id": null,
+            "priority": "normal",
+            "request_status": "shortage",
+            "approval_status": "approved",
+            "fulfillment_status": "partially_fulfilled",
+            "required_date": null,
+            "submitted_at": "2026-07-04 07:21:11",
+            "approved_at": "2026-07-30 01:12:57",
+            "rejected_at": null,
+            "closed_at": null,
+            "cancelled_at": null,
+            "total_estimated_amount": "418202.40",
+            "currency_code": "INR",
+            "request_payload_json": "{\"actor\": {\"role\": \"hrms_payroll_user\", \"requested_by_user_id\": 1}, \"items\": [{\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 122}, \"line_no\": 1, \"net_pay\": {\"net_payable\": 42559.2, \"gross_salary\": 45200, \"total_deductions\": 2640.8, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 4, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 54, \"hrms_user_id\": 54, \"department_id\": 7, \"employee_code\": \"TMDEMO-SYNC-001\", \"employee_name\": \"Anil Kumar\", \"factor_user_id\": 9108, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"TMDEMO-SYNC-001\", \"item_name\": \"Anil Kumar Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 2440.8, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 2640.8}, \"unit_price\": 42559.2, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"State Bank of India\", \"ifsc_code\": \"SBIN0007890\", \"branch_name\": \"Madhapur Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 9108, \"payment_amount\": 42559.2, \"bank_account_id\": 24, \"beneficiary_name\": \"Anil Kumar\", \"payment_required\": true, \"account_holder_name\": \"Anil Kumar\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"9108\", \"account_number_masked\": \"XXXXXX9108\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"REVNTy1QQVlST0xMLUFDLTAwMDAwMDkxMDg=\"}, \"total_amount\": 42559.2, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 51000, \"basic_salary\": 20340, \"gross_salary\": 45200, \"total_earnings\": 45200, \"salary_structure_id\": 14, \"salary_structure_no\": \"June 2026 Structure - TMDEMO-SYNC-001\"}, \"finance_verification\": {\"expected_net_pay\": 42559.2, \"difference_amount\": 0, \"calculated_net_pay\": 42559.2, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 2440.8, \"esi_employer\": 0, \"total_employer_contribution\": 2440.8}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 123}, \"line_no\": 2, \"net_pay\": {\"net_payable\": 40478, \"gross_salary\": 43000, \"total_deductions\": 2522, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 3, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 53, \"hrms_user_id\": 53, \"department_id\": 2, \"employee_code\": \"TM-DEMO-EXIT-001\", \"employee_name\": \"Anita Joseph\", \"factor_user_id\": 9102, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"TM-DEMO-EXIT-001\", \"item_name\": \"Anita Joseph Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 2322, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 2522}, \"unit_price\": 40478, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"ICICI Bank\", \"ifsc_code\": \"ICIC0004567\", \"branch_name\": \"Secunderabad Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 9102, \"payment_amount\": 40478, \"bank_account_id\": 18, \"beneficiary_name\": \"Anita Joseph\", \"payment_required\": true, \"account_holder_name\": \"Anita Joseph\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"9102\", \"account_number_masked\": \"XXXXXX9102\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"REVNTy1QQVlST0xMLUFDLTAwMDAwMDkxMDI=\"}, \"total_amount\": 40478, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 48500, \"basic_salary\": 19350, \"gross_salary\": 43000, \"total_earnings\": 43000, \"salary_structure_id\": 13, \"salary_structure_no\": \"June 2026 Structure - TM-DEMO-EXIT-001\"}, \"finance_verification\": {\"expected_net_pay\": 40478, \"difference_amount\": 0, \"calculated_net_pay\": 40478, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 2322, \"esi_employer\": 0, \"total_employer_contribution\": 2322}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 124}, \"line_no\": 3, \"net_pay\": {\"net_payable\": 30072, \"gross_salary\": 32000, \"total_deductions\": 1928, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 1, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 8, \"hrms_user_id\": 8, \"department_id\": 1, \"employee_code\": \"EMP007\", \"employee_name\": \"Arjun Naik\", \"factor_user_id\": 9105, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"EMP007\", \"item_name\": \"Arjun Naik Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 1728, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 1928}, \"unit_price\": 30072, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"HDFC Bank\", \"ifsc_code\": \"HDFC0001234\", \"branch_name\": \"Hyderabad Main Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 9105, \"payment_amount\": 30072, \"bank_account_id\": 21, \"beneficiary_name\": \"Arjun Naik\", \"payment_required\": true, \"account_holder_name\": \"Arjun Naik\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"9105\", \"account_number_masked\": \"XXXXXX9105\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"REVNTy1QQVlST0xMLUFDLTAwMDAwMDkxMDU=\"}, \"total_amount\": 30072, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 36000, \"basic_salary\": 14400, \"gross_salary\": 32000, \"total_earnings\": 32000, \"salary_structure_id\": 21, \"salary_structure_no\": \"June 2026 Structure - EMP007\"}, \"finance_verification\": {\"expected_net_pay\": 30072, \"difference_amount\": 0, \"calculated_net_pay\": 30072, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 1728, \"esi_employer\": 0, \"total_employer_contribution\": 1728}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 125}, \"line_no\": 4, \"net_pay\": {\"net_payable\": 32153.2, \"gross_salary\": 34200, \"total_deductions\": 2046.8, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 1, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 41, \"hrms_user_id\": 41, \"department_id\": 1, \"employee_code\": \"EMP0077\", \"employee_name\": \"Balaji Kumar\", \"factor_user_id\": 2, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"EMP0077\", \"item_name\": \"Balaji Kumar Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 1846.8, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 2046.8}, \"unit_price\": 32153.2, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"State Bank of India\", \"ifsc_code\": \"SBIN0007890\", \"branch_name\": \"Madhapur Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 2, \"payment_amount\": 32153.2, \"bank_account_id\": 1, \"beneficiary_name\": \"Balaji Kumar\", \"payment_required\": true, \"account_holder_name\": \"Balaji Kumar\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"0277\", \"account_number_masked\": \"XXXXXXXXXX0277\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"pkO0KHuUFmTuzG6KK2wf5w==\"}, \"total_amount\": 32153.2, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 38500, \"basic_salary\": 15390, \"gross_salary\": 34200, \"total_earnings\": 34200, \"salary_structure_id\": 11, \"salary_structure_no\": \"June 2026 Structure - EMP0077\"}, \"finance_verification\": {\"expected_net_pay\": 32153.2, \"difference_amount\": 0, \"calculated_net_pay\": 32153.2, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 1846.8, \"esi_employer\": 0, \"total_employer_contribution\": 1846.8}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 126}, \"line_no\": 5, \"net_pay\": {\"net_payable\": 0, \"gross_salary\": 0, \"total_deductions\": 0, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 1, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 92, \"hrms_user_id\": 92, \"department_id\": 1, \"employee_code\": \"EMP-2026-0002\", \"employee_name\": \"Hari kumar\", \"factor_user_id\": 219, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"EMP-2026-0002\", \"item_name\": \"Hari kumar Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 0, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 0, \"total_deductions\": 0}, \"unit_price\": 0, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"Axis Bank\", \"ifsc_code\": \"UTIB0002468\", \"branch_name\": \"Banjara Hills Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 219, \"payment_amount\": 0, \"bank_account_id\": 9, \"beneficiary_name\": \"Hari kumar\", \"payment_required\": false, \"account_holder_name\": \"Hari kumar\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"1977\", \"account_number_masked\": \"XXXXXXXXXX1977\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"g5gldpY4RVTLVhys8JaEzw==\"}, \"total_amount\": 0, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 0, \"basic_salary\": 0, \"gross_salary\": 0, \"total_earnings\": 0, \"salary_structure_id\": null, \"salary_structure_no\": \"\"}, \"finance_verification\": {\"expected_net_pay\": 0, \"difference_amount\": 0, \"calculated_net_pay\": 0, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 0, \"esi_employer\": 0, \"total_employer_contribution\": 0}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 127}, \"line_no\": 6, \"net_pay\": {\"net_payable\": 36315.6, \"gross_salary\": 38600, \"total_deductions\": 2284.4, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 1, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 3, \"hrms_user_id\": 3, \"department_id\": 2, \"employee_code\": \"EMP002\", \"employee_name\": \"Harish Kumar\", \"factor_user_id\": 1002, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"EMP002\", \"item_name\": \"Harish Kumar Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 2084.4, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 2284.4}, \"unit_price\": 36315.6, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"Axis Bank\", \"ifsc_code\": \"UTIB0002468\", \"branch_name\": \"Banjara Hills Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 1002, \"payment_amount\": 36315.6, \"bank_account_id\": 17, \"beneficiary_name\": \"Harish Kumar\", \"payment_required\": true, \"account_holder_name\": \"Harish Kumar\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"1002\", \"account_number_masked\": \"XXXXXX1002\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"REVNTy1QQVlST0xMLUFDLTAwMDAwMDEwMDI=\"}, \"total_amount\": 36315.6, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 43500, \"basic_salary\": 17370, \"gross_salary\": 38600, \"total_earnings\": 38600, \"salary_structure_id\": 17, \"salary_structure_no\": \"June 2026 Structure - EMP002\"}, \"finance_verification\": {\"expected_net_pay\": 36315.6, \"difference_amount\": 0, \"calculated_net_pay\": 36315.6, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 2084.4, \"esi_employer\": 0, \"total_employer_contribution\": 2084.4}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 128}, \"line_no\": 7, \"net_pay\": {\"net_payable\": 0, \"gross_salary\": 0, \"total_deductions\": 0, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 3, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 93, \"hrms_user_id\": 93, \"department_id\": 9, \"employee_code\": \"EMP-2026-0003\", \"employee_name\": \"Kiran\", \"factor_user_id\": 217, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"EMP-2026-0003\", \"item_name\": \"Kiran Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 0, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 0, \"total_deductions\": 0}, \"unit_price\": 0, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"ICICI Bank\", \"ifsc_code\": \"ICIC0004567\", \"branch_name\": \"Secunderabad Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 217, \"payment_amount\": 0, \"bank_account_id\": 10, \"beneficiary_name\": \"Kiran\", \"payment_required\": false, \"account_holder_name\": \"Kiran\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"1777\", \"account_number_masked\": \"XXXXXXXXXX1777\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"sIsmF2nCEKWC7wTOlMJIdw==\"}, \"total_amount\": 0, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 0, \"basic_salary\": 0, \"gross_salary\": 0, \"total_earnings\": 0, \"salary_structure_id\": null, \"salary_structure_no\": \"\"}, \"finance_verification\": {\"expected_net_pay\": 0, \"difference_amount\": 0, \"calculated_net_pay\": 0, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 0, \"esi_employer\": 0, \"total_employer_contribution\": 0}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 129}, \"line_no\": 8, \"net_pay\": {\"net_payable\": 44640.4, \"gross_salary\": 47400, \"total_deductions\": 2759.6, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 3, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 7, \"hrms_user_id\": 7, \"department_id\": 5, \"employee_code\": \"EMP006\", \"employee_name\": \"Meena Iyer\", \"factor_user_id\": 9104, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"EMP006\", \"item_name\": \"Meena Iyer Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 2559.6, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 2759.6}, \"unit_price\": 44640.4, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"Axis Bank\", \"ifsc_code\": \"UTIB0002468\", \"branch_name\": \"Banjara Hills Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 9104, \"payment_amount\": 44640.4, \"bank_account_id\": 20, \"beneficiary_name\": \"Meena Iyer\", \"payment_required\": true, \"account_holder_name\": \"Meena Iyer\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"9104\", \"account_number_masked\": \"XXXXXX9104\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"REVNTy1QQVlST0xMLUFDLTAwMDAwMDkxMDQ=\"}, \"total_amount\": 44640.4, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 53500, \"basic_salary\": 21330, \"gross_salary\": 47400, \"total_earnings\": 47400, \"salary_structure_id\": 20, \"salary_structure_no\": \"June 2026 Structure - EMP006\"}, \"finance_verification\": {\"expected_net_pay\": 44640.4, \"difference_amount\": 0, \"calculated_net_pay\": 44640.4, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 2559.6, \"esi_employer\": 0, \"total_employer_contribution\": 2559.6}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 130}, \"line_no\": 9, \"net_pay\": {\"net_payable\": 44640.4, \"gross_salary\": 47400, \"total_deductions\": 2759.6, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 4, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 55, \"hrms_user_id\": 55, \"department_id\": 7, \"employee_code\": \"TMDEMO-EXIT-001\", \"employee_name\": \"Meena Rao\", \"factor_user_id\": 9109, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"TMDEMO-EXIT-001\", \"item_name\": \"Meena Rao Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 2559.6, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 2759.6}, \"unit_price\": 44640.4, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"Axis Bank\", \"ifsc_code\": \"UTIB0002468\", \"branch_name\": \"Banjara Hills Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 9109, \"payment_amount\": 44640.4, \"bank_account_id\": 25, \"beneficiary_name\": \"Meena Rao\", \"payment_required\": true, \"account_holder_name\": \"Meena Rao\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"9109\", \"account_number_masked\": \"XXXXXX9109\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"REVNTy1QQVlST0xMLUFDLTAwMDAwMDkxMDk=\"}, \"total_amount\": 44640.4, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 53500, \"basic_salary\": 21330, \"gross_salary\": 47400, \"total_earnings\": 47400, \"salary_structure_id\": 15, \"salary_structure_no\": \"June 2026 Structure - TMDEMO-EXIT-001\"}, \"finance_verification\": {\"expected_net_pay\": 44640.4, \"difference_amount\": 0, \"calculated_net_pay\": 44640.4, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 2559.6, \"esi_employer\": 0, \"total_employer_contribution\": 2559.6}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 131}, \"line_no\": 10, \"net_pay\": {\"net_payable\": 36315.6, \"gross_salary\": 38600, \"total_deductions\": 2284.4, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 1, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 51, \"hrms_user_id\": 51, \"department_id\": 1, \"employee_code\": \"TM-DEMO-SYNC-001\", \"employee_name\": \"Naveen Worker\", \"factor_user_id\": 9107, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"TM-DEMO-SYNC-001\", \"item_name\": \"Naveen Worker Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 2084.4, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 2284.4}, \"unit_price\": 36315.6, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"Axis Bank\", \"ifsc_code\": \"UTIB0002468\", \"branch_name\": \"Banjara Hills Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 9107, \"payment_amount\": 36315.6, \"bank_account_id\": 23, \"beneficiary_name\": \"Naveen Worker\", \"payment_required\": true, \"account_holder_name\": \"Naveen Worker\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"9107\", \"account_number_masked\": \"XXXXXX9107\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"REVNTy1QQVlST0xMLUFDLTAwMDAwMDkxMDc=\"}, \"total_amount\": 36315.6, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 43500, \"basic_salary\": 17370, \"gross_salary\": 38600, \"total_earnings\": 38600, \"salary_structure_id\": 12, \"salary_structure_no\": \"June 2026 Structure - TM-DEMO-SYNC-001\"}, \"finance_verification\": {\"expected_net_pay\": 36315.6, \"difference_amount\": 0, \"calculated_net_pay\": 36315.6, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 2084.4, \"esi_employer\": 0, \"total_employer_contribution\": 2084.4}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 132}, \"line_no\": 11, \"net_pay\": {\"net_payable\": 40478, \"gross_salary\": 43000, \"total_deductions\": 2522, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 3, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 5, \"hrms_user_id\": 5, \"department_id\": 3, \"employee_code\": \"EMP004\", \"employee_name\": \"Neha Reddy\", \"factor_user_id\": 74, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"EMP004\", \"item_name\": \"Neha Reddy Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 2322, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 2522}, \"unit_price\": 40478, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"ICICI Bank\", \"ifsc_code\": \"ICIC0004567\", \"branch_name\": \"Secunderabad Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 74, \"payment_amount\": 40478, \"bank_account_id\": 16, \"beneficiary_name\": \"Neha Reddy\", \"payment_required\": true, \"account_holder_name\": \"Neha Reddy\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"0074\", \"account_number_masked\": \"XXXXXX0074\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"REVNTy1QQVlST0xMLUFDLTAwMDAwMDAwNzQ=\"}, \"total_amount\": 40478, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 48500, \"basic_salary\": 19350, \"gross_salary\": 43000, \"total_earnings\": 43000, \"salary_structure_id\": 19, \"salary_structure_no\": \"June 2026 Structure - EMP004\"}, \"finance_verification\": {\"expected_net_pay\": 40478, \"difference_amount\": 0, \"calculated_net_pay\": 40478, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 2322, \"esi_employer\": 0, \"total_employer_contribution\": 2322}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 133}, \"line_no\": 12, \"net_pay\": {\"net_payable\": 38396.8, \"gross_salary\": 40800, \"total_deductions\": 2403.2, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 1, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 4, \"hrms_user_id\": 4, \"department_id\": 1, \"employee_code\": \"EMP003\", \"employee_name\": \"Rahul Kumar\", \"factor_user_id\": 9103, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"EMP003\", \"item_name\": \"Rahul Kumar Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 2203.2, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 2403.2}, \"unit_price\": 38396.8, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"HDFC Bank\", \"ifsc_code\": \"HDFC0001234\", \"branch_name\": \"Hyderabad Main Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 9103, \"payment_amount\": 38396.8, \"bank_account_id\": 19, \"beneficiary_name\": \"Rahul Kumar\", \"payment_required\": true, \"account_holder_name\": \"Rahul Kumar\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"9103\", \"account_number_masked\": \"XXXXXX9103\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"REVNTy1QQVlST0xMLUFDLTAwMDAwMDkxMDM=\"}, \"total_amount\": 38396.8, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 46000, \"basic_salary\": 18360, \"gross_salary\": 40800, \"total_earnings\": 40800, \"salary_structure_id\": 18, \"salary_structure_no\": \"June 2026 Structure - EMP003\"}, \"finance_verification\": {\"expected_net_pay\": 38396.8, \"difference_amount\": 0, \"calculated_net_pay\": 38396.8, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 2203.2, \"esi_employer\": 0, \"total_employer_contribution\": 2203.2}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 134}, \"line_no\": 13, \"net_pay\": {\"net_payable\": 32153.2, \"gross_salary\": 34200, \"total_deductions\": 2046.8, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": null, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 9, \"hrms_user_id\": 9, \"department_id\": null, \"employee_code\": \"555\", \"employee_name\": \"Shiva Sai Thota\", \"factor_user_id\": 9106, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"555\", \"item_name\": \"Shiva Sai Thota Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 1846.8, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 200, \"total_deductions\": 2046.8}, \"unit_price\": 32153.2, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"ICICI Bank\", \"ifsc_code\": \"ICIC0004567\", \"branch_name\": \"Secunderabad Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 9106, \"payment_amount\": 32153.2, \"bank_account_id\": 22, \"beneficiary_name\": \"Shiva Sai Thota\", \"payment_required\": true, \"account_holder_name\": \"Shiva Sai Thota\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"9106\", \"account_number_masked\": \"XXXXXX9106\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"REVNTy1QQVlST0xMLUFDLTAwMDAwMDkxMDY=\"}, \"total_amount\": 32153.2, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 38500, \"basic_salary\": 15390, \"gross_salary\": 34200, \"total_earnings\": 34200, \"salary_structure_id\": 22, \"salary_structure_no\": \"June 2026 Structure - 555\"}, \"finance_verification\": {\"expected_net_pay\": 32153.2, \"difference_amount\": 0, \"calculated_net_pay\": 32153.2, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 1846.8, \"esi_employer\": 0, \"total_employer_contribution\": 1846.8}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 135}, \"line_no\": 14, \"net_pay\": {\"net_payable\": 0, \"gross_salary\": 0, \"total_deductions\": 0, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 3, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 91, \"hrms_user_id\": 91, \"department_id\": 6, \"employee_code\": \"EMP-2026-0001\", \"employee_name\": \"Test EMP\", \"factor_user_id\": 280, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"EMP-2026-0001\", \"item_name\": \"Test EMP Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 0, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 0, \"total_deductions\": 0}, \"unit_price\": 0, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"HDFC Bank\", \"ifsc_code\": \"HDFC0001234\", \"branch_name\": \"Hyderabad Main Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 280, \"payment_amount\": 0, \"bank_account_id\": 8, \"beneficiary_name\": \"Test EMP\", \"payment_required\": false, \"account_holder_name\": \"Test EMP\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"8077\", \"account_number_masked\": \"XXXXXXXXXX8077\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"Yl4kCJNeVV3PP0DjS0pNVw==\"}, \"total_amount\": 0, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 0, \"basic_salary\": 0, \"gross_salary\": 0, \"total_earnings\": 0, \"salary_structure_id\": null, \"salary_structure_no\": \"\"}, \"finance_verification\": {\"expected_net_pay\": 0, \"difference_amount\": 0, \"calculated_net_pay\": 0, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 0, \"esi_employer\": 0, \"total_employer_contribution\": 0}}, {\"uom\": \"Employee\", \"source\": {\"hrms_payroll_run_item_id\": 136}, \"line_no\": 15, \"net_pay\": {\"net_payable\": 0, \"gross_salary\": 0, \"total_deductions\": 0, \"calculation_status\": \"hrms_calculated\", \"calculation_formula\": \"gross_salary - total_deductions\"}, \"employee\": {\"branch_id\": 1, \"cost_center\": \"\", \"designation\": \"\", \"employee_id\": 90, \"hrms_user_id\": 90, \"department_id\": 9, \"employee_code\": \"EMP0184\", \"employee_name\": \"Violet Evergarden\", \"factor_user_id\": 184, \"department_name\": \"\", \"employment_status\": \"active\"}, \"item_code\": \"EMP0184\", \"item_name\": \"Violet Evergarden Salary - Jul 2026\", \"statutory\": {\"kyc_status\": \"bank_verified\", \"document_reference_id\": null, \"bank_document_verified\": true}, \"deductions\": {\"tds\": 0, \"pf_employee\": 0, \"esi_employee\": 0, \"leave_deduction\": 0, \"other_deductions\": 0, \"professional_tax\": 0, \"total_deductions\": 0}, \"unit_price\": 0, \"approved_qty\": 1, \"bank_payment\": {\"bank_name\": \"HDFC Bank\", \"ifsc_code\": \"HDFC0001234\", \"branch_name\": \"Hyderabad Main Branch\", \"account_type\": \"salary\", \"payment_mode\": \"bank_transfer\", \"factor_user_id\": 184, \"payment_amount\": 0, \"bank_account_id\": 7, \"beneficiary_name\": \"Violet Evergarden\", \"payment_required\": false, \"account_holder_name\": \"Violet Evergarden\", \"bank_account_source\": \"factor_db2.user_bank_accounts\", \"account_number_last4\": \"8477\", \"account_number_masked\": \"XXXXXXXXXX8477\", \"bank_verification_status\": \"verified\", \"bank_document_reference_id\": null, \"account_number_encrypted_base64\": \"wKhZzpKRM4+g3KkKlfdUQw==\"}, \"total_amount\": 0, \"requested_qty\": 1, \"salary_structure\": {\"ctc_monthly\": 0, \"basic_salary\": 0, \"gross_salary\": 0, \"total_earnings\": 0, \"salary_structure_id\": null, \"salary_structure_no\": \"\"}, \"finance_verification\": {\"expected_net_pay\": 0, \"difference_amount\": 0, \"calculated_net_pay\": 0, \"verification_status\": \"pending\", \"requires_finance_check\": true}, \"employer_contributions\": {\"pf_employer\": 0, \"esi_employer\": 0, \"total_employer_contribution\": 0}}], \"status\": {\"payment_status\": \"pending\", \"request_status\": \"submitted\", \"approval_status\": \"not_required\", \"document_status\": \"not_required\", \"attachment_status\": \"not_required\", \"fulfillment_status\": \"not_started\"}, \"tenant\": {\"brand_id\": 1, \"branch_id\": null, \"company_id\": 1, \"department_id\": null}, \"payroll\": {\"currency\": \"INR\", \"payroll_no\": \"PAY-202607-3D8E83\", \"net_payable\": 418202.4, \"salary_cycle\": \"monthly\", \"payroll_month\": \"2026-07\", \"employee_count\": 15, \"payroll_run_id\": 12, \"total_earnings\": 444400, \"total_deductions\": 26197.6, \"gross_salary_total\": 444400, \"payroll_period_end\": \"2026-07-31\", \"payroll_period_start\": \"2026-07-01\", \"employer_contribution_total\": 23997.6}, \"routing\": {\"request_key\": \"hrms.finance.payroll_payment.requested\", \"request_type\": \"payroll_payment\", \"source_module\": \"hrms\", \"target_module\": \"finance\", \"business_object\": \"payroll_run\", \"request_category\": \"payroll_run\"}, \"approval\": {\"approver_role\": null, \"approval_flow_key\": null, \"approval_required\": false}, \"callback\": {\"reply_required\": true, \"callback_reference\": \"ERP-REQ-HRMS-PAY-202607-B1-R12\", \"response_event_key\": \"finance.hrms.payroll_payment.completed\", \"notify_source_module\": true}, \"identity\": {\"trace_id\": \"ERP-TRACE-HRMS-PAY-1-12\", \"correlation_id\": \"ERP-CORR-HRMS-PAY-1-12\", \"erp_request_no\": \"ERP-REQ-HRMS-PAY-202607-B1-R12\", \"idempotency_key\": \"hrms-finance-payroll-run-1-12-v1\"}, \"metadata\": {\"notes\": \"HRMS payroll payment request created from locked payroll review. HR approval is currently not required in this workflow.\", \"created_at\": \"2026-07-04 07:21:11\", \"created_from\": \"hrms_payroll_review\", \"normalized_at\": \"2026-07-04 18:30:15\", \"created_by_module\": \"hrms\", \"created_by_user_id\": 1, \"finance_compatible_format\": \"target_erp_db_3_payroll_request_v1\"}, \"documents\": [], \"request_no\": \"ERP-REQ-HRMS-PAY-202607-B1-R12\", \"attachments\": [], \"payroll_run\": {\"payroll_run_id\": 12, \"payroll_run_no\": \"PAY-202607-3D8E83\", \"config_snapshot_id\": \"HRMS-PAYROLL-RUN-12\"}, \"amount_summary\": {\"currency\": \"INR\", \"gst_rate\": 0, \"gst_type\": \"not_applicable\", \"tax_amount\": 0, \"paid_amount\": 0, \"total_amount\": 418202.4, \"balance_amount\": 418202.4, \"payment_status\": \"pending\", \"subtotal_amount\": 444400}, \"schema_version\": \"erp.universal.request.v1\", \"module_references\": {\"source\": {\"module\": \"hrms\", \"reference_id\": 12, \"reference_no\": \"PAY-202607-3D8E83\", \"reference_type\": \"payroll_run\"}, \"target\": {\"module\": \"finance\", \"reference_id\": null, \"reference_no\": null, \"reference_type\": \"finance_payroll_request\"}}, \"verification_summary\": {\"kyc_required\": true, \"hrms_net_payable\": 418202.4, \"bank_credit_total\": 418202.4, \"difference_amount\": 0, \"bank_missing_count\": 0, \"bank_pending_count\": 0, \"employee_net_total\": 418202.4, \"bank_verified_count\": 11, \"employee_line_count\": 15, \"verification_status\": \"pending_finance_verification\", \"bank_details_required\": true, \"employee_count_expected\": 15, \"finance_verification_required\": true}}",
+            "response_payload_json": null,
+            "meta_json": "{\"verification_summary\":{\"finance_verification_required\":true,\"hrms_net_payable\":418202.4,\"employee_net_total\":418202.4,\"bank_credit_total\":418202.4,\"difference_amount\":0,\"employee_count_expected\":15,\"employee_line_count\":15,\"bank_details_required\":true,\"bank_verified_count\":11,\"bank_missing_count\":0,\"bank_pending_count\":0,\"kyc_required\":true,\"verification_status\":\"pending_finance_verification\"}}",
+            "status": "active",
+            "created_by_user_id": "1",
+            "updated_by_user_id": "177",
+            "created_at": "2026-07-04 07:21:11",
+            "updated_at": "2026-07-30 11:42:57",
+            "company_id": "1",
+            "schema_version": "erp.universal.request.v1",
+            "correlation_id": "ERP-CORR-HRMS-PAY-1-12",
+            "trace_id": "ERP-TRACE-HRMS-PAY-1-12",
+            "idempotency_key": "hrms-finance-payroll-run-1-12-v1",
+            "request_key": "hrms.finance.payroll_payment.requested",
+            "business_object": "payroll_run",
+            "workflow_stage": null,
+            "payment_status": "pending",
+            "document_status": "not_required",
+            "attachment_status": "not_required",
+            "subtotal_amount": "0.00",
+            "tax_amount": "0.00",
+            "gst_rate": "0.00",
+            "gst_type": "GST",
+            "paid_amount": "0.00",
+            "balance_amount": "418202.40",
+            "last_response_module": null,
+            "last_response_key": null,
+            "last_response_at": null
+        },
+        "hash_after": "df1ab92a580de7bc1e0e1e0425687021",
+        "message": "This request does not belong to Inventory."
+    },
+    "baseline_before_reserve": {
+        "rows": [
+            {
+                "id": "34",
+                "warehouse_id": "1",
+                "location_id": "1",
+                "quantity_on_hand": "100.0000",
+                "reserved_quantity": "0.0000",
+                "available_quantity": "100.0000",
+                "status": "active"
+            }
+        ],
+        "row_ids": [
+            34
+        ],
+        "quantity_on_hand": 100,
+        "reserved_quantity": 0,
+        "available_quantity": 100
+    },
+    "balance_after_reserve": {
+        "rows": [
+            {
+                "id": "34",
+                "warehouse_id": "1",
+                "location_id": "1",
+                "quantity_on_hand": "100.0000",
+                "reserved_quantity": "60.0000",
+                "available_quantity": "40.0000",
+                "status": "active"
+            }
+        ],
+        "row_ids": [
+            34
+        ],
+        "quantity_on_hand": 100,
+        "reserved_quantity": 60,
+        "available_quantity": 40
+    },
+    "duplicate_outbound": {
+        "already_exists": true,
+        "allocated_qty": 60,
+        "released_qty": 0,
+        "open_qty": 60
+    },
+    "balance_after_stock_out": {
+        "rows": [
+            {
+                "id": "34",
+                "warehouse_id": "1",
+                "location_id": "1",
+                "quantity_on_hand": "40.0000",
+                "reserved_quantity": "0.0000",
+                "available_quantity": "40.0000",
+                "status": "active"
+            }
+        ],
+        "row_ids": [
+            34
+        ],
+        "quantity_on_hand": 40,
+        "reserved_quantity": 0,
+        "available_quantity": 40
+    },
+    "stock_out_voucher_id": 114,
+    "after_test_before_cleanup_counts": {
+        "erp_requests": 129,
+        "erp_request_items": 97,
+        "erp_request_events": 301,
+        "erp_request_comments": 24,
+        "erp_request_module_links": 106,
+        "supply_plans": 4,
+        "supply_plan_lines": 3,
+        "supply_components": 0,
+        "reservations": 9,
+        "reservation_items": 4,
+        "outbound_dispatches": 3,
+        "outbound_lines": 2,
+        "outbound_allocations": 2,
+        "outbound_packages": 1,
+        "outbound_events": 15,
+        "gate_passes": 11,
+        "delivery_proofs": 1,
+        "stock_vouchers": 100,
+        "stock_voucher_items": 107,
+        "stock_ledger": 117,
+        "stock_balances_item": null
+    },
+    "cleanup_log": [
+        {
+            "phase": "pre_compensate_balance",
+            "balance": {
+                "rows": [
+                    {
+                        "id": "34",
+                        "warehouse_id": "1",
+                        "location_id": "1",
+                        "quantity_on_hand": "40.0000",
+                        "reserved_quantity": "0.0000",
+                        "available_quantity": "40.0000",
+                        "status": "active"
+                    }
+                ],
+                "row_ids": [
+                    34
+                ],
+                "quantity_on_hand": 40,
+                "reserved_quantity": 0,
+                "available_quantity": 40
+            },
+            "on_hand_delta": 40
+        },
+        {
+            "action": "compensate_stock_out",
+            "qty": 40,
+            "voucher_id": 115
+        },
+        {
+            "phase": "stock_restored",
+            "balance": {
+                "rows": [
+                    {
+                        "id": "34",
+                        "warehouse_id": "1",
+                        "location_id": "1",
+                        "quantity_on_hand": "0.0000",
+                        "reserved_quantity": "0.0000",
+                        "available_quantity": "0.0000",
+                        "status": "active"
+                    }
+                ],
+                "row_ids": [
+                    34
+                ],
+                "quantity_on_hand": 0,
+                "reserved_quantity": 0,
+                "available_quantity": 0
+            }
+        },
+        {
+            "deleted": "inventory_delivery_proofs",
+            "ids": [
+                1
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "inventory_outbound_packages",
+            "ids": [
+                2
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "inventory_outbound_events",
+            "ids": [
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35
+            ],
+            "affected": 11
+        },
+        {
+            "deleted": "inventory_outbound_reservation_allocations",
+            "ids": [
+                9
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "inventory_outbound_dispatch_lines",
+            "ids": [
+                9
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "inventory_gate_passes",
+            "ids": [
+                11
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "inventory_outbound_dispatches",
+            "ids": [
+                10
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "inventory_reservation_items",
+            "ids": [
+                10
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "inventory_reservations",
+            "ids": [
+                15
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "inventory_request_supply_plan_lines",
+            "ids": [
+                8
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "inventory_request_supply_plans",
+            "ids": [
+                8
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "erp_request_module_links",
+            "ids": [
+                113,
+                114,
+                115
+            ],
+            "affected": 3
+        },
+        {
+            "deleted": "erp_request_comments",
+            "ids": [
+                29
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "erp_request_events",
+            "ids": [
+                310,
+                311,
+                312,
+                313,
+                314,
+                315,
+                316
+            ],
+            "affected": 7
+        },
+        {
+            "deleted": "erp_request_items",
+            "ids": [
+                146
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "erp_requests",
+            "ids": [
+                171
+            ],
+            "affected": 1
+        },
+        {
+            "deleted": "inventory_stock_ledger",
+            "ids": [
+                129,
+                131,
+                132
+            ],
+            "affected": 3
+        },
+        {
+            "deleted": "inventory_stock_voucher_items",
+            "ids": [
+                120,
+                121,
+                122
+            ],
+            "affected": 3
+        },
+        {
+            "deleted": "inventory_stock_vouchers",
+            "ids": [
+                113,
+                114,
+                115
+            ],
+            "affected": 3
+        },
+        {
+            "deleted": "inventory_stock_balances",
+            "ids": [
+                34
+            ],
+            "affected": 1
+        }
+    ]
+}

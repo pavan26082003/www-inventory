@@ -1,0 +1,127 @@
+{
+    "generated_at": "2026-07-24T09:29:35+00:00",
+    "brand_id": 1,
+    "workforce_authority": "legacy_headcount",
+    "counts": {
+        "employees_total": 22,
+        "employee_classes": {
+            "ACTIVE_REAL": 6,
+            "INACTIVE_REAL": 0,
+            "RESIGNED_HISTORICAL": 0,
+            "DEMO_TEST": 16,
+            "NEEDS_REVIEW": 0
+        },
+        "structural_classes": {
+            "FULLY_MAPPED": 0,
+            "LEGACY_ONLY": 16,
+            "AUTO_MAPPABLE": 0,
+            "AMBIGUOUS": 0,
+            "NO_ORG_MATCH": 1,
+            "NO_POSITION_MATCH": 5,
+            "OVER_CAPACITY": 0,
+            "MULTIPLE_ACTIVE_ASSIGNMENTS": 0,
+            "INVALID_SEAT": 0,
+            "CROSS_BRAND_REFERENCE": 0,
+            "HISTORICAL_NO_ACTIVE_ASSIGNMENT": 0,
+            "APPROVED_EXCEPTION": 0
+        },
+        "branches": 4,
+        "departments": 11,
+        "designations": 12,
+        "org_units": 11,
+        "root_org_units": 11,
+        "positions": 1,
+        "seats": 16,
+        "assignments": 0,
+        "active_primary_assignments": 0,
+        "bootstrap_reviews": 19,
+        "headcount_plans": 1,
+        "exceptions_active": 0
+    },
+    "safe_auto_apply_candidates": {
+        "auto_mappable_employees": [],
+        "stale_bootstrap_reviews": [
+            {
+                "id": 85,
+                "classification": "OVER_CAPACITY",
+                "employee_id": 4,
+                "position_id": 7,
+                "why": [
+                    "position_missing"
+                ],
+                "safe_auto_clean": true
+            },
+            {
+                "id": 90,
+                "classification": "OVER_CAPACITY",
+                "employee_id": 41,
+                "position_id": 7,
+                "why": [
+                    "position_missing"
+                ],
+                "safe_auto_clean": true
+            },
+            {
+                "id": 97,
+                "classification": "OVER_CAPACITY",
+                "employee_id": 92,
+                "position_id": 7,
+                "why": [
+                    "position_missing"
+                ],
+                "safe_auto_clean": true
+            },
+            {
+                "id": 100,
+                "classification": "SKIPPED",
+                "employee_id": 319,
+                "position_id": 7,
+                "why": [
+                    "employee_missing",
+                    "position_missing",
+                    "fixture_text"
+                ],
+                "safe_auto_clean": true
+            },
+            {
+                "id": 101,
+                "classification": "SKIPPED",
+                "employee_id": 320,
+                "position_id": 7,
+                "why": [
+                    "employee_missing",
+                    "position_missing",
+                    "fixture_text"
+                ],
+                "safe_auto_clean": true
+            },
+            {
+                "id": 102,
+                "classification": "OVER_CAPACITY",
+                "employee_id": 321,
+                "position_id": 7,
+                "why": [
+                    "employee_missing",
+                    "position_missing",
+                    "fixture_text"
+                ],
+                "safe_auto_clean": true
+            }
+        ],
+        "seat_integrity": []
+    },
+    "requires_hr_review": {
+        "org_hierarchy_parenting": true,
+        "company_root": true,
+        "ambiguous_or_over_capacity_mappings": true,
+        "identity_conflicts": [
+            9,
+            41,
+            94
+        ],
+        "orphan_identities": [
+            52,
+            56
+        ]
+    }
+}

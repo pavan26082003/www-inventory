@@ -1,0 +1,40 @@
+Attendance V3.2 local probe
+Command: php tests/hrms/attendance_v32_external_api_probe.php
+Host: http://127.0.0.1/index.php
+Date: 2026-11-11
+No new face enrollment and no new punch were written.
+attendance_events stayed 4. hrms_daily_attendance for employee 3302 on 2026-11-11 stayed 1.
+Attendance users for HRMS 3222 stayed 1. Active enrollment id for attendance user 2 stayed 6.
+
+PASSED
+- Missing token: HTTP 401 MISSING_API_TOKEN JSON
+- Invalid token: HTTP 401 INVALID_API_TOKEN JSON, token not echoed
+- Malformed scheme: HTTP 401 MALFORMED_API_TOKEN
+- Primary token GET /employees: HTTP 200, brand BR26W3Z5V8AD, branch BH26NDX76FG5, total 53, includes 3222 and 3302, no descriptor or protected image URL
+- brand_id override: HTTP 403 OUT_OF_SCOPE
+- GET /employees/3302: HTTP 200, face_enrolled true
+- GET /employees/999999001: HTTP 404 EMPLOYEE_NOT_IN_SCOPE
+- POST register 3222 twice: HTTP 200/200, still one attendance user
+- Read-only token POST /punch: HTTP 403 PERMISSION_DENIED
+- Windows path image: HTTP 422, path rejected
+- replace false on enrolled 3302: HTTP 409 ENROLLMENT_EXISTS, enrollment id unchanged
+- Repeated descriptor: HTTP 422
+- POST /face/verify with the stored 3302 template: HTTP 200 matched, punch_recorded false, liveness_claimed false
+- POST /punch with client hrms_employee_id: HTTP 422 CLIENT_IDENTITY_REJECTED
+- POST /punch with a non-matching descriptor: HTTP 422 FACE_NOT_MATCHED, no new event
+- GET /records 2026-11-11 employee 3302: HTTP 200, one daily_summary row
+- GET /records range over 31 days: HTTP 422 DATE_RANGE_TOO_LARGE
+- GET /hrms/admin/attendance/employees without cookie: HTTP 401
+- GET /api/v1/hrms/attendance/device/employees without device key: HTTP 401
+- Probe did not change punch or daily counts
+
+FAILED
+- None of the executed API assertions failed.
+
+UNTESTED
+- Clean URL http://127.0.0.1/api/v1/hrms/attendance/employees returned HTTP 404. The Ampps DocumentRoot is the whole www directory, so a catch-all rewrite to index.php was not added. Header acceptance was tested through /index.php/. Production clean-URL forwarding was not executed from this machine.
+- HTTPS_REQUIRED was not executed. Localhost is exempt.
+- Disabled-token 403 was not executed against a live credential.
+- Successful punch idempotency was not executed. A real punch would write attendance for an enrolled employee. Duplicate client_event_id behavior remains in AttendanceFacePunchService and was not called with a matching descriptor.
+- replace true was not executed. It would retire the current enrollment.
+- PHP 7.4.33 was not installed locally. Syntax was checked with PHP 8.2.31. The new files use no PHP 8-only syntax.

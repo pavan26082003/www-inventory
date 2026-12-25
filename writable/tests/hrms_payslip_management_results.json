@@ -1,0 +1,157 @@
+{
+    "pass": 29,
+    "fail": 0,
+    "results": [
+        {
+            "name": "Three templates share the sample net",
+            "ok": true,
+            "detail": "\u20b940,200.00"
+        },
+        {
+            "name": "Templates share gross and deduction",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Employer contribution is separate",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Amount in words is present",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Draft watermark is present",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Official sample has no draft watermark",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Indian grouping",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Local database is hrms_db",
+            "ok": true,
+            "detail": "hrms_db @ DESKTOP-RS4BIDG"
+        },
+        {
+            "name": "Brand has an employee to attach the fixture",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Fixture run inserted",
+            "ok": true,
+            "detail": "run 17"
+        },
+        {
+            "name": "Calculated run preview is a draft",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Draft preview is not stored",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Official generation is blocked before finalization and payment",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Individual generation writes one payslip",
+            "ok": true,
+            "detail": "1 generated, 0 already current, 0 skipped, 0 failed."
+        },
+        {
+            "name": "PDF file exists",
+            "ok": true,
+            "detail": "70995"
+        },
+        {
+            "name": "Snapshot keeps inserted net, not a recalculation",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Template metadata stored",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Generated status is not released",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Unreleased payslip is hidden from the employee",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Repeat generation reuses the payslip",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Authorized release updates one row",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Employee can read own released payslip",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Another employee cannot read it",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Another brand cannot read the payslip",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Released payslip is unchanged after a later salary edit",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "ZIP contains the selected payslip and the temp file is removed",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "Register counts come from saved rows",
+            "ok": true,
+            "detail": ""
+        },
+        {
+            "name": "September run 15 was not modified",
+            "ok": true,
+            "detail": "{\"status\":\"calculated\",\"payment_status\":\"pending\",\"net_payable_total\":\"1037641.15\",\"total_employees\":\"38\"}"
+        },
+        {
+            "name": "Disposable payroll run removed",
+            "ok": true,
+            "detail": ""
+        }
+    ],
+    "run15": {
+        "status": "calculated",
+        "payment_status": "pending",
+        "net_payable_total": "1037641.15",
+        "total_employees": "38"
+    }
+}

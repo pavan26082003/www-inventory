@@ -1,0 +1,369 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-11T07:10:00.000Z",
+  "__export_source": "hrms.attendance.v3.1",
+  "resources": [
+    {
+      "_id": "wrk_att_v31",
+      "_type": "workspace",
+      "name": "HRMS Attendance V3.1",
+      "description": "Employee directory and device face-attendance APIs. Placeholders only. Do not paste live cookies, device keys, or biometric descriptors into this file."
+    },
+    {
+      "_id": "env_att_v31",
+      "_type": "environment",
+      "parentId": "wrk_att_v31",
+      "name": "Local Ampps",
+      "data": {
+        "base_url": "http://localhost",
+        "index": "/index.php",
+        "brand_id": "BR26W3Z5V8AD",
+        "branch_id": "BH26NDX76FG5",
+        "wrong_brand_id": "BRWRONG00001",
+        "wrong_branch_id": "BHWRONG00001",
+        "employee_id": "3302",
+        "employee_id_3222": "3222",
+        "ci_session": "<LOCAL_HRMS_SESSION_COOKIE>",
+        "device_id": "<DEVICE_UID>",
+        "device_key": "<DEVICE_KEY_SHOWN_ONCE_AT_PROVISION>",
+        "client_event_id": "evt-example-0001"
+      }
+    },
+    {"_id": "fld_admin", "_type": "request_group", "parentId": "wrk_att_v31", "name": "Admin directory (HRMS session)", "environment": {}},
+    {"_id": "fld_device_admin", "_type": "request_group", "parentId": "wrk_att_v31", "name": "Admin device provisioning (HRMS session)", "environment": {}},
+    {"_id": "fld_device", "_type": "request_group", "parentId": "wrk_att_v31", "name": "Device APIs (no admin cookie)", "environment": {}},
+
+    {
+      "_id": "req_all_employees",
+      "_type": "request",
+      "parentId": "fld_admin",
+      "name": "GET all employees in authorized scope",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees?page=1&limit=50",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "description": "Omitting brand_id and branch_id uses the signed-in HRMS company. Query values are filters, not grants."
+    },
+    {
+      "_id": "req_brand_filter",
+      "_type": "request",
+      "parentId": "fld_admin",
+      "name": "GET brand-filtered employees",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees?brand_id={{ _.brand_id }}&branch_id={{ _.branch_id }}&page=1&limit=50",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_branch_filter",
+      "_type": "request",
+      "parentId": "fld_admin",
+      "name": "GET branch-filtered employees",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees?brand_id={{ _.brand_id }}&branch_id={{ _.branch_id }}&page=1&limit=50",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_single",
+      "_type": "request",
+      "parentId": "fld_admin",
+      "name": "GET single employee directory",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/directory",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "description": "Existing single-employee endpoint. Do not replace it with the bulk route."
+    },
+    {
+      "_id": "req_search",
+      "_type": "request",
+      "parentId": "fld_admin",
+      "name": "GET search employee",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees?brand_id={{ _.brand_id }}&branch_id={{ _.branch_id }}&search=kiran",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_enrolled",
+      "_type": "request",
+      "parentId": "fld_admin",
+      "name": "GET face-enrolled employees only",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees?brand_id={{ _.brand_id }}&branch_id={{ _.branch_id }}&face_enrolled=1",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_wrong_brand",
+      "_type": "request",
+      "parentId": "fld_admin",
+      "name": "GET wrong brand (expect 403)",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees?brand_id={{ _.wrong_brand_id }}",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_wrong_branch",
+      "_type": "request",
+      "parentId": "fld_admin",
+      "name": "GET wrong branch (expect 403 for a branch-scoped session)",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees?brand_id={{ _.brand_id }}&branch_id={{ _.wrong_branch_id }}",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_photo",
+      "_type": "request",
+      "parentId": "fld_admin",
+      "name": "GET protected enrollment JPEG",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/employees/{{ _.employee_id }}/face-image/1",
+      "headers": [
+        {"name": "Accept", "value": "image/jpeg"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+
+    {
+      "_id": "req_provision",
+      "_type": "request",
+      "parentId": "fld_device_admin",
+      "name": "POST provision device (secret returned once)",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/devices",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"device_uid\": \"kiosk-example-01\",\n  \"device_name\": \"Example face kiosk\",\n  \"device_type\": \"face_kiosk\",\n  \"branch_id\": \"{{ _.branch_id }}\"\n}"
+      },
+      "description": "Copy device_key from this response into the environment, then do not store it in the collection."
+    },
+    {
+      "_id": "req_list_devices",
+      "_type": "request",
+      "parentId": "fld_device_admin",
+      "name": "GET devices (no secrets)",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/devices?branch_id={{ _.branch_id }}",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ]
+    },
+    {
+      "_id": "req_rotate",
+      "_type": "request",
+      "parentId": "fld_device_admin",
+      "name": "POST rotate credential",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/devices/1/rotate-credential",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "description": "Replace 1 with the device row id. The new key is shown once."
+    },
+    {
+      "_id": "req_revoke",
+      "_type": "request",
+      "parentId": "fld_device_admin",
+      "name": "POST revoke device",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/hrms/admin/attendance/devices/1/revoke",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Requested-With", "value": "XMLHttpRequest"},
+        {"name": "Cookie", "value": "ci_session={{ _.ci_session }}"}
+      ],
+      "body": {"mimeType": "application/json", "text": "{\n  \"reason\": \"Kiosk decommissioned\"\n}"}
+    },
+
+    {
+      "_id": "req_device_employees",
+      "_type": "request",
+      "parentId": "fld_device",
+      "name": "GET device employee sync",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/api/v1/hrms/attendance/device/employees?page=1&limit=50",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Attendance-Device-Id", "value": "{{ _.device_id }}"},
+        {"name": "X-Attendance-Device-Key", "value": "{{ _.device_key }}"},
+        {"name": "X-Attendance-Nonce", "value": "nonce-{{ _.timestamp }}"},
+        {"name": "X-Attendance-Timestamp", "value": "{{ _.timestamp }}"}
+      ],
+      "description": "Brand and branch come from the device record. A query brand_id or branch_id does not widen scope. Nonce must be unique per request. Timestamp is unix seconds within 120 seconds."
+    },
+    {
+      "_id": "req_device_verify",
+      "_type": "request",
+      "parentId": "fld_device",
+      "name": "POST face verify (placeholder descriptor — will not match)",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/api/v1/hrms/attendance/device/verify",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Attendance-Device-Id", "value": "{{ _.device_id }}"},
+        {"name": "X-Attendance-Device-Key", "value": "{{ _.device_key }}"},
+        {"name": "X-Attendance-Nonce", "value": "verify-{{ _.timestamp }}"},
+        {"name": "X-Attendance-Timestamp", "value": "{{ _.timestamp }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_confirmed\": true,\n  \"descriptor\": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]\n}"
+      },
+      "description": "Replace the 128 zeros with a fresh capture from the consented employee. Do not commit real descriptors. A zero vector is not a biometric sample and is not expected to match. Matching is descriptor-only and is not liveness detection."
+    },
+    {
+      "_id": "req_check_in",
+      "_type": "request",
+      "parentId": "fld_device",
+      "name": "POST check in [WRITE — do not run against Nov 11 test employees]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/api/v1/hrms/attendance/device/punch",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Attendance-Device-Id", "value": "{{ _.device_id }}"},
+        {"name": "X-Attendance-Device-Key", "value": "{{ _.device_key }}"},
+        {"name": "X-Attendance-Nonce", "value": "in-{{ _.client_event_id }}"},
+        {"name": "X-Attendance-Timestamp", "value": "{{ _.timestamp }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_confirmed\": true,\n  \"punch_type\": \"check_in\",\n  \"client_event_id\": \"{{ _.client_event_id }}\",\n  \"descriptor\": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]\n}"
+      },
+      "description": "Server recognizes the face again. Do not send hrms_employee_id. Reuse the same client_event_id to test idempotency. Do not send this against employees 3222 or 3302 on 2026-11-11."
+    },
+    {
+      "_id": "req_check_out",
+      "_type": "request",
+      "parentId": "fld_device",
+      "name": "POST check out [WRITE — isolated date or staging employee only]",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/api/v1/hrms/attendance/device/punch",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Attendance-Device-Id", "value": "{{ _.device_id }}"},
+        {"name": "X-Attendance-Device-Key", "value": "{{ _.device_key }}"},
+        {"name": "X-Attendance-Nonce", "value": "out-{{ _.client_event_id }}"},
+        {"name": "X-Attendance-Timestamp", "value": "{{ _.timestamp }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_confirmed\": true,\n  \"punch_type\": \"check_out\",\n  \"client_event_id\": \"{{ _.client_event_id }}-out\",\n  \"descriptor\": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]\n}"
+      }
+    },
+    {
+      "_id": "req_dup_punch",
+      "_type": "request",
+      "parentId": "fld_device",
+      "name": "POST duplicate punch (same client_event_id)",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/api/v1/hrms/attendance/device/punch",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Attendance-Device-Id", "value": "{{ _.device_id }}"},
+        {"name": "X-Attendance-Device-Key", "value": "{{ _.device_key }}"},
+        {"name": "X-Attendance-Nonce", "value": "dup-{{ _.timestamp }}"},
+        {"name": "X-Attendance-Timestamp", "value": "{{ _.timestamp }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_confirmed\": true,\n  \"punch_type\": \"check_in\",\n  \"client_event_id\": \"{{ _.client_event_id }}\",\n  \"descriptor\": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]\n}"
+      },
+      "description": "Send only after a successful check-in that used the same client_event_id, on an isolated test employee. A repeated client_event_id must not create a second attendance event."
+    },
+    {
+      "_id": "req_history",
+      "_type": "request",
+      "parentId": "fld_device",
+      "name": "GET punch history",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/api/v1/hrms/attendance/device/punches?from=2026-11-11&to=2026-11-11&employee_id={{ _.employee_id }}&event_type=check_in&page=1&limit=50",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Attendance-Device-Id", "value": "{{ _.device_id }}"},
+        {"name": "X-Attendance-Device-Key", "value": "{{ _.device_key }}"},
+        {"name": "X-Attendance-Nonce", "value": "hist-{{ _.timestamp }}"},
+        {"name": "X-Attendance-Timestamp", "value": "{{ _.timestamp }}"}
+      ]
+    },
+    {
+      "_id": "req_bad_key",
+      "_type": "request",
+      "parentId": "fld_device",
+      "name": "GET invalid credential (expect 401)",
+      "method": "GET",
+      "url": "{{ _.base_url }}{{ _.index }}/api/v1/hrms/attendance/device/employees",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "X-Attendance-Device-Id", "value": "{{ _.device_id }}"},
+        {"name": "X-Attendance-Device-Key", "value": "att_dev_invalid_placeholder"},
+        {"name": "X-Attendance-Nonce", "value": "bad-{{ _.timestamp }}"},
+        {"name": "X-Attendance-Timestamp", "value": "{{ _.timestamp }}"}
+      ]
+    },
+    {
+      "_id": "req_client_employee",
+      "_type": "request",
+      "parentId": "fld_device",
+      "name": "POST punch with client employee id (expect 422, no write)",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.index }}/api/v1/hrms/attendance/device/punch",
+      "headers": [
+        {"name": "Accept", "value": "application/json"},
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "X-Attendance-Device-Id", "value": "{{ _.device_id }}"},
+        {"name": "X-Attendance-Device-Key", "value": "{{ _.device_key }}"},
+        {"name": "X-Attendance-Nonce", "value": "reject-{{ _.timestamp }}"},
+        {"name": "X-Attendance-Timestamp", "value": "{{ _.timestamp }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"consent_confirmed\": true,\n  \"punch_type\": \"check_in\",\n  \"client_event_id\": \"reject-client-id-01\",\n  \"hrms_employee_id\": 3302,\n  \"descriptor\": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]\n}"
+      }
+    }
+  ]
+}

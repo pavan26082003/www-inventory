@@ -1,0 +1,78 @@
+{
+    "ran_at": "2026-07-30T06:49:23+00:00",
+    "failed": 0,
+    "results": [
+        {
+            "name": "A1 foreign hrms\/finance general hidden",
+            "result": "PASS"
+        },
+        {
+            "name": "A2 finance purchase hidden",
+            "result": "PASS"
+        },
+        {
+            "name": "A3 target inventory visible",
+            "result": "PASS"
+        },
+        {
+            "name": "A4 source inventory visible",
+            "result": "PASS"
+        },
+        {
+            "name": "A5 legacy empty+stock_request visible",
+            "result": "PASS"
+        },
+        {
+            "name": "A6 empty+payroll hidden",
+            "result": "PASS"
+        },
+        {
+            "name": "A8 normalize all",
+            "result": "PASS"
+        },
+        {
+            "name": "A8 normalize empty",
+            "result": "PASS"
+        },
+        {
+            "name": "A8 normalize null",
+            "result": "PASS"
+        },
+        {
+            "name": "A8 normalize value kept",
+            "result": "PASS"
+        },
+        {
+            "name": "A-extra finance+purchase_request not pulled by type whitelist alone",
+            "result": "PASS"
+        },
+        {
+            "name": "B-policy auto_reserve_after_approval default false",
+            "result": "PASS"
+        },
+        {
+            "name": "E1 missing confirmation blocked",
+            "result": "PASS"
+        },
+        {
+            "name": "E2 missing reason blocked",
+            "result": "PASS"
+        },
+        {
+            "name": "E-extra dispatch type blocked",
+            "result": "PASS"
+        },
+        {
+            "name": "E4 valid quick counter payload accepted by gate",
+            "result": "PASS"
+        },
+        {
+            "name": "A7 foreign findOrFail blocked with clear message",
+            "result": "PASS"
+        },
+        {
+            "name": "A9 KPI total_requests matches list total under demand scope",
+            "result": "PASS"
+        }
+    ]
+}

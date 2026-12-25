@@ -1,0 +1,22 @@
+Upload these paths onto efactor.tech, preserving directories:
+
+app/Config/AttendanceExternalApi.php
+app/Config/Filters.php
+app/Config/Rise.php
+app/Config/HRMS_Routes.php
+app/Controllers/HRMS/HRMSBaseController.php
+app/Filters/AttendanceExternalAuthFilter.php
+app/Services/HRMS/Attendance/AttendanceExternalAuthService.php
+API/V1/HRMS/AttendanceExternalApiController.php
+index.php
+.htaccess
+
+The token plaintext is not in this package.
+Production needs the SHA-256 hashes already stored in AttendanceExternalApi.php.
+Copy the primary token from the local file writable/attendance-external-api/tokens.local.txt into the external application's private backend. Do not commit or upload that text file.
+
+If production index.php, .htaccess, Filters.php, Rise.php, HRMS_Routes.php, or HRMSBaseController.php has other local edits, merge these changes instead of replacing the whole file.
+
+No database migration is required.
+Do not replace hrms_db or attendance_db.
+After upload, call GET https://efactor.tech/api/v1/hrms/attendance/employees with Authorization: Bearer and no ci_session cookie.

@@ -1,0 +1,105 @@
+PMS → PAYROLL EXECUTION CONSISTENCY + DEMO BANK — DELIVERY REPORT
+Date: 2026-09-29
+Environment: LOCAL AMPPS (hrms_db + factor_db2)
+
+========================================================================
+1. BANK ACCOUNT SOURCE OF TRUTH
+========================================================================
+Table:           factor_db2.user_bank_accounts
+Purpose rows:    factor_db2.user_bank_account_purposes (purpose_code=payroll)
+Employee link:   hrms_db.hrms_users.factor_user_id → user_bank_accounts.user_id
+Verification:    verification_status = verified
+Payroll flag:    allow_payroll_credit=1 and/or payroll purpose enabled
+Supported write: HRMSEmployeeModel::saveFactorUserBankAccount()
+PMS read path:   PerformanceModel::employeePayrollBankSnapshot()
+UI message:      "No payroll bank account found" when no active payroll bank
+
+factor_db2 was written ONLY via the local DEV demo seed for employees that
+had NO valid payroll bank. Existing Axis accounts were NOT overwritten.
+
+========================================================================
+2. FILES CHANGED
+========================================================================
+- app/Models/HRMS/Performance/PerformanceModel.php
+  CTC-based revision notes, salaryExecutionSummary, open_bank_url,
+  masked bank label (•••• last4)
+- API/V1/HRMS/Performance/PerformanceApiController.php
+  completed → salary_execution_summary; pending → preview only
+- HRMS_Assets/js/performance/workbench-detail.js
+  Compensation Ready badge, executionAuditBlock, completed ≠ not-ready
+- HRMS_Assets/js/performance/performance-legacy-runtime.js
+  Same readiness / audit / completed semantics for SPA workbench
+- Databases/performance_pms_v2/DEV_PMS_Demo_Bank_Seed.php  (NEW)
+- Databases/performance_pms_v2/DEV_PMS_Bank_Account_Setup.md
+- Databases/performance_pms_v2/DEV_repair_outcome_38_ctc_note.sql
+- Databases/performance_pms_v2/PMS_Payroll_Execution_Consistency_Test.php
+- Databases/performance_pms_v2/PMS_Payroll_Execution_Consistency_Test_Report.txt
+
+========================================================================
+3. AUTHORITATIVE SALARY REVISION (E2E)
+========================================================================
+Employee:                 Mohit Kumar Gupta (hrms_user_id=3268, factor=305)
+Outcome ID:               38
+Baseline structure:       #51  monthly_ctc=₹30,000  monthly_gross=₹26,600
+Approved:                 15% salary increment (₹4,500/month) effective 30 Sep 2026
+CREATED REVISION ID:      #58
+New monthly CTC:          ₹34,500
+New annual CTC:           ₹4,14,000
+New monthly gross:        ₹30,590  (scaled; display/authoritative baseline is CTC)
+Execution note (fixed):   Salary revision applied: ₹30,000.00 → ₹34,500.00
+                          effective 30 Sep 2026 (salary structure #58).
+
+Verified consistent in:
+- authorized decision (15% / ₹4,500)
+- outcome salary_revision JSON (30000 / 4500 / 34500 / 414000 / #58)
+- salary structure history (#51 → #58)
+- Workbench execution summary path (no stale 26600/30590 in note)
+- readiness after refresh on effective date (current = #58 / 34500)
+
+========================================================================
+4. DEMO BANK SEED COUNTS
+========================================================================
+created:           3  (Mohit #41, Y Ram Rao #42, Sahithi #43)
+skipped-existing:  2  (Naveen Axis, Hari Axis) — not overwritten
+not-resolved:      0
+Re-run:            created=0 skipped-existing=5 (idempotent)
+
+========================================================================
+5. BEFORE / AFTER PAYROLL READINESS (Mohit)
+========================================================================
+BEFORE (bank missing, salary active, execution already completed):
+  Salary structure        Active
+  Bank account            Missing
+  Compensation execution  Completed / Ready (revision already applied)
+  Payroll payment         Needs bank account
+
+AFTER demo bank seed:
+  Salary structure        Active          (#58 / ₹34,500 CTC)
+  Bank account            Verified        (Efactor Demo Bank · •••• 0305)
+  Compensation execution  Completed
+  Payroll payment         Ready
+
+========================================================================
+6. CONFIRMATIONS
+========================================================================
+[x] No real existing bank details overwritten (Naveen/Hari Axis preserved)
+[x] No duplicate bank-account table created
+[x] PMS does not create bank details; [Open Bank Details] only
+[x] Missing bank does not invalidate completed salary revision
+[x] Completed state never shows "Salary revision is not ready to apply"
+[x] Badge renamed to "Compensation Ready" when executable
+[x] Full account number not shown in PMS (masked last4 only)
+[x] factor_db2 modified only via local DEV seed for missing-bank employees
+    (local AMPPS factor_db2 is the configured writable bank source)
+
+========================================================================
+7. HOW TO RE-VERIFY
+========================================================================
+php Databases/performance_pms_v2/DEV_PMS_Demo_Bank_Seed.php
+php Databases/performance_pms_v2/PMS_Payroll_Execution_Consistency_Test.php
+
+Open Workbench → Outcome #38 → Execution tab:
+  Compensation Ready / Executed
+  Salary Revision Result audit block matching 30000 → 34500 / #58
+  Execution note CTC line only
+  Bank Verified · Payroll payment Ready

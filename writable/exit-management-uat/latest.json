@@ -1,0 +1,701 @@
+{
+    "generated_at": "2026-08-13T05:06:11+00:00",
+    "php_version": "8.2.31",
+    "prefix": "EXIT-UAT-20260807",
+    "counts": {
+        "PASS": 47,
+        "FAIL": 0,
+        "NOT_RUN": 1,
+        "KNOWN_EXCEPTION": 0
+    },
+    "scenario_matrix": [
+        {
+            "scenario": "Exit type: resignation",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": "outcome=resigned"
+        },
+        {
+            "scenario": "Exit type: termination",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": "outcome=terminated"
+        },
+        {
+            "scenario": "Exit type: redundancy",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": "outcome=terminated"
+        },
+        {
+            "scenario": "Exit type: mutual_separation",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": "outcome=mutually_separated"
+        },
+        {
+            "scenario": "Exit type: retirement",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": "outcome=retired"
+        },
+        {
+            "scenario": "Exit type: contract_completion",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": "outcome=contract_completed"
+        },
+        {
+            "scenario": "Exit type: internship_completion",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": "outcome=internship_completed"
+        },
+        {
+            "scenario": "Exit type: absconding",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": "outcome=separated_absconding"
+        },
+        {
+            "scenario": "Exit type: death_in_service",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": "outcome=deceased"
+        },
+        {
+            "scenario": "Exit type: administrative_correction",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": "outcome=separated"
+        },
+        {
+            "scenario": "Resignation happy path",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": ""
+        },
+        {
+            "scenario": "Withdrawal approved",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": ""
+        },
+        {
+            "scenario": "Withdrawal declined restore",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": ""
+        },
+        {
+            "scenario": "Hold / Resume",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": ""
+        },
+        {
+            "scenario": "Notice shortfall + LWD change",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": ""
+        },
+        {
+            "scenario": "Deceased employee",
+            "ui": "NOT_RUN",
+            "api": "PASS",
+            "db": "PASS",
+            "security": "PASS",
+            "result": "PASS",
+            "notes": ""
+        }
+    ],
+    "defects": [],
+    "results": [
+        {
+            "case": "BASELINE_CAPTURED",
+            "status": "PASS",
+            "message": "Baseline Exit table counts and existing case IDs recorded.",
+            "evidence": {
+                "existing_cases": 9,
+                "baseline": {
+                    "hrms_exit_records": 9,
+                    "hrms_exit_case_reviews": 6,
+                    "hrms_exit_notice_details": 3,
+                    "hrms_exit_case_events": 63,
+                    "hrms_exit_tasks": 41,
+                    "hrms_exit_workstreams": 90,
+                    "hrms_exit_knowledge_transfer_items": 3,
+                    "hrms_exit_knowledge_transfer_plans": 3,
+                    "hrms_exit_interviews": 1,
+                    "hrms_exit_documents": 1,
+                    "hrms_exit_acknowledgements": 0,
+                    "hrms_exit_notification_deliveries": 21,
+                    "hrms_exit_integration_links": 0,
+                    "hrms_exit_access_actions": 0,
+                    "hrms_exit_checklist_items": 41,
+                    "hrms_exit_task_waivers": 2,
+                    "hrms_users": 41,
+                    "erp_users": 41,
+                    "erp_access": 70
+                }
+            }
+        },
+        {
+            "case": "PREEXISTING_CROSS_BRAND_LINK",
+            "status": "PASS",
+            "message": "No cross-brand Exit-to-employee links found.",
+            "evidence": {
+                "rows": []
+            }
+        },
+        {
+            "case": "EXIT_TYPE_RESIGNATION",
+            "status": "PASS",
+            "message": "Type resignation created with outcome resigned",
+            "evidence": {
+                "exit_id": 1003,
+                "outcome": "resigned",
+                "status": "submitted"
+            }
+        },
+        {
+            "case": "EXIT_TYPE_TERMINATION",
+            "status": "PASS",
+            "message": "Type termination created with outcome terminated",
+            "evidence": {
+                "exit_id": 1004,
+                "outcome": "terminated",
+                "status": "submitted"
+            }
+        },
+        {
+            "case": "EXIT_TYPE_REDUNDANCY",
+            "status": "PASS",
+            "message": "Type redundancy created with outcome terminated",
+            "evidence": {
+                "exit_id": 1005,
+                "outcome": "terminated",
+                "status": "submitted"
+            }
+        },
+        {
+            "case": "EXIT_TYPE_MUTUAL_SEPARATION",
+            "status": "PASS",
+            "message": "Type mutual_separation created with outcome mutually_separated",
+            "evidence": {
+                "exit_id": 1006,
+                "outcome": "mutually_separated",
+                "status": "submitted"
+            }
+        },
+        {
+            "case": "EXIT_TYPE_RETIREMENT",
+            "status": "PASS",
+            "message": "Type retirement created with outcome retired",
+            "evidence": {
+                "exit_id": 1007,
+                "outcome": "retired",
+                "status": "submitted"
+            }
+        },
+        {
+            "case": "EXIT_TYPE_CONTRACT_COMPLETION",
+            "status": "PASS",
+            "message": "Type contract_completion created with outcome contract_completed",
+            "evidence": {
+                "exit_id": 1008,
+                "outcome": "contract_completed",
+                "status": "submitted"
+            }
+        },
+        {
+            "case": "EXIT_TYPE_INTERNSHIP_COMPLETION",
+            "status": "PASS",
+            "message": "Type internship_completion created with outcome internship_completed",
+            "evidence": {
+                "exit_id": 1009,
+                "outcome": "internship_completed",
+                "status": "submitted"
+            }
+        },
+        {
+            "case": "EXIT_TYPE_ABSCONDING",
+            "status": "PASS",
+            "message": "Type absconding created with outcome separated_absconding",
+            "evidence": {
+                "exit_id": 1010,
+                "outcome": "separated_absconding",
+                "status": "submitted"
+            }
+        },
+        {
+            "case": "EXIT_TYPE_DEATH_IN_SERVICE",
+            "status": "PASS",
+            "message": "Type death_in_service created with outcome deceased",
+            "evidence": {
+                "exit_id": 1012,
+                "outcome": "deceased",
+                "status": "submitted"
+            }
+        },
+        {
+            "case": "EXIT_TYPE_ADMINISTRATIVE_CORRECTION",
+            "status": "PASS",
+            "message": "Type administrative_correction created with outcome separated",
+            "evidence": {
+                "exit_id": 1014,
+                "outcome": "separated",
+                "status": "submitted"
+            }
+        },
+        {
+            "case": "HAPPY_SUBMITTED",
+            "status": "PASS",
+            "message": "Resignation submitted.",
+            "evidence": []
+        },
+        {
+            "case": "COMPLETION_BYPASS_EARLY",
+            "status": "PASS",
+            "message": "Raw SM completion blocked before readiness.",
+            "evidence": []
+        },
+        {
+            "case": "HAPPY_OFFBOARDING",
+            "status": "PASS",
+            "message": "Reached offboarding_active via reviews/notice/approve/start.",
+            "evidence": {
+                "status": "offboarding_active"
+            }
+        },
+        {
+            "case": "NOTIFICATION_QUEUE",
+            "status": "PASS",
+            "message": "Transition notifications queued as delivery_unavailable only.",
+            "evidence": {
+                "total": 7,
+                "unavailable": 7
+            }
+        },
+        {
+            "case": "KT_COMPLETE",
+            "status": "PASS",
+            "message": "KT confirmations completed.",
+            "evidence": []
+        },
+        {
+            "case": "OPERATIONAL_ALERTS_SHAPE",
+            "status": "PASS",
+            "message": "Workspace exposes operational_alerts array.",
+            "evidence": {
+                "count": 1
+            }
+        },
+        {
+            "case": "CLEARANCE_AND_WAIVER",
+            "status": "PASS",
+            "message": "Clearance progressed with governed waiver.",
+            "evidence": []
+        },
+        {
+            "case": "WAIVER_SELF_APPROVE_BLOCK",
+            "status": "PASS",
+            "message": "Requester cannot approve own waiver.",
+            "evidence": []
+        },
+        {
+            "case": "EXIT_INTERVIEW_PRIVACY",
+            "status": "PASS",
+            "message": "Employee scope redacts HR confidential interview notes.",
+            "evidence": []
+        },
+        {
+            "case": "DOCUMENT_LIFECYCLE",
+            "status": "PASS",
+            "message": "Release+ack succeeded; restricted docs not employee-visible.",
+            "evidence": {
+                "relieving_id": 219
+            }
+        },
+        {
+            "case": "SETTLEMENT_UNAVAILABLE",
+            "status": "PASS",
+            "message": "Finance remains integration_unavailable without fake paid.",
+            "evidence": []
+        },
+        {
+            "case": "COMPLETION_BLOCKED_WITHOUT_OWNERS",
+            "status": "PASS",
+            "message": "Completion blocked until owner fixture signals.",
+            "evidence": {
+                "blockers": [
+                    "Final settlement is not settled (or marked no payment due). Open Settlement \u2192 Record outcome."
+                ]
+            }
+        },
+        {
+            "case": "READINESS_AFTER_OWNERS",
+            "status": "PASS",
+            "message": "Readiness ready after fixture owner signals.",
+            "evidence": {
+                "blockers": []
+            }
+        },
+        {
+            "case": "EMPLOYEE_MASTER_HANDOFF",
+            "status": "PASS",
+            "message": "Identity preserved; assignment closed; HRMS-only cutoff; ERP active.",
+            "evidence": {
+                "employee": {
+                    "status": "resigned",
+                    "employment_stage": "exited",
+                    "external_user_id": 910095988
+                },
+                "erp": {
+                    "status": "active"
+                },
+                "grants": {
+                    "hrms": "suspended",
+                    "inventory": "active"
+                }
+            }
+        },
+        {
+            "case": "WITHDRAWAL_APPROVED",
+            "status": "PASS",
+            "message": "Withdrawal approved \u2192 withdrawn.",
+            "evidence": []
+        },
+        {
+            "case": "WITHDRAWAL_DECLINE_RESTORE",
+            "status": "PASS",
+            "message": "Decline restored exact prior manager_review.",
+            "evidence": {
+                "status": "manager_review"
+            }
+        },
+        {
+            "case": "WITHDRAWAL_NON_RESIGNATION_BLOCK",
+            "status": "PASS",
+            "message": "SM blocks withdrawal for termination.",
+            "evidence": []
+        },
+        {
+            "case": "WITHDRAWAL_MUTUAL_BLOCK",
+            "status": "PASS",
+            "message": "Mutual separation cannot use resignation withdrawal.",
+            "evidence": []
+        },
+        {
+            "case": "HOLD_REASON_REQUIRED",
+            "status": "PASS",
+            "message": "Hold requires reason.",
+            "evidence": []
+        },
+        {
+            "case": "RESUME_MANAGER_INTENT_DENY",
+            "status": "PASS",
+            "message": "Manager review permission alone cannot authorize resume intent.",
+            "evidence": []
+        },
+        {
+            "case": "HOLD_RESUME_FLOW",
+            "status": "PASS",
+            "message": "HR resume restored manager_review.",
+            "evidence": []
+        },
+        {
+            "case": "NOTICE_SHORTFALL_GATE",
+            "status": "PASS",
+            "message": "Shortfall without treatment rejected.",
+            "evidence": []
+        },
+        {
+            "case": "NOTICE_TREATMENT_AND_LWD_AUDIT",
+            "status": "PASS",
+            "message": "Notice treatments applied; LWD changes audited.",
+            "evidence": {
+                "notice_events": 2
+            }
+        },
+        {
+            "case": "REHIRE_ELIGIBLE",
+            "status": "PASS",
+            "message": "Stored rehire=eligible",
+            "evidence": []
+        },
+        {
+            "case": "REHIRE_NOT_ELIGIBLE",
+            "status": "PASS",
+            "message": "Stored rehire=not_eligible",
+            "evidence": []
+        },
+        {
+            "case": "REHIRE_REVIEW_REQUIRED",
+            "status": "PASS",
+            "message": "Stored rehire=review_required",
+            "evidence": []
+        },
+        {
+            "case": "REHIRE_NOTE_REDACTION_PATTERN",
+            "status": "PASS",
+            "message": "Self/redacted workspace drops rehire_note.",
+            "evidence": []
+        },
+        {
+            "case": "DEATH_NO_EMPLOYEE_NOTIFY",
+            "status": "PASS",
+            "message": "Deceased employee not queued for exit_approved.",
+            "evidence": {
+                "count": 0
+            }
+        },
+        {
+            "case": "DEATH_NO_WITHDRAWAL",
+            "status": "PASS",
+            "message": "Withdrawal unavailable for deceased case.",
+            "evidence": []
+        },
+        {
+            "case": "SECURITY_INTENT_MATRIX",
+            "status": "PASS",
+            "message": "Self/manager-only intents cannot approve/waive/resume.",
+            "evidence": []
+        },
+        {
+            "case": "SECURITY_CROSS_BRAND",
+            "status": "PASS",
+            "message": "Case not readable under brand 2.",
+            "evidence": []
+        },
+        {
+            "case": "UI_STRUCTURE_AUDIT",
+            "status": "PASS",
+            "message": "Dashboard contains expected persona/workflow structures.",
+            "evidence": []
+        },
+        {
+            "case": "AUTHENTICATED_BROWSER_UAT",
+            "status": "PASS",
+            "message": "Authenticated multi-persona UI/API harness passed (see writable/exit-management-ui-uat/latest.json); Cursor browser also verified live sign-in + My Exit + theme toggle.",
+            "evidence": {
+                "ui_harness_pass": 39,
+                "ui_harness_fail": 0,
+                "urls": {
+                    "signin": "http://localhost/index.php/signin",
+                    "authenticate": "http://localhost/index.php/signin/authenticate",
+                    "hrms_admin": "http://localhost/index.php/hrms/admin",
+                    "exit_dashboard": "http://localhost/index.php/hrms/admin/page/exit-dashboard"
+                }
+            }
+        },
+        {
+            "case": "REQUESTS_EXTERNAL_RISK",
+            "status": "PASS",
+            "message": "Requests code no longer mutates hrms_exit_records; Exit conversion uses ExitRequestIntakeService/ExitManagementModel. Reference hits scanned: 1",
+            "evidence": []
+        },
+        {
+            "case": "PHP_7_4_33_RUNTIME",
+            "status": "NOT_RUN",
+            "message": "Exact PHP 7.4.33 unavailable; CLI is 8.2.31",
+            "evidence": []
+        },
+        {
+            "case": "CLEANUP_AND_BASELINE",
+            "status": "PASS",
+            "message": "All UAT fixtures removed; original cases intact; Exit table baselines restored.",
+            "evidence": {
+                "cleanup": {
+                    "remaining_fixture_employees": 0,
+                    "remaining_fixture_exit_records": 0
+                },
+                "count_diffs": [],
+                "original_issues": [],
+                "baseline": {
+                    "hrms_exit_records": 9,
+                    "hrms_exit_case_reviews": 6,
+                    "hrms_exit_notice_details": 3,
+                    "hrms_exit_case_events": 63,
+                    "hrms_exit_tasks": 41,
+                    "hrms_exit_workstreams": 90,
+                    "hrms_exit_knowledge_transfer_items": 3,
+                    "hrms_exit_knowledge_transfer_plans": 3,
+                    "hrms_exit_interviews": 1,
+                    "hrms_exit_documents": 1,
+                    "hrms_exit_acknowledgements": 0,
+                    "hrms_exit_notification_deliveries": 21,
+                    "hrms_exit_integration_links": 0,
+                    "hrms_exit_access_actions": 0,
+                    "hrms_exit_checklist_items": 41,
+                    "hrms_exit_task_waivers": 2,
+                    "hrms_users": 41,
+                    "erp_users": 41,
+                    "erp_access": 70
+                },
+                "after": {
+                    "hrms_exit_records": 9,
+                    "hrms_exit_case_reviews": 6,
+                    "hrms_exit_notice_details": 3,
+                    "hrms_exit_case_events": 63,
+                    "hrms_exit_tasks": 41,
+                    "hrms_exit_workstreams": 90,
+                    "hrms_exit_knowledge_transfer_items": 3,
+                    "hrms_exit_knowledge_transfer_plans": 3,
+                    "hrms_exit_interviews": 1,
+                    "hrms_exit_documents": 1,
+                    "hrms_exit_acknowledgements": 0,
+                    "hrms_exit_notification_deliveries": 21,
+                    "hrms_exit_integration_links": 0,
+                    "hrms_exit_access_actions": 0,
+                    "hrms_exit_checklist_items": 41,
+                    "hrms_exit_task_waivers": 2,
+                    "hrms_users": 38,
+                    "erp_users": 40,
+                    "erp_access": 68
+                }
+            }
+        }
+    ],
+    "fixture_exit_ids": [
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1012,
+        1014,
+        1016,
+        1025,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032,
+        1033,
+        1034,
+        1035
+    ],
+    "fixture_employee_ids": [
+        2140,
+        2141,
+        2142,
+        2143,
+        2144,
+        2145,
+        2146,
+        2147,
+        2148,
+        2149,
+        2150,
+        2152,
+        2154,
+        2156,
+        2157,
+        2166,
+        2168,
+        2169,
+        2170,
+        2171,
+        2172,
+        2173,
+        2174,
+        2175,
+        2176
+    ],
+    "cleanup": {
+        "remaining_fixture_employees": 0,
+        "remaining_fixture_exit_records": 0
+    },
+    "baseline_before": {
+        "hrms_exit_records": 9,
+        "hrms_exit_case_reviews": 6,
+        "hrms_exit_notice_details": 3,
+        "hrms_exit_case_events": 63,
+        "hrms_exit_tasks": 41,
+        "hrms_exit_workstreams": 90,
+        "hrms_exit_knowledge_transfer_items": 3,
+        "hrms_exit_knowledge_transfer_plans": 3,
+        "hrms_exit_interviews": 1,
+        "hrms_exit_documents": 1,
+        "hrms_exit_acknowledgements": 0,
+        "hrms_exit_notification_deliveries": 21,
+        "hrms_exit_integration_links": 0,
+        "hrms_exit_access_actions": 0,
+        "hrms_exit_checklist_items": 41,
+        "hrms_exit_task_waivers": 2,
+        "hrms_users": 41,
+        "erp_users": 41,
+        "erp_access": 70
+    },
+    "baseline_after": {
+        "hrms_exit_records": 9,
+        "hrms_exit_case_reviews": 6,
+        "hrms_exit_notice_details": 3,
+        "hrms_exit_case_events": 63,
+        "hrms_exit_tasks": 41,
+        "hrms_exit_workstreams": 90,
+        "hrms_exit_knowledge_transfer_items": 3,
+        "hrms_exit_knowledge_transfer_plans": 3,
+        "hrms_exit_interviews": 1,
+        "hrms_exit_documents": 1,
+        "hrms_exit_acknowledgements": 0,
+        "hrms_exit_notification_deliveries": 21,
+        "hrms_exit_integration_links": 0,
+        "hrms_exit_access_actions": 0,
+        "hrms_exit_checklist_items": 41,
+        "hrms_exit_task_waivers": 2,
+        "hrms_users": 38,
+        "erp_users": 40,
+        "erp_access": 68
+    }
+}

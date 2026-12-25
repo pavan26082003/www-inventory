@@ -1,0 +1,57 @@
+{
+    "PASS": 8,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "results": [
+        {
+            "id": "PHP74_BRANCH_COERCION",
+            "status": "INFO",
+            "detail": "raw \"<=\" coerces BH\u2026 to 0 => false"
+        },
+        {
+            "id": "BRANCH_EMPTY_CHECK",
+            "status": "PASS",
+            "detail": "normalize keeps id; empty-check=ok"
+        },
+        {
+            "id": "A_NEW_COMPANY_HO",
+            "status": "FAIL",
+            "detail": "Company was created, but default branch/owner access setup failed: Failed to create branch. Please try again."
+        },
+        {
+            "id": "B_CREATE_NO_ACCESS",
+            "status": "PASS",
+            "detail": "{\"brand_id\":\"BR26W3Z5V8AD\",\"branch_id\":\"BH26NDX76FG5\",\"can_login\":\"0\",\"factor_user_id\":null} Employee created successfully without a linked eFactor identity."
+        },
+        {
+            "id": "B_NO_DUPLICATE",
+            "status": "PASS",
+            "detail": "rows=1 msg=This employee was already created."
+        },
+        {
+            "id": "C_LINK_IDENTITY",
+            "status": "PASS",
+            "detail": "eFactor identity verified and linked successfully."
+        },
+        {
+            "id": "C_ENABLE_ACCESS",
+            "status": "PASS",
+            "detail": "{\"access\":\"employee_self_service\",\"can_login\":\"1\",\"grant\":{\"id\":\"11079\",\"access_level\":\"viewer\",\"branch_id\":\"BH26NDX76FG5\"}}"
+        },
+        {
+            "id": "F_DISABLE_KEEPS_ERP_BUT_BLOCKS",
+            "status": "PASS",
+            "detail": "{\"disabled\":{\"can_login\":\"0\",\"user_type\":\"employee\",\"status\":\"active\"},\"erp\":{\"id\":\"11079\"}}"
+        },
+        {
+            "id": "G_BAD_BRANCH_DENIED",
+            "status": "PASS",
+            "detail": "Branch is not valid for the current brand."
+        },
+        {
+            "id": "CLEANUP_BASELINE_GRANTS",
+            "status": "PASS",
+            "detail": "before=17 after=17"
+        }
+    ]
+}

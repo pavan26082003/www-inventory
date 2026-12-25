@@ -1,0 +1,18 @@
+{
+    "items": 0,
+    "categories": 0,
+    "templates": 0,
+    "attributes": 0,
+    "families": 0,
+    "boms": 0,
+    "inbounds": 0,
+    "outbounds": 0,
+    "on_hand": 0,
+    "reserved": 0,
+    "warehouses": 6,
+    "locations": 24,
+    "units": 9,
+    "settings": 6,
+    "inv_requests": 135,
+    "non_inv_requests": 8
+}

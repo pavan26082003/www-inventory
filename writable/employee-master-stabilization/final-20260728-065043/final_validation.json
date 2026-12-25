@@ -1,0 +1,384 @@
+{
+    "started": "2026-07-28T06:51:04+00:00",
+    "out_dir": "C:\\Program Files\\Ampps\\www\/writable\/employee-master-stabilization\/final-20260728-065043",
+    "summary": {
+        "PASS": 6,
+        "FAIL": 24,
+        "NOT_TESTED": 9
+    },
+    "gates": {
+        "A": "FAIL",
+        "B": "FAIL",
+        "C": "FAIL",
+        "D": "NOT TESTED",
+        "E": "FAIL",
+        "F": "FAIL",
+        "G": "PASS"
+    },
+    "stable_baseline": false,
+    "stable_label": "NOT STABLE",
+    "tests": [
+        {
+            "gate": "AUTH",
+            "name": "hrms_shell_warm",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "B",
+            "name": "directory_page",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "B",
+            "name": "directory_list_api",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "count": 0,
+                "sample_keys": [],
+                "json_success": false
+            }
+        },
+        {
+            "gate": "B",
+            "name": "details_page_emp4",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "B",
+            "name": "directory_search_q",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "count": 0
+            }
+        },
+        {
+            "gate": "UI",
+            "name": "workspace_employee-organization",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "UI",
+            "name": "workspace_employee-positions-workforce",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "UI",
+            "name": "workspace_employee-movements",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "UI",
+            "name": "workspace_employee-setup",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "UI",
+            "name": "workspace_branches",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "F",
+            "name": "manager_change_http",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "json": null
+            }
+        },
+        {
+            "gate": "E",
+            "name": "verify_efactor_contract",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "json": null
+            }
+        },
+        {
+            "gate": "A",
+            "name": "create_employee_ids",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "json": null,
+                "db": [],
+                "employee_id": 0,
+                "erp_user_id": 0,
+                "factor_user_id": 351,
+                "concepts_separate": true,
+                "numeric_equal": true
+            }
+        },
+        {
+            "gate": "A",
+            "name": "create_idempotent_no_duplicates",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "json": null,
+                "hrms_before": 0,
+                "hrms_after": 0,
+                "erp_before": 1,
+                "erp_after": 1,
+                "employee_id_1": 0,
+                "employee_id_2": 0
+            }
+        },
+        {
+            "gate": "A",
+            "name": "edit_employee",
+            "status": "NOT TESTED",
+            "detail": {
+                "reason": "No safe test employee created"
+            }
+        },
+        {
+            "gate": "A",
+            "name": "lifecycle_transition",
+            "status": "NOT TESTED",
+            "detail": {
+                "reason": "No safe test employee created"
+            }
+        },
+        {
+            "gate": "E",
+            "name": "employees_data_contract",
+            "status": "FAIL",
+            "detail": {
+                "top_keys": []
+            }
+        },
+        {
+            "gate": "D",
+            "name": "idor_details_brand2_employee",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "brand2_employee_id": 59,
+                "leaked_name": false
+            }
+        },
+        {
+            "gate": "D",
+            "name": "idor_list_filter_brand2_employee",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "found": false
+            }
+        },
+        {
+            "gate": "D",
+            "name": "idor_posted_brand_id_ignored",
+            "status": "PASS",
+            "detail": {
+                "code": 200,
+                "count": 0,
+                "mixed_brand2": false
+            }
+        },
+        {
+            "gate": "D",
+            "name": "idor_foreign_department_relationship",
+            "status": "NOT TESTED",
+            "detail": {
+                "reason": "missing target or brand2 dept"
+            }
+        },
+        {
+            "gate": "D",
+            "name": "org_departments-data",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "D",
+            "name": "org_designations-data",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "D",
+            "name": "org_branches-data",
+            "status": "FAIL",
+            "detail": {
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "D",
+            "name": "employee_picker_endpoint",
+            "status": "NOT TESTED",
+            "detail": {
+                "reason": "No dedicated picker route distinct from employees-data"
+            }
+        },
+        {
+            "gate": "D",
+            "name": "manager_picker_endpoint",
+            "status": "NOT TESTED",
+            "detail": {
+                "reason": "Manager picker not present \/ manager_change unsupported"
+            }
+        },
+        {
+            "gate": "D",
+            "name": "exports_endpoint",
+            "status": "NOT TESTED",
+            "detail": {
+                "reason": "No employee export endpoint found in current routes"
+            }
+        },
+        {
+            "gate": "SCOPE",
+            "name": "restricted_manager_persona",
+            "status": "NOT TESTED",
+            "detail": {
+                "reason": "Separate cookie-jar manager login not fully isolated in this PHP curl helper; HR full-access persona tested as Praful.",
+                "login_code": 200
+            }
+        },
+        {
+            "gate": "SCOPE",
+            "name": "full_hr_persona_praful",
+            "status": "PASS",
+            "detail": {
+                "note": "Praful brand_admin session used for all authenticated tests"
+            }
+        },
+        {
+            "gate": "C",
+            "name": "dep_daily-attendance",
+            "status": "FAIL",
+            "detail": {
+                "label": "Attendance",
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "C",
+            "name": "dep_requests",
+            "status": "FAIL",
+            "detail": {
+                "label": "Leave\/Requests",
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "C",
+            "name": "dep_payroll-overview",
+            "status": "FAIL",
+            "detail": {
+                "label": "Payroll",
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "C",
+            "name": "dep_appraisal-dashboard",
+            "status": "FAIL",
+            "detail": {
+                "label": "Appraisals",
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "C",
+            "name": "dep_recruitment-hiring-jobs",
+            "status": "FAIL",
+            "detail": {
+                "label": "Recruitment",
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "C",
+            "name": "dep_recruitment-onboarding",
+            "status": "FAIL",
+            "detail": {
+                "label": "Onboarding",
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "C",
+            "name": "dep_exit-dashboard",
+            "status": "FAIL",
+            "detail": {
+                "label": "Exit",
+                "code": 200,
+                "len": 36272
+            }
+        },
+        {
+            "gate": "C",
+            "name": "dep_shifts",
+            "status": "NOT TESTED",
+            "detail": {
+                "reason": "No dedicated shifts page slug; covered under attendance where applicable"
+            }
+        },
+        {
+            "gate": "C",
+            "name": "dep_tracking_ambiguous_ids",
+            "status": "NOT TESTED",
+            "detail": {
+                "reason": "Ambiguous actor ID semantics unresolved; existing behavior not migrated"
+            }
+        },
+        {
+            "gate": "G",
+            "name": "batched_erp_enrichment",
+            "status": "PASS",
+            "detail": []
+        }
+    ],
+    "cleanup": []
+}

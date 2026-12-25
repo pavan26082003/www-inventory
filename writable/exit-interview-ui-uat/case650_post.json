@@ -1,0 +1,54 @@
+{
+    "tag": "post",
+    "captured_at": "2026-08-11T09:51:17+00:00",
+    "case": {
+        "id": 650,
+        "case_number": "EXIT-2026-000650",
+        "status": "offboarding_active",
+        "exit_type": "resignation",
+        "user_id": 1627,
+        "brand_id": 1,
+        "updated_at": "2026-08-11 01:34:31",
+        "version_no": 7,
+        "requested_last_working_date": "2026-08-11",
+        "approved_last_working_date": "2026-08-11",
+        "notice_start_date": "2026-08-11",
+        "notice_end_date": "2026-08-11"
+    },
+    "checklist": {
+        "c": "8",
+        "done": "5",
+        "pending": "3"
+    },
+    "tasks": {
+        "c": "8",
+        "done": "5"
+    },
+    "settlement": {
+        "id": "2",
+        "status": "no_payment_due",
+        "settlement_outcome": "no_payment_due",
+        "updated_at": "2026-08-11 04:14:49"
+    },
+    "reviews": {
+        "c": "2",
+        "s": "manager_review:submitted|hr_review:submitted"
+    },
+    "notice": {
+        "id": "52",
+        "notice_start_date": "2026-08-11",
+        "proposed_last_working_date": "2026-08-11",
+        "approved_last_working_date": "2026-08-11",
+        "status": "confirmed",
+        "updated_at": "2026-08-11 01:27:35"
+    },
+    "interview": {
+        "c": "0",
+        "max_id": null,
+        "updated_at": null
+    },
+    "timeline": {
+        "c": "24",
+        "max_id": "2168"
+    }
+}

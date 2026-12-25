@@ -1,0 +1,103 @@
+{
+    "run_key": "RECRUIT-E2E-20260731-084720-B897",
+    "generated_at": "2026-07-31T08:47:21+00:00",
+    "php_version": "8.2.31",
+    "database": "hrms_db",
+    "counts": {
+        "PASS": 5,
+        "FAIL": 1,
+        "NOT_RUN": 0,
+        "NOT_APPLICABLE": 0
+    },
+    "fatal": "TypeError: mysqli::query(): Argument #2 ($result_mode) must be of type int, array given",
+    "cleanup_errors": [],
+    "ids": {
+        "actor": 375,
+        "factor": 0,
+        "request": 42,
+        "job": 24,
+        "second_job": 25,
+        "candidate": 28,
+        "application": 32,
+        "second_application": 33,
+        "cancelled_interview": 0,
+        "interview": 0,
+        "main_offer": 0,
+        "rejected_offer": 0,
+        "handoff": 0,
+        "onboarding": 0,
+        "employee": 0,
+        "custom_ack_template": 0
+    },
+    "results": [
+        {
+            "case": "WORKFORCE_AUTHORITY",
+            "status": "PASS",
+            "message": "The configured authority was used without cutover.",
+            "evidence": {
+                "authority": "legacy_headcount"
+            }
+        },
+        {
+            "case": "FIXTURE_ACTOR",
+            "status": "PASS",
+            "message": "Created a non-login, safe-recipient Recruitment actor.",
+            "evidence": {
+                "actor_id": 375
+            }
+        },
+        {
+            "case": "HIRING_REQUEST_TO_JOB",
+            "status": "PASS",
+            "message": "Approved temporary demand converted idempotently to one open job.",
+            "evidence": {
+                "request_id": 42,
+                "job_id": 24
+            }
+        },
+        {
+            "case": "CANDIDATE_MULTIPLE_APPLICATIONS",
+            "status": "PASS",
+            "message": "One candidate master owns two job applications.",
+            "evidence": {
+                "candidate_id": 28,
+                "applications": [
+                    32,
+                    33
+                ]
+            }
+        },
+        {
+            "case": "HARNESS",
+            "status": "FAIL",
+            "message": "The controlled workflow stopped before completion.",
+            "evidence": {
+                "exception": "TypeError: mysqli::query(): Argument #2 ($result_mode) must be of type int, array given",
+                "trace": [
+                    "#0 C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\InterviewModel.php(251): mysqli->query()",
+                    "#1 C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\InterviewModel.php(93): App\\Models\\HRMS\\Recruitment\\InterviewModel->syncPanelists()",
+                    "#2 C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\InterviewWorkflowService.php(20): App\\Models\\HRMS\\Recruitment\\InterviewModel->createInterview()",
+                    "#3 C:\\Program Files\\Ampps\\www\\tests\\recruitment\\recruitment_to_employee_e2e\\run_recruitment_to_employee_e2e.php(178): App\\Services\\HRMS\\Recruitment\\InterviewWorkflowService->schedule()",
+                    "#4 {main}"
+                ]
+            }
+        },
+        {
+            "case": "FIXTURE_CLEANUP",
+            "status": "PASS",
+            "message": "Guaranteed cleanup completed and searched participating identity/workflow stores.",
+            "evidence": {
+                "residual": {
+                    "hrms_candidates": 0,
+                    "hrms_users": 0,
+                    "hrms_jobs": 0,
+                    "hrms_requests": 0,
+                    "hrms_email_logs": 0,
+                    "erp_users": 0,
+                    "factor_users": 0
+                },
+                "cleanup_errors": []
+            }
+        }
+    ]
+}

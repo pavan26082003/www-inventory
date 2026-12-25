@@ -1,0 +1,151 @@
+/* Phone-only view of the existing Overview DOM. The map, controls and data are shared. */
+.fo-mobile-map-expand,.fo-mobile-kpi-icon,.fo-mobile-map-monitor { display:none; }
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] {
+  --fom-page-pad:0px; --fom-toolbar-h:44px;
+  padding:0 !important; margin:0 !important; height:auto !important; min-height:0 !important;
+  overflow:visible !important; isolation:auto;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview.fo-command.fieldops-panel {
+  position:relative !important; inset:auto !important; height:auto !important; width:100% !important;
+  min-height:0 !important; overflow:visible !important; padding:6px max(6px, var(--hrms-safe-right, 0px)) 0 max(6px, var(--hrms-safe-left, 0px)) !important; gap:6px !important;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero {
+  padding:12px !important; min-height:0 !important; height:auto !important; max-height:none !important;
+  flex-wrap:wrap; gap:8px; border-radius:8px;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-titles h2 {font-size:19px; line-height:1.2;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-titles p {white-space:normal; font-size:12px; line-height:1.4;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-workspace {
+  display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-rows:auto minmax(320px, 56dvh) auto; gap:6px !important; height:auto !important; flex:0 0 auto !important;
+  overflow:visible !important; isolation:auto; border:0 !important; background:transparent !important; box-shadow:none !important;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-toolbar,
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions {display:contents !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-activity {
+  position:relative !important; inset:auto !important; grid-row:1; grid-column:1/-1; width:100% !important;
+  display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:6px !important; padding:0 !important;
+  border:0 !important; background:transparent !important; box-shadow:none !important;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-activity-title {display:none;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric {
+  display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:9px 8px !important; min-height:82px !important;
+  border:1px solid var(--foc-line) !important; border-radius:8px !important; background:var(--foc-surface) !important; box-shadow:none !important;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric .fo-mobile-kpi-icon {display:inline-flex !important;width:26px;height:26px;border-radius:50%;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric:nth-of-type(3) .fo-mobile-kpi-icon {background:var(--foc-warn-soft);color:var(--foc-warn);}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric:nth-of-type(4) .fo-mobile-kpi-icon {background:var(--foc-success-soft);color:var(--foc-success);}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell {
+  grid-row:2;grid-column:1/-1;position:relative !important;inset:auto !important;height:100% !important;min-height:0 !important;z-index:0;
+  border:1px solid var(--foc-line) !important;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-mobile-map-expand {
+  display:grid;place-items:center;position:absolute;top:8px;right:8px;z-index:690;width:44px;height:44px;border:1px solid var(--foc-line);border-radius:8px;
+  background:var(--foc-surface);color:var(--foc-text);font:inherit;font-size:23px;cursor:pointer;box-shadow:var(--foc-shadow);
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-mobile-map-expand [hidden] {display:none !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-team-toggle {
+  grid-row:2;grid-column:1;align-self:start;justify-self:start;position:relative;z-index:640;margin:46px 0 0 6px;min-width:0;min-height:36px;height:36px;padding:0 8px;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-team-toggle span {display:inline !important;font-size:12px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-date {
+  grid-row:2;grid-column:2;align-self:start;justify-self:end;position:relative;z-index:640;margin:46px 6px 0 0;min-width:0;width:auto;height:36px;min-height:36px;padding:0 6px;gap:3px;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-date input {width:min(128px, 40vw) !important;min-width:0;height:32px;font-size:16px !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-date > svg {display:none;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate {
+  grid-row:2;grid-column:1/-1;align-self:start;position:relative !important;z-index:700;inset:auto !important;min-width:0 !important;margin:6px 52px 0 6px;width:auto !important;height:36px;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-field input,
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-search input {font-size:16px !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-locate-results {top:calc(100% + 4px) !important;bottom:auto !important;max-height: min(216px, 40vh);overflow-y:auto;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster {
+  grid-row:3;grid-column:1/-1;position:relative !important;inset:auto !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;z-index:1;padding-bottom:4px;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-roster-collapsed .fo-command-workspace {
+  grid-template-rows:auto minmax(320px, 56dvh) 0px;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-top {padding:10px !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-roster-heading h3 {font-size:19px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-icon-btn {width:44px;height:44px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-search {height:44px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-segments {display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-segments button {min-height:44px;flex:1 0 auto;padding:6px;font-size:11px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-list {overflow:visible;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-team-main {grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:12px 10px;min-height:74px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-avatar {width:38px;height:38px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-copy strong {font-size:15px;line-height:1.25;overflow-wrap:anywhere;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-copy > span:not(.fo-overview-team-title),
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-team-copy small {font-size:11px;white-space:normal;overflow-wrap:anywhere;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-pill {max-width:96px;white-space:normal;text-align:center;justify-content:center;}
+/* A fixed action occupies its own reserved strip, outside the primary scroll viewport. */
+html.hrms-phone-view .main-area:has(.fieldops-page[data-fieldops-page-mode="overview"] .fo-overview.active):not(:has(.fo-mobile-map-full)) {
+  grid-template-rows:var(--ems-navbar-mobile-h) minmax(0,1fr) calc(56px + var(--hrms-safe-bottom, 0px)) !important;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-head-actions .fieldops-btn {
+  position:fixed !important;left:max(8px,var(--hrms-safe-left, 0px));right:max(8px,var(--hrms-safe-right, 0px));bottom:calc(8px + var(--hrms-safe-bottom, 0px));z-index:800;width:auto !important;min-height:44px;height:44px;margin:0 !important;font-size:15px;
+}
+/* Remove legacy overlays competing for the same space. Keep Layers/sample action explicit. */
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-map-tools {
+  top:auto !important;bottom:24px !important;left:auto !important;right:8px !important;z-index:480;max-width:none !important;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-tool-cluster {padding:0 !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-tool {width:44px;min-height:44px;padding:0 !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-tool span {display:none;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .leaflet-top.leaflet-left {top:90px !important;left:auto !important;right:8px !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .leaflet-top.leaflet-left .leaflet-control {margin:0 !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .leaflet-control-zoom a {width:44px;height:36px;line-height:36px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-legend {left:8px !important;bottom:22px !important;max-width:calc(100% - 16px);gap:7px;padding:6px 8px !important;font-size:10px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .leaflet-control-attribution {font-size:9px;line-height:14px;margin:0 !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"]:not(.fo-mobile-map-full) .fo-command-map-shell .fo-stage-map-status {display:none !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-selected {top:90px !important;bottom:auto !important;left:8px !important;right:auto !important;width:min(240px,calc(100% - 68px)) !important;max-height:104px;overflow:auto;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero {padding:10px 12px !important;gap:6px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-copy {gap:4px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-titles p {display:none;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-hero-status {min-height:24px;padding:3px 8px;font-size:11px;white-space:normal;max-width:100%;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric {min-height:72px !important;padding:7px 8px !important;gap:3px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-metric .fo-mobile-kpi-icon {width:22px;height:22px;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview.fo-command.fieldops-panel {gap:8px !important;padding-bottom:8px !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-mode {display:none !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] :is(button,a):focus:not(:focus-visible) {outline:none !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] :is(button,a):focus-visible {outline:2px solid var(--foc-brand);outline-offset:2px;}
+/* Full screen: hide the sibling hero (which otherwise paints above the map). */
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-command-hero {display:none !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-command-workspace {
+  position:fixed !important;inset:0 !important;z-index:1250 !important;display:grid !important;
+  grid-template-rows:minmax(0,1fr) !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  width:100% !important;height:100vh !important;height:100dvh !important;gap:0 !important;background:var(--fo-soft) !important;border-radius:0 !important;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full :is(.fo-stage-activity,.fo-overview-head-actions .fieldops-btn) {display:none !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full :is(.fo-command-map-shell,.fo-stage-team-toggle,.fo-stage-date,.fo-stage-locate,.fo-command-roster) {grid-row:1;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-command-map-shell {border:0 !important;border-radius:0 !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-command-map-shell :is(.fo-overview-map,.leaflet-container) {border-radius:0 !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full :is(.fo-stage-team-toggle,.fo-stage-date) {margin-top:calc(46px + var(--hrms-safe-top, 0px));}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-mobile-map-expand {top:calc(8px + var(--hrms-safe-top, 0px));}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-stage-locate {align-self:start;margin-top:calc(6px + var(--hrms-safe-top, 0px));}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-stage-locate-results {max-height:40vh;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-command-roster {align-self:end;z-index:630;max-height: min(55dvh, calc(100dvh - 120px)) !important;overflow:hidden; border-radius:8px 8px 0 0 !important;margin-bottom:calc(12px + var(--hrms-safe-bottom, 0px));box-shadow:0 -5px 22px rgba(0,0,0,.14) !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-overview-team-list {overflow-y:auto;min-height:0;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-command-map-shell .leaflet-top.leaflet-left {top:calc(90px + var(--hrms-safe-top, 0px)) !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-command-map-selected {top:calc(90px + var(--hrms-safe-top, 0px)) !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-stage-map-tools {bottom:calc(16px + var(--hrms-safe-bottom, 0px)) !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-command-map-legend {bottom:calc(16px + var(--hrms-safe-bottom, 0px)) !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-command-map-shell .fo-stage-map-status {bottom:calc(52px + var(--hrms-safe-bottom, 0px)) !important;left:8px !important;max-width:calc(100% - 72px) !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .leaflet-bottom {bottom:var(--hrms-safe-bottom, 0px);}
+/* Prevent lower floating controls from being hidden behind an expanded roster. */
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full:not(.fo-roster-collapsed) :is(.fo-stage-map-tools,.fo-command-map-legend,.fo-stage-map-status) {visibility:hidden;}
+html.hrms-phone-view .main-area:has(.fo-mobile-map-full) .main-navbar {visibility:hidden !important;}
+html.hrms-phone-view .content:has(.fo-mobile-map-full) {overflow-y:hidden !important;margin-bottom:0 !important;}
+@media(max-width:360px){
+  html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-team-main {grid-template-columns:32px minmax(0,1fr) 78px;}
+  html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-overview-avatar {width:32px;height:32px;}
+  html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-stage-date input {width:118px !important;}
+}
+
+/* Only one status in full-screen mode. Keep the explicit sample label visible even with the roster open. */
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"] .fo-command-map-shell .fo-stage-map-status {display:none !important;}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-mobile-map-monitor {
+  position:absolute;display:block;top:calc(90px + var(--hrms-safe-top, 0px));left:8px;right:auto;z-index:490;max-width:calc(100% - 68px);padding:6px 9px;border:1px solid var(--foc-line);border-radius:6px;background:var(--foc-surface);color:var(--foc-muted);font-size:11px;font-weight:600;pointer-events:none;
+}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-mobile-map-monitor[data-state="demo"] {color:var(--foc-warn);background:var(--foc-warn-soft);}
+html.hrms-phone-view .fieldops-page[data-fieldops-page-mode="overview"].fo-mobile-map-full .fo-command-map-selected {top:calc(126px + var(--hrms-safe-top, 0px)) !important;}

@@ -1,0 +1,48 @@
+{
+    "generated_at": "2026-07-30T02:51:10-05:00",
+    "failed": 0,
+    "verdict": "PASS",
+    "results": [
+        {
+            "test": "A_settings_connection",
+            "ok": true,
+            "detail": {
+                "database": "inventory_db",
+                "settings_readable": true,
+                "official_saveStockIn": 109
+            }
+        },
+        {
+            "test": "B_affected_rows",
+            "ok": true,
+            "detail": {
+                "match_affected": 1,
+                "no_match_affected": 0,
+                "db_affected_after_close": -1,
+                "guard_message": "The source reservation no longer has enough open quantity."
+            }
+        },
+        {
+            "test": "C_duplicate_outbound_idempotent",
+            "ok": true,
+            "detail": {
+                "dispatch_id": 7,
+                "already_exists": true,
+                "allocated": 60,
+                "released": 0,
+                "open": 60
+            }
+        },
+        {
+            "test": "D_partial_second_outbound",
+            "ok": true,
+            "detail": {
+                "dispatch1": 8,
+                "dispatch2": 9,
+                "ob1_open": 60,
+                "ob2_open": 40,
+                "total_open_allocated": 100
+            }
+        }
+    ]
+}

@@ -1,0 +1,181 @@
+/* =========================================================
+   ERP GLOBAL COLORS — AMS enterprise (live) parity
+   Matches AssetManagementAssets/css/ams-enterprise-refactor.css
+========================================================= */
+
+:root,
+html[data-theme="light"],
+html[data-ams-theme="light"] {
+    --erp-page-bg: #f8f9fa;
+    --erp-app-bg: #f8f9fa;
+
+    --erp-surface: #ffffff;
+    --erp-surface-soft: #f8f9fa;
+    --erp-surface-muted: #f1f3f4;
+    --erp-surface-hover: #f1f3f4;
+
+    --erp-text: #202124;
+    --erp-text-soft: #3c4043;
+    --erp-muted: #5f6368;
+    --erp-muted-2: #80868b;
+
+    --erp-line: #e0e0e0;
+    --erp-line-strong: #bdc1c6;
+    --erp-control-border: #e0e0e0;
+
+    --erp-primary: #537D96;
+    --erp-primary-hover: #456a80;
+    --erp-primary-dark: #3f6176;
+    --erp-primary-soft: #e8f0fe;
+    --erp-primary-soft-2: #d2e3fc;
+    --erp-primary-border: #a8c7fa;
+    --erp-on-primary: #ffffff;
+
+    --erp-accent: #c9e81a;
+    --erp-accent-soft: #f3f9d0;
+    --erp-nav-active-bg: #e8f0fe;
+    --erp-nav-active-accent: #c9e81a;
+
+    --erp-success: #137333;
+    --erp-success-soft: #e6f4ea;
+
+    --erp-warning: #8d6605;
+    --erp-warning-soft: #fef7e0;
+
+    --erp-danger: #b3261e;
+    --erp-danger-soft: #fce8e6;
+
+    --erp-info: #68baea;
+    --erp-info-soft: #e8f0fe;
+
+    --erp-white: #ffffff;
+    --erp-black: #202124;
+
+    --erp-overlay: rgba(32, 33, 36, 0.56);
+    --erp-scrollbar: rgba(32, 33, 36, 0.28);
+    --erp-scrollbar-hover: rgba(32, 33, 36, 0.48);
+
+    --erp-topbar-glass: #ffffff;
+    --erp-sidebar-glass: #ffffff;
+
+    --erp-shadow-sm: none;
+    --erp-shadow-md: none;
+    --erp-shadow-lg: none;
+    --erp-shadow-frame: none;
+
+    --erp-brand-gradient: #537D96;
+    --erp-primary-gradient: #537D96;
+
+    --erp-font: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    --erp-radius-chip: 2px;
+    --erp-radius-control: 4px;
+    --erp-radius-card: 4px;
+
+    --ams-bg: var(--erp-page-bg);
+    --ams-surface: var(--erp-surface);
+    --ams-surface-2: var(--erp-surface-soft);
+    --ams-surface-3: var(--erp-surface-muted);
+    --ams-text: var(--erp-text);
+    --ams-muted: var(--erp-muted);
+    --ams-border: var(--erp-line);
+    --ams-border-strong: var(--erp-line-strong);
+    --ams-primary: var(--erp-primary);
+    --ams-primary-hover: var(--erp-primary-hover);
+    --ams-primary-soft: var(--erp-primary-soft);
+    --ams-on-primary: var(--erp-on-primary);
+    --ams-success: var(--erp-success);
+    --ams-success-soft: var(--erp-success-soft);
+    --ams-warning: var(--erp-warning);
+    --ams-warning-soft: var(--erp-warning-soft);
+    --ams-danger: var(--erp-danger);
+    --ams-danger-soft: var(--erp-danger-soft);
+    --ams-info: var(--erp-info);
+    --ams-info-soft: var(--erp-info-soft);
+    --ams-sidebar-accent: var(--erp-nav-active-accent);
+    --ams-sidebar-active: var(--erp-nav-active-bg);
+    --ams-radius-control: var(--erp-radius-control);
+    --ams-radius-card: var(--erp-radius-card);
+    --ams-font: var(--erp-font);
+}
+
+html[data-theme="dark"],
+html[data-ams-theme="dark"],
+body.finance-dark-mode {
+    --erp-page-bg: #000000;
+    --erp-app-bg: #000000;
+
+    --erp-surface: #090909;
+    --erp-surface-soft: #111318;
+    --erp-surface-muted: #171a21;
+    --erp-surface-hover: #111318;
+
+    --erp-text: #f1f3f4;
+    --erp-text-soft: #e8eaed;
+    --erp-muted: #aeb4bd;
+    --erp-muted-2: #8a919c;
+
+    --erp-line: #2d3748;
+    --erp-line-strong: #4a5568;
+    --erp-control-border: #2d3748;
+
+    --erp-primary: #8ab4f8;
+    --erp-primary-hover: #aecbfa;
+    --erp-primary-dark: #8ab4f8;
+    --erp-primary-soft: #172033;
+    --erp-primary-soft-2: #1e2a44;
+    --erp-primary-border: #3c4f73;
+    --erp-on-primary: #000000;
+
+    --erp-accent: #8ab4f8;
+    --erp-accent-soft: #172033;
+    --erp-nav-active-bg: #172033;
+    --erp-nav-active-accent: #8ab4f8;
+
+    --erp-success: #81c995;
+    --erp-success-soft: #102116;
+
+    --erp-warning: #fdd663;
+    --erp-warning-soft: #261f0c;
+
+    --erp-danger: #f28b82;
+    --erp-danger-soft: #2c1412;
+
+    --erp-info: #8ab4f8;
+    --erp-info-soft: #172033;
+
+    --erp-white: #ffffff;
+    --erp-black: #000000;
+
+    --erp-overlay: rgba(0, 0, 0, 0.78);
+    --erp-scrollbar: rgba(138, 180, 248, 0.35);
+    --erp-scrollbar-hover: rgba(138, 180, 248, 0.55);
+
+    --erp-topbar-glass: #000000;
+    --erp-sidebar-glass: #000000;
+
+    --erp-shadow-sm: none;
+    --erp-shadow-md: none;
+    --erp-shadow-lg: none;
+    --erp-shadow-frame: none;
+
+    --erp-brand-gradient: #8ab4f8;
+    --erp-primary-gradient: #8ab4f8;
+}
+
+:root {
+    --erp-action-primary-bg: var(--erp-primary);
+    --erp-action-primary-text: var(--erp-on-primary);
+    --erp-action-primary-border: var(--erp-primary);
+    --erp-action-secondary-bg: var(--erp-surface);
+    --erp-action-secondary-text: var(--erp-text);
+    --erp-action-secondary-border: var(--erp-control-border);
+    --erp-action-hover-bg: var(--erp-surface-soft);
+}
+
+html[data-theme="dark"],
+html[data-ams-theme="dark"],
+body.finance-dark-mode {
+    --erp-action-primary-bg: var(--erp-primary);
+    --erp-action-primary-text: var(--erp-on-primary);
+    --erp-action-primary-border: var(--erp-primary);
+}

@@ -1,0 +1,13 @@
+/* Shared PMS notifications and centered confirmations; no blocking alertdialog overlays. */
+/* Notifications must not block the user's workflow. */
+.pv-inline-feedback{display:flex;flex-direction:column;gap:3px;padding:11px 13px;margin:0 0 12px;border:1px solid var(--ems-border);border-left:3px solid var(--pv-accent);border-radius:6px;background:var(--ems-surface-soft);font-size:12px;color:var(--ems-text);}
+.pv-inline-feedback strong{font-size:12px;font-weight:600;}
+.pv-inline-feedback.is-error{border-left-color:var(--ems-danger-dot);}
+.pv-inline-feedback.is-warn{border-left-color:var(--ems-orange);}
+.pv-inline-feedback.is-success{border-left-color:var(--ems-green);}
+.pv-confirm-layer{position:fixed;inset:0;z-index:10070;display:none;align-items:center;justify-content:center;padding:16px;background:color-mix(in srgb,var(--ems-text) 45%,transparent);}
+.pv-confirm-layer.open{display:flex;}
+.pv-confirm-dialog{width:min(100%,440px);border:1px solid var(--ems-border);border-radius:8px;padding:20px;background:var(--ems-surface);box-shadow:0 14px 40px color-mix(in srgb,var(--ems-text) 12%,transparent);}
+.pv-confirm-dialog h3{margin:0;font-size:18px;font-weight:600;}
+.pv-confirm-dialog p{font-size:13px;color:var(--ems-text-soft);line-height:1.6;margin:10px 0 20px;}
+.pv-confirm-actions{display:flex;justify-content:flex-end;gap:8px;}

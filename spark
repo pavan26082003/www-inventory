@@ -1,0 +1,23 @@
+<?php
+
+/** CodeIgniter CLI front controller for this document-root deployment. */
+
+if (PHP_SAPI !== 'cli') {
+    exit('The spark command is available only from the command line.');
+}
+
+define('FCPATH', __DIR__ . DIRECTORY_SEPARATOR);
+chdir(FCPATH);
+
+require FCPATH . 'app/Config/Paths.php';
+$paths = new Config\Paths();
+$bootstrap = rtrim($paths->systemDirectory, '\\/ ') . DIRECTORY_SEPARATOR . 'bootstrap.php';
+$app = require realpath($bootstrap) ?: $bootstrap;
+$app->initialize();
+
+$console = new CodeIgniter\CLI\Console($app);
+
+// Propagate the command exit code so cron/task-scheduler monitoring can detect
+// a failed run instead of always observing success.
+$exitCode = $console->run();
+exit(is_int($exitCode) ? $exitCode : EXIT_SUCCESS);

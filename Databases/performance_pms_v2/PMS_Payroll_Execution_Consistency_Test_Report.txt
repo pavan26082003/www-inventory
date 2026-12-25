@@ -1,0 +1,33 @@
+PASS | formatSalaryRevisionNote uses CTC arrow format
+PASS | salaryExecutionSummary present
+PASS | markOutcomeComplete persists salary_revision
+PASS | API uses summary when completed
+PASS | Workbench badge Compensation Ready
+PASS | Workbench executionAuditBlock
+PASS | Workbench completed skips not-ready notice
+PASS | Open Bank Details present
+PASS | Legacy Compensation Ready
+PASS | Legacy salaryExecutionAuditBlock
+PASS | Demo bank seed script exists
+PASS | Bank setup doc exists
+PASS | Salary structure #58 exists — 58	34500.00	30590.00	2026-09-30	PMS DEV Salary - PMS-FO-0305 · PMS Increment #38
+PASS | Structure #58 CTC = 34500 — 34500.00
+PASS | Structure #58 annual CTC = 414000
+PASS | Baseline structure #51 CTC = 30000 — 30000.00
+PASS | Outcome #38 completed — completed
+PASS | Outcome #38 note uses 30000→34500 CTC — Salary revision applied: ₹30,000.00 → ₹34,500.00 effective 30 Sep 2026 (salary structure #58).
+PASS | Outcome #38 salary_revision new CTC 34500 — 34500
+PASS | Outcome #38 salary_revision previous CTC 30000 — 30000
+PASS | Outcome #38 salary_revision increase 4500 — 4500
+PASS | Outcome #38 salary_revision structure #58 — 58
+PASS | No stale gross note 30590 in outcome #38
+PASS | Mohit has verified payroll bank — 41	Efactor Demo Bank	0305	verified	1
+PASS | Mohit bank is DEMO (last4 0305) — 41	Efactor Demo Bank	0305	verified	1
+PASS | Naveen existing Axis bank preserved — 1
+PASS | Demo banks created for missing-only employees — 3
+PASS | Effective salary after execution = structure #58 / 34500 — 58	34500.00
+PASS | Authorized decision still 15% / 4500 — 15% salary increment (₹4,500.00/month) effective 30 Sep 2026
+
+SUMMARY pass=29 fail=0
+SALARY_REVISION_ID=58
+OUTCOME_ID=38

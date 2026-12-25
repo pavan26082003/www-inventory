@@ -1,0 +1,70 @@
+{
+    "prefix": "em-audit-20260725-150541-0596c6b1",
+    "fixture_code_prefix": "EMA24AD98EA2535-",
+    "created_at": "2026-07-25T15:05:42+00:00",
+    "root": "C:\\Program Files\\Ampps\\www",
+    "out_dir": "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-150541-de4960b9",
+    "state_path": "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-150541-de4960b9/fixture-state.json",
+    "personas": {
+        "admin": {
+            "factor_user_id": 9144,
+            "email": "em-audit-20260725-150541-0596c6b1-admin@example.test",
+            "phone": "9269512830",
+            "password": "EmAudit!a215129067ae",
+            "label": "admin",
+            "hrms_user_id": 345
+        },
+        "manager": {
+            "factor_user_id": 9145,
+            "email": "em-audit-20260725-150541-0596c6b1-manager@example.test",
+            "phone": "9503771040",
+            "password": "EmAudit!a215129067ae",
+            "label": "manager",
+            "hrms_user_id": 346
+        },
+        "employee": {
+            "factor_user_id": 9146,
+            "email": "em-audit-20260725-150541-0596c6b1-employee@example.test",
+            "phone": "9100538733",
+            "password": "EmAudit!a215129067ae",
+            "label": "employee",
+            "hrms_user_id": 347
+        },
+        "other-dept": {
+            "factor_user_id": 9147,
+            "email": "em-audit-20260725-150541-0596c6b1-other-dept@example.test",
+            "phone": "9430211007",
+            "password": "EmAudit!a215129067ae",
+            "label": "other-dept",
+            "hrms_user_id": 348
+        },
+        "brand2-decoy": {
+            "factor_user_id": 9148,
+            "email": "em-audit-20260725-150541-0596c6b1-brand2-decoy@example.test",
+            "phone": "9789904090",
+            "password": "EmAudit!a215129067ae",
+            "label": "brand2-decoy",
+            "hrms_user_id": 349
+        },
+        "draft": {
+            "factor_user_id": 9149,
+            "email": "em-audit-20260725-150541-0596c6b1-draft@example.test",
+            "phone": "9085964748",
+            "password": "EmAudit!a215129067ae",
+            "label": "draft",
+            "hrms_user_id": 350
+        },
+        "inactive": {
+            "factor_user_id": 9150,
+            "email": "em-audit-20260725-150541-0596c6b1-inactive@example.test",
+            "phone": "9741126193",
+            "password": "EmAudit!a215129067ae",
+            "label": "inactive"
+        }
+    },
+    "cookie_files": [
+        "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-150541-de4960b9\\admin.cookies.txt",
+        "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-150541-de4960b9\\manager.cookies.txt",
+        "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-150541-de4960b9\\employee.cookies.txt"
+    ]
+}

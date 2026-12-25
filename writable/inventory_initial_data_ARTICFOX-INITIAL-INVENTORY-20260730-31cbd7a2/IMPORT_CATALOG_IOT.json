@@ -1,0 +1,1397 @@
+{
+  "finished": [
+    {
+      "item_code": "IOT-GW-LORA-0001",
+      "sku": "IOT-GW-LORA-0001",
+      "item_name": "AstraSense LoRaWAN Environmental Gateway",
+      "item_type": "finished_goods",
+      "supply_policy": "make_or_buy",
+      "uom": "PCS",
+      "opening_qty": 12,
+      "standard_cost": 18500,
+      "standard_selling_price": 27900,
+      "serial_tracking_enabled": 1,
+      "warranty_tracking_enabled": 1,
+      "is_purchasable": 1,
+      "is_manufacturable": 1,
+      "is_saleable": 1,
+      "family_code": "FAM-IOT-GW",
+      "category_path": [
+        "IoT and Electronics",
+        "Finished Devices",
+        "Gateways"
+      ],
+      "serial_prefix": "ASGW2607",
+      "attrs": {
+        "Model": "AS-GW-LORA-ENV",
+        "Communication Protocol": "LoRaWAN",
+        "Wireless Technology": "LoRa",
+        "Frequency Band": "865-867 MHz",
+        "IP Rating": "IP65",
+        "Supply Voltage": "12 V DC",
+        "Manufacturer": "Artic Fox Systems"
+      },
+      "dims": {
+        "length_cm": 22,
+        "width_cm": 14,
+        "height_cm": 6,
+        "weight_kg": 0.85
+      },
+      "description": "Outdoor-rated LoRaWAN gateway for environmental sensor networks."
+    },
+    {
+      "item_code": "IOT-TAG-BLE-0001",
+      "sku": "IOT-TAG-BLE-0001",
+      "item_name": "EdgeTrack BLE Asset Tag",
+      "item_type": "finished_goods",
+      "supply_policy": "make_or_buy",
+      "uom": "PCS",
+      "opening_qty": 25,
+      "standard_cost": 920,
+      "standard_selling_price": 1490,
+      "serial_tracking_enabled": 1,
+      "warranty_tracking_enabled": 1,
+      "is_purchasable": 1,
+      "is_manufacturable": 1,
+      "is_saleable": 1,
+      "family_code": "FAM-IOT-TAG",
+      "category_path": [
+        "IoT and Electronics",
+        "Finished Devices",
+        "Asset Tracking"
+      ],
+      "serial_prefix": "ETAG2607",
+      "attrs": {
+        "Model": "ET-BLE-AT1",
+        "Wireless Technology": "BLE 5.2",
+        "Battery Chemistry": "CR2477",
+        "IP Rating": "IP67",
+        "Manufacturer": "Artic Fox Systems"
+      },
+      "dims": {
+        "length_cm": 5.2,
+        "width_cm": 3.4,
+        "height_cm": 1.2,
+        "weight_kg": 0.028
+      },
+      "description": "Rugged BLE asset tag for indoor and yard tracking."
+    },
+    {
+      "item_code": "IOT-SEN-TH-0001",
+      "sku": "IOT-SEN-TH-0001",
+      "item_name": "ClimateNode Temperature and Humidity Sensor",
+      "item_type": "finished_goods",
+      "supply_policy": "make_or_buy",
+      "uom": "PCS",
+      "opening_qty": 18,
+      "standard_cost": 2450,
+      "standard_selling_price": 3890,
+      "serial_tracking_enabled": 1,
+      "warranty_tracking_enabled": 1,
+      "is_purchasable": 1,
+      "is_manufacturable": 1,
+      "is_saleable": 1,
+      "family_code": "FAM-IOT-SEN",
+      "category_path": [
+        "IoT and Electronics",
+        "Finished Devices",
+        "Sensor Nodes"
+      ],
+      "serial_prefix": "CLIM2607",
+      "attrs": {
+        "Model": "CN-TH-01",
+        "Sensor Type": "Temperature and Humidity",
+        "Measurement Range": "-40 to 85 C / 0-100 %RH",
+        "Wireless Technology": "LoRa",
+        "Communication Protocol": "LoRaWAN",
+        "Manufacturer": "Artic Fox Systems"
+      },
+      "dims": {
+        "length_cm": 9,
+        "width_cm": 6,
+        "height_cm": 3.5,
+        "weight_kg": 0.12
+      },
+      "description": "Battery-powered LoRaWAN temperature and humidity node."
+    },
+    {
+      "item_code": "IOT-EM-3PH-0001",
+      "sku": "IOT-EM-3PH-0001",
+      "item_name": "VoltGuard Three-Phase Energy Monitor",
+      "item_type": "finished_goods",
+      "supply_policy": "make_or_buy",
+      "uom": "PCS",
+      "opening_qty": 8,
+      "standard_cost": 11200,
+      "standard_selling_price": 16900,
+      "serial_tracking_enabled": 1,
+      "warranty_tracking_enabled": 1,
+      "is_purchasable": 1,
+      "is_manufacturable": 1,
+      "is_saleable": 1,
+      "family_code": "FAM-IOT-EM",
+      "category_path": [
+        "IoT and Electronics",
+        "Finished Devices",
+        "Energy Monitoring"
+      ],
+      "serial_prefix": "VGRD2607",
+      "attrs": {
+        "Model": "VG-3PH-EM",
+        "Sensor Type": "Energy Metering",
+        "Supply Voltage": "230/415 V AC",
+        "Communication Protocol": "Modbus RTU / MQTT",
+        "Manufacturer": "Artic Fox Systems"
+      },
+      "dims": {
+        "length_cm": 12,
+        "width_cm": 9,
+        "height_cm": 7,
+        "weight_kg": 0.45
+      },
+      "description": "DIN-rail three-phase energy monitoring unit."
+    },
+    {
+      "item_code": "IOT-WL-DET-0001",
+      "sku": "IOT-WL-DET-0001",
+      "item_name": "AquaWatch Water-Leak Detection Node",
+      "item_type": "finished_goods",
+      "supply_policy": "make_or_buy",
+      "uom": "PCS",
+      "opening_qty": 15,
+      "standard_cost": 1680,
+      "standard_selling_price": 2590,
+      "serial_tracking_enabled": 1,
+      "warranty_tracking_enabled": 1,
+      "is_purchasable": 1,
+      "is_manufacturable": 1,
+      "is_saleable": 1,
+      "family_code": "FAM-IOT-WL",
+      "category_path": [
+        "IoT and Electronics",
+        "Finished Devices",
+        "Sensor Nodes"
+      ],
+      "serial_prefix": "AQWT2607",
+      "attrs": {
+        "Model": "AW-WL-01",
+        "Sensor Type": "Water Leak",
+        "Wireless Technology": "LoRa",
+        "IP Rating": "IP68",
+        "Manufacturer": "Artic Fox Systems"
+      },
+      "description": "Floor-probe water leak detection node for plant rooms."
+    },
+    {
+      "item_code": "IOT-AC-IND-0001",
+      "sku": "IOT-AC-IND-0001",
+      "item_name": "SecureEntry Industrial Access Controller",
+      "item_type": "finished_goods",
+      "supply_policy": "make_or_buy",
+      "uom": "PCS",
+      "opening_qty": 6,
+      "standard_cost": 9800,
+      "standard_selling_price": 14900,
+      "serial_tracking_enabled": 1,
+      "warranty_tracking_enabled": 1,
+      "is_purchasable": 1,
+      "is_manufacturable": 1,
+      "is_saleable": 1,
+      "family_code": "FAM-IOT-AC",
+      "category_path": [
+        "IoT and Electronics",
+        "Finished Devices",
+        "Access Control"
+      ],
+      "serial_prefix": "SEAC2607",
+      "attrs": {
+        "Model": "SE-AC-IND",
+        "Interface": "Wiegand / OSDP",
+        "Supply Voltage": "12-24 V DC",
+        "IP Rating": "IP54",
+        "Manufacturer": "Artic Fox Systems"
+      },
+      "description": "Industrial door and gate access controller."
+    },
+    {
+      "item_code": "IOT-GW-CELL-0001",
+      "sku": "IOT-GW-CELL-0001",
+      "item_name": "CellLink Equipment Monitoring Gateway",
+      "item_type": "finished_goods",
+      "supply_policy": "make_or_buy",
+      "uom": "PCS",
+      "opening_qty": 7,
+      "standard_cost": 21400,
+      "standard_selling_price": 32900,
+      "serial_tracking_enabled": 1,
+      "warranty_tracking_enabled": 1,
+      "is_purchasable": 1,
+      "is_manufacturable": 1,
+      "is_saleable": 1,
+      "family_code": "FAM-IOT-CGW",
+      "category_path": [
+        "IoT and Electronics",
+        "Finished Devices",
+        "Gateways"
+      ],
+      "serial_prefix": "CLNK2607",
+      "attrs": {
+        "Model": "CL-EQ-GW",
+        "Cellular Technology": "LTE Cat-M1 / NB-IoT",
+        "Communication Protocol": "MQTT",
+        "Manufacturer": "Artic Fox Systems"
+      },
+      "description": "Cellular gateway for remote equipment monitoring."
+    },
+    {
+      "item_code": "IOT-RT-SENS-0001",
+      "sku": "IOT-RT-SENS-0001",
+      "item_name": "MotionPulse Equipment Runtime Sensor",
+      "item_type": "finished_goods",
+      "supply_policy": "make_or_buy",
+      "uom": "PCS",
+      "opening_qty": 20,
+      "standard_cost": 1320,
+      "standard_selling_price": 2100,
+      "serial_tracking_enabled": 1,
+      "warranty_tracking_enabled": 1,
+      "is_purchasable": 1,
+      "is_manufacturable": 1,
+      "is_saleable": 1,
+      "family_code": "FAM-IOT-RT",
+      "category_path": [
+        "IoT and Electronics",
+        "Finished Devices",
+        "Sensor Nodes"
+      ],
+      "serial_prefix": "MPRS2607",
+      "attrs": {
+        "Model": "MP-RT-01",
+        "Sensor Type": "Vibration / Runtime",
+        "Wireless Technology": "BLE",
+        "Manufacturer": "Artic Fox Systems"
+      },
+      "description": "Clamp-on runtime and vibration sensor for rotating equipment."
+    }
+  ],
+  "assemblies": [
+    {
+      "item_code": "PCB-GW-LORA-0001",
+      "sku": "PCB-GW-LORA-0001",
+      "item_name": "LoRaWAN Gateway Control PCB Assembly",
+      "item_type": "semi_finished",
+      "supply_policy": "make",
+      "uom": "PCS",
+      "opening_qty": 30,
+      "standard_cost": 4200,
+      "batch_tracking_enabled": 1,
+      "is_manufacturable": 1,
+      "is_purchasable": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Assemblies",
+        "PCB Assemblies"
+      ],
+      "description": "Assembled and programmed control PCB for LoRaWAN gateway."
+    },
+    {
+      "item_code": "PCB-SEN-TH-0001",
+      "sku": "PCB-SEN-TH-0001",
+      "item_name": "Sensor Node PCB Assembly",
+      "item_type": "semi_finished",
+      "supply_policy": "make",
+      "uom": "PCS",
+      "opening_qty": 40,
+      "standard_cost": 980,
+      "batch_tracking_enabled": 1,
+      "is_manufacturable": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Assemblies",
+        "PCB Assemblies"
+      ],
+      "description": "TH sensor node PCB assembly."
+    },
+    {
+      "item_code": "PCB-EM-3PH-0001",
+      "sku": "PCB-EM-3PH-0001",
+      "item_name": "Energy Monitor PCB Assembly",
+      "item_type": "semi_finished",
+      "supply_policy": "make",
+      "uom": "PCS",
+      "opening_qty": 20,
+      "standard_cost": 3100,
+      "batch_tracking_enabled": 1,
+      "is_manufacturable": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Assemblies",
+        "PCB Assemblies"
+      ],
+      "description": "Three-phase energy monitor PCB assembly."
+    },
+    {
+      "item_code": "PCB-TAG-BLE-0001",
+      "sku": "PCB-TAG-BLE-0001",
+      "item_name": "BLE Tracker PCB Assembly",
+      "item_type": "semi_finished",
+      "supply_policy": "make",
+      "uom": "PCS",
+      "opening_qty": 50,
+      "standard_cost": 310,
+      "batch_tracking_enabled": 1,
+      "is_manufacturable": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Assemblies",
+        "PCB Assemblies"
+      ],
+      "description": "BLE asset tag PCB assembly."
+    },
+    {
+      "item_code": "PCB-GW-CELL-0001",
+      "sku": "PCB-GW-CELL-0001",
+      "item_name": "Cellular Gateway PCB Assembly",
+      "item_type": "semi_finished",
+      "supply_policy": "make",
+      "uom": "PCS",
+      "opening_qty": 15,
+      "standard_cost": 5600,
+      "batch_tracking_enabled": 1,
+      "is_manufacturable": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Assemblies",
+        "PCB Assemblies"
+      ],
+      "description": "Cellular equipment gateway PCB assembly."
+    },
+    {
+      "item_code": "ASM-ANT-HAR-0001",
+      "sku": "ASM-ANT-HAR-0001",
+      "item_name": "Antenna Harness Assembly",
+      "item_type": "semi_finished",
+      "supply_policy": "make",
+      "uom": "PCS",
+      "opening_qty": 35,
+      "standard_cost": 180,
+      "is_manufacturable": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Assemblies",
+        "Harness Assemblies"
+      ],
+      "description": "Pre-terminated antenna harness for gateway products."
+    },
+    {
+      "item_code": "ASM-ENC-ABS-0001",
+      "sku": "ASM-ENC-ABS-0001",
+      "item_name": "Enclosure Assembly",
+      "item_type": "semi_finished",
+      "supply_policy": "make",
+      "uom": "PCS",
+      "opening_qty": 28,
+      "standard_cost": 420,
+      "is_manufacturable": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Assemblies",
+        "Enclosure Assemblies"
+      ],
+      "description": "Assembled ABS enclosure with gasket and mounts."
+    },
+    {
+      "item_code": "ASM-PWR-IN-0001",
+      "sku": "ASM-PWR-IN-0001",
+      "item_name": "Power Input Harness",
+      "item_type": "semi_finished",
+      "supply_policy": "make",
+      "uom": "PCS",
+      "opening_qty": 40,
+      "standard_cost": 95,
+      "is_manufacturable": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Assemblies",
+        "Harness Assemblies"
+      ],
+      "description": "12 V DC power input harness with fuse."
+    },
+    {
+      "item_code": "ASM-BAT-PACK-0001",
+      "sku": "ASM-BAT-PACK-0001",
+      "item_name": "Battery Pack Assembly",
+      "item_type": "semi_finished",
+      "supply_policy": "make",
+      "uom": "PCS",
+      "opening_qty": 45,
+      "standard_cost": 260,
+      "batch_tracking_enabled": 1,
+      "expiry_tracking_enabled": 1,
+      "is_manufacturable": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Batteries and Power"
+      ],
+      "description": "3.7 V Li-ion battery pack with protection PCB."
+    }
+  ],
+  "components": [
+    {
+      "item_code": "CMP-MCU-ESP32S3-001",
+      "sku": "CMP-MCU-ESP32S3-001",
+      "item_name": "ESP32-S3-WROOM Module",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 120,
+      "standard_cost": 1850,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Microcontrollers"
+      ],
+      "description": "ESP32-S3-WROOM Module for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-MCU-STM32-001",
+      "sku": "CMP-MCU-STM32-001",
+      "item_name": "STM32 Microcontroller",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 200,
+      "standard_cost": 420,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Microcontrollers"
+      ],
+      "description": "STM32 Microcontroller for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-RAD-SX1262-001",
+      "sku": "CMP-RAD-SX1262-001",
+      "item_name": "SX1262 LoRa Radio Module",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 150,
+      "standard_cost": 980,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Communication Modules"
+      ],
+      "description": "SX1262 LoRa Radio Module for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-CELL-BG95-001",
+      "sku": "CMP-CELL-BG95-001",
+      "item_name": "BG95 Cellular Module",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 80,
+      "standard_cost": 2650,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Communication Modules"
+      ],
+      "description": "BG95 Cellular Module for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-SEN-SHT40-001",
+      "sku": "CMP-SEN-SHT40-001",
+      "item_name": "SHT40 Temperature and Humidity Sensor",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 300,
+      "standard_cost": 210,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Sensors"
+      ],
+      "description": "SHT40 Temperature and Humidity Sensor for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-SEN-ACC3-001",
+      "sku": "CMP-SEN-ACC3-001",
+      "item_name": "Three-Axis Accelerometer",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 250,
+      "standard_cost": 95,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Sensors"
+      ],
+      "description": "Three-Axis Accelerometer for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-CT-3PH-001",
+      "sku": "CMP-CT-3PH-001",
+      "item_name": "Current Transformer",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 100,
+      "standard_cost": 340,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Sensors"
+      ],
+      "description": "Current Transformer for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-IC-ENERGY-001",
+      "sku": "CMP-IC-ENERGY-001",
+      "item_name": "Energy Metering IC",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 120,
+      "standard_cost": 560,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Power Components"
+      ],
+      "description": "Energy Metering IC for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-ANT-BLE-001",
+      "sku": "CMP-ANT-BLE-001",
+      "item_name": "BLE Antenna",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 200,
+      "standard_cost": 45,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Antennas"
+      ],
+      "description": "BLE Antenna for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-ANT-LORA-001",
+      "sku": "CMP-ANT-LORA-001",
+      "item_name": "LoRa Antenna",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 180,
+      "standard_cost": 120,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Antennas"
+      ],
+      "description": "LoRa Antenna for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-ANT-LTE-001",
+      "sku": "CMP-ANT-LTE-001",
+      "item_name": "LTE Antenna",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 100,
+      "standard_cost": 160,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Antennas"
+      ],
+      "description": "LTE Antenna for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-PCB-FR4-4L-001",
+      "sku": "CMP-PCB-FR4-4L-001",
+      "item_name": "FR-4 Four-Layer Bare PCB",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 90,
+      "standard_cost": 380,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Bare PCBs"
+      ],
+      "description": "FR-4 Four-Layer Bare PCB for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-ENC-ABS-001",
+      "sku": "CMP-ENC-ABS-001",
+      "item_name": "ABS Enclosure",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 80,
+      "standard_cost": 220,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Mechanical Components",
+        "Enclosures"
+      ],
+      "description": "ABS Enclosure for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-ENC-PC-001",
+      "sku": "CMP-ENC-PC-001",
+      "item_name": "Polycarbonate Enclosure",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 60,
+      "standard_cost": 310,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Mechanical Components",
+        "Enclosures"
+      ],
+      "description": "Polycarbonate Enclosure for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-ENC-DIN-001",
+      "sku": "CMP-ENC-DIN-001",
+      "item_name": "DIN-Rail Enclosure",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 70,
+      "standard_cost": 275,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Mechanical Components",
+        "Enclosures"
+      ],
+      "description": "DIN-Rail Enclosure for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-CON-USBC-001",
+      "sku": "CMP-CON-USBC-001",
+      "item_name": "USB-C Connector",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 400,
+      "standard_cost": 28,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Connectors"
+      ],
+      "description": "USB-C Connector for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-CON-TERM-001",
+      "sku": "CMP-CON-TERM-001",
+      "item_name": "Terminal Block",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 500,
+      "standard_cost": 18,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Connectors"
+      ],
+      "description": "Terminal Block for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-CON-JST-001",
+      "sku": "CMP-CON-JST-001",
+      "item_name": "JST Connector",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 500,
+      "standard_cost": 12,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Connectors"
+      ],
+      "description": "JST Connector for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-PSU-12V2A-001",
+      "sku": "CMP-PSU-12V2A-001",
+      "item_name": "12 V 2 A Power Supply",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 90,
+      "standard_cost": 480,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Electronic Components",
+        "Power Components"
+      ],
+      "description": "12 V 2 A Power Supply for IoT manufacturing."
+    },
+    {
+      "item_code": "BAT-LIION-37-001",
+      "sku": "BAT-LIION-37-001",
+      "item_name": "3.7 V Lithium-Ion Battery",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 200,
+      "standard_cost": 95,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Batteries and Power"
+      ],
+      "description": "3.7 V Lithium-Ion Battery for IoT manufacturing.",
+      "expiry_tracking_enabled": 1
+    },
+    {
+      "item_code": "BAT-CR2477-001",
+      "sku": "BAT-CR2477-001",
+      "item_name": "CR2477 Lithium Battery",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 300,
+      "standard_cost": 35,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Batteries and Power"
+      ],
+      "description": "CR2477 Lithium Battery for IoT manufacturing.",
+      "expiry_tracking_enabled": 1
+    },
+    {
+      "item_code": "CMP-SCR-SS-001",
+      "sku": "CMP-SCR-SS-001",
+      "item_name": "Stainless-Steel Mounting Screws",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 1000,
+      "standard_cost": 2.5,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Mechanical Components",
+        "Fasteners"
+      ],
+      "description": "Stainless-Steel Mounting Screws for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-GSK-SIL-001",
+      "sku": "CMP-GSK-SIL-001",
+      "item_name": "Silicone Gasket",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 200,
+      "standard_cost": 45,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Mechanical Components",
+        "Gaskets"
+      ],
+      "description": "Silicone Gasket for IoT manufacturing."
+    },
+    {
+      "item_code": "CMP-THP-PAD-001",
+      "sku": "CMP-THP-PAD-001",
+      "item_name": "Thermal Pad",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 300,
+      "standard_cost": 15,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Mechanical Components",
+        "Mounting Hardware"
+      ],
+      "description": "Thermal Pad for IoT manufacturing."
+    },
+    {
+      "item_code": "PKG-LBL-PROD-001",
+      "sku": "PKG-LBL-PROD-001",
+      "item_name": "Product Label",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 1000,
+      "standard_cost": 3.5,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Product Packaging"
+      ],
+      "description": "Product Label for IoT manufacturing."
+    },
+    {
+      "item_code": "PKG-LBL-SER-001",
+      "sku": "PKG-LBL-SER-001",
+      "item_name": "Serial-Number Label",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 1000,
+      "standard_cost": 2.8,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Product Packaging"
+      ],
+      "description": "Serial-Number Label for IoT manufacturing."
+    },
+    {
+      "item_code": "PKG-DOC-UG-001",
+      "sku": "PKG-DOC-UG-001",
+      "item_name": "User Guide",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 500,
+      "standard_cost": 8.0,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Product Packaging"
+      ],
+      "description": "User Guide for IoT manufacturing."
+    },
+    {
+      "item_code": "PKG-CTN-CORR-001",
+      "sku": "PKG-CTN-CORR-001",
+      "item_name": "Corrugated Shipping Carton",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 300,
+      "standard_cost": 22.0,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Product Packaging"
+      ],
+      "description": "Corrugated Shipping Carton for IoT manufacturing."
+    },
+    {
+      "item_code": "PKG-BAG-ESD-001",
+      "sku": "PKG-BAG-ESD-001",
+      "item_name": "Anti-Static Bag",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 800,
+      "standard_cost": 4.5,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Product Packaging"
+      ],
+      "description": "Anti-Static Bag for IoT manufacturing."
+    },
+    {
+      "item_code": "PKG-POUCH-BB-001",
+      "sku": "PKG-POUCH-BB-001",
+      "item_name": "Bubble Pouch",
+      "item_type": "raw_material",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 600,
+      "standard_cost": 6.0,
+      "is_purchasable": 1,
+      "is_manufacturable": 0,
+      "is_saleable": 0,
+      "batch_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Product Packaging"
+      ],
+      "description": "Bubble Pouch for IoT manufacturing."
+    }
+  ],
+  "consumables": [
+    {
+      "item_code": "CON-SOLDER-WIRE-001",
+      "sku": "CON-SOLDER-WIRE-001",
+      "item_name": "Solder Wire",
+      "item_type": "consumable",
+      "supply_policy": "buy",
+      "uom": "KG",
+      "opening_qty": 40,
+      "standard_cost": 120,
+      "is_purchasable": 1,
+      "batch_tracking_enabled": 1,
+      "expiry_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Production Consumables"
+      ],
+      "description": "Solder Wire for production and service."
+    },
+    {
+      "item_code": "CON-SOLDER-PASTE-001",
+      "sku": "CON-SOLDER-PASTE-001",
+      "item_name": "Solder Paste",
+      "item_type": "consumable",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 25,
+      "standard_cost": 85,
+      "is_purchasable": 1,
+      "batch_tracking_enabled": 1,
+      "expiry_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Production Consumables"
+      ],
+      "description": "Solder Paste for production and service."
+    },
+    {
+      "item_code": "CON-IPA-001",
+      "sku": "CON-IPA-001",
+      "item_name": "Isopropyl Alcohol",
+      "item_type": "consumable",
+      "supply_policy": "buy",
+      "uom": "LTR",
+      "opening_qty": 30,
+      "standard_cost": 45,
+      "is_purchasable": 1,
+      "batch_tracking_enabled": 1,
+      "expiry_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Production Consumables"
+      ],
+      "description": "Isopropyl Alcohol for production and service."
+    },
+    {
+      "item_code": "CON-COAT-CONF-001",
+      "sku": "CON-COAT-CONF-001",
+      "item_name": "Conformal Coating",
+      "item_type": "consumable",
+      "supply_policy": "buy",
+      "uom": "LTR",
+      "opening_qty": 20,
+      "standard_cost": 120,
+      "is_purchasable": 1,
+      "batch_tracking_enabled": 1,
+      "expiry_tracking_enabled": 1,
+      "category_path": [
+        "IoT and Electronics",
+        "Production Consumables"
+      ],
+      "description": "Conformal Coating for production and service."
+    },
+    {
+      "item_code": "CON-HS-SLEEVE-001",
+      "sku": "CON-HS-SLEEVE-001",
+      "item_name": "Heat-Shrink Sleeve",
+      "item_type": "consumable",
+      "supply_policy": "buy",
+      "uom": "ROLL",
+      "opening_qty": 50,
+      "standard_cost": 25,
+      "is_purchasable": 1,
+      "batch_tracking_enabled": 1,
+      "expiry_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Production Consumables"
+      ],
+      "description": "Heat-Shrink Sleeve for production and service."
+    },
+    {
+      "item_code": "CON-CABLE-TIE-001",
+      "sku": "CON-CABLE-TIE-001",
+      "item_name": "Cable Tie",
+      "item_type": "consumable",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 100,
+      "standard_cost": 8,
+      "is_purchasable": 1,
+      "batch_tracking_enabled": 1,
+      "expiry_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Production Consumables"
+      ],
+      "description": "Cable Tie for production and service."
+    },
+    {
+      "item_code": "SPR-ANT-REPL-001",
+      "sku": "SPR-ANT-REPL-001",
+      "item_name": "Replacement Antenna",
+      "item_type": "spare_part",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 40,
+      "standard_cost": 95,
+      "is_purchasable": 1,
+      "batch_tracking_enabled": 0,
+      "expiry_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Service Spares"
+      ],
+      "description": "Replacement Antenna for production and service."
+    },
+    {
+      "item_code": "SPR-PSU-REPL-001",
+      "sku": "SPR-PSU-REPL-001",
+      "item_name": "Replacement Power Adapter",
+      "item_type": "spare_part",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 25,
+      "standard_cost": 380,
+      "is_purchasable": 1,
+      "batch_tracking_enabled": 0,
+      "expiry_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Service Spares"
+      ],
+      "description": "Replacement Power Adapter for production and service."
+    },
+    {
+      "item_code": "SPR-ENC-COVER-001",
+      "sku": "SPR-ENC-COVER-001",
+      "item_name": "Replacement Enclosure Cover",
+      "item_type": "spare_part",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 30,
+      "standard_cost": 110,
+      "is_purchasable": 1,
+      "batch_tracking_enabled": 0,
+      "expiry_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Service Spares"
+      ],
+      "description": "Replacement Enclosure Cover for production and service."
+    },
+    {
+      "item_code": "SPR-GSK-REPL-001",
+      "sku": "SPR-GSK-REPL-001",
+      "item_name": "Replacement Gasket",
+      "item_type": "spare_part",
+      "supply_policy": "buy",
+      "uom": "PCS",
+      "opening_qty": 40,
+      "standard_cost": 35,
+      "is_purchasable": 1,
+      "batch_tracking_enabled": 0,
+      "expiry_tracking_enabled": 0,
+      "category_path": [
+        "IoT and Electronics",
+        "Service Spares"
+      ],
+      "description": "Replacement Gasket for production and service."
+    }
+  ],
+  "boms": [
+    {
+      "bom_code": "BOM-IOT-GW-LORA-0001",
+      "bom_name": "AstraSense LoRaWAN Gateway BOM",
+      "output_item_code": "IOT-GW-LORA-0001",
+      "lines": [
+        [
+          "PCB-GW-LORA-0001",
+          1
+        ],
+        [
+          "CMP-ENC-ABS-001",
+          1
+        ],
+        [
+          "CMP-ANT-LORA-001",
+          1
+        ],
+        [
+          "CMP-PSU-12V2A-001",
+          1
+        ],
+        [
+          "CMP-GSK-SIL-001",
+          1
+        ],
+        [
+          "PKG-LBL-PROD-001",
+          1
+        ],
+        [
+          "PKG-LBL-SER-001",
+          1
+        ],
+        [
+          "PKG-DOC-UG-001",
+          1
+        ],
+        [
+          "PKG-CTN-CORR-001",
+          1
+        ]
+      ]
+    },
+    {
+      "bom_code": "BOM-PCB-GW-LORA-0001",
+      "bom_name": "Gateway Control PCB Assembly BOM",
+      "output_item_code": "PCB-GW-LORA-0001",
+      "lines": [
+        [
+          "CMP-PCB-FR4-4L-001",
+          1
+        ],
+        [
+          "CMP-MCU-ESP32S3-001",
+          1
+        ],
+        [
+          "CMP-RAD-SX1262-001",
+          1
+        ],
+        [
+          "CMP-CON-TERM-001",
+          2
+        ],
+        [
+          "CMP-CON-USBC-001",
+          1
+        ]
+      ]
+    },
+    {
+      "bom_code": "BOM-IOT-SEN-TH-0001",
+      "bom_name": "ClimateNode TH Sensor BOM",
+      "output_item_code": "IOT-SEN-TH-0001",
+      "lines": [
+        [
+          "PCB-SEN-TH-0001",
+          1
+        ],
+        [
+          "CMP-ENC-PC-001",
+          1
+        ],
+        [
+          "CMP-ANT-LORA-001",
+          1
+        ],
+        [
+          "BAT-LIION-37-001",
+          1
+        ],
+        [
+          "PKG-LBL-PROD-001",
+          1
+        ],
+        [
+          "PKG-BAG-ESD-001",
+          1
+        ]
+      ]
+    },
+    {
+      "bom_code": "BOM-PCB-SEN-TH-0001",
+      "bom_name": "Sensor Node PCB BOM",
+      "output_item_code": "PCB-SEN-TH-0001",
+      "lines": [
+        [
+          "CMP-PCB-FR4-4L-001",
+          1
+        ],
+        [
+          "CMP-MCU-ESP32S3-001",
+          1
+        ],
+        [
+          "CMP-SEN-SHT40-001",
+          1
+        ],
+        [
+          "CMP-RAD-SX1262-001",
+          1
+        ],
+        [
+          "CMP-CON-JST-001",
+          2
+        ]
+      ]
+    },
+    {
+      "bom_code": "BOM-IOT-TAG-BLE-0001",
+      "bom_name": "EdgeTrack BLE Tag BOM",
+      "output_item_code": "IOT-TAG-BLE-0001",
+      "lines": [
+        [
+          "PCB-TAG-BLE-0001",
+          1
+        ],
+        [
+          "BAT-CR2477-001",
+          1
+        ],
+        [
+          "CMP-ANT-BLE-001",
+          1
+        ],
+        [
+          "PKG-LBL-SER-001",
+          1
+        ],
+        [
+          "PKG-POUCH-BB-001",
+          1
+        ]
+      ]
+    },
+    {
+      "bom_code": "BOM-PCB-TAG-BLE-0001",
+      "bom_name": "BLE Tracker PCB BOM",
+      "output_item_code": "PCB-TAG-BLE-0001",
+      "lines": [
+        [
+          "CMP-PCB-FR4-4L-001",
+          1
+        ],
+        [
+          "CMP-MCU-ESP32S3-001",
+          1
+        ],
+        [
+          "CMP-SEN-ACC3-001",
+          1
+        ],
+        [
+          "CMP-ANT-BLE-001",
+          1
+        ]
+      ]
+    }
+  ]
+}

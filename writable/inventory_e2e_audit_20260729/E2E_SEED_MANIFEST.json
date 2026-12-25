@@ -1,0 +1,84 @@
+{
+    "batch": "E2E-INV-20260729",
+    "brand_id": 1,
+    "branch_id": 2,
+    "warehouse_id": 1,
+    "locations": {
+        "receiving": 22,
+        "picking": 23,
+        "quarantine": 24,
+        "finished_goods": 25
+    },
+    "items": {
+        "E2E-FG-BLDC": 14,
+        "E2E-SF-MCA": 15,
+        "E2E-RM-PCB": 16,
+        "E2E-RM-STATOR": 17,
+        "E2E-RM-ROTOR": 18,
+        "E2E-RM-HOUSING": 19,
+        "E2E-RM-BEARING": 20,
+        "E2E-RM-HARNESS": 21,
+        "E2E-CN-FASTENER": 22,
+        "E2E-CN-TAPE": 23,
+        "E2E-PK-CARTON": 24,
+        "E2E-PK-FOAM": 25
+    },
+    "records": [
+        {
+            "table": "inventory_stock_vouchers",
+            "id": 91,
+            "code": "E2E-FG-BLDC@5",
+            "scenario": "seed-opening",
+            "batch": "E2E-INV-20260729"
+        },
+        {
+            "table": "inventory_stock_vouchers",
+            "id": 92,
+            "code": "E2E-RM-PCB@20",
+            "scenario": "seed-opening",
+            "batch": "E2E-INV-20260729"
+        },
+        {
+            "table": "inventory_stock_vouchers",
+            "id": 93,
+            "code": "E2E-RM-STATOR@10",
+            "scenario": "seed-opening",
+            "batch": "E2E-INV-20260729"
+        },
+        {
+            "table": "inventory_stock_vouchers",
+            "id": 94,
+            "code": "E2E-RM-ROTOR@3",
+            "scenario": "seed-opening",
+            "batch": "E2E-INV-20260729"
+        },
+        {
+            "table": "inventory_stock_vouchers",
+            "id": 95,
+            "code": "E2E-RM-HOUSING@10",
+            "scenario": "seed-opening",
+            "batch": "E2E-INV-20260729"
+        },
+        {
+            "table": "inventory_stock_vouchers",
+            "id": 96,
+            "code": "E2E-RM-HARNESS@15",
+            "scenario": "seed-opening",
+            "batch": "E2E-INV-20260729"
+        },
+        {
+            "table": "inventory_stock_vouchers",
+            "id": 97,
+            "code": "E2E-CN-FASTENER@50",
+            "scenario": "seed-opening",
+            "batch": "E2E-INV-20260729"
+        },
+        {
+            "table": "inventory_stock_vouchers",
+            "id": 98,
+            "code": "E2E-CN-TAPE@40",
+            "scenario": "seed-opening",
+            "batch": "E2E-INV-20260729"
+        }
+    ]
+}

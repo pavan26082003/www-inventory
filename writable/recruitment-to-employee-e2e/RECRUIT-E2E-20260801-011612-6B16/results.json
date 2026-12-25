@@ -1,0 +1,127 @@
+{
+    "run_key": "RECRUIT-E2E-20260801-011612-6B16",
+    "generated_at": "2026-08-01T01:16:14-05:00",
+    "php_version": "8.2.31",
+    "database": "hrms_db",
+    "counts": {
+        "PASS": 8,
+        "FAIL": 1,
+        "NOT_RUN": 0,
+        "NOT_APPLICABLE": 0
+    },
+    "fatal": "App\\Services\\HRMS\\Recruitment\\OfferValidationException: Please correct the highlighted fields.",
+    "cleanup_errors": [],
+    "ids": {
+        "actor": 406,
+        "factor": 0,
+        "request": 61,
+        "job": 62,
+        "second_job": 63,
+        "candidate": 94,
+        "application": 118,
+        "second_application": 119,
+        "cancelled_interview": 60,
+        "interview": 61,
+        "main_offer": 0,
+        "rejected_offer": 0,
+        "handoff": 0,
+        "onboarding": 0,
+        "employee": 0,
+        "custom_ack_template": 0
+    },
+    "results": [
+        {
+            "case": "WORKFORCE_AUTHORITY",
+            "status": "PASS",
+            "message": "The configured authority was used without cutover.",
+            "evidence": {
+                "authority": "legacy_headcount"
+            }
+        },
+        {
+            "case": "FIXTURE_ACTOR",
+            "status": "PASS",
+            "message": "Created a non-login, safe-recipient Recruitment actor.",
+            "evidence": {
+                "actor_id": 406
+            }
+        },
+        {
+            "case": "HIRING_REQUEST_TO_JOB",
+            "status": "PASS",
+            "message": "Approved temporary demand converted idempotently to one open job.",
+            "evidence": {
+                "request_id": 61,
+                "job_id": 62
+            }
+        },
+        {
+            "case": "CANDIDATE_MULTIPLE_APPLICATIONS",
+            "status": "PASS",
+            "message": "One candidate master owns two job applications.",
+            "evidence": {
+                "candidate_id": 94,
+                "applications": [
+                    118,
+                    119
+                ]
+            }
+        },
+        {
+            "case": "INTERVIEW_WORKFLOW",
+            "status": "PASS",
+            "message": "Schedule, automatic communication, reschedule, cancellation, final scorecard and completion executed.",
+            "evidence": {
+                "interview_id": 61,
+                "mail_attempts": 14,
+                "retry_visible": false
+            }
+        },
+        {
+            "case": "EMAIL_DELIVERY_FAILURE_VISIBILITY",
+            "status": "PASS",
+            "message": "Safe .invalid recipients produced auditable communication attempts; no real recipient was used.",
+            "evidence": {
+                "attempts": 14
+            }
+        },
+        {
+            "case": "SELECTION_DECISION",
+            "status": "PASS",
+            "message": "Final selection used completed panel evidence.",
+            "evidence": []
+        },
+        {
+            "case": "HARNESS",
+            "status": "FAIL",
+            "message": "The controlled workflow stopped before completion.",
+            "evidence": {
+                "exception": "App\\Services\\HRMS\\Recruitment\\OfferValidationException: Please correct the highlighted fields.",
+                "trace": [
+                    "#0 C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\OfferWorkflowService.php(38): App\\Services\\HRMS\\Recruitment\\OfferWorkflowService->validatedDraftPayload()",
+                    "#1 C:\\Program Files\\Ampps\\www\\tests\\recruitment\\recruitment_to_employee_e2e\\run_recruitment_to_employee_e2e.php(206): App\\Services\\HRMS\\Recruitment\\OfferWorkflowService->create()",
+                    "#2 {main}"
+                ]
+            }
+        },
+        {
+            "case": "FIXTURE_CLEANUP",
+            "status": "PASS",
+            "message": "Guaranteed cleanup completed and searched participating identity/workflow stores.",
+            "evidence": {
+                "residual": {
+                    "hrms_candidates": 0,
+                    "hrms_users": 0,
+                    "hrms_jobs": 0,
+                    "hrms_requests": 0,
+                    "hrms_timeline": 0,
+                    "hrms_email_logs": 0,
+                    "hrms_communication_outbox": 0,
+                    "erp_users": 0,
+                    "factor_users": 0
+                },
+                "cleanup_errors": []
+            }
+        }
+    ]
+}

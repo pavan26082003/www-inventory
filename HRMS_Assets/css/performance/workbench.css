@@ -1,0 +1,70 @@
+.pv-outcome-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.pv-outcome-cell{display:grid;gap:3px}.pv-outcome-cell strong{font-size:13px}.pv-outcome-cell small{color:var(--ems-text-soft);font-size:11px;line-height:1.4}.pv-outcome-score{font-size:17px;font-weight:650}.pv-outcome-policy{display:grid;gap:4px;min-width:150px}.pv-outcome-policy small{color:var(--ems-text-soft);font-size:11px}.pv-outcome-table{min-width:1100px}.pv-outcome-table .pv-actions{flex-wrap:nowrap}.pv-outcome-note{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid var(--ems-border);border-radius:8px;background:var(--ems-surface-soft);font-size:12px;color:var(--ems-text-soft)}.pv-outcome-note svg{width:16px;min-width:16px;margin-top:1px}.pv-outcome-timeline{display:grid;gap:8px}.pv-outcome-timeline>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--ems-border)}.pv-outcome-timeline>div:last-child{border-bottom:0}.pv-outcome-timeline span{font-size:11px;color:var(--ems-text-soft)}.pv-outcome-timeline strong{font-size:12px}.pv-outcome-empty{padding:34px 18px;text-align:center;color:var(--ems-text-soft)}@media(max-width:900px){.pv-outcome-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-outcome-table .pv-actions{flex-wrap:wrap}}@media(max-width:560px){.pv-outcome-summary{grid-template-columns:1fr}.pv-outcome-timeline>div{grid-template-columns:1fr;gap:3px}}
+
+/* PMS Workbench V3: theme-aware full-width register and decision workflow. */
+.performance-v1 .pv-work-v3{display:grid;gap:13px;min-width:0}
+.performance-v1 .pv-work-v3>.pv-performance-hero{margin:0}
+.performance-v1 .pv-work-v3-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;min-width:0}
+.performance-v1 .pv-work-v3-stat{display:flex;gap:11px;align-items:center;min-height:104px;padding:15px;min-width:0}
+.performance-v1 .pv-work-v3-stat-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:8px;background:var(--pv-soft-accent);color:var(--pv-accent)}
+.performance-v1 .pv-work-v3-stat-icon svg{width:19px;height:19px}
+.performance-v1 .pv-work-v3-stat:nth-child(2) .pv-work-v3-stat-icon{background:var(--pv-soft-good);color:var(--pv-good)}
+.performance-v1 .pv-work-v3-stat:nth-child(3) .pv-work-v3-stat-icon{background:var(--pv-soft-warn);color:var(--pv-warn)}
+.performance-v1 .pv-work-v3-stat:nth-child(4) .pv-work-v3-stat-icon{background:var(--pv-soft-good);color:var(--pv-good)}
+.performance-v1 .pv-work-v3-stat>div{display:grid;gap:4px;min-width:0}
+.performance-v1 .pv-work-v3-stat>div span{font-size:12px;color:var(--ems-text-soft)}
+.performance-v1 .pv-work-v3-stat>div strong{font-size:24px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
+.performance-v1 .pv-work-v3-stat>div small{font-size:11px;line-height:1.35;color:var(--ems-text-soft)}
+.performance-v1 .pv-work-v3 .pv-work-filters{margin:0;gap:4px;padding:0;border-bottom:1px solid var(--ems-border);max-width:100%;overscroll-behavior-x:contain}
+.performance-v1 .pv-work-v3 .pv-work-filters button{font-size:12px;padding:11px 13px}
+.performance-v1 .pv-work-register{overflow:hidden;min-width:0}
+.performance-v1 .pv-work-register-head{padding:14px 16px;border-bottom:1px solid var(--ems-border);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.performance-v1 .pv-work-register-head h2{margin:0;font-size:15px;font-weight:650}
+.performance-v1 .pv-work-register-head p{font-size:11px;margin:4px 0 0;color:var(--ems-text-soft)}
+.performance-v1 .pv-work-register-head [data-work-result]{white-space:nowrap;font-size:11px}
+.performance-v1 .pv-work-v3 .pv-work-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 15px;margin:0;border-bottom:1px solid var(--ems-border)}
+.performance-v1 .pv-work-v3 .pv-work-search{flex:1 1 250px;max-width:460px}
+.performance-v1 .pv-work-v3 .pv-work-type{flex:0 1 225px}
+.performance-v1 .pv-work-v3 .pv-work-toolbar label{display:grid;gap:5px;min-width:0;color:var(--ems-text-soft);font-size:11px}
+.performance-v1 .pv-work-v3 .pv-work-toolbar .pv-input{min-height:36px;font-size:12px}
+.performance-v1 .pv-work-table-scroll{max-width:100%;max-height:min(63vh,680px);overflow:auto;overscroll-behavior:contain}
+.performance-v1 .pv-work-table{min-width:970px}
+.performance-v1 .pv-work-table thead{position:sticky;top:0;z-index:1}
+.performance-v1 .pv-work-table th,.performance-v1 .pv-work-table td{font-size:12px;padding:12px 14px;vertical-align:middle}
+.performance-v1 .pv-work-table td strong{display:block;font-size:12px;font-weight:600}
+.performance-v1 .pv-work-table td small{display:block;font-size:11px;line-height:1.4;color:var(--ems-text-soft);margin-top:3px;max-width:300px}
+.performance-v1 .pv-work-row-person{display:flex;align-items:center;gap:10px;color:var(--ems-text);text-decoration:none}
+.performance-v1 .pv-work-row-person:hover strong{color:var(--pv-accent)}
+.performance-v1 .pv-work-row-person .pv-work-avatar{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:8px}
+.performance-v1 .pv-work-v3 .pv-work-stage.is-blocked{background:var(--pv-soft-warn);color:var(--pv-warn)}
+.performance-v1 .pv-work-table .pv-work-col-date{white-space:nowrap;color:var(--ems-text-soft)}
+.performance-v1 .pv-work-table .pv-work-col-action{text-align:right;white-space:nowrap}
+.performance-v1 .pv-work-table .pv-work-col-action .pv-btn{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:5px 10px;text-decoration:none;font-size:11px}
+.performance-v1 .pv-work-table .pv-work-col-action svg{width:14px;height:14px}
+.performance-v1 .pv-work-v3-note{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ems-text-soft);line-height:1.5;margin:0}
+.performance-v1 .pv-work-v3-note svg{width:15px;height:15px;flex:0 0 15px;color:var(--pv-accent)}
+/* Detail page refinements: inline prerequisite checklist, no side panel. */
+.performance-v1 .pv-work-record.pv-work-v3{display:grid;gap:12px}
+.performance-v1 .pv-work-record.pv-work-v3>.pv-detail-page-head{margin:0}
+.performance-v1 .pv-work-record.pv-work-v3 .pv-work-steps{margin:0}
+.performance-v1 .pv-work-record.pv-work-v3 .pv-work-primary{margin:0;min-width:0;padding:16px;background:var(--ems-surface)}
+.performance-v1 .pv-work-record.pv-work-v3 .pv-work-primary h2{font-size:18px}
+.performance-v1 .pv-work-record.pv-work-v3 .pv-work-primary p{margin-top:4px;max-width:740px}
+.performance-v1 .pv-work-blocker-note{padding-top:8px;display:flex;gap:6px;align-items:flex-start;color:var(--pv-warn);font-size:11px}
+.performance-v1 .pv-work-blocker-note svg{width:15px;height:15px;flex:0 0 15px}
+.performance-v1 .pv-work-checklist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+.performance-v1 .pv-work-checklist>div{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--ems-border);border-radius:8px;background:var(--ems-surface);min-width:0}
+.performance-v1 .pv-work-checklist>div>span{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;border-radius:8px;background:var(--ems-surface-soft);color:var(--ems-text-soft)}
+.performance-v1 .pv-work-checklist>div>span.is-done{background:var(--pv-soft-good);color:var(--pv-good)}
+.performance-v1 .pv-work-checklist>div>span.is-pending{background:var(--pv-soft-warn);color:var(--pv-warn)}
+.performance-v1 .pv-work-checklist svg{width:16px;height:16px}
+.performance-v1 .pv-work-checklist>div div{min-width:0}
+.performance-v1 .pv-work-checklist strong,.performance-v1 .pv-work-checklist small{display:block;overflow-wrap:anywhere}
+.performance-v1 .pv-work-checklist strong{font-size:12px}
+.performance-v1 .pv-work-checklist small{font-size:11px;margin-top:4px;color:var(--ems-text-soft)}
+.performance-v1 .pv-work-record.pv-work-v3 .pv-work-record-grid{margin:0}
+.performance-v1 .pv-work-record.pv-work-v3 .pv-work-record-grid>section{min-width:0}
+.performance-v1 .pv-work-record.pv-work-v3>.pv-card{margin:0}
+.performance-v1 .pv-work-record.pv-work-v3 .pv-work-safety{margin:0}
+@media(max-width:1150px){.performance-v1 .pv-work-v3-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.performance-v1 .pv-work-checklist{grid-template-columns:1fr}}
+@media(max-width:720px){.performance-v1 .pv-work-v3-cards{grid-template-columns:1fr}.performance-v1 .pv-work-v3 .pv-work-toolbar{align-items:stretch}.performance-v1 .pv-work-v3 .pv-work-search,.performance-v1 .pv-work-v3 .pv-work-type{max-width:none;flex:1 1 100%}.performance-v1 .pv-work-record.pv-work-v3 .pv-work-primary{align-items:stretch;flex-direction:column}.performance-v1 .pv-work-v3 .pv-work-record-grid{grid-template-columns:1fr}}

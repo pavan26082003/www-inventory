@@ -1,0 +1,2409 @@
+{
+    "suite_id": "INV-E2E-EXT-20260730-ea122aaa",
+    "started_at": "2026-07-30T03:33:30-05:00",
+    "scenarios": {
+        "PARTIAL": {
+            "scenario": "PARTIAL",
+            "run_id": "INV-E2E-EXT-20260730-ea122aaa-PARTIAL",
+            "verdict": "PASS",
+            "error": null,
+            "cleanup_ok": true,
+            "remaining_total": 0,
+            "stock_stages": {
+                "after_stock_in": {
+                    "rows": [
+                        {
+                            "id": "55",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "60.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "60.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        55
+                    ],
+                    "quantity_on_hand": 60,
+                    "reserved_quantity": 0,
+                    "available_quantity": 60
+                },
+                "after_reserve": {
+                    "rows": [
+                        {
+                            "id": "55",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "60.0000",
+                            "reserved_quantity": "60.0000",
+                            "available_quantity": "0.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        55
+                    ],
+                    "quantity_on_hand": 60,
+                    "reserved_quantity": 60,
+                    "available_quantity": 0
+                },
+                "after_stock_out": {
+                    "rows": [
+                        {
+                            "id": "55",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "0.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "0.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        55
+                    ],
+                    "quantity_on_hand": 0,
+                    "reserved_quantity": 0,
+                    "available_quantity": 0
+                }
+            },
+            "key_ids": {
+                "request_id": 209,
+                "plan_id": 45,
+                "reservation_id": 49,
+                "dispatch_id": 32,
+                "dispatch_line_id": 31,
+                "stock_out_voucher_id": 165,
+                "gate_pass_id": 20,
+                "pod_id": 9
+            },
+            "notes": [
+                "Retry returned already_exists for fully linked 60",
+                "Retry returned already_exists for fully linked 60"
+            ],
+            "report_extra": []
+        },
+        "SHORTPICK": {
+            "scenario": "SHORTPICK",
+            "run_id": "INV-E2E-EXT-20260730-ea122aaa-SHORTPICK",
+            "verdict": "PASS",
+            "error": null,
+            "cleanup_ok": true,
+            "remaining_total": 0,
+            "stock_stages": {
+                "after_stock_in": {
+                    "rows": [
+                        {
+                            "id": "56",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "60.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "60.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        56
+                    ],
+                    "quantity_on_hand": 60,
+                    "reserved_quantity": 0,
+                    "available_quantity": 60
+                },
+                "after_reserve": {
+                    "rows": [
+                        {
+                            "id": "56",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "60.0000",
+                            "reserved_quantity": "60.0000",
+                            "available_quantity": "0.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        56
+                    ],
+                    "quantity_on_hand": 60,
+                    "reserved_quantity": 60,
+                    "available_quantity": 0
+                },
+                "after_stock_out": {
+                    "rows": [
+                        {
+                            "id": "56",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "5.0000",
+                            "reserved_quantity": "5.0000",
+                            "available_quantity": "0.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        56
+                    ],
+                    "quantity_on_hand": 5,
+                    "reserved_quantity": 5,
+                    "available_quantity": 0
+                }
+            },
+            "key_ids": {
+                "second_dispatch_id": 34,
+                "request_id": 210,
+                "dispatch_id": 33,
+                "stock_out_voucher_id": 167,
+                "short_pick_policy": "A_reservation_remains_open_outbound_link_released"
+            },
+            "notes": [
+                "Pack>picked blocked: Packed quantity cannot exceed picked quantity.",
+                "Short-pick policy: A_reservation_remains_open_outbound_link_released",
+                "Short-pick reason recorded on package notes: Physical count shortage during controlled E2E test",
+                "Second outbound 34 created for remaining 5 (not fully executed)",
+                "Pack>picked blocked: Packed quantity cannot exceed picked quantity.",
+                "Short-pick policy: A_reservation_remains_open_outbound_link_released",
+                "Short-pick reason recorded on package notes: Physical count shortage during controlled E2E test",
+                "Second outbound 34 created for remaining 5 (not fully executed)"
+            ],
+            "report_extra": []
+        },
+        "CANCEL": {
+            "scenario": "CANCEL",
+            "run_id": "INV-E2E-EXT-20260730-ea122aaa-CANCEL",
+            "verdict": "PASS",
+            "error": null,
+            "cleanup_ok": true,
+            "remaining_total": 0,
+            "stock_stages": {
+                "after_stock_in": {
+                    "rows": [
+                        {
+                            "id": "57",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "60.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "60.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        57
+                    ],
+                    "quantity_on_hand": 60,
+                    "reserved_quantity": 0,
+                    "available_quantity": 60
+                },
+                "after_reserve": {
+                    "rows": [
+                        {
+                            "id": "57",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "60.0000",
+                            "reserved_quantity": "60.0000",
+                            "available_quantity": "0.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        57
+                    ],
+                    "quantity_on_hand": 60,
+                    "reserved_quantity": 60,
+                    "available_quantity": 0
+                },
+                "after_cancel": {
+                    "rows": [
+                        {
+                            "id": "57",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "60.0000",
+                            "reserved_quantity": "60.0000",
+                            "available_quantity": "0.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        57
+                    ],
+                    "quantity_on_hand": 60,
+                    "reserved_quantity": 60,
+                    "available_quantity": 0
+                }
+            },
+            "key_ids": {
+                "request_id": 211,
+                "cancelled_dispatch_id": 35,
+                "replacement_dispatch_id": 36,
+                "replacement_alloc_open": 60
+            },
+            "notes": [
+                "Cancelled outbound stock-out blocked: The dispatch must be packed before stock-out.",
+                "Stopped after proving reservation reuse on replacement Outbound (no stock-out on replacement).",
+                "Cancelled outbound stock-out blocked: The dispatch must be packed before stock-out.",
+                "Stopped after proving reservation reuse on replacement Outbound (no stock-out on replacement)."
+            ],
+            "report_extra": []
+        },
+        "RETURN": {
+            "scenario": "RETURN",
+            "run_id": "INV-E2E-EXT-20260730-ea122aaa-RETURN",
+            "verdict": "PASS",
+            "error": null,
+            "cleanup_ok": true,
+            "remaining_total": 0,
+            "stock_stages": {
+                "after_stock_in": {
+                    "rows": [
+                        {
+                            "id": "58",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "60.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "60.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        58
+                    ],
+                    "quantity_on_hand": 60,
+                    "reserved_quantity": 0,
+                    "available_quantity": 60
+                },
+                "after_full_delivery": {
+                    "rows": [
+                        {
+                            "id": "58",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "0.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "0.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        58
+                    ],
+                    "quantity_on_hand": 0,
+                    "reserved_quantity": 0,
+                    "available_quantity": 0
+                },
+                "after_return_receipt": {
+                    "rows": [
+                        {
+                            "id": "58",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "10.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "10.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        58
+                    ],
+                    "quantity_on_hand": 10,
+                    "reserved_quantity": 0,
+                    "available_quantity": 10
+                }
+            },
+            "key_ids": {
+                "request_id": 212,
+                "dispatch_id": 37,
+                "return_id": 4,
+                "stock_out_voucher_id": 172,
+                "return_vouchers": [
+                    173
+                ]
+            },
+            "notes": [
+                "Request reopened: partially_fulfilled / partially_delivered",
+                "Request reopened: partially_fulfilled / partially_delivered"
+            ],
+            "report_extra": []
+        },
+        "CONCURRENCY": {
+            "scenario": "CONCURRENCY",
+            "run_id": "INV-E2E-EXT-20260730-ea122aaa-CONCURRENCY",
+            "verdict": "PASS",
+            "error": null,
+            "cleanup_ok": true,
+            "remaining_total": 0,
+            "stock_stages": {
+                "rep1_before": {
+                    "rows": [
+                        {
+                            "id": "59",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "100.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "100.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        59
+                    ],
+                    "quantity_on_hand": 100,
+                    "reserved_quantity": 0,
+                    "available_quantity": 100
+                },
+                "rep1_after": {
+                    "rows": [
+                        {
+                            "id": "59",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "100.0000",
+                            "reserved_quantity": "100.0000",
+                            "available_quantity": "0.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        59
+                    ],
+                    "quantity_on_hand": 100,
+                    "reserved_quantity": 100,
+                    "available_quantity": 0
+                },
+                "rep2_before": {
+                    "rows": [
+                        {
+                            "id": "59",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "100.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "100.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        59
+                    ],
+                    "quantity_on_hand": 100,
+                    "reserved_quantity": 0,
+                    "available_quantity": 100
+                },
+                "rep2_after": {
+                    "rows": [
+                        {
+                            "id": "59",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "100.0000",
+                            "reserved_quantity": "100.0000",
+                            "available_quantity": "0.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        59
+                    ],
+                    "quantity_on_hand": 100,
+                    "reserved_quantity": 100,
+                    "available_quantity": 0
+                },
+                "rep3_before": {
+                    "rows": [
+                        {
+                            "id": "59",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "100.0000",
+                            "reserved_quantity": "0.0000",
+                            "available_quantity": "100.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        59
+                    ],
+                    "quantity_on_hand": 100,
+                    "reserved_quantity": 0,
+                    "available_quantity": 100
+                },
+                "rep3_after": {
+                    "rows": [
+                        {
+                            "id": "59",
+                            "warehouse_id": "1",
+                            "location_id": "1",
+                            "quantity_on_hand": "100.0000",
+                            "reserved_quantity": "100.0000",
+                            "available_quantity": "0.0000",
+                            "status": "active"
+                        }
+                    ],
+                    "row_ids": [
+                        59
+                    ],
+                    "quantity_on_hand": 100,
+                    "reserved_quantity": 100,
+                    "available_quantity": 0
+                }
+            },
+            "key_ids": {
+                "concurrency_reps": [
+                    {
+                        "rep": 1,
+                        "request_a": 213,
+                        "request_b": 214,
+                        "reserved_a": 70,
+                        "reserved_b": 30,
+                        "balance_reserved": 100,
+                        "worker_a": {
+                            "request_id": 213,
+                            "pid": 14208,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 70,
+                            "started_at": "2026-07-30T03:33:34-05:00",
+                            "reservation_id": 53,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 70,
+                                "reservation_id": 53
+                            },
+                            "finished_at": "2026-07-30T03:33:35-05:00"
+                        },
+                        "worker_b": {
+                            "request_id": 214,
+                            "pid": 14196,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 30,
+                            "started_at": "2026-07-30T03:33:34-05:00",
+                            "reservation_id": 54,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 30,
+                                "reservation_id": 54
+                            },
+                            "finished_at": "2026-07-30T03:33:35-05:00"
+                        }
+                    },
+                    {
+                        "rep": 2,
+                        "request_a": 215,
+                        "request_b": 216,
+                        "reserved_a": 30,
+                        "reserved_b": 70,
+                        "balance_reserved": 100,
+                        "worker_a": {
+                            "request_id": 215,
+                            "pid": 5196,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 30,
+                            "started_at": "2026-07-30T03:33:35-05:00",
+                            "reservation_id": 56,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 30,
+                                "reservation_id": 56
+                            },
+                            "finished_at": "2026-07-30T03:33:36-05:00"
+                        },
+                        "worker_b": {
+                            "request_id": 216,
+                            "pid": 13352,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 70,
+                            "started_at": "2026-07-30T03:33:35-05:00",
+                            "reservation_id": 55,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 70,
+                                "reservation_id": 55
+                            },
+                            "finished_at": "2026-07-30T03:33:36-05:00"
+                        }
+                    },
+                    {
+                        "rep": 3,
+                        "request_a": 217,
+                        "request_b": 218,
+                        "reserved_a": 30,
+                        "reserved_b": 70,
+                        "balance_reserved": 100,
+                        "worker_a": {
+                            "request_id": 217,
+                            "pid": 10524,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 30,
+                            "started_at": "2026-07-30T03:33:36-05:00",
+                            "reservation_id": 58,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 30,
+                                "reservation_id": 58
+                            },
+                            "finished_at": "2026-07-30T03:33:37-05:00"
+                        },
+                        "worker_b": {
+                            "request_id": 218,
+                            "pid": 9516,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 70,
+                            "started_at": "2026-07-30T03:33:36-05:00",
+                            "reservation_id": 57,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 70,
+                                "reservation_id": 57
+                            },
+                            "finished_at": "2026-07-30T03:33:37-05:00"
+                        }
+                    }
+                ]
+            },
+            "notes": [
+                "Rep 1: A=70, B=30, balance_reserved=100",
+                "Rep 2: A=30, B=70, balance_reserved=100",
+                "Rep 3: A=30, B=70, balance_reserved=100",
+                "Rep 1: A=70, B=30, balance_reserved=100",
+                "Rep 2: A=30, B=70, balance_reserved=100",
+                "Rep 3: A=30, B=70, balance_reserved=100"
+            ],
+            "report_extra": {
+                "concurrency": [
+                    {
+                        "rep": 1,
+                        "request_a": 213,
+                        "request_b": 214,
+                        "reserved_a": 70,
+                        "reserved_b": 30,
+                        "balance_reserved": 100,
+                        "worker_a": {
+                            "request_id": 213,
+                            "pid": 14208,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 70,
+                            "started_at": "2026-07-30T03:33:34-05:00",
+                            "reservation_id": 53,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 70,
+                                "reservation_id": 53
+                            },
+                            "finished_at": "2026-07-30T03:33:35-05:00"
+                        },
+                        "worker_b": {
+                            "request_id": 214,
+                            "pid": 14196,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 30,
+                            "started_at": "2026-07-30T03:33:34-05:00",
+                            "reservation_id": 54,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 30,
+                                "reservation_id": 54
+                            },
+                            "finished_at": "2026-07-30T03:33:35-05:00"
+                        }
+                    },
+                    {
+                        "rep": 2,
+                        "request_a": 215,
+                        "request_b": 216,
+                        "reserved_a": 30,
+                        "reserved_b": 70,
+                        "balance_reserved": 100,
+                        "worker_a": {
+                            "request_id": 215,
+                            "pid": 5196,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 30,
+                            "started_at": "2026-07-30T03:33:35-05:00",
+                            "reservation_id": 56,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 30,
+                                "reservation_id": 56
+                            },
+                            "finished_at": "2026-07-30T03:33:36-05:00"
+                        },
+                        "worker_b": {
+                            "request_id": 216,
+                            "pid": 13352,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 70,
+                            "started_at": "2026-07-30T03:33:35-05:00",
+                            "reservation_id": 55,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 70,
+                                "reservation_id": 55
+                            },
+                            "finished_at": "2026-07-30T03:33:36-05:00"
+                        }
+                    },
+                    {
+                        "rep": 3,
+                        "request_a": 217,
+                        "request_b": 218,
+                        "reserved_a": 30,
+                        "reserved_b": 70,
+                        "balance_reserved": 100,
+                        "worker_a": {
+                            "request_id": 217,
+                            "pid": 10524,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 30,
+                            "started_at": "2026-07-30T03:33:36-05:00",
+                            "reservation_id": 58,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 30,
+                                "reservation_id": 58
+                            },
+                            "finished_at": "2026-07-30T03:33:37-05:00"
+                        },
+                        "worker_b": {
+                            "request_id": 218,
+                            "pid": 9516,
+                            "ok": true,
+                            "error": null,
+                            "reserved_now_qty": 70,
+                            "started_at": "2026-07-30T03:33:36-05:00",
+                            "reservation_id": 57,
+                            "raw": {
+                                "target_qty": 70,
+                                "reserved_now_qty": 70,
+                                "reservation_id": 57
+                            },
+                            "finished_at": "2026-07-30T03:33:37-05:00"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "foreign_scope": {
+        "foreign_id": 131,
+        "message": "This request does not belong to Inventory.",
+        "blocked": true
+    },
+    "duplicate_stock_out": {
+        "success": true,
+        "already_posted": true,
+        "message": "This Outbound has already been posted to stock.",
+        "dispatch_id": 32,
+        "voucher_id": 165,
+        "voucher_no": "SOUT-DSP-32-20260730033331",
+        "posted_qty": 0,
+        "detail": {
+            "dispatch": {
+                "id": 32,
+                "brand_id": 1,
+                "branch_id": 2,
+                "dispatch_no": "DSP-20260730-033330-2204",
+                "dispatch_date": "2026-07-30",
+                "source_module": "inventory",
+                "reference_type": "internal_request",
+                "reference_id": 209,
+                "warehouse_id": 1,
+                "vehicle_no": "E2E-ARTIAL",
+                "driver_name": "",
+                "driver_phone": "",
+                "recipient_name": "EXT Receiver",
+                "recipient_phone": "",
+                "recipient_department": "",
+                "delivery_address": "",
+                "delivery_instructions": "INV-E2E-EXT-20260730-ea122aaa-PARTIAL outbound",
+                "destination_branch_id": null,
+                "destination_warehouse_id": null,
+                "package_count": 1,
+                "total_weight_kg": "0.0000",
+                "courier_name": "E2E Courier",
+                "tracking_reference": "",
+                "dispatch_status": "packed",
+                "workflow_stage": "stock_issued",
+                "created_by_user_id": 177,
+                "packed_by_user_id": 177,
+                "packed_at": "2026-07-30 03:33:31",
+                "dispatched_by_user_id": null,
+                "delivered_at": null,
+                "closed_by_user_id": null,
+                "closed_at": null,
+                "created_at": "2026-07-30 03:33:30",
+                "updated_at": "2026-07-30 03:33:31",
+                "warehouse_code": "WH-MAIN",
+                "warehouse_name": "Main Warehouse",
+                "warehouse_city": "Hyderabad",
+                "destination_warehouse_name": null,
+                "gate_pass_id": null,
+                "gate_pass_no": null,
+                "gate_status": null,
+                "checked_out_at": null,
+                "checked_in_at": null,
+                "source_context": {
+                    "request_id": 209,
+                    "request_no": "REQ-00085",
+                    "request_title": "EXT INV-E2E-EXT-20260730-ea122aaa-PARTIAL",
+                    "request_type": "stock_request",
+                    "request_category": "",
+                    "request_status": "partially_fulfilled",
+                    "approval_status": "approved",
+                    "fulfillment_status": "partially_fulfilled",
+                    "required_date": "2026-08-02",
+                    "department_id": 0,
+                    "requested_by_user_id": 177,
+                    "recipient_name": "",
+                    "recipient_phone": "",
+                    "department_name": "",
+                    "delivery_address": "Demo Industrial Area, Hyderabad, Telangana, 500001, India",
+                    "delivery_instructions": "",
+                    "destination_branch_id": 0,
+                    "destination_warehouse_id": 0,
+                    "item_count": 1
+                },
+                "reference_label": "Internal Request",
+                "reference_no": "REQ-00085",
+                "recipient_display": "EXT Receiver",
+                "line_summary": {
+                    "item_count": 1,
+                    "requested_qty": 60,
+                    "reserved_qty": 0,
+                    "picked_qty": 60,
+                    "packed_qty": 60,
+                    "dispatched_qty": 60,
+                    "delivered_qty": 0,
+                    "returned_qty": 0,
+                    "pending_qty": 0,
+                    "delivery_pending_qty": 60,
+                    "total_value": 0
+                },
+                "stock_issue_status": "posted",
+                "pod_status": "pending",
+                "next_action": "Generate gate pass",
+                "readiness_status": "ready_for_gate_out",
+                "progress": 64,
+                "allowed_actions": {
+                    "edit_dispatch": false,
+                    "edit_lines": false,
+                    "pick": false,
+                    "pack": false,
+                    "manage_packages": false,
+                    "post_stock_out": false,
+                    "gate_pass": true,
+                    "mark_in_transit": false,
+                    "record_pod": false,
+                    "report_exception": false,
+                    "create_return": false,
+                    "close": false,
+                    "cancel": false,
+                    "view_gate_pass": false,
+                    "view_pod": false
+                }
+            },
+            "source": {
+                "request_id": 209,
+                "request_no": "REQ-00085",
+                "request_title": "EXT INV-E2E-EXT-20260730-ea122aaa-PARTIAL",
+                "request_type": "stock_request",
+                "request_category": "",
+                "request_status": "partially_fulfilled",
+                "approval_status": "approved",
+                "fulfillment_status": "partially_fulfilled",
+                "required_date": "2026-08-02",
+                "department_id": 0,
+                "requested_by_user_id": 177,
+                "recipient_name": "",
+                "recipient_phone": "",
+                "department_name": "",
+                "delivery_address": "Demo Industrial Area, Hyderabad, Telangana, 500001, India",
+                "delivery_instructions": "",
+                "destination_branch_id": 0,
+                "destination_warehouse_id": 0,
+                "item_count": 1
+            },
+            "recipient": {
+                "name": "EXT Receiver",
+                "phone": "",
+                "department": "",
+                "delivery_address": "Demo Industrial Area, Hyderabad, Telangana, 500001, India",
+                "delivery_instructions": "INV-E2E-EXT-20260730-ea122aaa-PARTIAL outbound",
+                "destination_branch_id": 0,
+                "destination_warehouse_id": 0
+            },
+            "lines": [
+                {
+                    "id": 31,
+                    "brand_id": 1,
+                    "dispatch_id": 32,
+                    "line_no": 1,
+                    "source_request_id": 209,
+                    "source_request_item_id": 187,
+                    "item_id": 26,
+                    "item_code": "TST-ITM-0001",
+                    "item_name": "Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box",
+                    "unit_id": 1,
+                    "unit_name": "PCS",
+                    "warehouse_id": 1,
+                    "location_id": 1,
+                    "batch_id": null,
+                    "serial_id": null,
+                    "requested_qty": "60.0000",
+                    "reserved_qty": "0.0000",
+                    "picked_qty": "60.0000",
+                    "packed_qty": "60.0000",
+                    "dispatched_qty": "60.0000",
+                    "delivered_qty": "0.0000",
+                    "returned_qty": "0.0000",
+                    "unit_cost": "0.0000",
+                    "line_status": "dispatched",
+                    "notes": "Reserved stock allocation from Request Center supply plan SPL-000209",
+                    "status": "active",
+                    "created_by_user_id": 177,
+                    "updated_by_user_id": 177,
+                    "created_at": "2026-07-30 03:33:30",
+                    "updated_at": "2026-07-30 03:33:31",
+                    "sku": "TST-BX-ECO-0001",
+                    "batch_tracking_enabled": 0,
+                    "serial_tracking_enabled": 0,
+                    "master_unit_name": "Piece",
+                    "unit_short_name": "PCS",
+                    "warehouse_name": "Main Warehouse",
+                    "location_code": "A",
+                    "location_name": "Zone A",
+                    "batch_no": null,
+                    "serial_no": null,
+                    "reservation_linked_qty": "60.0000",
+                    "reservation_consumed_qty": "60.0000",
+                    "reservation_released_qty": "0.0000",
+                    "reservation_open_qty": "0.0000",
+                    "pending_qty": 0,
+                    "delivery_pending_qty": 60,
+                    "unit_display": "PCS",
+                    "traceability_required": false
+                }
+            ],
+            "reservation_allocations": [
+                {
+                    "id": 31,
+                    "brand_id": 1,
+                    "dispatch_id": 32,
+                    "dispatch_line_id": 31,
+                    "reservation_id": 49,
+                    "reservation_item_id": 44,
+                    "item_id": 26,
+                    "warehouse_id": 1,
+                    "location_id": 1,
+                    "batch_id": null,
+                    "serial_id": null,
+                    "allocated_qty": "60.0000",
+                    "consumed_qty": "60.0000",
+                    "released_qty": "0.0000",
+                    "allocation_status": "consumed",
+                    "created_by_user_id": 177,
+                    "created_at": "2026-07-30 03:33:30",
+                    "updated_at": "2026-07-30 03:33:31",
+                    "reservation_no": "RSV-SPL-45-20260730033330",
+                    "reference_type": "erp_request",
+                    "reference_id": 209,
+                    "source_reserved_qty": "60.0000",
+                    "source_released_qty": "0.0000",
+                    "source_consumed_qty": "60.0000",
+                    "warehouse_name": "Main Warehouse",
+                    "location_code": "A",
+                    "batch_no": null,
+                    "serial_no": null
+                }
+            ],
+            "packages": [
+                {
+                    "id": 12,
+                    "brand_id": 1,
+                    "dispatch_id": 32,
+                    "package_no": "PKG-INV-E2E-EXT-20260730-ea122aaa-PARTIAL",
+                    "package_type": "box",
+                    "weight_kg": "0.0000",
+                    "length_cm": "0.0000",
+                    "width_cm": "0.0000",
+                    "height_cm": "0.0000",
+                    "seal_no": "",
+                    "notes": "INV-E2E-EXT-20260730-ea122aaa-PARTIAL",
+                    "packed_by_user_id": 177,
+                    "packed_at": "2026-07-30 03:33:31",
+                    "status": "active",
+                    "created_at": "2026-07-30 03:33:31",
+                    "updated_at": "2026-07-30 03:33:31",
+                    "items": []
+                }
+            ],
+            "exceptions": [],
+            "returns": [],
+            "proofs": [],
+            "timeline": [
+                {
+                    "key": "dispatch.stock_issued",
+                    "label": "Stock issued",
+                    "note": "60.0000 unit(s) issued.",
+                    "time": "2026-07-30 03:33:31",
+                    "state": "done"
+                },
+                {
+                    "key": "dispatch.reservations.linked",
+                    "label": "Reservations linked",
+                    "note": "Outbound lines were linked to the exact open reservation rows from the source request.",
+                    "time": "2026-07-30 03:33:31",
+                    "state": "done"
+                },
+                {
+                    "key": "dispatch.package.saved",
+                    "label": "Package saved",
+                    "note": "Package PKG-INV-E2E-EXT-20260730-ea122aaa-PARTIAL saved.",
+                    "time": "2026-07-30 03:33:31",
+                    "state": "done"
+                },
+                {
+                    "key": "dispatch.pack",
+                    "label": "Packing updated",
+                    "note": "Pack quantities updated.",
+                    "time": "2026-07-30 03:33:31",
+                    "state": "done"
+                },
+                {
+                    "key": "dispatch.pick",
+                    "label": "Picking updated",
+                    "note": "Pick quantities updated.",
+                    "time": "2026-07-30 03:33:31",
+                    "state": "done"
+                },
+                {
+                    "key": "dispatch.reservations.linked",
+                    "label": "Reservations linked",
+                    "note": "Outbound lines were linked to the exact open reservation rows from the source request.",
+                    "time": "2026-07-30 03:33:31",
+                    "state": "done"
+                },
+                {
+                    "key": "dispatch.reservations.linked",
+                    "label": "Reservations linked",
+                    "note": "Outbound lines were linked to the exact open reservation rows from the source request.",
+                    "time": "2026-07-30 03:33:31",
+                    "state": "done"
+                },
+                {
+                    "key": "dispatch.reservations.linked",
+                    "label": "Reservations linked",
+                    "note": "Outbound lines were linked to the exact open reservation rows from the source request.",
+                    "time": "2026-07-30 03:33:30",
+                    "state": "done"
+                },
+                {
+                    "key": "dispatch.lines.seeded",
+                    "label": "Deliverables loaded",
+                    "note": "1 line(s) loaded from the source request.",
+                    "time": "2026-07-30 03:33:30",
+                    "state": "done"
+                },
+                {
+                    "key": "dispatch.created",
+                    "label": "Dispatch created",
+                    "note": "Outbound dispatch created.",
+                    "time": "2026-07-30 03:33:30",
+                    "state": "done"
+                }
+            ],
+            "dropdowns": {
+                "warehouses": [
+                    {
+                        "id": 5,
+                        "branch_id": 1,
+                        "warehouse_code": "MAIN-WH",
+                        "warehouse_name": "Main Warehouse",
+                        "warehouse_type": "main",
+                        "city": "Hyderabad",
+                        "status": "active"
+                    },
+                    {
+                        "id": 1,
+                        "branch_id": 2,
+                        "warehouse_code": "WH-MAIN",
+                        "warehouse_name": "Main Warehouse",
+                        "warehouse_type": "main",
+                        "city": "Hyderabad",
+                        "status": "active"
+                    },
+                    {
+                        "id": 3,
+                        "branch_id": 1,
+                        "warehouse_code": "WH-BRANCH",
+                        "warehouse_name": "Branch Warehouse",
+                        "warehouse_type": "branch",
+                        "city": "Hyderabad",
+                        "status": "active"
+                    },
+                    {
+                        "id": 2,
+                        "branch_id": 2,
+                        "warehouse_code": "WH-PROD",
+                        "warehouse_name": "Production Store",
+                        "warehouse_type": "production",
+                        "city": "Hyderabad",
+                        "status": "active"
+                    },
+                    {
+                        "id": 4,
+                        "branch_id": 2,
+                        "warehouse_code": "WH-RETURNS",
+                        "warehouse_name": "Returns Area",
+                        "warehouse_type": "returns",
+                        "city": "Hyderabad",
+                        "status": "active"
+                    },
+                    {
+                        "id": 6,
+                        "branch_id": 1,
+                        "warehouse_code": "WH-TRANSIT",
+                        "warehouse_name": "Transit Warehouse",
+                        "warehouse_type": "transit",
+                        "city": "Hyderabad",
+                        "status": "active"
+                    }
+                ],
+                "locations": [
+                    {
+                        "id": 1,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "A",
+                        "location_name": "Zone A",
+                        "location_type": "zone",
+                        "status": "active"
+                    },
+                    {
+                        "id": 2,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "A-R01",
+                        "location_name": "Rack 01",
+                        "location_type": "rack",
+                        "status": "active"
+                    },
+                    {
+                        "id": 3,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "A-R01-B01",
+                        "location_name": "Bin 01",
+                        "location_type": "bin",
+                        "status": "active"
+                    },
+                    {
+                        "id": 4,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "A-R01-B02",
+                        "location_name": "Bin 02",
+                        "location_type": "bin",
+                        "status": "active"
+                    },
+                    {
+                        "id": 5,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "B",
+                        "location_name": "Zone B",
+                        "location_type": "zone",
+                        "status": "active"
+                    },
+                    {
+                        "id": 6,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "B-R02",
+                        "location_name": "Rack 02",
+                        "location_type": "rack",
+                        "status": "active"
+                    },
+                    {
+                        "id": 7,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "B-R02-B01",
+                        "location_name": "Bin 01",
+                        "location_type": "bin",
+                        "status": "active"
+                    },
+                    {
+                        "id": 25,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "E2E-FG",
+                        "location_name": "E2E Finished Goods",
+                        "location_type": "floor_area",
+                        "status": "active"
+                    },
+                    {
+                        "id": 23,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "E2E-PICK",
+                        "location_name": "E2E Picking",
+                        "location_type": "floor_area",
+                        "status": "active"
+                    },
+                    {
+                        "id": 22,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "E2E-RCV",
+                        "location_name": "E2E Receiving Dock",
+                        "location_type": "floor_area",
+                        "status": "active"
+                    },
+                    {
+                        "id": 17,
+                        "branch_id": 1,
+                        "warehouse_id": 1,
+                        "location_code": "FG-ZONE",
+                        "location_name": "Finished Goods Zone",
+                        "location_type": "zone",
+                        "status": "active"
+                    },
+                    {
+                        "id": 24,
+                        "branch_id": 2,
+                        "warehouse_id": 1,
+                        "location_code": "QUARANTINE",
+                        "location_name": "Quarantine",
+                        "location_type": "floor_area",
+                        "status": "active"
+                    },
+                    {
+                        "id": 21,
+                        "branch_id": 1,
+                        "warehouse_id": 1,
+                        "location_code": "QUARANTINE-1",
+                        "location_name": "Quarantine",
+                        "location_type": "floor_area",
+                        "status": "active"
+                    },
+                    {
+                        "id": 14,
+                        "branch_id": 1,
+                        "warehouse_id": 1,
+                        "location_code": "RM-RACK-01",
+                        "location_name": "Raw Material Rack 01",
+                        "location_type": "rack",
+                        "status": "active"
+                    },
+                    {
+                        "id": 15,
+                        "branch_id": 1,
+                        "warehouse_id": 1,
+                        "location_code": "RM-RACK-01-BIN-01",
+                        "location_name": "RM Bin 01",
+                        "location_type": "bin",
+                        "status": "active"
+                    },
+                    {
+                        "id": 16,
+                        "branch_id": 1,
+                        "warehouse_id": 1,
+                        "location_code": "RM-RACK-01-BIN-02",
+                        "location_name": "RM Bin 02",
+                        "location_type": "bin",
+                        "status": "active"
+                    },
+                    {
+                        "id": 13,
+                        "branch_id": 1,
+                        "warehouse_id": 1,
+                        "location_code": "RM-ZONE",
+                        "location_name": "Raw Material Zone",
+                        "location_type": "zone",
+                        "status": "active"
+                    },
+                    {
+                        "id": 8,
+                        "branch_id": 2,
+                        "warehouse_id": 2,
+                        "location_code": "PROD-FLOOR-01",
+                        "location_name": "Production Floor 01",
+                        "location_type": "floor_area",
+                        "status": "active"
+                    },
+                    {
+                        "id": 9,
+                        "branch_id": 1,
+                        "warehouse_id": 3,
+                        "location_code": "BR-HO-B01",
+                        "location_name": "Head Office Bin 01",
+                        "location_type": "bin",
+                        "status": "active"
+                    },
+                    {
+                        "id": 19,
+                        "branch_id": 1,
+                        "warehouse_id": 4,
+                        "location_code": "RET-QC",
+                        "location_name": "Returns QC Zone",
+                        "location_type": "zone",
+                        "status": "active"
+                    },
+                    {
+                        "id": 12,
+                        "branch_id": 1,
+                        "warehouse_id": 5,
+                        "location_code": "BIN-A1-01",
+                        "location_name": "Bin A1-01",
+                        "location_type": "bin",
+                        "status": "active"
+                    },
+                    {
+                        "id": 11,
+                        "branch_id": 1,
+                        "warehouse_id": 5,
+                        "location_code": "RACK-A1",
+                        "location_name": "Rack A1",
+                        "location_type": "rack",
+                        "status": "active"
+                    },
+                    {
+                        "id": 10,
+                        "branch_id": 1,
+                        "warehouse_id": 5,
+                        "location_code": "ZONE-A",
+                        "location_name": "Zone A",
+                        "location_type": "zone",
+                        "status": "active"
+                    },
+                    {
+                        "id": 20,
+                        "branch_id": 1,
+                        "warehouse_id": 6,
+                        "location_code": "DISPATCH-STAGE",
+                        "location_name": "Dispatch Staging Zone",
+                        "location_type": "zone",
+                        "status": "active"
+                    }
+                ],
+                "items": [
+                    {
+                        "id": 48,
+                        "item_code": "TST-ITM-0023",
+                        "sku": "TST-PLC-WF-0007",
+                        "item_name": "222 JEWEL PL CONTAINERS",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 46,
+                        "item_code": "TST-ITM-0021",
+                        "sku": "TST-PLC-WF-0005",
+                        "item_name": "3.75X3.5X2\" JHUMKI DIAMOND PL CONTAINERS",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 49,
+                        "item_code": "TST-ITM-0024",
+                        "sku": "TST-PLC-WF-0008",
+                        "item_name": "333 JEWEL PL CONTAINERS",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 42,
+                        "item_code": "TST-ITM-0017",
+                        "sku": "TST-PLC-WF-0001",
+                        "item_name": "4X3.5 TOPS DIAMOND PL CONTAINER",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 45,
+                        "item_code": "TST-ITM-0020",
+                        "sku": "TST-PLC-WF-0004",
+                        "item_name": "5X4.25X2\" EARRING DIAMOND PL CONTAINERS",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 43,
+                        "item_code": "TST-ITM-0018",
+                        "sku": "TST-PLC-WF-0002",
+                        "item_name": "5X4.5 BANGLE DIAMOND PL CONTAINERS",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 44,
+                        "item_code": "TST-ITM-0019",
+                        "sku": "TST-PLC-WF-0003",
+                        "item_name": "5X4.5X1\" EARRING DIAMOND PL CONTAINERS",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 47,
+                        "item_code": "TST-ITM-0022",
+                        "sku": "TST-PLC-WF-0006",
+                        "item_name": "9X7X3 CHOKER DIAMOND PL CONTAINERS",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 19,
+                        "item_code": "E2E-RM-HOUSING",
+                        "sku": null,
+                        "item_name": "Aluminium Housing [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 20,
+                        "item_code": "E2E-RM-BEARING",
+                        "sku": null,
+                        "item_name": "Bearing Set [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 8,
+                        "item_code": "RM-MOTOR-001",
+                        "sku": "SKU-RM-MOTOR-001",
+                        "item_name": "BLDC Motor 24V",
+                        "unit_id": 8,
+                        "standard_cost": "850.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Numbers",
+                        "unit_short_name": "Nos"
+                    },
+                    {
+                        "id": 13,
+                        "item_code": "FG-MOTOR-001",
+                        "sku": "MOTOR-24V-001",
+                        "item_name": "BLDC Motor Assembly",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 14,
+                        "item_code": "E2E-FG-BLDC",
+                        "sku": null,
+                        "item_name": "BLDC Motor Assembly [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 60,
+                        "item_code": "TST-ITM-0035",
+                        "sku": "TST-RM-BURFI-BLK",
+                        "item_name": "Burfi Cloth - Black",
+                        "unit_id": 5,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Meter",
+                        "unit_short_name": "MTR"
+                    },
+                    {
+                        "id": 61,
+                        "item_code": "TST-ITM-0036",
+                        "sku": "TST-RM-BURFI-BLU",
+                        "item_name": "Burfi Cloth - Blue",
+                        "unit_id": 5,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Meter",
+                        "unit_short_name": "MTR"
+                    },
+                    {
+                        "id": 59,
+                        "item_code": "TST-ITM-0034",
+                        "sku": "TST-RM-BURFI-WHT",
+                        "item_name": "Burfi Cloth - White",
+                        "unit_id": 5,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Meter",
+                        "unit_short_name": "MTR"
+                    },
+                    {
+                        "id": 4,
+                        "item_code": "ITM-00004",
+                        "sku": "ITM-00004-SKU",
+                        "item_name": "Carton Box",
+                        "unit_id": 2,
+                        "standard_cost": "18.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Box",
+                        "unit_short_name": "BOX"
+                    },
+                    {
+                        "id": 57,
+                        "item_code": "TST-ITM-0032",
+                        "sku": "TST-PLC-NF-0008",
+                        "item_name": "COMMANDER 11",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 58,
+                        "item_code": "TST-ITM-0033",
+                        "sku": "TST-PLC-NF-0009",
+                        "item_name": "COMMANDER 22",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 16,
+                        "item_code": "E2E-RM-PCB",
+                        "sku": null,
+                        "item_name": "Controller PCB [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 9,
+                        "item_code": "RM-PCB-001",
+                        "sku": "SKU-RM-PCB-001",
+                        "item_name": "Controller PCB Board",
+                        "unit_id": 8,
+                        "standard_cost": "420.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Numbers",
+                        "unit_short_name": "Nos"
+                    },
+                    {
+                        "id": 6,
+                        "item_code": "ITM-00006",
+                        "sku": "WIRE-CU-001",
+                        "item_name": "Copper Wire",
+                        "unit_id": 5,
+                        "standard_cost": "12.5000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Meter",
+                        "unit_short_name": "MTR"
+                    },
+                    {
+                        "id": 10,
+                        "item_code": "RM-WIRE-001",
+                        "sku": "SKU-RM-WIRE-001",
+                        "item_name": "Copper Wire 1mm",
+                        "unit_id": 5,
+                        "standard_cost": "95.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Meter",
+                        "unit_short_name": "MTR"
+                    },
+                    {
+                        "id": 40,
+                        "item_code": "TST-ITM-0015",
+                        "sku": "TST-BX-ECO-0015",
+                        "item_name": "Eco Blue Satin + Cream Velvet + Side Cream Satin - 3X3.5 Earring Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 39,
+                        "item_code": "TST-ITM-0014",
+                        "sku": "TST-BX-ECO-0014",
+                        "item_name": "Eco Blue Satin + Cream Velvet + Side Cream Satin - 3X3.5 Jumka Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 41,
+                        "item_code": "TST-ITM-0016",
+                        "sku": "TST-BX-ECO-0016",
+                        "item_name": "Eco Blue Satin + Cream Velvet + Side Cream Satin - 3X3.5 P-Set Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 38,
+                        "item_code": "TST-ITM-0013",
+                        "sku": "TST-BX-ECO-0013",
+                        "item_name": "Eco Blue Satin + Cream Velvet + Side Cream Satin - SMALL Bali Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 36,
+                        "item_code": "TST-ITM-0011",
+                        "sku": "TST-BX-ECO-0011",
+                        "item_name": "Eco Blue Satin + Cream Velvet + Side Cream Satin - SMALL Rings Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 37,
+                        "item_code": "TST-ITM-0012",
+                        "sku": "TST-BX-ECO-0012",
+                        "item_name": "Eco Blue Satin + Cream Velvet + Side Cream Satin - SMALL Tops Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 30,
+                        "item_code": "TST-ITM-0005",
+                        "sku": "TST-BX-ECO-0005",
+                        "item_name": "Eco-Red Cream Paper + Cream Velvet - 3X2.5 Earring Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 29,
+                        "item_code": "TST-ITM-0004",
+                        "sku": "TST-BX-ECO-0004",
+                        "item_name": "Eco-Red Cream Paper + Cream Velvet - 3X2.5 Locket Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 31,
+                        "item_code": "TST-ITM-0006",
+                        "sku": "TST-BX-ECO-0006",
+                        "item_name": "Eco-Red Cream Paper + Cream Velvet - 3X3.5 Jumka Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 32,
+                        "item_code": "TST-ITM-0007",
+                        "sku": "TST-BX-ECO-0007",
+                        "item_name": "Eco-Red Cream Paper + Cream Velvet - 4X4 Bangle Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 33,
+                        "item_code": "TST-ITM-0008",
+                        "sku": "TST-BX-ECO-0008",
+                        "item_name": "Eco-Red Cream Paper + Cream Velvet - 4X4 Universal Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 34,
+                        "item_code": "TST-ITM-0009",
+                        "sku": "TST-BX-ECO-0009",
+                        "item_name": "Eco-Red Cream Paper + Cream Velvet - 5X4 P-Set Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 35,
+                        "item_code": "TST-ITM-0010",
+                        "sku": "TST-BX-ECO-0010",
+                        "item_name": "Eco-Red Cream Paper + Cream Velvet - 6X7 Necklace Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 28,
+                        "item_code": "TST-ITM-0003",
+                        "sku": "TST-BX-ECO-0003",
+                        "item_name": "Eco-Red Cream Paper + Cream Velvet - SMALL Bali Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 26,
+                        "item_code": "TST-ITM-0001",
+                        "sku": "TST-BX-ECO-0001",
+                        "item_name": "Eco-Red Cream Paper + Cream Velvet - SMALL Rings Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 27,
+                        "item_code": "TST-ITM-0002",
+                        "sku": "TST-BX-ECO-0002",
+                        "item_name": "Eco-Red Cream Paper + Cream Velvet - SMALL Tops Box",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 7,
+                        "item_code": "ITM-00007",
+                        "sku": "TOOL-SCREW-001",
+                        "item_name": "Electric Screwdriver",
+                        "unit_id": 1,
+                        "standard_cost": "1800.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 1,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 12,
+                        "item_code": "ITM-00012",
+                        "sku": null,
+                        "item_name": "Fabric Green valvet",
+                        "unit_id": 5,
+                        "standard_cost": "100.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Meter",
+                        "unit_short_name": "MTR"
+                    },
+                    {
+                        "id": 22,
+                        "item_code": "E2E-CN-FASTENER",
+                        "sku": null,
+                        "item_name": "Fastener Kit [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 63,
+                        "item_code": "TST-ITM-0038",
+                        "sku": "TST-RM-FC-BLK",
+                        "item_name": "Foam Cloth - Black",
+                        "unit_id": 5,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Meter",
+                        "unit_short_name": "MTR"
+                    },
+                    {
+                        "id": 64,
+                        "item_code": "TST-ITM-0039",
+                        "sku": "TST-RM-FC-BLU",
+                        "item_name": "Foam Cloth - Blue",
+                        "unit_id": 5,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Meter",
+                        "unit_short_name": "MTR"
+                    },
+                    {
+                        "id": 62,
+                        "item_code": "TST-ITM-0037",
+                        "sku": "TST-RM-FC-WHT",
+                        "item_name": "Foam Cloth - White",
+                        "unit_id": 5,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Meter",
+                        "unit_short_name": "MTR"
+                    },
+                    {
+                        "id": 66,
+                        "item_code": "TST-ITM-0041",
+                        "sku": "TST-RM-FOAM-17MM",
+                        "item_name": "Foam Sheet - 17MM",
+                        "unit_id": 11,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Sheet",
+                        "unit_short_name": "SHEET"
+                    },
+                    {
+                        "id": 67,
+                        "item_code": "TST-ITM-0042",
+                        "sku": "TST-RM-FOAM-25MM",
+                        "item_name": "Foam Sheet - 25MM",
+                        "unit_id": 11,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Sheet",
+                        "unit_short_name": "SHEET"
+                    },
+                    {
+                        "id": 65,
+                        "item_code": "TST-ITM-0040",
+                        "sku": "TST-RM-FOAM-09MM",
+                        "item_name": "Foam Sheet - 9MM",
+                        "unit_id": 11,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Sheet",
+                        "unit_short_name": "SHEET"
+                    },
+                    {
+                        "id": 68,
+                        "item_code": "TST-ITM-0043",
+                        "sku": "TST-RM-GLUE-CLR",
+                        "item_name": "Glue Sticks - Transparent",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 52,
+                        "item_code": "TST-ITM-0027",
+                        "sku": "TST-PLC-NF-0003",
+                        "item_name": "GOLD 101",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 53,
+                        "item_code": "TST-ITM-0028",
+                        "sku": "TST-PLC-NF-0004",
+                        "item_name": "GOLD 102",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 23,
+                        "item_code": "E2E-CN-TAPE",
+                        "sku": null,
+                        "item_name": "Insulation Tape [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 54,
+                        "item_code": "TST-ITM-0029",
+                        "sku": "TST-PLC-NF-0005",
+                        "item_name": "JEWEL 222 (TRANSPARENT)",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 56,
+                        "item_code": "TST-ITM-0031",
+                        "sku": "TST-PLC-NF-0007",
+                        "item_name": "JEWEL 333 (MILKY)",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 55,
+                        "item_code": "TST-ITM-0030",
+                        "sku": "TST-PLC-NF-0006",
+                        "item_name": "JEWEL 333 (TRANSPARENT)",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 50,
+                        "item_code": "TST-ITM-0025",
+                        "sku": "TST-PLC-NF-0001",
+                        "item_name": "KEEPER 102",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 51,
+                        "item_code": "TST-ITM-0026",
+                        "sku": "TST-PLC-NF-0002",
+                        "item_name": "KEEPER 22",
+                        "unit_id": 1,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 15,
+                        "item_code": "E2E-SF-MCA",
+                        "sku": null,
+                        "item_name": "Motor Control Assembly [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 24,
+                        "item_code": "E2E-PK-CARTON",
+                        "sku": null,
+                        "item_name": "Product Carton [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 11,
+                        "item_code": "PKG-BOX-001",
+                        "sku": "SKU-PKG-BOX-001",
+                        "item_name": "Product Packing Box",
+                        "unit_id": 8,
+                        "standard_cost": "22.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Numbers",
+                        "unit_short_name": "Nos"
+                    },
+                    {
+                        "id": 25,
+                        "item_code": "E2E-PK-FOAM",
+                        "sku": null,
+                        "item_name": "Protective Foam Set [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 2,
+                        "item_code": "ITM-00002",
+                        "sku": "RLY-16A-002",
+                        "item_name": "Relay 16A",
+                        "unit_id": 1,
+                        "standard_cost": "22.0000",
+                        "batch_tracking_enabled": 1,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 18,
+                        "item_code": "E2E-RM-ROTOR",
+                        "sku": null,
+                        "item_name": "Rotor Magnet Set [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 1,
+                        "item_code": "ITM-00001",
+                        "sku": "SP-BODY-001",
+                        "item_name": "Smart Plug Body",
+                        "unit_id": 1,
+                        "standard_cost": "38.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 5,
+                        "item_code": "ITM-00005",
+                        "sku": "SP-FG-001",
+                        "item_name": "Smart Plug Final Unit",
+                        "unit_id": 1,
+                        "standard_cost": "285.0000",
+                        "batch_tracking_enabled": 1,
+                        "serial_tracking_enabled": 1,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 3,
+                        "item_code": "ITM-00003",
+                        "sku": "PCB-SP-003",
+                        "item_name": "Smart Plug PCB",
+                        "unit_id": 1,
+                        "standard_cost": "145.0000",
+                        "batch_tracking_enabled": 1,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 17,
+                        "item_code": "E2E-RM-STATOR",
+                        "sku": null,
+                        "item_name": "Stator Core [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    },
+                    {
+                        "id": 69,
+                        "item_code": "TST-ITM-0044",
+                        "sku": "TST-RM-THREAD-MIX",
+                        "item_name": "Threads - Mixed Colour",
+                        "unit_id": 6,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Roll",
+                        "unit_short_name": "ROLL"
+                    },
+                    {
+                        "id": 71,
+                        "item_code": "TST-ITM-0046",
+                        "sku": "TST-RM-THREAD-AQG",
+                        "item_name": "Threads - Polyester Aqua Green",
+                        "unit_id": 6,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Roll",
+                        "unit_short_name": "ROLL"
+                    },
+                    {
+                        "id": 70,
+                        "item_code": "TST-ITM-0045",
+                        "sku": "TST-RM-THREAD-WHT",
+                        "item_name": "Threads - White Regular",
+                        "unit_id": 6,
+                        "standard_cost": "0.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Roll",
+                        "unit_short_name": "ROLL"
+                    },
+                    {
+                        "id": 21,
+                        "item_code": "E2E-RM-HARNESS",
+                        "sku": null,
+                        "item_name": "Wiring Harness [E2E-INV-20260729]",
+                        "unit_id": 1,
+                        "standard_cost": "10.0000",
+                        "batch_tracking_enabled": 0,
+                        "serial_tracking_enabled": 0,
+                        "status": "active",
+                        "unit_name": "Piece",
+                        "unit_short_name": "PCS"
+                    }
+                ],
+                "batches": [
+                    {
+                        "id": 1,
+                        "item_id": 2,
+                        "batch_no": "RLY-BATCH-2026-001",
+                        "expiry_date": null,
+                        "status": "active",
+                        "item_code": "ITM-00002",
+                        "item_name": "Relay 16A"
+                    },
+                    {
+                        "id": 3,
+                        "item_id": 5,
+                        "batch_no": "FG-SP-2026-001",
+                        "expiry_date": null,
+                        "status": "active",
+                        "item_code": "ITM-00005",
+                        "item_name": "Smart Plug Final Unit"
+                    },
+                    {
+                        "id": 2,
+                        "item_id": 3,
+                        "batch_no": "PCB-BATCH-2026-001",
+                        "expiry_date": null,
+                        "status": "active",
+                        "item_code": "ITM-00003",
+                        "item_name": "Smart Plug PCB"
+                    }
+                ],
+                "serials": [
+                    {
+                        "id": 3,
+                        "item_id": 7,
+                        "batch_id": null,
+                        "serial_no": "TOOL-SCR-0001",
+                        "warehouse_id": 2,
+                        "location_id": 8,
+                        "current_status": "in_stock",
+                        "item_code": "ITM-00007",
+                        "item_name": "Electric Screwdriver"
+                    },
+                    {
+                        "id": 1,
+                        "item_id": 5,
+                        "batch_id": 3,
+                        "serial_no": "SP2026000001",
+                        "warehouse_id": 1,
+                        "location_id": 7,
+                        "current_status": "in_stock",
+                        "item_code": "ITM-00005",
+                        "item_name": "Smart Plug Final Unit"
+                    },
+                    {
+                        "id": 2,
+                        "item_id": 5,
+                        "batch_id": 3,
+                        "serial_no": "SP2026000002",
+                        "warehouse_id": 1,
+                        "location_id": 7,
+                        "current_status": "in_stock",
+                        "item_code": "ITM-00005",
+                        "item_name": "Smart Plug Final Unit"
+                    }
+                ],
+                "branches": [
+                    {
+                        "id": 0,
+                        "branch_name": "All branches",
+                        "is_current": 0
+                    },
+                    {
+                        "id": 2,
+                        "branch_name": "Current Branch #2",
+                        "is_current": 1
+                    },
+                    {
+                        "id": 1,
+                        "branch_name": "Branch #1",
+                        "is_current": 0
+                    }
+                ],
+                "statuses": [
+                    "all",
+                    "draft",
+                    "picking",
+                    "picked",
+                    "packing",
+                    "packed",
+                    "stock_issued",
+                    "gate_out",
+                    "in_transit",
+                    "delivery_exception",
+                    "delivered",
+                    "returned",
+                    "closed",
+                    "cancelled"
+                ],
+                "dispatch_types": [
+                    {
+                        "value": "internal_request",
+                        "label": "Internal Request"
+                    },
+                    {
+                        "value": "inventory_request",
+                        "label": "Inventory Request"
+                    },
+                    {
+                        "value": "erp_request",
+                        "label": "ERP Request"
+                    },
+                    {
+                        "value": "stock_transfer",
+                        "label": "Stock Transfer"
+                    },
+                    {
+                        "value": "vendor_return",
+                        "label": "Vendor Return"
+                    },
+                    {
+                        "value": "customer_dispatch",
+                        "label": "Customer Dispatch"
+                    },
+                    {
+                        "value": "manual_dispatch",
+                        "label": "Manual Dispatch"
+                    }
+                ],
+                "exception_types": [
+                    {
+                        "value": "receiver_unavailable",
+                        "label": "Receiver unavailable"
+                    },
+                    {
+                        "value": "wrong_address",
+                        "label": "Wrong address"
+                    },
+                    {
+                        "value": "delivery_refused",
+                        "label": "Delivery refused"
+                    },
+                    {
+                        "value": "partial_delivery",
+                        "label": "Partial delivery"
+                    },
+                    {
+                        "value": "damaged_in_transit",
+                        "label": "Damaged in transit"
+                    },
+                    {
+                        "value": "lost_package",
+                        "label": "Lost package"
+                    },
+                    {
+                        "value": "short_delivery",
+                        "label": "Short delivery"
+                    },
+                    {
+                        "value": "return_to_warehouse",
+                        "label": "Return to warehouse"
+                    },
+                    {
+                        "value": "reschedule_requested",
+                        "label": "Reschedule requested"
+                    },
+                    {
+                        "value": "other",
+                        "label": "Other"
+                    }
+                ]
+            }
+        }
+    },
+    "static_checks": {
+        "php_l_outbound": "see runner log",
+        "sql_patch_permanent": "Inventory/DB/patches/2026_07_30_inventory_outbound_reservation_allocation_idempotency_v2.sql",
+        "unique_index": "3"
+    },
+    "finished_at": "2026-07-30T03:33:37-05:00",
+    "overall": "PASS"
+}

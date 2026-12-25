@@ -1,0 +1,101 @@
+{
+    "run_key": "RECRUIT-E2E-20260731-084815-A1E9",
+    "generated_at": "2026-07-31T08:48:16+00:00",
+    "php_version": "8.2.31",
+    "database": "hrms_db",
+    "counts": {
+        "PASS": 5,
+        "FAIL": 1,
+        "NOT_RUN": 0,
+        "NOT_APPLICABLE": 0
+    },
+    "fatal": "Error: Call to undefined method App\\Models\\HRMS\\Recruitment\\InterviewModel::decimalOrNull()",
+    "cleanup_errors": [],
+    "ids": {
+        "actor": 376,
+        "factor": 0,
+        "request": 43,
+        "job": 26,
+        "second_job": 27,
+        "candidate": 29,
+        "application": 34,
+        "second_application": 35,
+        "cancelled_interview": 17,
+        "interview": 18,
+        "main_offer": 0,
+        "rejected_offer": 0,
+        "handoff": 0,
+        "onboarding": 0,
+        "employee": 0,
+        "custom_ack_template": 0
+    },
+    "results": [
+        {
+            "case": "WORKFORCE_AUTHORITY",
+            "status": "PASS",
+            "message": "The configured authority was used without cutover.",
+            "evidence": {
+                "authority": "legacy_headcount"
+            }
+        },
+        {
+            "case": "FIXTURE_ACTOR",
+            "status": "PASS",
+            "message": "Created a non-login, safe-recipient Recruitment actor.",
+            "evidence": {
+                "actor_id": 376
+            }
+        },
+        {
+            "case": "HIRING_REQUEST_TO_JOB",
+            "status": "PASS",
+            "message": "Approved temporary demand converted idempotently to one open job.",
+            "evidence": {
+                "request_id": 43,
+                "job_id": 26
+            }
+        },
+        {
+            "case": "CANDIDATE_MULTIPLE_APPLICATIONS",
+            "status": "PASS",
+            "message": "One candidate master owns two job applications.",
+            "evidence": {
+                "candidate_id": 29,
+                "applications": [
+                    34,
+                    35
+                ]
+            }
+        },
+        {
+            "case": "HARNESS",
+            "status": "FAIL",
+            "message": "The controlled workflow stopped before completion.",
+            "evidence": {
+                "exception": "Error: Call to undefined method App\\Models\\HRMS\\Recruitment\\InterviewModel::decimalOrNull()",
+                "trace": [
+                    "#0 C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\InterviewWorkflowService.php(41): App\\Models\\HRMS\\Recruitment\\InterviewModel->saveScorecard()",
+                    "#1 C:\\Program Files\\Ampps\\www\\tests\\recruitment\\recruitment_to_employee_e2e\\run_recruitment_to_employee_e2e.php(185): App\\Services\\HRMS\\Recruitment\\InterviewWorkflowService->submitScorecard()",
+                    "#2 {main}"
+                ]
+            }
+        },
+        {
+            "case": "FIXTURE_CLEANUP",
+            "status": "PASS",
+            "message": "Guaranteed cleanup completed and searched participating identity/workflow stores.",
+            "evidence": {
+                "residual": {
+                    "hrms_candidates": 0,
+                    "hrms_users": 0,
+                    "hrms_jobs": 0,
+                    "hrms_requests": 0,
+                    "hrms_email_logs": 0,
+                    "erp_users": 0,
+                    "factor_users": 0
+                },
+                "cleanup_errors": []
+            }
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+<?php
+return [
+    'api_key' => 'demo-erp-key',
+    'db' => [
+        'host' => '127.0.0.1',
+        'user' => 'root',
+        'pass' => 'mysql',
+        'name' => 'erp_db',
+        'port' => 3306,
+        'charset' => 'utf8mb4',
+    ],
+];

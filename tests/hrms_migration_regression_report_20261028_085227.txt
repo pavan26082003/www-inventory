@@ -1,0 +1,34 @@
+HRMS migration regression 2026-10-28T08:52:27+00:00
+pass=29 fail=0 blocked=2
+
+PASS	FactorOrganizationKey keeps alphanumeric brand
+PASS	FactorOrganizationKey rejects pure numeric brand
+PASS	FactorOrganizationKey rejects int-cast zero brand
+PASS	FactorBranchId keeps alphanumeric branch
+PASS	FactorBranchId rejects numeric branch
+PASS	Employees exist for canonical brand	active=51
+PASS	No numeric brand_id employees in hrms_users	count=0
+PASS	Active reporting assignments exist	reports=39
+PASS	Manager direct-report query returns team	manager=1 reports=9 (assign_rows=9)
+PASS	Company-wide HRMS roles present	company_wide=23
+PASS	Branch-scoped HRMS roles present	branch=20
+PASS	Company-wide roles included when branch context set	with_company_wide=1 branch_only=0
+PASS	ERP HRMS grants use Factor brand key	grants=9
+PASS	Removed ERP master tables absent from erp_db	none present
+PASS	Factor branch master resolves by string id
+PASS	hrms_users.factor_user_id exists for Exit cutoff
+PASS	Exit cases scoped by Factor brand (query ok)	cases=7
+PASS	Payroll tables present in hrms_db	tables=10
+PASS	PMS tables present in hrms_db	tables=37
+PASS	EmployeeBaseApiController requireBrandId returns string
+PASS	PerformanceApiController brandId returns string
+PASS	HRMS shell brand_id not int-cast
+PASS	Roles location helper uses Factor branches.id
+PASS	Roles assign success message omits removed ERP role tables
+PASS	getHrmsUserRoles includes company-wide NULL branch
+PASS	OfferModel beginDelivery binds brand as string
+PASS	ExitAccessService prefers factor_user_id
+PASS	WorkforcePlanning uses IS NULL for company-wide branch
+BLOCKED	Messaging brand_id accepts Factor strings	messaging_db.brand_id=bigint unsigned
+BLOCKED	Tracking brand_id accepts Factor strings	tracking_db.brand_id=bigint unsigned
+PASS	Runtime PHP version recorded	8.2.31 (>=7.4 OK for syntax target)

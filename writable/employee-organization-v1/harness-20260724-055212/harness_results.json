@@ -1,0 +1,473 @@
+{
+    "started": "2026-07-24T05:52:12+00:00",
+    "out_dir": "C:\\Program Files\\Ampps\\www\/writable\/employee-organization-v1\/harness-20260724-055212",
+    "pass": 23,
+    "fail": 0,
+    "ready": true,
+    "label": "ORGANIZATION MANAGEMENT V1 \u2014 READY",
+    "tests": [
+        {
+            "name": "table_ready",
+            "status": "PASS",
+            "detail": []
+        },
+        {
+            "name": "create_root",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "unit_id": 1,
+                "unit": {
+                    "id": 1,
+                    "brand_id": 1,
+                    "parent_id": null,
+                    "unit_type": "company",
+                    "code": "ORGV1TEST-055212-ROOT",
+                    "name": "OrgV1 Test Company",
+                    "description": null,
+                    "legacy_department_id": null,
+                    "branch_id": null,
+                    "head_employee_id": null,
+                    "status": "active",
+                    "sort_order": 0,
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 05:52:12",
+                    "updated_at": null,
+                    "parent_name": null,
+                    "parent_code": null,
+                    "branch_name": null,
+                    "head_display_name": null,
+                    "head_employee_code": null,
+                    "legacy_department_name": null
+                },
+                "message": "Organization unit created."
+            }
+        },
+        {
+            "name": "create_child",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "unit_id": 2,
+                "unit": {
+                    "id": 2,
+                    "brand_id": 1,
+                    "parent_id": 1,
+                    "unit_type": "division",
+                    "code": "ORGV1TEST-055212-DIV",
+                    "name": "OrgV1 Test Division",
+                    "description": null,
+                    "legacy_department_id": null,
+                    "branch_id": null,
+                    "head_employee_id": null,
+                    "status": "active",
+                    "sort_order": 0,
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 05:52:12",
+                    "updated_at": null,
+                    "parent_name": "OrgV1 Test Company",
+                    "parent_code": "ORGV1TEST-055212-ROOT",
+                    "branch_name": null,
+                    "head_display_name": null,
+                    "head_employee_code": null,
+                    "legacy_department_name": null
+                },
+                "message": "Organization unit created."
+            }
+        },
+        {
+            "name": "nested_hierarchy",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "unit_id": 3,
+                "unit": {
+                    "id": 3,
+                    "brand_id": 1,
+                    "parent_id": 2,
+                    "unit_type": "team",
+                    "code": "ORGV1TEST-055212-TEAM",
+                    "name": "OrgV1 Test Team",
+                    "description": null,
+                    "legacy_department_id": null,
+                    "branch_id": null,
+                    "head_employee_id": null,
+                    "status": "active",
+                    "sort_order": 0,
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 05:52:12",
+                    "updated_at": null,
+                    "parent_name": "OrgV1 Test Division",
+                    "parent_code": "ORGV1TEST-055212-DIV",
+                    "branch_name": null,
+                    "head_display_name": null,
+                    "head_employee_code": null,
+                    "legacy_department_name": null
+                },
+                "message": "Organization unit created."
+            }
+        },
+        {
+            "name": "update_unit",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "unit_id": 3,
+                "unit": {
+                    "id": 3,
+                    "brand_id": 1,
+                    "parent_id": 2,
+                    "unit_type": "team",
+                    "code": "ORGV1TEST-055212-TEAM",
+                    "name": "OrgV1 Test Team Renamed",
+                    "description": null,
+                    "legacy_department_id": null,
+                    "branch_id": null,
+                    "head_employee_id": null,
+                    "status": "active",
+                    "sort_order": 0,
+                    "effective_from": null,
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 05:52:12",
+                    "updated_at": "2026-07-24 05:52:12",
+                    "parent_name": "OrgV1 Test Division",
+                    "parent_code": "ORGV1TEST-055212-DIV",
+                    "branch_name": null,
+                    "head_display_name": null,
+                    "head_employee_code": null,
+                    "legacy_department_name": null
+                },
+                "message": "Organization unit updated."
+            }
+        },
+        {
+            "name": "move_valid",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "unit_id": 3,
+                "unit": {
+                    "id": 3,
+                    "brand_id": 1,
+                    "parent_id": 1,
+                    "unit_type": "team",
+                    "code": "ORGV1TEST-055212-TEAM",
+                    "name": "OrgV1 Test Team Renamed",
+                    "description": null,
+                    "legacy_department_id": null,
+                    "branch_id": null,
+                    "head_employee_id": null,
+                    "status": "active",
+                    "sort_order": 0,
+                    "effective_from": "2026-07-24",
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 05:52:12",
+                    "updated_at": "2026-07-24 05:52:12",
+                    "parent_name": "OrgV1 Test Company",
+                    "parent_code": "ORGV1TEST-055212-ROOT",
+                    "branch_name": null,
+                    "head_display_name": null,
+                    "head_employee_code": null,
+                    "legacy_department_name": null
+                },
+                "message": "Organization unit moved."
+            }
+        },
+        {
+            "name": "cycle_prevention",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Cannot move a unit under its descendant (cycle prevention)."
+            }
+        },
+        {
+            "name": "reject_self_parent",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "A unit cannot be moved under itself."
+            }
+        },
+        {
+            "name": "cross_brand_parent_rejected",
+            "status": "PASS",
+            "detail": {
+                "b2": {
+                    "success": true,
+                    "unit_id": 4,
+                    "unit": {
+                        "id": 4,
+                        "brand_id": 2,
+                        "parent_id": null,
+                        "unit_type": "company",
+                        "code": "ORGV1TEST-055212-B2ROOT",
+                        "name": "OrgV1 Brand2 Root",
+                        "description": null,
+                        "legacy_department_id": null,
+                        "branch_id": null,
+                        "head_employee_id": null,
+                        "status": "active",
+                        "sort_order": 0,
+                        "effective_from": null,
+                        "effective_to": null,
+                        "created_by_user_id": 1,
+                        "updated_by_user_id": 1,
+                        "created_at": "2026-07-24 05:52:12",
+                        "updated_at": null,
+                        "parent_name": null,
+                        "parent_code": null,
+                        "branch_name": null,
+                        "head_display_name": null,
+                        "head_employee_code": null,
+                        "legacy_department_name": null
+                    },
+                    "message": "Organization unit created."
+                },
+                "move": {
+                    "success": false,
+                    "message": "Target parent is not valid for the current brand."
+                }
+            }
+        },
+        {
+            "name": "cross_brand_unit_not_found",
+            "status": "PASS",
+            "detail": {
+                "found": false,
+                "message": "Organization unit not found in the current brand."
+            }
+        },
+        {
+            "name": "cross_brand_head_rejected",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Head employee must belong to the current brand (HRMS employee_id)."
+            }
+        },
+        {
+            "name": "cross_brand_branch_rejected",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "message": "Branch is not valid for the current brand."
+            }
+        },
+        {
+            "name": "head_assignment",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "unit_id": 3,
+                "unit": {
+                    "id": 3,
+                    "brand_id": 1,
+                    "parent_id": 1,
+                    "unit_type": "team",
+                    "code": "ORGV1TEST-055212-TEAM",
+                    "name": "OrgV1 Test Team Renamed",
+                    "description": null,
+                    "legacy_department_id": null,
+                    "branch_id": null,
+                    "head_employee_id": 3,
+                    "status": "active",
+                    "sort_order": 0,
+                    "effective_from": "2026-07-24",
+                    "effective_to": null,
+                    "created_by_user_id": 1,
+                    "updated_by_user_id": 1,
+                    "created_at": "2026-07-24 05:52:12",
+                    "updated_at": "2026-07-24 05:52:12",
+                    "parent_name": "OrgV1 Test Company",
+                    "parent_code": "ORGV1TEST-055212-ROOT",
+                    "branch_name": null,
+                    "head_display_name": "Harish Kumar",
+                    "head_employee_code": "EMP002",
+                    "legacy_department_name": null
+                },
+                "message": "Organization head assigned."
+            }
+        },
+        {
+            "name": "activate_deactivate",
+            "status": "PASS",
+            "detail": [
+                {
+                    "success": true,
+                    "unit_id": 3,
+                    "unit": {
+                        "id": 3,
+                        "brand_id": 1,
+                        "parent_id": 1,
+                        "unit_type": "team",
+                        "code": "ORGV1TEST-055212-TEAM",
+                        "name": "OrgV1 Test Team Renamed",
+                        "description": null,
+                        "legacy_department_id": null,
+                        "branch_id": null,
+                        "head_employee_id": 3,
+                        "status": "inactive",
+                        "sort_order": 0,
+                        "effective_from": "2026-07-24",
+                        "effective_to": null,
+                        "created_by_user_id": 1,
+                        "updated_by_user_id": 1,
+                        "created_at": "2026-07-24 05:52:12",
+                        "updated_at": "2026-07-24 05:52:12",
+                        "parent_name": "OrgV1 Test Company",
+                        "parent_code": "ORGV1TEST-055212-ROOT",
+                        "branch_name": null,
+                        "head_display_name": "Harish Kumar",
+                        "head_employee_code": "EMP002",
+                        "legacy_department_name": null
+                    },
+                    "message": "Organization unit deactivated."
+                },
+                {
+                    "success": true,
+                    "unit_id": 3,
+                    "unit": {
+                        "id": 3,
+                        "brand_id": 1,
+                        "parent_id": 1,
+                        "unit_type": "team",
+                        "code": "ORGV1TEST-055212-TEAM",
+                        "name": "OrgV1 Test Team Renamed",
+                        "description": null,
+                        "legacy_department_id": null,
+                        "branch_id": null,
+                        "head_employee_id": 3,
+                        "status": "active",
+                        "sort_order": 0,
+                        "effective_from": "2026-07-24",
+                        "effective_to": null,
+                        "created_by_user_id": 1,
+                        "updated_by_user_id": 1,
+                        "created_at": "2026-07-24 05:52:12",
+                        "updated_at": "2026-07-24 05:52:12",
+                        "parent_name": "OrgV1 Test Company",
+                        "parent_code": "ORGV1TEST-055212-ROOT",
+                        "branch_name": null,
+                        "head_display_name": "Harish Kumar",
+                        "head_employee_code": "EMP002",
+                        "legacy_department_name": null
+                    },
+                    "message": "Organization unit activated."
+                }
+            ]
+        },
+        {
+            "name": "tree_rendering_data",
+            "status": "PASS",
+            "detail": {
+                "roots": 1,
+                "flat": 3
+            }
+        },
+        {
+            "name": "search_filter",
+            "status": "PASS",
+            "detail": {
+                "count": 1
+            }
+        },
+        {
+            "name": "bootstrap_runs",
+            "status": "PASS",
+            "detail": {
+                "first_created": 11,
+                "second": {
+                    "success": true,
+                    "brand_id": 1,
+                    "created": 0,
+                    "skipped_existing": 11,
+                    "errors": [],
+                    "mapped_unit_ids": [
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15
+                    ],
+                    "status": {
+                        "brand_id": 1,
+                        "org_units_table_ready": true,
+                        "department_count": 11,
+                        "mapped_count": 11,
+                        "unmapped_count": 0,
+                        "unmapped": [],
+                        "org_unit_count": 14,
+                        "org_unit_active_count": 14
+                    },
+                    "message": "No new mappings created; skipped 11 existing."
+                }
+            }
+        },
+        {
+            "name": "bootstrap_idempotency",
+            "status": "PASS",
+            "detail": {
+                "second_created": 0,
+                "second_skipped": 11
+            }
+        },
+        {
+            "name": "posted_brand_id_ignored",
+            "status": "PASS",
+            "detail": {
+                "row_brand": 1
+            }
+        },
+        {
+            "name": "legacy_masters_intact",
+            "status": "PASS",
+            "detail": {
+                "deptCount": 17,
+                "desigCount": 22,
+                "branchCount": 7
+            }
+        },
+        {
+            "name": "cleanup_test_units",
+            "status": "PASS",
+            "detail": {
+                "deleted_brand1": 4,
+                "deleted_brand2": 1
+            }
+        },
+        {
+            "name": "no_orgv1test_leftovers",
+            "status": "PASS",
+            "detail": {
+                "remaining": 0
+            }
+        },
+        {
+            "name": "bootstrap_fixtures_retained",
+            "status": "PASS",
+            "detail": {
+                "mapped_departments": 11
+            }
+        }
+    ]
+}

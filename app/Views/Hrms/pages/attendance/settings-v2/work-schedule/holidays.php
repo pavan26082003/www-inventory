@@ -1,0 +1,11 @@
+<?php
+$av2Records=[];
+foreach (($calendar_events ?? []) as $row) {
+    $av2Records[]=['id'=>(string)$row['id'],'name'=>$row['event_name'],'code'=>$row['event_code'],'date'=>$row['event_date'],'kind'=>$row['event_type'],'paid'=>!empty($row['is_paid']),'recurring'=>$row['recurring_type'],'visibility'=>$row['visibility'],'description'=>(string)($row['notes'] ?? ''),'color_label'=>(string)($row['color_label'] ?? ''),'branch_id'=>(string)($row['branch_id'] ?? ''),'department_id'=>(string)($row['department_id'] ?? ''),'scope'=>!empty($row['department_id'])?'Department':(!empty($row['branch_id'])?'Branch':'Company'),'target'=>trim(($row['branch_name'] ?? '').' '.($row['department_name'] ?? '')),'active'=>$row['status']==='active','read_only'=>$row['status']==='archived'];
+}
+$av2Definition = $av2DefinitionBase('holidays','Holidays & Calendar','Manage calendar events and non-working days.','calendar-check',[
+    $av2Section('Event information',[$av2Field('name','Event name','text','',['required'=>true]),$av2Field('code','Event code','text',''),$av2Field('description','Notes','textarea','')]),
+    $av2Section('Calendar entry',[$av2Field('date','Date','date',$av2Today,['required'=>true]),$av2Field('kind','Event type','select','holiday',['options'=>[['value'=>'holiday','label'=>'Holiday'],['value'=>'optional_holiday','label'=>'Optional holiday (reference)'],['value'=>'weekly_off','label'=>'Weekly off'],['value'=>'company_event','label'=>'Company event (reference)'],['value'=>'restricted_holiday','label'=>'Restricted holiday (reference)']]]),$av2Field('recurring','Recurrence','select','none',['options'=>['none','yearly','monthly']]),$av2Field('paid','Paid day','checkbox',true)]),
+    $av2Section('Applicability',[$av2Field('branch_id','Branch (blank = all)','select','',['options'=>$av2Branches]),$av2Field('department_id','Department (blank = all)','select','',['options'=>$av2Departments]),$av2Field('visibility','Visibility','select','company',['options'=>['company','branch','department','hr_admin']])]),
+],$av2Records,['note'=>'Only Holiday and Weekly Off automatically mark a non-working day. Optional/restricted holidays and company events remain reference events; special working-day overrides are not yet supported.']);
+require __DIR__.'/../partials/workspace.php';

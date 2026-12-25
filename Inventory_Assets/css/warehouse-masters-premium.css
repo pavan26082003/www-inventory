@@ -1,0 +1,110 @@
+/* Warehouse Masters premium HRMS-style refinement. Scoped to Warehouse Masters only. */
+#simplifiedWarehouseSetup{display:flex!important;flex-direction:column;gap:12px!important;min-width:0;color:var(--inv-text);font-family:var(--inv-font)}
+#simplifiedWarehouseSetup .inv-config-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px!important;border:1px solid var(--inv-border);border-radius:var(--inv-radius-md,8px);background:var(--inv-surface);box-shadow:none!important}
+#simplifiedWarehouseSetup .inv-config-hero-copy{display:flex;align-items:center;gap:14px;min-width:0}
+#simplifiedWarehouseSetup .inv-config-hero-mark{width:48px!important;height:48px!important;border-radius:10px!important;display:grid!important;place-items:center!important;background:var(--inv-primary-soft)!important;color:var(--inv-primary)!important;flex:0 0 auto}
+#simplifiedWarehouseSetup .inv-config-hero-mark svg{width:23px;height:23px}
+#simplifiedWarehouseSetup .inv-config-kicker{margin:0 0 4px!important;color:var(--inv-text-soft)!important;font-size:10.5px!important;font-weight:700!important;letter-spacing:.055em!important}
+#simplifiedWarehouseSetup .inv-config-hero h1{margin:0!important;font-size:22px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:-.03em!important}
+#simplifiedWarehouseSetup .inv-config-hero p{margin:5px 0 0!important;color:var(--inv-muted)!important;font-size:12.5px!important}
+#simplifiedWarehouseSetup .inv-config-actions{display:flex;gap:8px;flex-wrap:wrap}
+#simplifiedWarehouseSetup .inv-config-btn{min-height:38px!important;padding:8px 12px!important;border-radius:7px!important;font-size:12px!important;font-weight:600!important}
+#simplifiedWarehouseSetup .inv-config-btn.primary{background:var(--inv-primary)!important;border-color:var(--inv-primary)!important;color:#fff!important}
+
+#simplifiedWarehouseSetup .wmp-metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin:0!important}
+#simplifiedWarehouseSetup .wmp-metrics .inv-config-stat{position:relative;display:flex!important;align-items:center!important;gap:12px!important;min-height:88px!important;padding:15px 17px!important;border:1px solid var(--inv-border)!important;border-radius:var(--inv-radius-md,8px)!important;background:var(--inv-surface)!important;box-shadow:none!important;overflow:hidden}
+#simplifiedWarehouseSetup .wmp-metrics .ms-metric-icon{width:40px!important;height:40px!important;border-radius:9px!important;display:grid!important;place-items:center!important;flex:0 0 auto;background:var(--inv-primary-soft)!important;color:var(--inv-primary)!important}
+#simplifiedWarehouseSetup .wmp-metrics .ms-metric-icon svg{width:19px;height:19px}
+#simplifiedWarehouseSetup .wmp-metrics .inv-config-stat>div>span{display:block;color:var(--inv-muted);font-size:11.5px;font-weight:500}
+#simplifiedWarehouseSetup .wmp-metrics .inv-config-stat strong{display:block;margin-top:3px;font-size:25px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:var(--inv-text)}
+#simplifiedWarehouseSetup .metric-green .ms-metric-icon{background:var(--inv-emerald-soft)!important;color:var(--inv-emerald)!important}
+#simplifiedWarehouseSetup .metric-orange .ms-metric-icon{background:var(--inv-amber-soft)!important;color:var(--inv-amber)!important}
+#simplifiedWarehouseSetup .metric-purple .ms-metric-icon{background:var(--inv-violet-soft,var(--inv-primary-soft))!important;color:var(--inv-violet,var(--inv-primary))!important}
+#simplifiedWarehouseSetup .wmp-mini-bars{position:absolute;right:16px;bottom:16px;height:34px;width:58px;display:flex;align-items:flex-end;justify-content:flex-end;gap:3px}
+#simplifiedWarehouseSetup .wmp-mini-bars i{width:5px;border-radius:4px 4px 1px 1px;background:var(--inv-primary);opacity:.9}
+#simplifiedWarehouseSetup .wmp-mini-bars i:nth-child(1){height:11px}#simplifiedWarehouseSetup .wmp-mini-bars i:nth-child(2){height:18px}#simplifiedWarehouseSetup .wmp-mini-bars i:nth-child(3){height:27px}#simplifiedWarehouseSetup .wmp-mini-bars i:nth-child(4){height:20px}#simplifiedWarehouseSetup .wmp-mini-bars i:nth-child(5){height:32px}
+#simplifiedWarehouseSetup .metric-green .wmp-mini-bars i{background:var(--inv-emerald)}#simplifiedWarehouseSetup .metric-orange .wmp-mini-bars i{background:var(--inv-amber)}#simplifiedWarehouseSetup .metric-purple .wmp-mini-bars i{background:var(--inv-violet,var(--inv-primary))}
+
+#simplifiedWarehouseSetup .wmp-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#simplifiedWarehouseSetup .wmp-shortcut{min-width:0;min-height:70px;padding:12px 14px;border:1px solid var(--inv-border);border-radius:var(--inv-radius-md,8px);background:var(--inv-surface);color:var(--inv-text);display:grid;grid-template-columns:38px minmax(0,1fr) 16px;align-items:center;gap:11px;text-align:left;font:inherit;cursor:pointer;transition:.15s ease}
+#simplifiedWarehouseSetup .wmp-shortcut:hover,#simplifiedWarehouseSetup .wmp-shortcut.is-active{border-color:var(--inv-primary);background:var(--inv-primary-soft)}
+#simplifiedWarehouseSetup .wmp-shortcut-icon{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:var(--inv-primary-soft);color:var(--inv-primary)}
+#simplifiedWarehouseSetup .wmp-shortcut.green .wmp-shortcut-icon{background:var(--inv-emerald-soft);color:var(--inv-emerald)}
+#simplifiedWarehouseSetup .wmp-shortcut.warn .wmp-shortcut-icon{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#simplifiedWarehouseSetup .wmp-shortcut.purple .wmp-shortcut-icon{background:var(--inv-violet-soft,var(--inv-primary-soft));color:var(--inv-violet,var(--inv-primary))}
+#simplifiedWarehouseSetup .wmp-shortcut svg{width:16px;height:16px}#simplifiedWarehouseSetup .wmp-shortcut>svg{color:var(--inv-muted);width:14px;height:14px}
+#simplifiedWarehouseSetup .wmp-shortcut strong{display:block;font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#simplifiedWarehouseSetup .wmp-shortcut small{display:block;margin-top:3px;color:var(--inv-muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#simplifiedWarehouseSetup .wmp-shortcut b{color:var(--inv-text);font-weight:700}
+
+#simplifiedWarehouseSetup .sws-tabs{display:flex;gap:5px;margin:0!important;padding:4px!important;border:1px solid var(--inv-border)!important;border-radius:var(--inv-radius-md,8px)!important;background:var(--inv-surface)!important;box-shadow:none!important}
+#simplifiedWarehouseSetup .sws-tab{min-height:38px!important;padding:8px 13px!important;border-radius:7px!important;display:inline-flex;align-items:center;gap:7px;color:var(--inv-muted)!important;font-size:12.5px!important;font-weight:600!important}
+#simplifiedWarehouseSetup .sws-tab svg{width:15px;height:15px}#simplifiedWarehouseSetup .sws-tab>span{min-width:20px;height:20px;padding:0 5px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;background:var(--inv-slate-soft);color:var(--inv-slate);font-size:10px}
+#simplifiedWarehouseSetup .sws-tab.active{background:var(--inv-primary)!important;color:#fff!important}#simplifiedWarehouseSetup .sws-tab.active>span{background:rgba(255,255,255,.18);color:#fff}
+
+#simplifiedWarehouseSetup .inv-config-workbench{margin:0!important}
+#simplifiedWarehouseSetup .inv-config-panel{border:1px solid var(--inv-border)!important;border-radius:var(--inv-radius-md,8px)!important;background:var(--inv-surface)!important;box-shadow:none!important;overflow:hidden!important}
+#simplifiedWarehouseSetup .inv-config-panel-head{min-height:76px;padding:16px 18px!important;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--inv-border)}
+#simplifiedWarehouseSetup .inv-config-panel-title h2{margin:0!important;font-size:20px!important;font-weight:700!important;letter-spacing:-.025em!important;text-transform:none!important}
+#simplifiedWarehouseSetup .inv-config-panel-title p{margin:4px 0 0!important;color:var(--inv-muted)!important;font-size:12px!important}
+#simplifiedWarehouseSetup .wmp-count{display:inline-flex;align-items:center;min-height:28px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--inv-emerald) 25%,var(--inv-border));border-radius:7px;background:var(--inv-emerald-soft);color:var(--inv-emerald);font-size:10.5px;font-weight:650}
+#simplifiedWarehouseSetup .sws-toolbar{display:grid!important;grid-template-columns:minmax(280px,1fr) minmax(165px,205px) minmax(150px,190px) auto!important;gap:9px!important;padding:10px 16px 13px!important;border-bottom:1px solid var(--inv-border)!important;background:var(--inv-bg-soft)!important}
+#simplifiedWarehouseSetup .sws-toolbar .inv-config-input,#simplifiedWarehouseSetup .sws-toolbar .inv-config-select{height:39px!important;border-radius:7px!important;background:var(--inv-surface)!important;font-size:12px!important}
+#simplifiedWarehouseSetup .wmp-clear{white-space:nowrap;background:var(--inv-surface)!important}
+#simplifiedWarehouseSetup .sws-wrap{min-height:0!important;max-height:clamp(280px,calc(100dvh - 430px),640px);overflow-x:hidden!important;overflow-y:auto!important;padding:0!important;background:var(--inv-surface)}
+#simplifiedWarehouseSetup .sws-table{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important;background:transparent!important}
+#simplifiedWarehouseSetup .sws-table thead{display:table-header-group!important}
+#simplifiedWarehouseSetup .sws-table tbody{display:table-row-group!important}
+#simplifiedWarehouseSetup .sws-table tr{display:table-row!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+#simplifiedWarehouseSetup .sws-table th,
+#simplifiedWarehouseSetup .sws-table td{display:table-cell!important;padding:10px 8px!important;border:0!important;border-bottom:1px solid var(--inv-border)!important;vertical-align:middle!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:0;height:auto!important}
+#simplifiedWarehouseSetup .sws-table th{position:sticky;top:0;z-index:3;background:var(--inv-surface-soft)!important;color:var(--inv-muted)!important;font-size:10px!important;font-weight:700!important;letter-spacing:.03em!important;text-transform:uppercase!important}
+#simplifiedWarehouseSetup .sws-table td{background:transparent!important;color:var(--inv-text)!important;font-size:11.5px!important;font-weight:500!important}
+#simplifiedWarehouseSetup .sws-table tbody tr:hover{background:var(--inv-primary-soft)!important;box-shadow:none!important;transform:none!important}
+#simplifiedWarehouseSetup .sws-table.warehouses th:nth-child(1){width:24%}
+#simplifiedWarehouseSetup .sws-table.warehouses th:nth-child(2){width:16%}
+#simplifiedWarehouseSetup .sws-table.warehouses th:nth-child(3){width:16%}
+#simplifiedWarehouseSetup .sws-table.warehouses th:nth-child(4){width:10%}
+#simplifiedWarehouseSetup .sws-table.warehouses th:nth-child(5){width:12%}
+#simplifiedWarehouseSetup .sws-table.warehouses th:nth-child(6){width:14%}
+#simplifiedWarehouseSetup .sws-table.warehouses th:nth-child(7){width:8%}
+#simplifiedWarehouseSetup .sws-table.locations th:nth-child(1){width:22%}
+#simplifiedWarehouseSetup .sws-table.locations th:nth-child(2){width:18%}
+#simplifiedWarehouseSetup .sws-table.locations th:nth-child(3){width:14%}
+#simplifiedWarehouseSetup .sws-table.locations th:nth-child(4){width:16%}
+#simplifiedWarehouseSetup .sws-table.locations th:nth-child(5){width:12%}
+#simplifiedWarehouseSetup .sws-table.locations th:nth-child(6){width:10%}
+#simplifiedWarehouseSetup .sws-table.locations th:nth-child(7){width:8%}
+#simplifiedWarehouseSetup .sws-table.warehouses th:nth-child(4),
+#simplifiedWarehouseSetup .sws-table.warehouses td:nth-child(4),
+#simplifiedWarehouseSetup .sws-table.warehouses th:nth-child(5),
+#simplifiedWarehouseSetup .sws-table.warehouses td:nth-child(5),
+#simplifiedWarehouseSetup .sws-table.locations th:nth-child(5),
+#simplifiedWarehouseSetup .sws-table.locations td:nth-child(5){text-align:right!important;font-variant-numeric:tabular-nums}
+#simplifiedWarehouseSetup .sws-table th:last-child,
+#simplifiedWarehouseSetup .sws-table td:last-child{text-align:right!important}
+#simplifiedWarehouseSetup .wmp-name-cell{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+#simplifiedWarehouseSetup .wmp-row-icon{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;flex:0 0 30px;background:var(--inv-primary-soft);color:var(--inv-primary)}
+#simplifiedWarehouseSetup .wmp-row-icon.location{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#simplifiedWarehouseSetup .wmp-row-icon svg{width:14px;height:14px}
+#simplifiedWarehouseSetup .sws-main{min-width:0}
+#simplifiedWarehouseSetup .sws-main strong{display:block!important;overflow:hidden;text-overflow:ellipsis;font-size:12px!important;font-weight:750!important;color:var(--inv-text)!important}
+#simplifiedWarehouseSetup .sws-main small,
+#simplifiedWarehouseSetup .wmp-muted{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--inv-muted);font-size:9.8px;font-weight:500}
+#simplifiedWarehouseSetup .wmp-branch{display:block;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;font-weight:600;color:var(--inv-text)}
+#simplifiedWarehouseSetup .sws-chip,
+#simplifiedWarehouseSetup .wmp-soft-pill{display:inline-flex;align-items:center;max-width:100%;min-height:28px;padding:0 9px!important;border:0!important;border-radius:7px!important;background:var(--inv-slate-soft);color:var(--inv-text-soft);font-size:10.5px!important;font-weight:700!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#simplifiedWarehouseSetup .sws-chip.good{background:var(--inv-emerald-soft)!important;color:var(--inv-emerald)!important}
+#simplifiedWarehouseSetup .sws-table .inv-config-icon-btn{width:31px!important;height:31px!important;padding:0!important;border:1px solid var(--inv-border)!important;border-radius:7px!important;background:var(--inv-surface)!important;color:var(--inv-text)!important;display:inline-grid;place-items:center}
+#simplifiedWarehouseSetup .sws-table .inv-config-icon-btn svg{width:14px;height:14px;color:var(--inv-text)}
+#simplifiedWarehouseSetup .sws-table .inv-config-icon-btn:hover{background:var(--inv-primary-soft)!important;color:var(--inv-primary)!important;border-color:transparent!important}
+#simplifiedWarehouseSetup .wmp-list-footer{min-height:48px;padding:8px 14px;display:flex;align-items:center;color:var(--inv-muted);font-size:10.5px;border-top:1px solid var(--inv-border);background:var(--inv-surface)}
+
+#simplifiedWarehouseSetup .sws-drawer{width:min(650px,calc(100vw - 18px))!important;border-left:1px solid var(--inv-border)}
+#simplifiedWarehouseSetup .sws-head{padding:16px 18px!important;background:var(--inv-surface)}#simplifiedWarehouseSetup .sws-head h2{font-size:19px!important;font-weight:700!important;letter-spacing:-.025em}
+#simplifiedWarehouseSetup .sws-body{padding:16px!important;gap:12px!important;background:var(--inv-bg-soft)}#simplifiedWarehouseSetup .sws-card{background:var(--inv-surface)!important;border-radius:8px!important}#simplifiedWarehouseSetup .sws-card h3{padding:11px 13px!important;font-size:12px!important;background:var(--inv-surface)!important}
+#simplifiedWarehouseSetup .sws-detail-tabs{padding:4px!important;border-radius:7px!important;background:var(--inv-surface)!important}#simplifiedWarehouseSetup .sws-detail-tabs button.active{background:var(--inv-primary)!important;color:#fff!important;box-shadow:none!important}
+#simplifiedWarehouseSetup .sws-actions{padding:12px 16px!important;background:var(--inv-surface)}
+
+@media(max-width:1100px){#simplifiedWarehouseSetup .wmp-metrics,#simplifiedWarehouseSetup .wmp-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}#simplifiedWarehouseSetup .sws-toolbar{grid-template-columns:1fr 1fr 1fr auto!important}}
+@media(max-width:760px){#simplifiedWarehouseSetup .inv-config-hero{align-items:flex-start;flex-direction:column}#simplifiedWarehouseSetup .inv-config-actions{width:100%}#simplifiedWarehouseSetup .wmp-metrics,#simplifiedWarehouseSetup .wmp-shortcuts{grid-template-columns:1fr}#simplifiedWarehouseSetup .sws-toolbar{grid-template-columns:1fr!important}#simplifiedWarehouseSetup .wmp-clear{width:100%}}

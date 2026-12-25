@@ -1,0 +1,8 @@
+﻿"Path","SHA256","Bytes"
+"database/inventory_inbound_expected_lines_putaway_v1/01-precheck.sql","07256FEB3125BDB940F60FF2AE8DD550773AE97EFA09773EC9442F35F7C0D96A","3354"
+"database/inventory_inbound_expected_lines_putaway_v1/02-apply.sql","15B462C0DBFD4876FBF501CC4CC413484CB20B9FA4249134B359469835E2BD8F","16208"
+"database/inventory_inbound_expected_lines_putaway_v1/03-verify.sql","AAE6E6CA9100FB0C61127503E9B28F8C2A5F1E21798C58191A7AEE9BDE471F5C","5050"
+"database/inventory_inbound_expected_lines_putaway_v1/04-optional-main-wh-receiving-areas.sql","E635959DF9FFEBDE4A25C5158CAD1D9086FF804AB1FC598CBACE0B72CF3E9453","3281"
+"database/inventory_inbound_expected_lines_putaway_v1/05-rollback.sql","29B695777F472F3552D38C44D34EB2F88A01FBD94DCE17A306D51E3298DFE061","1255"
+"database/inventory_inbound_expected_lines_putaway_v1/README.md","8391E3EEF0D6532F4D7565177D94BBEB7CE206262A52A45AA09E6CAB5E0C6039","680"
+"tests/inventory/inbound_putaway/run_static_validation.php","3DAA63752CAEB83EA9F168F76D8FA8F87938ED906C2FD7F7E36BAD26092232BE","5887"

@@ -1,0 +1,555 @@
+/* Employee Relations V2 — same UI language as Exit Management V2 and Attendance Settings V2.
+   Every colour, border, radius, shadow and control comes from the HRMS theme
+   tokens (--ems-*), so light, dark and branded palettes apply automatically. */
+
+.er2-page {
+  font-family: inherit;
+  color: var(--ems-text);
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.er2-page *, .er2-page *::before, .er2-page *::after { box-sizing: border-box; }
+.er2-page [hidden] { display: none !important; }
+.er2-page h1, .er2-page h2, .er2-page h3, .er2-page h4, .er2-page p { margin: 0; color: inherit; font-weight: 500; }
+.er2-page h1 { font-size: 25px; font-weight: 600; line-height: 1.2; }
+.er2-page h2 { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.er2-page h3 { font-size: 15px; font-weight: 600; }
+.er2-page h4 { font-size: 13px; font-weight: 600; }
+.er2-page small, .er2-page .er2-muted, .er2-page p { color: var(--ems-text-muted); font-size: 12px; }
+.er2-page button, .er2-page input, .er2-page select, .er2-page textarea { font: inherit; }
+.er2-page button { color: inherit; cursor: pointer; }
+.er2-page button:disabled { cursor: not-allowed; opacity: .55; }
+.er2-page svg { width: 17px; height: 17px; flex-shrink: 0; }
+.er2-page .er2-grow { flex: 1; min-width: 0; }
+.er2-shell { min-width: 0; display: grid; gap: 14px; align-content: start; }
+.er2-page.is-busy { cursor: progress; }
+[data-er2-tab-body] { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.er2-actions.er2-actions-start { justify-content: flex-start; margin-top: 14px; }
+.er2-kv-totals { margin-top: 12px; }
+.er2-kv.is-wide { grid-column: 1 / -1; border-right: 0; }
+
+/* ---------- Cards, hero, KPI ---------- */
+.er2-card, .er2-panel, .er2-section {
+  background: var(--ems-surface);
+  border: 1px solid var(--ems-border-card);
+  border-radius: 8px;
+  min-width: 0;
+  box-shadow: var(--ems-shadow-card);
+}
+.er2-kicker { font-size: 11px; color: var(--ems-text-muted); letter-spacing: .06em; font-weight: 500; margin-bottom: 4px; }
+.er2-eyebrow { display: block; text-transform: uppercase; font-size: 11px; color: var(--ems-text-muted); letter-spacing: .06em; font-weight: 500; margin-bottom: 4px; }
+.er2-icon, .er2-mini-icon {
+  display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px;
+  border-radius: 8px; background: var(--ems-purple-soft); color: var(--ems-purple);
+}
+.er2-icon svg { width: 22px; height: 22px; }
+.er2-mini-icon { flex-basis: 40px; width: 40px; height: 40px; }
+.er2-mini-icon svg { width: 19px; height: 19px; }
+.er2-tone-blue { background: var(--ems-blue-soft); color: var(--ems-blue); }
+.er2-tone-green { background: var(--ems-green-soft); color: var(--ems-green); }
+.er2-tone-orange { background: var(--ems-orange-soft); color: var(--ems-orange); }
+.er2-tone-red { background: var(--ems-red-soft); color: var(--ems-red); }
+
+.er2-hero { display: flex; align-items: center; gap: 15px; padding: 20px; }
+.er2-hero p { margin-top: 6px; }
+.er2-hero .er2-icon { width: 54px; height: 54px; flex-basis: 54px; }
+.er2-hero .er2-icon svg { width: 27px; height: 27px; }
+.er2-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+.er2-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.er2-kpi { display: flex; gap: 12px; align-items: center; text-align: left; padding: 14px; min-width: 0; }
+.er2-kpi strong { display: block; font-size: 25px; line-height: 1.2; font-weight: 600; color: var(--ems-text); }
+.er2-kpi .er2-muted { display: block; }
+.er2-kpi small { display: block; }
+.er2-kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); overflow: hidden; }
+.er2-kpi-strip .er2-strip-item { padding: 10px 14px; border-right: 1px solid var(--ems-border-light); min-width: 0; }
+.er2-kpi-strip .er2-strip-item:last-child { border-right: 0; }
+.er2-strip-item .er2-muted { display: block; font-size: 11px; }
+.er2-strip-item strong { display: block; margin-top: 2px; font-size: 18px; font-weight: 600; color: var(--ems-text); overflow-wrap: anywhere; }
+
+/* ---------- Buttons, chips, fields ---------- */
+.er2-btn {
+  border: 1px solid var(--ems-border-control); border-radius: 6px; color: var(--ems-text);
+  background: var(--ems-control-bg); font-weight: 500; display: inline-flex; align-items: center;
+  justify-content: center; gap: 7px; padding: 9px 12px; min-height: 38px; max-width: 100%;
+  white-space: normal; text-align: center; font-size: 13px;
+}
+.er2-btn:not(:disabled):hover { background: var(--ems-control-hover-bg); }
+.er2-btn.primary { background: var(--ems-primary); color: var(--ems-on-primary); border-color: var(--ems-primary); }
+.er2-btn.primary:not(:disabled):hover { background: var(--ems-primary); filter: brightness(.94); }
+.er2-btn.danger { color: var(--ems-red); border-color: var(--ems-red); background: var(--ems-control-bg); }
+.er2-btn.danger:not(:disabled):hover { background: var(--ems-red-soft); }
+.er2-btn.ghost { border-color: transparent; background: transparent; }
+.er2-btn.small { min-height: 32px; padding: 6px 10px; font-size: 12px; flex: 0 0 auto; }
+.er2-icon-btn {
+  width: 34px; height: 34px; display: inline-grid; place-items: center; flex: 0 0 auto;
+  border: 1px solid var(--ems-border-control); border-radius: 6px; background: var(--ems-control-bg); color: var(--ems-text);
+}
+.er2-icon-btn:hover { background: var(--ems-control-hover-bg); }
+.er2-page button:focus-visible, .er2-page input:focus-visible, .er2-page select:focus-visible,
+.er2-page textarea:focus-visible, .er2-page summary:focus-visible { outline: 2px solid var(--ems-blue); outline-offset: 2px; }
+
+.er2-status, .er2-task-chip, .er2-source-pill, .er2-count {
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 5px;
+  background: var(--ems-surface-soft); border: 1px solid var(--ems-border); color: var(--ems-text-soft);
+  padding: 3px 7px; font-size: 11px; font-weight: 500; line-height: 1.3; white-space: nowrap;
+}
+.er2-status.offboarding, .er2-task-chip.in_progress { background: var(--ems-blue-soft); color: var(--ems-blue); }
+.er2-status.completed, .er2-task-chip.completed { background: var(--ems-green-soft); color: var(--ems-green); }
+.er2-status.review, .er2-task-chip.pending { background: var(--ems-orange-soft); color: var(--ems-orange); }
+.er2-status.on_hold, .er2-status.blocked, .er2-task-chip.blocked { background: var(--ems-red-soft); color: var(--ems-red); }
+.er2-task-chip.skipped { color: var(--ems-text-muted); }
+.er2-source-pill { background: var(--ems-purple-soft); color: var(--ems-purple); }
+.er2-count { min-width: 26px; color: var(--ems-text-muted); }
+
+.er2-field { display: grid; align-content: start; gap: 5px; min-width: 0; color: var(--ems-text-soft); font-size: 12px; font-weight: 500; }
+.er2-field.full { grid-column: 1 / -1; }
+.er2-field > span b { color: var(--ems-red); }
+.er2-input, .er2-select, .er2-textarea {
+  width: 100%; min-width: 0; max-width: 100%; border: 1px solid var(--ems-border-control); border-radius: 6px;
+  background: var(--ems-control-bg); color: var(--ems-text); padding: 9px 10px; min-height: 38px; font-weight: 400; font-size: 13px;
+}
+.er2-textarea { resize: vertical; min-height: 72px; }
+.er2-help { color: var(--ems-text-muted); font-size: 12px; line-height: 1.5; }
+.er2-search-wrap { position: relative; }
+.er2-search-wrap > svg { position: absolute; left: 11px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); color: var(--ems-text-muted); pointer-events: none; }
+.er2-search-wrap .er2-input { padding-left: 34px; }
+
+/* ---------- Panels (register style) ---------- */
+.er2-panel { overflow: hidden; }
+.er2-panel + .er2-panel { margin-top: 0; }
+.er2-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 15px; border-bottom: 1px solid var(--ems-border); flex-wrap: wrap; }
+.er2-panel-title { min-width: 0; flex: 1; }
+.er2-panel-title h2, .er2-panel-title h3 { font-size: 15px; font-weight: 600; color: var(--ems-text); }
+.er2-panel-title p { margin-top: 3px; }
+.er2-toolbar { display: grid; grid-template-columns: minmax(200px, 1.4fr) repeat(4, minmax(0, 1fr)) auto; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--ems-border); }
+.er2-table-wrap { width: 100%; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ems-primary) var(--ems-border-light); }
+.er2-table { width: 100%; min-width: 980px; border-collapse: separate; border-spacing: 0; }
+.er2-table th {
+  padding: 10px 12px; background: var(--ems-surface-soft); border-bottom: 1px solid var(--ems-border); color: var(--ems-text-muted);
+  font-size: 11px; font-weight: 600; text-align: left; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+}
+.er2-table td { padding: 11px 12px; border-bottom: 1px solid var(--ems-border-light); vertical-align: middle; color: var(--ems-text); font-size: 13px; }
+.er2-table tbody tr.er2-row-link, .er2-table tbody tr[data-er2-open] { cursor: pointer; }
+.er2-table tbody tr.er2-row-link:focus-visible { outline: 2px solid var(--ems-blue); outline-offset: -2px; background: var(--ems-surface-soft); }
+.er2-table tbody tr.er2-row-link:hover .er2-icon-btn { border-color: var(--ems-border-control); background: var(--ems-primary-soft); }
+.er2-table tbody tr:hover { background: var(--ems-surface-soft); }
+.er2-table tbody tr:last-child td { border-bottom: 0; }
+.er2-person { display: flex; align-items: center; gap: 10px; min-width: 210px; }
+.er2-avatar {
+  width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 8px;
+  background: var(--ems-surface-soft); border: 1px solid var(--ems-border); color: var(--ems-text-soft); font-size: 12px; font-weight: 600;
+}
+.er2-person-copy { min-width: 0; }
+.er2-person-copy strong { display: block; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--ems-text); }
+.er2-person-copy small { display: block; margin-top: 2px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.er2-date strong { display: block; font-size: 13px; font-weight: 600; color: var(--ems-text); }
+.er2-date small { display: block; margin-top: 2px; font-size: 11px; }
+.er2-progress-cell { min-width: 130px; }
+.er2-progress-copy { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-bottom: 5px; color: var(--ems-text-muted); font-size: 11px; }
+.er2-progress-bar, .er2-mini-bar { height: 6px; overflow: hidden; border-radius: 999px; background: var(--ems-border-light); }
+.er2-progress-bar > span, .er2-mini-bar i { display: block; height: 100%; border-radius: inherit; background: var(--ems-primary); }
+
+/* Needs attention list */
+.er2-attention-list { display: grid; gap: 9px; padding: 14px; }
+.er2-attention-row {
+  width: 100%; display: grid; grid-template-columns: auto minmax(160px, .9fr) minmax(220px, 1.4fr) minmax(120px, .6fr) auto; gap: 12px; align-items: center;
+  padding: 10px 12px; min-height: 66px; border: 1px solid var(--ems-border); border-radius: 8px; background: var(--ems-surface); text-align: left; color: var(--ems-text);
+}
+.er2-attention-row:hover { background: var(--ems-surface-soft); }
+.er2-attention-person strong, .er2-attention-action strong { display: block; font-size: 13px; font-weight: 600; color: var(--ems-text); overflow-wrap: anywhere; }
+.er2-attention-person small, .er2-attention-action small, .er2-attention-owner { display: block; margin-top: 2px; font-size: 12px; color: var(--ems-text-muted); }
+.er2-attention-arrow { color: var(--ems-text-muted); }
+
+/* ---------- Empty / loading / error ---------- */
+.er2-empty-state {
+  min-height: 300px; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface);
+  display: grid; place-items: center; align-content: center; gap: 10px; text-align: center; padding: 30px 16px; color: var(--ems-text-muted);
+}
+.er2-empty-state strong, .er2-empty-inline strong { display: block; color: var(--ems-text); font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.er2-empty-inline { display: grid; gap: 4px; place-items: center; text-align: center; padding: 26px 14px; color: var(--ems-text-muted); font-size: 12px; }
+.er2-error { padding: 10px 12px; border: 1px solid var(--ems-red); border-radius: 6px; background: var(--ems-red-soft); color: var(--ems-red); font-size: 12px; }
+.er2-toast-host { position: fixed; right: 22px; bottom: 22px; z-index: 2100; display: grid; gap: 8px; }
+.er2-toast { min-width: 260px; max-width: 380px; padding: 11px 14px; border: 1px solid var(--ems-border-card); border-left: 3px solid var(--ems-green); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); color: var(--ems-text); font-size: 13px; font-weight: 500; }
+.er2-toast.error { border-left-color: var(--ems-red); color: var(--ems-red); }
+
+/* ---------- Case header (hero + stage strip, as on Inventory receipts) ---------- */
+.er2-case-header { padding: 0; overflow: hidden; }
+.er2-case-top { min-height: 106px; padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.er2-case-identity { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.er2-case-avatar { width: 54px; height: 54px; flex: 0 0 54px; display: grid; place-items: center; border-radius: 8px; background: var(--ems-primary-soft); color: var(--ems-text); border: 1px solid var(--ems-border); font-size: 19px; font-weight: 600; }
+.er2-case-copy { min-width: 0; display: grid; gap: 3px; }
+.er2-case-copy .er2-kicker { margin-bottom: 0; }
+.er2-case-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.er2-case-title-line h1 { font-size: 24px; letter-spacing: -.02em; }
+.er2-case-copy > p { margin-top: 0; }
+.er2-case-meta { margin-top: 4px; display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; color: var(--ems-text-muted); font-size: 12px; }
+.er2-case-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.er2-case-meta svg { width: 14px; height: 14px; }
+.er2-stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ems-border); background: var(--ems-surface-soft); }
+.er2-stage > span { min-width: 0; padding: 11px 14px; border-left: 1px solid var(--ems-border); display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 9px; align-items: center; }
+.er2-stage > span:first-child { border-left: 0; }
+.er2-stage b { grid-row: 1 / span 2; width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--ems-surface); border: 1px solid var(--ems-border-control); color: var(--ems-text-muted); font-size: 11px; font-weight: 600; }
+.er2-stage b svg { width: 13px; height: 13px; }
+.er2-stage em { font-style: normal; font-size: 13px; font-weight: 600; color: var(--ems-text); }
+.er2-stage small { font-size: 11px; color: var(--ems-text-muted); }
+.er2-stage .is-current b { background: var(--ems-primary); border-color: var(--ems-primary); color: var(--ems-on-primary); }
+.er2-stage .is-done b { background: var(--ems-green-soft); border-color: transparent; color: var(--ems-green); }
+
+.er2-next { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 12px 14px; border: 1px solid var(--ems-border); border-radius: 8px; background: var(--ems-surface-soft); }
+.er2-next small { display: block; font-size: 11px; font-weight: 500; letter-spacing: .06em; color: var(--ems-text-muted); }
+.er2-next strong { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--ems-text); overflow-wrap: anywhere; }
+.er2-next p { margin-top: 2px; }
+
+/* Tabs — icon tile, title and caption, as on Inventory receipts */
+.er2-tabs { display: flex; align-items: stretch; gap: 6px; padding: 7px; overflow-x: auto; scrollbar-width: thin; }
+.er2-tab { flex: 1 0 150px; min-height: 54px; padding: 7px 10px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--ems-text); display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 9px; text-align: left; }
+.er2-tab:hover:not(.active) { background: var(--ems-control-hover-bg); }
+.er2-tab.active { border-color: var(--ems-border-control); background: var(--ems-primary-soft); }
+.er2-tab-icon { width: 32px; height: 32px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ems-surface-soft); color: var(--ems-text-muted); }
+.er2-tab-icon svg { width: 15px; height: 15px; }
+.er2-tab.active .er2-tab-icon { background: var(--ems-primary); color: var(--ems-on-primary); }
+.er2-tab-copy { min-width: 0; display: grid; gap: 3px; }
+.er2-tab-copy strong { font-size: 13px; font-weight: 600; line-height: 1.1; color: var(--ems-text); }
+.er2-tab-copy small { font-size: 11px; line-height: 1.1; color: var(--ems-text-muted); }
+
+/* ---------- Sections, key/value, callouts ---------- */
+.er2-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(300px, .8fr); gap: 14px; align-items: stretch; }
+/* Both columns share one height; the last card in each column absorbs the spare space so no blank gap is left. */
+.er2-grid > div { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.er2-grid > div > .er2-section:last-child { flex: 1 1 auto; }
+.er2-grid > div > .er2-section:last-child > .er2-section-body:last-child { height: auto; }
+.er2-section { overflow: hidden; }
+.er2-section + .er2-section { margin-top: 0; }
+.er2-section-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--ems-border-light); }
+.er2-section-head > div:first-child, .er2-section-head > .er2-grow { flex: 1; min-width: 0; }
+.er2-section-head h3 { font-size: 15px; font-weight: 600; color: var(--ems-text); }
+.er2-section-head p { margin-top: 2px; }
+.er2-section-head > svg { color: var(--ems-text-muted); }
+.er2-section-body { padding: 14px; }
+.er2-kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--ems-border-light); border-radius: 8px; overflow: hidden; background: var(--ems-surface); }
+.er2-kv { min-width: 0; padding: 10px 12px; border-right: 1px solid var(--ems-border-light); border-bottom: 1px solid var(--ems-border-light); }
+.er2-kv:nth-child(2n) { border-right: 0; }
+.er2-kv:nth-last-child(-n+2) { border-bottom: 0; }
+.er2-kv:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+.er2-kv span { display: block; color: var(--ems-text-muted); font-size: 11px; font-weight: 500; letter-spacing: .03em; }
+.er2-kv strong { display: block; margin-top: 3px; color: var(--ems-text); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.er2-reason { color: var(--ems-text-soft); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+.er2-mini-progress { display: grid; gap: 12px; }
+.er2-stream-progress { display: grid; grid-template-columns: 100px minmax(80px, 1fr) auto; gap: 10px; align-items: center; }
+.er2-stream-progress strong { color: var(--ems-text); font-size: 12px; font-weight: 600; }
+.er2-stream-progress span:last-child { color: var(--ems-text-muted); font-size: 12px; }
+
+.er2-callout {
+  display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border: 1px solid var(--ems-border); border-radius: 8px;
+  background: var(--ems-surface-soft); color: var(--ems-text-soft); font-size: 12px; line-height: 1.5;
+}
+.er2-callout > svg { margin-top: 1px; color: var(--ems-text-muted); }
+.er2-callout strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; color: var(--ems-text); }
+.er2-callout p { color: inherit; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.er2-callout.warning { border-color: var(--ems-orange); background: var(--ems-orange-soft); color: var(--ems-text); }
+.er2-callout.warning > svg { color: var(--ems-orange); }
+.er2-callout.success { border-color: var(--ems-green); background: var(--ems-green-soft); color: var(--ems-text); }
+.er2-callout.success > svg { color: var(--ems-green); }
+.er2-callout.danger { border-color: var(--ems-red); background: var(--ems-red-soft); color: var(--ems-text); }
+.er2-callout.danger > svg { color: var(--ems-red); }
+.er2-callout + .er2-callout, .er2-kv-grid + .er2-callout, .er2-callout + .er2-actions { margin-top: 12px; }
+
+/* Readiness */
+.er2-readiness { display: grid; gap: 12px; }
+.er2-readiness-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.er2-readiness-top strong { color: var(--ems-text); font-size: 25px; line-height: 1.2; font-weight: 600; }
+.er2-readiness-top span { color: var(--ems-text-muted); font-size: 12px; }
+.er2-checks { display: grid; border: 1px solid var(--ems-border-light); border-radius: 8px; overflow: hidden; }
+.er2-check { padding: 9px 12px; border-bottom: 1px solid var(--ems-border-light); display: flex; align-items: flex-start; gap: 9px; color: var(--ems-text); font-size: 12px; }
+.er2-check:last-child { border-bottom: 0; }
+.er2-check svg { width: 15px; height: 15px; margin-top: 1px; }
+.er2-check.good svg { color: var(--ems-green); }
+.er2-check.bad svg { color: var(--ems-orange); }
+
+/* Timeline */
+.er2-timeline { display: grid; }
+.er2-timeline-item { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 0 0 16px; position: relative; }
+.er2-timeline-item:not(:last-child)::before { content: ""; position: absolute; left: 12px; top: 24px; bottom: 0; width: 1px; background: var(--ems-border); }
+.er2-timeline-dot { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--ems-border); background: var(--ems-purple-soft); display: grid; place-items: center; color: var(--ems-purple); z-index: 1; }
+.er2-timeline-dot svg { width: 12px; height: 12px; }
+.er2-timeline-copy strong { display: block; color: var(--ems-text); font-size: 13px; font-weight: 600; }
+.er2-timeline-copy p { margin-top: 2px; font-size: 12px; line-height: 1.45; }
+.er2-timeline-copy time { display: block; margin-top: 3px; color: var(--ems-text-muted); font-size: 11px; }
+
+/* Task lists (interview / documents) */
+.er2-task-list { display: grid; gap: 8px; }
+.er2-task-row { width: 100%; padding: 10px 12px; border: 1px solid var(--ems-border); border-radius: 8px; background: var(--ems-surface); display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; color: var(--ems-text); }
+.er2-task-row:hover { background: var(--ems-surface-soft); }
+.er2-task-state { width: 22px; height: 22px; border: 1px solid var(--ems-border-control); border-radius: 5px; display: grid; place-items: center; color: var(--ems-text-muted); background: var(--ems-control-bg); }
+.er2-task-state svg { width: 13px; height: 13px; }
+.er2-task-state.completed { border-color: var(--ems-green); background: var(--ems-green-soft); color: var(--ems-green); }
+.er2-task-state.blocked { border-color: var(--ems-red); background: var(--ems-red-soft); color: var(--ems-red); }
+.er2-task-state.in_progress { border-color: var(--ems-blue); background: var(--ems-blue-soft); color: var(--ems-blue); }
+.er2-task-copy { min-width: 0; }
+.er2-task-copy strong { display: block; color: var(--ems-text); font-size: 13px; font-weight: 600; }
+.er2-task-copy small { display: block; margin-top: 2px; }
+.er2-task-due { color: var(--ems-text-muted); font-size: 12px; white-space: nowrap; }
+.er2-task-due.overdue { color: var(--ems-red); font-weight: 600; }
+
+/* Offboarding task register */
+.er2-task-progress { padding: 12px 15px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--ems-border); background: var(--ems-surface-soft); }
+.er2-task-progress > div:first-child { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.er2-task-progress strong { color: var(--ems-text); font-size: 14px; font-weight: 600; }
+.er2-task-progress span { color: var(--ems-text-muted); font-size: 12px; }
+.er2-task-progress .er2-progress-bar { width: 100%; max-width: 320px; margin-left: auto; }
+.er2-task-filters { display: flex; align-items: center; gap: 6px; padding: 10px 14px; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--ems-border); }
+.er2-filter-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; border: 1px solid var(--ems-border); border-radius: 6px; background: var(--ems-surface); padding: 0 11px; font-size: 12px; font-weight: 500; white-space: nowrap; color: var(--ems-text-soft); }
+.er2-filter-chip:hover:not(.active) { background: var(--ems-control-hover-bg); }
+.er2-filter-chip.active { border-color: var(--ems-primary); background: var(--ems-primary-soft); color: var(--ems-text); box-shadow: inset 0 0 0 1px var(--ems-primary); }
+.er2-filter-chip span { font-size: 11px; border-radius: 5px; padding: 1px 6px; background: var(--ems-surface-soft); border: 1px solid var(--ems-border-light); color: var(--ems-text-muted); }
+.er2-tasks-table { min-width: 800px; }
+.er2-tasks-table td:last-child { min-width: 130px; text-align: right; }
+.er2-task-person { display: flex; align-items: center; gap: 10px; min-width: 200px; }
+.er2-task-glyph { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 8px; background: var(--ems-purple-soft); color: var(--ems-purple); }
+.er2-task-glyph svg { width: 16px; height: 16px; }
+.er2-task-person strong { display: block; color: var(--ems-text); font-size: 13px; font-weight: 600; }
+.er2-task-person small { display: block; margin-top: 2px; max-width: 320px; }
+.er2-proof-count { display: inline-flex; align-items: center; gap: 5px; color: var(--ems-text-muted); font-size: 12px; white-space: nowrap; }
+.er2-proof-count svg { width: 14px; height: 14px; }
+.er2-row-actions { display: flex; justify-content: flex-end; align-items: center; gap: 6px; white-space: nowrap; }
+.er2-required { color: var(--ems-orange); font-size: 11px; font-weight: 600; }
+
+/* ---------- Overlays: drawer, editor, confirm ---------- */
+.er2-overlay, .er2-editor-overlay, .er2-modal { background: color-mix(in srgb, var(--ems-text) 30%, transparent); }
+.er2-overlay { position: fixed; inset: 0; z-index: 1890; }
+.er2-drawer {
+  position: fixed; top: 0; right: 0; z-index: 1900; width: min(560px, 100%); height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+  background: var(--ems-surface); border-left: 1px solid var(--ems-border-card); box-shadow: var(--ems-shadow-card);
+  transform: translateX(102%); transition: transform .2s ease; visibility: hidden;
+}
+.er2-drawer.open { transform: translateX(0); visibility: visible; }
+.er2-drawer-head, .er2-editor-header { flex: 0 0 auto; padding: 15px 16px; border-bottom: 1px solid var(--ems-border); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.er2-drawer-head h2, .er2-editor-header h2 { font-size: 19px; font-weight: 600; color: var(--ems-text); }
+.er2-drawer-head p { margin-top: 4px; line-height: 1.45; }
+.er2-drawer-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 14px 16px; scrollbar-width: thin; scrollbar-color: var(--ems-primary) var(--ems-border-light); }
+.er2-drawer-foot, .er2-editor-footer { flex: 0 0 auto; padding: 12px 16px; border-top: 1px solid var(--ems-border); display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; background: var(--ems-surface); }
+.er2-form { display: grid; gap: 14px; align-content: start; }
+.er2-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.er2-employee-search-results { max-height: 260px; overflow: auto; margin-top: 8px; border: 1px solid var(--ems-border); border-radius: 8px; background: var(--ems-surface); }
+.er2-employee-option { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--ems-border-light); background: transparent; text-align: left; color: var(--ems-text); }
+.er2-employee-option:last-child { border-bottom: 0; }
+.er2-employee-option:hover { background: var(--ems-surface-soft); }
+.er2-employee-option.selected { background: var(--ems-primary-soft); box-shadow: inset 0 0 0 1px var(--ems-primary); }
+.er2-employee-option strong { display: block; font-size: 13px; font-weight: 600; }
+.er2-employee-option small { display: block; margin-top: 2px; }
+.er2-drawer-section { padding: 12px; border: 1px solid var(--ems-border); border-radius: 8px; background: var(--ems-surface-soft); display: grid; gap: 8px; }
+.er2-drawer-section h4 { color: var(--ems-text); }
+.er2-radio-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.er2-radio { position: relative; }
+.er2-radio input { position: absolute; opacity: 0; pointer-events: none; }
+.er2-radio span { min-height: 38px; padding: 0 10px; border: 1px solid var(--ems-border-control); border-radius: 6px; background: var(--ems-control-bg); display: flex; align-items: center; justify-content: center; color: var(--ems-text); font-size: 13px; font-weight: 500; cursor: pointer; text-align: center; }
+.er2-radio input:checked + span { border-color: var(--ems-primary); background: var(--ems-primary-soft); box-shadow: inset 0 0 0 1px var(--ems-primary); }
+.er2-radio input:focus-visible + span { outline: 2px solid var(--ems-blue); outline-offset: 2px; }
+.er2-request-hero { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--ems-border); border-radius: 8px; background: var(--ems-surface-soft); }
+.er2-request-hero h3 { margin: 0; }
+
+/* Task editor and templates — right-hand drawer, same as the other Exit drawers */
+.er2-editor-overlay { position: fixed; inset: 0; z-index: 1940; display: flex; align-items: stretch; justify-content: flex-end; padding: 0; }
+.er2-editor-overlay[hidden] { display: none; }
+.er2-editor { display: flex; flex-direction: column; width: min(560px, 100%); height: 100vh; height: 100dvh; max-height: none; border: 0; border-left: 1px solid var(--ems-border-card); border-radius: 0; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); min-width: 0; overflow: hidden; animation: er2-drawer-in .2s ease; }
+@keyframes er2-drawer-in { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .er2-editor { animation: none; } }
+.er2-editor-content { flex: 1 1 auto; overflow: auto; min-height: 0; padding: 14px 16px; scrollbar-width: thin; scrollbar-color: var(--ems-primary) var(--ems-border-light); align-content: start; }
+.er2-task-editor-form { display: grid; gap: 12px; }
+.er2-task-editor-form [data-er2-owner-search] { margin-bottom: 7px; }
+.er2-upload-area, .er2-existing-proof { display: grid; gap: 9px; border-top: 1px solid var(--ems-border-light); margin-top: 14px; padding-top: 14px; }
+.er2-upload-area .er2-btn { justify-self: start; }
+.er2-existing-proof strong { color: var(--ems-text); font-size: 13px; }
+.er2-existing-proof a { display: flex; align-items: center; gap: 8px; color: var(--ems-blue); font-size: 12px; word-break: break-all; }
+.er2-existing-proof a svg { width: 15px; height: 15px; }
+.er2-editor-content > .er2-callout { margin-top: 0; }
+.er2-editor-header p { margin-top: 4px; line-height: 1.45; }
+.er2-editor-content { display: grid; gap: 12px; }
+
+/* Numbered form sections — same structure as the Attendance Settings editors */
+.er2-fsec { border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); min-width: 0; overflow: hidden; }
+.er2-fsec-head { display: flex; align-items: center; gap: 9px; padding: 12px; border-bottom: 1px solid var(--ems-border-light); min-width: 0; }
+.er2-fsec-head > b { display: grid; place-items: center; flex: 0 0 25px; height: 25px; border-radius: 5px; background: var(--ems-primary-soft); color: var(--ems-text); font-size: 12px; font-weight: 500; }
+.er2-fsec-head h4 { font-size: 14px; font-weight: 600; color: var(--ems-text); line-height: 1.25; }
+.er2-fsec-head p { margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--ems-text-muted); }
+.er2-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 13px; min-width: 0; }
+.er2-fields > .er2-field.full, .er2-fields > .full, .er2-fields > .is-wide { grid-column: 1 / -1; }
+.er2-fsec-body { padding: 13px; min-width: 0; display: grid; gap: 10px; }
+.er2-fsec-body > .er2-kv-grid { margin: 0; border: 0; border-radius: 0; }
+.er2-fsec-body > .er2-reason { margin: 0; }
+.er2-fsec-body > .er2-existing-proof, .er2-fsec-body > .er2-upload-area { margin-top: 0; padding-top: 0; border-top: 0; }
+.er2-fsec-body > .er2-existing-proof + .er2-upload-area { padding-top: 12px; border-top: 1px solid var(--ems-border-light); }
+.er2-fsec-body > .er2-template-list { margin-top: 0; }
+.er2-employee-search-results.is-wide { grid-column: 1 / -1; margin-top: 0; }
+.er2-fields .er2-radio-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.er2-template-list { display: grid; gap: 8px; margin-top: 12px; }
+.er2-template-row { border: 1px solid var(--ems-border); border-radius: 8px; background: var(--ems-surface); display: flex; align-items: center; text-align: left; gap: 10px; padding: 10px 12px; min-height: 58px; color: var(--ems-text); }
+.er2-template-row:hover { background: var(--ems-surface-soft); }
+.er2-template-row > span:first-child { flex: 1; min-width: 0; }
+.er2-template-row strong { display: block; font-size: 13px; font-weight: 600; color: var(--ems-text); }
+.er2-template-row small { display: block; margin-top: 2px; }
+.er2-template-row > svg { width: 16px; height: 16px; color: var(--ems-text-muted); }
+
+/* Confirmation modal — same structure as the Attendance confirmation dialog */
+.er2-modal { position: fixed; inset: 0; z-index: 1950; display: grid; place-items: center; padding: 16px; }
+.er2-modal-card { width: min(440px, 100%); padding: 20px; display: grid; gap: 12px; border: 1px solid var(--ems-border-card); border-radius: 8px; background: var(--ems-surface); box-shadow: var(--ems-shadow-card); }
+.er2-modal-icon { width: 42px; height: 42px; border-radius: 8px; background: var(--ems-orange-soft); color: var(--ems-orange); display: grid; place-items: center; }
+.er2-modal-icon svg { width: 20px; height: 20px; }
+.er2-modal-icon.er2-tone-red { background: var(--ems-red-soft); color: var(--ems-red); }
+.er2-modal-icon.er2-tone-blue { background: var(--ems-blue-soft); color: var(--ems-blue); }
+.er2-modal-card h3 { font-size: 18px; font-weight: 600; color: var(--ems-text); }
+.er2-modal-card > p { font-size: 13px; line-height: 1.6; color: var(--ems-text-muted); }
+.er2-modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .er2-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .er2-toolbar { grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(0, 1fr)); }
+  .er2-toolbar > *:nth-child(4), .er2-toolbar > *:nth-child(5) { display: none; }
+  .er2-grid { grid-template-columns: minmax(0, 1fr); }
+  .er2-attention-row { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.2fr) auto; }
+  .er2-attention-owner { display: none; }
+}
+@media (max-width: 820px) {
+  .er2-hero { flex-wrap: wrap; align-items: flex-start; }
+  .er2-hero .er2-actions { width: 100%; justify-content: flex-start; }
+  .er2-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .er2-kpi-strip .er2-strip-item:nth-child(2) { border-right: 0; }
+  .er2-kpi-strip .er2-strip-item:nth-child(-n+2) { border-bottom: 1px solid var(--ems-border-light); }
+  .er2-attention-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .er2-attention-action { display: none; }
+  .er2-toolbar { grid-template-columns: 1fr 1fr; }
+  .er2-toolbar > *:nth-child(n+4) { display: none; }
+  .er2-form-grid, .er2-fields { grid-template-columns: minmax(0, 1fr); }
+  .er2-field.full, .er2-task-editor-form .full { grid-column: auto; }
+  .er2-kv-grid { grid-template-columns: minmax(0, 1fr); }
+  .er2-kv, .er2-kv:nth-child(2n), .er2-kv:nth-last-child(-n+2) { border-right: 0; border-bottom: 1px solid var(--ems-border-light); }
+  .er2-kv:last-child { border-bottom: 0; }
+  .er2-next { grid-template-columns: auto minmax(0, 1fr); }
+  .er2-next .er2-btn { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .er2-kpis { grid-template-columns: minmax(0, 1fr); }
+  .er2-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .er2-toolbar > *:nth-child(n+3) { display: none; }
+  .er2-hero { padding: 16px; }
+  .er2-case-header { padding: 14px; }
+  .er2-case-avatar { width: 44px; height: 44px; font-size: 16px; }
+  .er2-page h1 { font-size: 21px; }
+  .er2-radio-row { grid-template-columns: minmax(0, 1fr); }
+  .er2-task-progress { flex-wrap: wrap; }
+  .er2-task-progress .er2-progress-bar { max-width: none; order: 3; flex: 1 0 100%; }
+  .er2-modal-actions .er2-btn, .er2-editor-footer .er2-btn { flex: 1 1 auto; }
+}
+
+/* ---------- Inventory-receipt refinements ---------- */
+.er2-tone-neutral { background: var(--ems-primary-soft); color: var(--ems-text-soft); }
+.er2-section-head { background: var(--ems-surface-soft); min-height: 58px; }
+.er2-panel-title h2, .er2-panel-title h3 { font-size: 16px; }
+.er2-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--ems-surface); }
+.er2-facts .er2-kv { min-height: 67px; border: 0; border-top: 1px solid var(--ems-border-light); border-left: 1px solid var(--ems-border-light); }
+.er2-facts .er2-kv:nth-child(-n+4) { border-top: 0; }
+.er2-facts .er2-kv:nth-child(4n+1) { border-left: 0; }
+.er2-facts .er2-kv:last-child:nth-child(odd) { grid-column: auto; }
+.er2-next { background: var(--ems-surface); box-shadow: var(--ems-shadow-card); }
+@media (max-width: 1100px) {
+  .er2-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .er2-facts .er2-kv:nth-child(-n+4) { border-top: 1px solid var(--ems-border-light); }
+  .er2-facts .er2-kv:nth-child(-n+2) { border-top: 0; }
+  .er2-facts .er2-kv:nth-child(4n+1) { border-left: 1px solid var(--ems-border-light); }
+  .er2-facts .er2-kv:nth-child(odd) { border-left: 0; }
+}
+@media (max-width: 820px) {
+  .er2-case-top { grid-template-columns: minmax(0, 1fr); }
+  .er2-case-top .er2-actions { justify-content: flex-start; }
+  .er2-stage { grid-template-columns: minmax(0, 1fr); }
+  .er2-stage > span, .er2-stage > span:nth-child(n) { border-left: 0; border-top: 1px solid var(--ems-border); }
+  .er2-stage > span:first-child { border-top: 0; }
+}
+@media (max-width: 560px) {
+  .er2-case-avatar { width: 44px; height: 44px; flex-basis: 44px; font-size: 16px; }
+  .er2-case-title-line h1 { font-size: 20px; }
+  .er2-facts { grid-template-columns: minmax(0, 1fr); }
+  .er2-facts .er2-kv, .er2-facts .er2-kv:nth-child(n) { border-left: 0; border-top: 1px solid var(--ems-border-light); }
+  .er2-facts .er2-kv:first-child { border-top: 0; }
+  .er2-stage { grid-template-columns: minmax(0, 1fr); }
+  .er2-stage > span, .er2-stage > span:nth-child(n) { border-left: 0; border-top: 1px solid var(--ems-border); }
+  .er2-stage > span:first-child { border-top: 0; }
+}
+
+.er2-next-side { display: inline-flex; align-items: center; }
+@media (max-width: 820px) { .er2-next { grid-template-columns: auto minmax(0, 1fr); } .er2-next-side { grid-column: 2; justify-self: start; } }
+
+
+/* ---------- Employee Relations specific ---------- */
+.er2-status.open, .er2-status.in_progress { background: var(--ems-blue-soft); color: var(--ems-blue); }
+.er2-status.resolved { background: var(--ems-green-soft); color: var(--ems-green); }
+.er2-status.closed { color: var(--ems-text-muted); }
+.er2-status.cancelled { background: var(--ems-red-soft); color: var(--ems-red); }
+.er2-status.pending { background: var(--ems-orange-soft); color: var(--ems-orange); }
+.er2-status.completed { background: var(--ems-green-soft); color: var(--ems-green); }
+.er2-priority { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 5px; border: 1px solid var(--ems-border); background: var(--ems-surface-soft); color: var(--ems-text-soft); font-size: 11px; font-weight: 500; line-height: 1.3; white-space: nowrap; }
+.er2-priority.high { background: var(--ems-orange-soft); color: var(--ems-orange); }
+.er2-priority.urgent { background: var(--ems-red-soft); color: var(--ems-red); }
+.er2-classification { display: inline-flex; align-items: center; gap: 5px; }
+.er2-classification svg { width: 13px; height: 13px; }
+.er2-case-no { display: block; color: var(--ems-text-muted); font-size: 11px; font-weight: 500; }
+.er2-case-subject { display: block; max-width: 340px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ems-text); font-size: 13px; font-weight: 600; }
+.er2-conf-marker { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--ems-orange); font-size: 11px; }
+.er2-conf-marker svg { width: 12px; height: 12px; }
+.er2-owner { color: var(--ems-text); font-size: 13px; }
+.er2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.er2-table td:last-child svg { width: 15px; height: 15px; color: var(--ems-text-muted); }
+.er2-tabs { flex-wrap: nowrap; }
+
+/* Investigation journal, evidence references, list rows */
+.er2-feed { display: grid; }
+.er2-feed-item { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ems-border-light); }
+.er2-feed-item:first-child { padding-top: 0; }
+.er2-feed-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.er2-feed-body { min-width: 0; display: grid; gap: 4px; }
+.er2-feed-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.er2-feed-meta time { color: var(--ems-text-muted); font-size: 11px; }
+.er2-feed-body > strong { color: var(--ems-text); font-size: 13px; font-weight: 600; }
+.er2-feed-body > p { color: var(--ems-text-soft); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+.er2-entry-type { display: inline-flex; align-items: center; padding: 3px 7px; border-radius: 5px; background: var(--ems-purple-soft); color: var(--ems-purple); font-size: 11px; font-weight: 500; }
+.er2-evidence-ref { display: inline-flex; align-items: center; gap: 5px; justify-self: start; padding: 3px 8px; border: 1px solid var(--ems-border); border-radius: 5px; background: var(--ems-surface-soft); color: var(--ems-text-soft); font-size: 11px; }
+.er2-evidence-ref svg { width: 12px; height: 12px; }
+.er2-rows { display: grid; border: 1px solid var(--ems-border-light); border-radius: 8px; overflow: hidden; }
+.er2-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 11px 12px; border: 0; border-bottom: 1px solid var(--ems-border-light); background: var(--ems-surface); color: var(--ems-text); text-align: left; width: 100%; }
+.er2-row:last-child { border-bottom: 0; }
+button.er2-row:hover { background: var(--ems-surface-soft); }
+.er2-row-copy { min-width: 0; }
+.er2-row-copy strong { display: block; color: var(--ems-text); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.er2-row-copy small { display: block; margin-top: 2px; }
+.er2-decision { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--ems-green-border, var(--ems-border)); border-radius: 8px; background: var(--ems-green-soft); color: var(--ems-green); }
+.er2-decision span { display: block; font-size: 11px; }
+.er2-decision strong { display: block; font-size: 15px; font-weight: 600; }
+.er2-side-foot { margin-top: 10px; color: var(--ems-text-muted); font-size: 12px; }
+.er2-copy-block { padding: 12px 14px; border: 1px solid var(--ems-border-light); border-radius: 8px; background: var(--ems-surface-soft); color: var(--ems-text-soft); font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.er2-section-label { margin: 14px 0 8px; color: var(--ems-text-muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.er2-readiness .er2-readiness-top strong { font-size: 20px; }
+
+/* Employee Relations toolbar: search + three filters + reset */
+.er2-toolbar.er2-toolbar-4 { grid-template-columns: minmax(200px, 1.5fr) repeat(3, minmax(0, 1fr)) auto; }
+@media (max-width: 1180px) {
+  .er2-toolbar.er2-toolbar-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .er2-toolbar.er2-toolbar-4 > .er2-search-wrap { grid-column: 1 / -1; }
+  .er2-toolbar.er2-toolbar-4 > *:nth-child(4), .er2-toolbar.er2-toolbar-4 > *:nth-child(5) { display: block; }
+  .er2-toolbar.er2-toolbar-4 > .er2-btn { display: inline-flex; }
+}
+@media (max-width: 820px) {
+  .er2-toolbar.er2-toolbar-4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .er2-toolbar.er2-toolbar-4 > *:nth-child(n+4) { display: block; }
+  .er2-toolbar.er2-toolbar-4 > .er2-btn { display: inline-flex; }
+}
+@media (max-width: 560px) {
+  .er2-toolbar.er2-toolbar-4 { grid-template-columns: minmax(0, 1fr); }
+  .er2-toolbar.er2-toolbar-4 > *:nth-child(n+3) { display: block; }
+  .er2-toolbar.er2-toolbar-4 > .er2-btn { display: inline-flex; justify-content: center; }
+}

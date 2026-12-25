@@ -1,0 +1,223 @@
+/*
+ * Inventory internal-page premium layer
+ * Applies a common operational design language to every page fragment loaded
+ * into #inventoryPageContent. No workflow, data, role or API behaviour lives
+ * here: this is deliberately presentation-only.
+ */
+
+body.inv-premium-ui #inventoryPageContent > [class] {
+    animation: invContentReveal 180ms ease both;
+}
+
+@keyframes invContentReveal {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page hierarchy --------------------------------------------------------- */
+body.inv-premium-ui .inv-page-content :is(h1, h2, h3, h4) {
+    color: var(--inv-text);
+    letter-spacing: -.025em;
+}
+
+body.inv-premium-ui .inv-page-content :is(h1, h2) {
+    font-weight: 700;
+}
+
+body.inv-premium-ui .inv-page-content :is(h3, h4) {
+    font-weight: 650;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-head"], [class*="-head "], [class$="-header"], [class*="-header "]):not([class*="-card-head"]):not([class*="-panel-head"]):not([class*="-drawer-head"]):not([class*="-modal-head"]):not([class*="-section-head"]) {
+    min-width: 0;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-head"] h1, [class*="-head "] h1, [class$="-header"] h1, [class*="-header "] h1, [class$="-head"] h2, [class*="-head "] h2, [class$="-header"] h2, [class*="-header "] h2) {
+    font-size: clamp(19px, 1.5vw, 24px) !important;
+    line-height: 1.16;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-head"] p, [class*="-head "] p, [class$="-header"] p, [class*="-header "] p) {
+    color: var(--inv-muted) !important;
+    line-height: 1.5;
+}
+
+/* Reusable bento surfaces ------------------------------------------------ */
+body.inv-premium-ui .inv-page-content :is([class$="-card"], [class*="-card "], [class$="-panel"], [class*="-panel "]):not([class*="-card-head"]):not([class*="-card-body"]):not([class*="-card-title"]):not([class*="-card-subtitle"]):not([class*="-panel-head"]):not([class*="-panel-body"]) {
+    overflow: hidden;
+    box-shadow: var(--inv-premium-shadow);
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-card"], [class*="-card "]):not([class*="-action-card"]):not([class*="-line-card"]):not([class*="-modal-card"]) {
+    position: relative;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-kpi"], [class*="-kpi "], [class$="-metric"], [class*="-metric "], [class$="-stat"], [class*="-stat "]):not([class*="-stats"]):not([class*="-status"]) {
+    border-top: 2px solid color-mix(in srgb, var(--inv-primary) 72%, transparent) !important;
+    border-radius: 12px !important;
+    background: linear-gradient(150deg, var(--inv-surface), color-mix(in srgb, var(--inv-primary-soft) 36%, var(--inv-surface))) !important;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-kpi"], [class*="-kpi "], [class$="-metric"], [class*="-metric "], [class$="-stat"], [class*="-stat "]) :is(strong, b) {
+    letter-spacing: -.04em;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-section"], [class*="-section "]):not([class*="-section-head"]) {
+    border-color: color-mix(in srgb, var(--inv-border) 80%, transparent);
+}
+
+/* Toolbars, filters, tabs and page actions ------------------------------ */
+body.inv-premium-ui .inv-page-content :is([class$="-toolbar"], [class*="-toolbar "], .filter-toolbar) {
+    gap: 9px;
+    min-width: 0;
+    border-radius: 12px;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-tabs"], [class*="-tabs "]) {
+    gap: 4px;
+    padding: 4px !important;
+    border: 1px solid color-mix(in srgb, var(--inv-border) 78%, transparent);
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--inv-surface-soft) 72%, var(--inv-surface));
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-tab"], [class*="-tab "]) {
+    min-height: 32px;
+    border-radius: 8px !important;
+    color: var(--inv-muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-tab"], [class*="-tab "]).active,
+body.inv-premium-ui .inv-page-content :is([class$="-tab"], [class*="-tab "]).is-active {
+    background: var(--inv-surface) !important;
+    color: var(--inv-primary) !important;
+    box-shadow: 0 2px 7px rgba(16, 24, 40, .08);
+}
+
+body.inv-premium-ui .inv-page-content :is([class*="-filter"], [class*="-search"]) :is(input, select) {
+    min-height: 35px;
+}
+
+body.inv-premium-ui .inv-page-content :is(button[class*="-icon-btn"], button[class*="-btn-icon"], button[class*="-action-btn"]) {
+    width: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0 !important;
+    border-radius: 9px !important;
+}
+
+/* Data surfaces ---------------------------------------------------------- */
+body.inv-premium-ui .inv-page-content :is([class$="-table-wrap"], [class*="-table-wrap "], [class$="-table-region"], [class*="-table-region "]) {
+    overflow: auto;
+    scrollbar-color: var(--inv-primary) transparent;
+}
+
+body.inv-premium-ui .inv-page-content table thead :is(th, td) {
+    height: 42px;
+    vertical-align: middle;
+}
+
+body.inv-premium-ui .inv-page-content table tbody :is(th, td) {
+    height: 48px;
+    vertical-align: middle;
+}
+
+body.inv-premium-ui .inv-page-content table tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--inv-surface-soft) 48%, transparent);
+}
+
+body.inv-premium-ui .inv-page-content table tbody tr:hover {
+    box-shadow: inset 3px 0 0 var(--inv-primary);
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-list"], [class*="-list "]):not([class*="-list-head"]):not([class*="-list-top"]):not([class*="-checklist"]) {
+    border-color: color-mix(in srgb, var(--inv-border) 78%, transparent);
+}
+
+body.inv-premium-ui .inv-page-content :is([class$="-list-item"], [class*="-list-item "], [class$="-result"], [class*="-result "]):hover {
+    background: color-mix(in srgb, var(--inv-primary-soft) 42%, var(--inv-surface)) !important;
+    border-color: color-mix(in srgb, var(--inv-primary) 28%, var(--inv-border)) !important;
+}
+
+body.inv-premium-ui .inv-page-content :is([class*="-empty"], [class*="-no-data"]) {
+    min-height: 150px;
+    border: 1px dashed color-mix(in srgb, var(--inv-border-strong) 65%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--inv-surface-soft) 58%, transparent);
+}
+
+/* Forms, status and selection ------------------------------------------- */
+body.inv-premium-ui .inv-page-content label {
+    color: var(--inv-text-soft);
+    font-weight: 600;
+}
+
+body.inv-premium-ui .inv-page-content :is(input, select, textarea)::placeholder {
+    color: var(--inv-muted-2);
+}
+
+body.inv-premium-ui .inv-page-content :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--inv-primary);
+}
+
+body.inv-premium-ui .inv-page-content :is([class*="-status"], [class*="-badge"], [class*="-chip"]) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 13%, transparent);
+}
+
+body.inv-premium-ui .inv-page-content :is([class*="-status"], [class*="-badge"], [class*="-chip"]).good,
+body.inv-premium-ui .inv-page-content :is([class*="-status"], [class*="-badge"], [class*="-chip"]).active,
+body.inv-premium-ui .inv-page-content :is([class*="-status"], [class*="-badge"], [class*="-chip"]).completed {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--inv-emerald) 20%, transparent);
+}
+
+/* Side workspaces, drawers and dialogs ---------------------------------- */
+body.inv-premium-ui :is([class$="-drawer"], [class*="-drawer "], [class$="-modal"], [class*="-modal "]):not([class*="-drawer-body"]):not([class*="-drawer-head"]):not([class*="-drawer-foot"]):not([class*="-drawer-overlay"]):not([class*="-modal-body"]):not([class*="-modal-head"]):not([class*="-modal-foot"]):not([class*="-modal-backdrop"]) {
+    border-radius: 16px 0 0 16px;
+}
+
+body.inv-premium-ui :is([class$="-modal"], [class*="-modal "]):not([class*="-modal-body"]):not([class*="-modal-head"]):not([class*="-modal-foot"]):not([class*="-modal-backdrop"]):not([class*="-modal-overlay"]) {
+    border-radius: 16px;
+}
+
+body.inv-premium-ui :is([class$="-drawer-head"], [class*="-drawer-head "], [class$="-modal-head"], [class*="-modal-head "]) :is(h2, h3, h4) {
+    letter-spacing: -.03em;
+}
+
+body.inv-premium-ui :is([class$="-drawer-body"], [class*="-drawer-body "], [class$="-modal-body"], [class*="-modal-body "]) {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--inv-surface-soft) 35%, transparent), transparent 140px);
+}
+
+/* Known page families: place visual rhythm above their individual legacy CSS. */
+body.inv-premium-ui :is(
+    .src, .sim-page, .sws, .wms-page, .isp-page, .inv-config-page,
+    .inv-plan-page, .sbom-page, .isc-overview-page, .inv-sc-page,
+    .inv-stock-transfer-page, .pc-page, .sa-page, .pck-page, .pkq-page,
+    .whq-page, .itb-page, .its-page, .ilu-page, .bl-page, .rf-page,
+    .tr-exp-page, .inr-page, .ind-page, .pwb-page, .dsq-page, .owc-page,
+    .odd-page, .ltx-page, .lgp-page, .podx-page, .iprn-page, .oqc-page,
+    .qch-page, .inv-lv-page, .inv-settings-page, .inv-appearance-page
+) {
+    color: var(--inv-text);
+}
+
+@media (max-width: 860px) {
+    body.inv-premium-ui .inv-page-content :is([class$="-toolbar"], [class*="-toolbar "], .filter-toolbar) {
+        border-radius: 10px;
+    }
+
+    body.inv-premium-ui .inv-page-content table tbody :is(th, td) {
+        height: 44px;
+    }
+
+    body.inv-premium-ui .inv-page-content :is([class$="-drawer"], [class*="-drawer "], [class$="-modal"], [class*="-modal "]):not([class*="-drawer-body"]):not([class*="-drawer-head"]):not([class*="-drawer-foot"]):not([class*="-drawer-overlay"]):not([class*="-modal-body"]):not([class*="-modal-head"]):not([class*="-modal-foot"]):not([class*="-modal-backdrop"]) {
+        border-radius: 14px 0 0 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.inv-premium-ui #inventoryPageContent > [class] {
+        animation: none;
+    }
+}

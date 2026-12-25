@@ -1,0 +1,48 @@
+Recruitment Setup Overview Fix - Exact Changed Files
+Project root: C:\Program Files\Ampps\www
+Scope: active HRMS Recruitment Setup only
+
+MODIFIED
+1. app\Models\HRMS\Recruitment\RecruitmentSetupModel.php
+   Reason: remove the illegal private hasColumn() override and inherit the protected base implementation.
+   Before SHA-256: 6B980F2E2C28F30B1257EF7A170F3650C179CF55E4BAABA4F26F40692FCD1CD9
+   After SHA-256:  6DA2960658C5ED54E688CF6D63EA6EDED7E5533ED66AF22CD5D3893881DF286A
+
+2. app\Views\Hrms\pages\recruitment\setup.php
+   Reason: ensure permission-driven hidden V5 actions cannot be made visible by the scoped button display rule.
+   Before SHA-256: 1AB02BC5EB469253CB2148FFA084AFED9043F1AE9DD019154A4BFA05FC6FB858
+   After SHA-256:  F5FE97B0FEE771F311C19F3D0F130AE42A557B40DB0EB74DA0A06D5AE9B6A993
+
+ADDED (before state: NOT PRESENT)
+3. tests\recruitment\setup_overview\run_setup_overview_validation.php
+   Reason: repeatable authenticated API/model/schema/brand/permission/cleanup regression harness.
+   After SHA-256: 0DE9909A0E08E6DE0FE96265F2F867C6B8FDF5C0D125B586B17D917FED1120B0
+
+4. tests\recruitment\setup_overview\manage_browser_fixture.php
+   Reason: create, elevate, and clean an isolated browser acceptance persona.
+   After SHA-256: 8A53463660B0B2E5CE1B95339B3BF73ECDC60A28C0F2AE53009C3BCDCCFE94F6
+
+5. docs\recruitment\setup-overview-fix\ROOT_CAUSE_REPORT.md
+   Reason: exact pre-change exception, resolution paths, and dependency/query finding.
+   After SHA-256: B7E88AD9E45CC20E271C8276CBA1A48A2DA112FF1F4F09EBDDFAE5E21C42D770
+
+6. docs\recruitment\setup-overview-fix\README.md
+   Reason: deployment, rollback, scope, behavior, and required handoff summary.
+   After SHA-256: 6DB151B11E5DFE044A7FFA780416BA0A25A6CBD2A363D844B4C8A5405769B40F
+
+7. docs\recruitment\setup-overview-fix\TEST_REPORT.md
+   Reason: environment, exact test results, cleanup, and runtime limitations.
+   After SHA-256: 44CBF6A704F0EF513C8EFC024544834BF24ED0BAEF745C37172C50CD5DE11077
+
+8. docs\recruitment\setup-overview-fix\CHANGED_FILES.txt
+   Reason: this exact ownership ledger.
+   After SHA-256: see MANIFEST-SHA256.csv in the ZIP.
+
+PACKAGE-ONLY METADATA
+- MANIFEST-SHA256.csv: authoritative size/SHA-256 inventory generated after all files above are final.
+
+Database changes: none.
+SQL files: none.
+Shared files changed: none.
+Inventory files changed: none.
+Other HRMS modules changed: none.

@@ -1,0 +1,86 @@
+{
+    "local_tables": 309,
+    "server_tables": 300,
+    "local_only_tables": [
+        "hrms_company_document_acknowledgments",
+        "hrms_company_document_notifications",
+        "hrms_company_document_publish_events",
+        "hrms_company_document_versions",
+        "hrms_company_document_views",
+        "hrms_company_documents",
+        "hrms_employee_statutory_audit",
+        "hrms_employee_statutory_profiles",
+        "hrms_payroll_payslip_preferences"
+    ],
+    "server_only_tables": [],
+    "missing_columns_count": 4,
+    "missing_columns": [
+        {
+            "table": "hrms_payroll_runs",
+            "column": "payslip_template_key",
+            "local": {
+                "COLUMN_NAME": "payslip_template_key",
+                "COLUMN_TYPE": "varchar(20)",
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "EXTRA": "",
+                "COLUMN_KEY": "",
+                "COLLATION_NAME": "utf8mb4_unicode_ci"
+            }
+        },
+        {
+            "table": "hrms_payslips",
+            "column": "template_key",
+            "local": {
+                "COLUMN_NAME": "template_key",
+                "COLUMN_TYPE": "varchar(20)",
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "EXTRA": "",
+                "COLUMN_KEY": "",
+                "COLLATION_NAME": "utf8mb4_unicode_ci"
+            }
+        },
+        {
+            "table": "hrms_payslips",
+            "column": "template_version",
+            "local": {
+                "COLUMN_NAME": "template_version",
+                "COLUMN_TYPE": "varchar(10)",
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "EXTRA": "",
+                "COLUMN_KEY": "",
+                "COLLATION_NAME": "utf8mb4_unicode_ci"
+            }
+        },
+        {
+            "table": "hrms_payslips",
+            "column": "document_sha256",
+            "local": {
+                "COLUMN_NAME": "document_sha256",
+                "COLUMN_TYPE": "char(64)",
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "EXTRA": "",
+                "COLUMN_KEY": "",
+                "COLLATION_NAME": "utf8mb4_unicode_ci"
+            }
+        }
+    ],
+    "type_diffs_count": 0,
+    "type_diffs_sample": [],
+    "null_diffs_count": 0,
+    "default_diffs_count": 0,
+    "index_diffs_count": 0,
+    "index_diffs_missing": [],
+    "fk_diffs_count": 1,
+    "fk_diffs": [
+        {
+            "table": "hrms_work_location_settings",
+            "fk": "fk_hrms_work_location_settings_branch",
+            "status": "missing_on_server",
+            "local": "factor_branch_id>branches.id"
+        }
+    ]
+}

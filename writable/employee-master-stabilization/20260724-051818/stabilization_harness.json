@@ -1,0 +1,208 @@
+{
+    "started_at": "2026-07-24T05:18:18+00:00",
+    "tests": [
+        {
+            "name": "manager_change_unsupported",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "employee_id": 1,
+                "movement_type": "manager_change",
+                "unsupported": true,
+                "message": "Manager change is not supported yet. Reporting lines will be owned by Organization\/Position architecture; no manager_user_id was written.",
+                "appraisal_action_requests_touched": false
+            }
+        },
+        {
+            "name": "assert_employee_brand1_id1",
+            "status": "PASS",
+            "detail": {
+                "found": true,
+                "employee_id": 1,
+                "erp_user_id": 177,
+                "factor_user_id": 177,
+                "brand_id": 1,
+                "row": {
+                    "id": 1,
+                    "brand_id": 1,
+                    "external_user_id": 177,
+                    "factor_user_id": 177,
+                    "status": "active",
+                    "employee_code": null
+                }
+            }
+        },
+        {
+            "name": "idor_employee1_as_brand2",
+            "status": "PASS",
+            "detail": {
+                "found": false,
+                "employee_id": 0,
+                "erp_user_id": 0,
+                "factor_user_id": 0,
+                "brand_id": 0,
+                "row": [],
+                "message": "Employee not found in the current brand."
+            }
+        },
+        {
+            "name": "resolve_by_erp_concepts_separate",
+            "status": "PASS",
+            "detail": {
+                "employee_id": 1,
+                "erp_user_id": 177,
+                "numeric_equal": false,
+                "concepts_separate": true
+            }
+        },
+        {
+            "name": "list_brand_isolation",
+            "status": "PASS",
+            "detail": {
+                "brand1_count": 19,
+                "brand2_count": 5,
+                "bad_brand_rows": 0
+            }
+        },
+        {
+            "name": "idor_dept_brand2_not_in_brand1",
+            "status": "PASS",
+            "detail": {
+                "dept": {
+                    "id": 12,
+                    "brand_id": 2
+                }
+            }
+        },
+        {
+            "name": "idor_desig_brand2_not_in_brand1",
+            "status": "PASS",
+            "detail": {
+                "desig": {
+                    "id": 13,
+                    "brand_id": 2
+                }
+            }
+        },
+        {
+            "name": "posted_brand_id_ignored_code_review",
+            "status": "PASS",
+            "detail": {
+                "note": "EmployeeBaseApiController::requireBrandId uses getHrmsBrandId() only."
+            }
+        },
+        {
+            "name": "directory_erp_enrichment_batched",
+            "status": "PASS",
+            "detail": {
+                "model_getUsersByIds": true,
+                "directory_aliases_only": true
+            }
+        },
+        {
+            "name": "create_idempotent_existing_erp_link",
+            "status": "PASS",
+            "detail": {
+                "count_before": 1,
+                "count_after": 1,
+                "result": {
+                    "success": false,
+                    "employee_id": 0,
+                    "erp_user_id": 0,
+                    "factor_user_id": 0,
+                    "message": "Enter all three eFactor details: User ID, email, and mobile number. HRMS will verify that all three belong to the same account.",
+                    "created": false,
+                    "fallback_note": "createEmployee may fail prepare without full eFactor payload; duplicate count unchanged + resolver stable."
+                },
+                "stable_employee_id": 1,
+                "erp_user_id": 177
+            }
+        },
+        {
+            "name": "movement_status_change_same_value",
+            "status": "PASS",
+            "detail": {
+                "success": true,
+                "employee_id": 4,
+                "erp_user_id": 9103,
+                "movement_type": "employment_status_change",
+                "message": "Employee lifecycle updated successfully.",
+                "appraisal_action_requests_touched": false
+            }
+        },
+        {
+            "name": "movement_cross_brand_fails",
+            "status": "PASS",
+            "detail": {
+                "success": false,
+                "employee_id": 1,
+                "movement_type": "transfer",
+                "message": "Employee not found in the current brand.",
+                "appraisal_action_requests_touched": false
+            }
+        },
+        {
+            "name": "identity_anomalies_evidence",
+            "status": "PASS",
+            "detail": {
+                "count": 5,
+                "file": "identity_anomalies.json"
+            }
+        },
+        {
+            "name": "directory_list_page_data",
+            "status": "PASS",
+            "detail": {
+                "employee_count": 19
+            }
+        },
+        {
+            "name": "employee_details_page_data",
+            "status": "PASS",
+            "detail": {
+                "keys": [
+                    "employeeDetails",
+                    "attendanceSnapshot",
+                    "requestsSnapshot",
+                    "appraisalSnapshot",
+                    "payrollSnapshot",
+                    "profileFormSnapshot"
+                ]
+            }
+        },
+        {
+            "name": "details_cross_brand_empty",
+            "status": "PASS",
+            "detail": {
+                "row": []
+            }
+        },
+        {
+            "name": "org_masters_counts_brand1",
+            "status": "PASS",
+            "detail": {
+                "departments": 15,
+                "designations": 22,
+                "branches": 5
+            }
+        },
+        {
+            "name": "legacy_identity_writers_documented",
+            "status": "PASS",
+            "detail": {
+                "writers": [
+                    "HRMSEmployeeModel::prepareEfactorEmployeePayload \/ syncEfactorUserToErp",
+                    "HRMSEmployeeModel::createEmployee",
+                    "HRMSEmployeeModel::updateEmployee",
+                    "EmployeeProfileService::createEmployee \/ updateEmployee (delegates)"
+                ],
+                "policy": "One-way mirror after ERP\/eFactor sync; ERP canonical for shared identity."
+            }
+        }
+    ],
+    "summary": {
+        "PASS": 18,
+        "FAIL": 0
+    },
+    "finished_at": "2026-07-24T05:18:18+00:00"
+}

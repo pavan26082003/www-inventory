@@ -1,0 +1,679 @@
+{
+    "pass": 32,
+    "fail": 0,
+    "results": [
+        {
+            "name": "hierarchy_company_root",
+            "ok": true,
+            "detail": {
+                "id": 23,
+                "brand_id": 1,
+                "parent_id": null,
+                "unit_type": "company",
+                "code": "AF-IOT",
+                "name": "Arctic Fox IoT Technologies",
+                "description": "Arctic Fox IoT organization cutover",
+                "legacy_department_id": null,
+                "branch_id": null,
+                "head_employee_id": 1,
+                "status": "active",
+                "sort_order": 0,
+                "effective_from": "2026-07-24",
+                "effective_to": null,
+                "created_by_user_id": null,
+                "updated_by_user_id": null,
+                "created_at": "2026-07-24 12:13:55",
+                "updated_at": "2026-07-24 12:13:55",
+                "parent_name": null,
+                "parent_code": null,
+                "branch_name": null,
+                "head_display_name": "Praful Shah",
+                "head_employee_code": null,
+                "head_user_type": "brand_admin",
+                "legacy_department_name": null,
+                "people_count": 0,
+                "assigned_employees": [],
+                "is_company_head_unit": true,
+                "company_head_label": "Company Head"
+            }
+        },
+        {
+            "name": "hierarchy_sales_planned",
+            "ok": true,
+            "detail": {
+                "id": 29,
+                "brand_id": 1,
+                "parent_id": 23,
+                "unit_type": "division",
+                "code": "AF-SALES",
+                "name": "Sales & Marketing",
+                "description": "Arctic Fox IoT organization cutover",
+                "legacy_department_id": null,
+                "branch_id": null,
+                "head_employee_id": null,
+                "status": "planned",
+                "sort_order": 60,
+                "effective_from": "2026-07-24",
+                "effective_to": null,
+                "created_by_user_id": null,
+                "updated_by_user_id": null,
+                "created_at": "2026-07-24 12:13:55",
+                "updated_at": "2026-07-24 12:13:55",
+                "parent_name": "Arctic Fox IoT Technologies",
+                "parent_code": "AF-IOT",
+                "branch_name": null,
+                "head_display_name": null,
+                "head_employee_code": null,
+                "head_user_type": null,
+                "legacy_department_name": null,
+                "people_count": 0,
+                "assigned_employees": [],
+                "is_company_head_unit": false,
+                "company_head_label": ""
+            }
+        },
+        {
+            "name": "employee_90_in_unit",
+            "ok": true,
+            "detail": {
+                "unit_id": 28,
+                "employee_id": 90,
+                "employee_code": "EMP0184",
+                "display_name": "Violet Evergarden",
+                "position_name": "People & Administration Coordinator",
+                "position_code": "AF-CORP-PAC",
+                "seat_code": "AF-CORP-PAC-S001"
+            }
+        },
+        {
+            "name": "employee_92_in_unit",
+            "ok": true,
+            "detail": {
+                "unit_id": 26,
+                "employee_id": 92,
+                "employee_code": "EMP-2026-0002",
+                "display_name": "Hari kumar",
+                "position_name": "Operations Team Lead",
+                "position_code": "AF-OPS-OTL",
+                "seat_code": "AF-OPS-OTL-S001"
+            }
+        },
+        {
+            "name": "employee_93_in_unit",
+            "ok": true,
+            "detail": {
+                "unit_id": 25,
+                "employee_id": 93,
+                "employee_code": "EMP-2026-0003",
+                "display_name": "Kiran",
+                "position_name": "IoT Software Engineer",
+                "position_code": "AF-PE-IOTSE",
+                "seat_code": "AF-PE-IOTSE-S001"
+            }
+        },
+        {
+            "name": "employee_94_in_unit",
+            "ok": true,
+            "detail": {
+                "unit_id": 27,
+                "employee_id": 94,
+                "employee_code": "EMP-2026-0004",
+                "display_name": "Levi Ackerman",
+                "position_name": "Field Employee",
+                "position_code": "AF-CSOL-FE",
+                "seat_code": "AF-CSOL-FE-S001"
+            }
+        },
+        {
+            "name": "reconcile_units_with_people",
+            "ok": true,
+            "detail": {
+                "active_approved_units_with_employees": 4,
+                "active_employee_positions_af": 4,
+                "approved_employee_seats_af": 4,
+                "filled_seats_af": 4,
+                "vacant_recruitable_seats": 0,
+                "approved_employees_without_primary": [],
+                "duplicate_active_primary_count": 0,
+                "brand_name": "Arctic Fox IoT Technologies"
+            }
+        },
+        {
+            "name": "reconcile_positions",
+            "ok": true,
+            "detail": {
+                "active_approved_units_with_employees": 4,
+                "active_employee_positions_af": 4,
+                "approved_employee_seats_af": 4,
+                "filled_seats_af": 4,
+                "vacant_recruitable_seats": 0,
+                "approved_employees_without_primary": [],
+                "duplicate_active_primary_count": 0,
+                "brand_name": "Arctic Fox IoT Technologies"
+            }
+        },
+        {
+            "name": "reconcile_seats",
+            "ok": true,
+            "detail": {
+                "active_approved_units_with_employees": 4,
+                "active_employee_positions_af": 4,
+                "approved_employee_seats_af": 4,
+                "filled_seats_af": 4,
+                "vacant_recruitable_seats": 0,
+                "approved_employees_without_primary": [],
+                "duplicate_active_primary_count": 0,
+                "brand_name": "Arctic Fox IoT Technologies"
+            }
+        },
+        {
+            "name": "reconcile_filled",
+            "ok": true,
+            "detail": {
+                "active_approved_units_with_employees": 4,
+                "active_employee_positions_af": 4,
+                "approved_employee_seats_af": 4,
+                "filled_seats_af": 4,
+                "vacant_recruitable_seats": 0,
+                "approved_employees_without_primary": [],
+                "duplicate_active_primary_count": 0,
+                "brand_name": "Arctic Fox IoT Technologies"
+            }
+        },
+        {
+            "name": "reconcile_vacant",
+            "ok": true,
+            "detail": {
+                "active_approved_units_with_employees": 4,
+                "active_employee_positions_af": 4,
+                "approved_employee_seats_af": 4,
+                "filled_seats_af": 4,
+                "vacant_recruitable_seats": 0,
+                "approved_employees_without_primary": [],
+                "duplicate_active_primary_count": 0,
+                "brand_name": "Arctic Fox IoT Technologies"
+            }
+        },
+        {
+            "name": "reconcile_no_missing_primary",
+            "ok": true,
+            "detail": {
+                "active_approved_units_with_employees": 4,
+                "active_employee_positions_af": 4,
+                "approved_employee_seats_af": 4,
+                "filled_seats_af": 4,
+                "vacant_recruitable_seats": 0,
+                "approved_employees_without_primary": [],
+                "duplicate_active_primary_count": 0,
+                "brand_name": "Arctic Fox IoT Technologies"
+            }
+        },
+        {
+            "name": "reconcile_no_dup_primary",
+            "ok": true,
+            "detail": {
+                "active_approved_units_with_employees": 4,
+                "active_employee_positions_af": 4,
+                "approved_employee_seats_af": 4,
+                "filled_seats_af": 4,
+                "vacant_recruitable_seats": 0,
+                "approved_employees_without_primary": [],
+                "duplicate_active_primary_count": 0,
+                "brand_name": "Arctic Fox IoT Technologies"
+            }
+        },
+        {
+            "name": "directory_90",
+            "ok": true,
+            "detail": {
+                "id": "EMP0184",
+                "db_id": 90,
+                "branch_id": 1,
+                "department_id": 5,
+                "designation_id": 44,
+                "name": "Violet Evergarden",
+                "erp_user_id": 184,
+                "factor_user_id": 184,
+                "factor_verified_at": "2026-06-27 01:59:33",
+                "external_email": "venisirika@gmail.com",
+                "erp_display_name": "Violet Evergarden",
+                "erp_email": "venisirika@gmail.com",
+                "department": "Corporate Services",
+                "designation": "People & Administration Coordinator",
+                "org_unit_name": "Corporate Services",
+                "org_position_name": "People & Administration Coordinator",
+                "org_seat_code": "AF-CORP-PAC-S001",
+                "has_primary_assignment": 1,
+                "shift": "General Shift",
+                "shift_time": "09:00 AM \u2013 06:00 PM",
+                "today_status": "Present",
+                "employment_status": "Active",
+                "profile_completion": 100,
+                "documents_completed": 0,
+                "documents_total": 6,
+                "phone": "7780485433",
+                "joining": "Jun 22, 2026",
+                "branch": "Main Factory",
+                "avatar": "VE",
+                "profile_photo_path": "uploads\/hrms\/brands\/1\/settings\/admin-profile\/profile-20260622073326-de9400e0bdd28e2a.png",
+                "profile_photo_url": "uploads\/hrms\/brands\/1\/settings\/admin-profile\/profile-20260622073326-de9400e0bdd28e2a.png",
+                "roles": "Employee",
+                "can_login": 1,
+                "work_email": "venisirika@gmail.com",
+                "personal_email": "venisirika@gmail.com",
+                "employment_type": "full_time"
+            }
+        },
+        {
+            "name": "directory_92",
+            "ok": true,
+            "detail": {
+                "id": "EMP-2026-0002",
+                "db_id": 92,
+                "branch_id": 1,
+                "department_id": 1,
+                "designation_id": 45,
+                "name": "Hari kumar",
+                "erp_user_id": 219,
+                "factor_user_id": 219,
+                "factor_verified_at": "2026-06-27 10:33:34",
+                "external_email": "ikjwala@gmail.com",
+                "erp_display_name": "Hari kumar",
+                "erp_email": "ikjwala@gmail.com",
+                "department": "Operations & Supply Chain",
+                "designation": "Operations Team Lead",
+                "org_unit_name": "Operations & Supply Chain",
+                "org_position_name": "Operations Team Lead",
+                "org_seat_code": "AF-OPS-OTL-S001",
+                "has_primary_assignment": 1,
+                "shift": "General Shift",
+                "shift_time": "09:00 AM \u2013 06:00 PM",
+                "today_status": "Present",
+                "employment_status": "Active",
+                "profile_completion": 100,
+                "documents_completed": 0,
+                "documents_total": 6,
+                "phone": "9246293914",
+                "joining": "Jul 11, 2026",
+                "branch": "Main Factory",
+                "avatar": "HK",
+                "profile_photo_path": "",
+                "profile_photo_url": "",
+                "roles": "Employee",
+                "can_login": 1,
+                "work_email": "ikjwala@gmail.com",
+                "personal_email": "ikjwala@gmail.com",
+                "employment_type": "full_time"
+            }
+        },
+        {
+            "name": "directory_93",
+            "ok": true,
+            "detail": {
+                "id": "EMP-2026-0003",
+                "db_id": 93,
+                "branch_id": 3,
+                "department_id": 9,
+                "designation_id": 46,
+                "name": "Kiran",
+                "erp_user_id": 217,
+                "factor_user_id": 217,
+                "factor_verified_at": "2026-06-27 05:44:14",
+                "external_email": "daliraju.ponnana@gmail.com",
+                "erp_display_name": "Kiran",
+                "erp_email": "daliraju.ponnana@gmail.com",
+                "department": "Product & Engineering",
+                "designation": "IoT Software Engineer",
+                "org_unit_name": "Product & Engineering",
+                "org_position_name": "IoT Software Engineer",
+                "org_seat_code": "AF-PE-IOTSE-S001",
+                "has_primary_assignment": 1,
+                "shift": "General Shift",
+                "shift_time": "09:00 AM \u2013 06:00 PM",
+                "today_status": "Present",
+                "employment_status": "Active",
+                "profile_completion": 100,
+                "documents_completed": 0,
+                "documents_total": 6,
+                "phone": "9640532427",
+                "joining": "Jun 28, 2026",
+                "branch": "Corporate Office",
+                "avatar": "K",
+                "profile_photo_path": "",
+                "profile_photo_url": "",
+                "roles": "Employee",
+                "can_login": 1,
+                "work_email": "daliraju.ponnana@gmail.com",
+                "personal_email": "daliraju.ponnana@gmail.com",
+                "employment_type": "full_time"
+            }
+        },
+        {
+            "name": "directory_94",
+            "ok": true,
+            "detail": {
+                "id": "EMP-2026-0004",
+                "db_id": 94,
+                "branch_id": 2,
+                "department_id": 4,
+                "designation_id": 47,
+                "name": "Levi",
+                "erp_user_id": 240,
+                "factor_user_id": 240,
+                "factor_verified_at": "2026-07-08 05:22:41",
+                "external_email": "kittu777.radha@gmail.com",
+                "erp_display_name": "Levi",
+                "erp_email": "kittu777.radha@gmail.com",
+                "department": "Customer Solutions",
+                "designation": "Field Employee",
+                "org_unit_name": "Customer Solutions",
+                "org_position_name": "Field Employee",
+                "org_seat_code": "AF-CSOL-FE-S001",
+                "has_primary_assignment": 1,
+                "shift": "General Shift",
+                "shift_time": "09:00 AM \u2013 06:00 PM",
+                "today_status": "Present",
+                "employment_status": "Active",
+                "profile_completion": 100,
+                "documents_completed": 0,
+                "documents_total": 6,
+                "phone": "9963696704",
+                "joining": "Jul 07, 2026",
+                "branch": "Warehouse Branch",
+                "avatar": "L",
+                "profile_photo_path": "",
+                "profile_photo_url": "",
+                "roles": "Employee",
+                "can_login": 1,
+                "work_email": "kittu777.radha@gmail.com",
+                "personal_email": "kittu777.radha@gmail.com",
+                "employment_type": "full_time"
+            }
+        },
+        {
+            "name": "details_90",
+            "ok": true,
+            "detail": {
+                "org_unit_name": "Corporate Services",
+                "org_position_name": "People & Administration Coordinator",
+                "legacy_department_name": "Administration"
+            }
+        },
+        {
+            "name": "details_92",
+            "ok": true,
+            "detail": {
+                "org_unit_name": "Operations & Supply Chain",
+                "org_position_name": "Operations Team Lead",
+                "legacy_department_name": "Production"
+            }
+        },
+        {
+            "name": "details_93",
+            "ok": true,
+            "detail": {
+                "org_unit_name": "Product & Engineering",
+                "org_position_name": "IoT Software Engineer",
+                "legacy_department_name": "Engineering"
+            }
+        },
+        {
+            "name": "details_94",
+            "ok": true,
+            "detail": {
+                "org_unit_name": "Customer Solutions",
+                "org_position_name": "Field Employee",
+                "legacy_department_name": "Warehouse"
+            }
+        },
+        {
+            "name": "praful_company_head",
+            "ok": true,
+            "detail": {
+                "company_unit": {
+                    "id": 23,
+                    "code": "AF-IOT",
+                    "name": "Arctic Fox IoT Technologies",
+                    "unit_type": "company",
+                    "status": "active",
+                    "head_employee_id": 1
+                },
+                "executive_office": {
+                    "id": 24,
+                    "code": "AF-EXEC",
+                    "name": "Executive Office",
+                    "unit_type": "division",
+                    "status": "active",
+                    "head_employee_id": 1
+                },
+                "praful": {
+                    "id": 1,
+                    "display_name": "Praful Shah",
+                    "user_type": "brand_admin",
+                    "factor_user_id": 177,
+                    "external_user_id": 177
+                },
+                "ok": true
+            }
+        },
+        {
+            "name": "praful_still_brand_admin",
+            "ok": true,
+            "detail": {
+                "company_unit": {
+                    "id": 23,
+                    "code": "AF-IOT",
+                    "name": "Arctic Fox IoT Technologies",
+                    "unit_type": "company",
+                    "status": "active",
+                    "head_employee_id": 1
+                },
+                "executive_office": {
+                    "id": 24,
+                    "code": "AF-EXEC",
+                    "name": "Executive Office",
+                    "unit_type": "division",
+                    "status": "active",
+                    "head_employee_id": 1
+                },
+                "praful": {
+                    "id": 1,
+                    "display_name": "Praful Shah",
+                    "user_type": "brand_admin",
+                    "factor_user_id": 177,
+                    "external_user_id": 177
+                },
+                "ok": true
+            }
+        },
+        {
+            "name": "levi_field_work_profile",
+            "ok": true,
+            "detail": {
+                "identity": {
+                    "id": 94,
+                    "employee_code": "EMP-2026-0004",
+                    "display_name": "Levi Ackerman",
+                    "factor_user_id": 240,
+                    "external_user_id": 240,
+                    "brand_id": 1,
+                    "user_type": "employee",
+                    "status": "active"
+                },
+                "field_work_profile": {
+                    "id": 15,
+                    "profile_type": "field_work",
+                    "profile_name": "Cite Visit",
+                    "status": "active",
+                    "effective_from": "2026-07-08"
+                },
+                "field_assignment_count": 6,
+                "org_assignment": {
+                    "assignment_id": 9,
+                    "position_name": "Field Employee",
+                    "position_code": "AF-CSOL-FE",
+                    "org_unit_name": "Customer Solutions",
+                    "seat_code": "AF-CSOL-FE-S001"
+                },
+                "ok": true
+            }
+        },
+        {
+            "name": "levi_field_employee_seat",
+            "ok": true,
+            "detail": {
+                "identity": {
+                    "id": 94,
+                    "employee_code": "EMP-2026-0004",
+                    "display_name": "Levi Ackerman",
+                    "factor_user_id": 240,
+                    "external_user_id": 240,
+                    "brand_id": 1,
+                    "user_type": "employee",
+                    "status": "active"
+                },
+                "field_work_profile": {
+                    "id": 15,
+                    "profile_type": "field_work",
+                    "profile_name": "Cite Visit",
+                    "status": "active",
+                    "effective_from": "2026-07-08"
+                },
+                "field_assignment_count": 6,
+                "org_assignment": {
+                    "assignment_id": 9,
+                    "position_name": "Field Employee",
+                    "position_code": "AF-CSOL-FE",
+                    "org_unit_name": "Customer Solutions",
+                    "seat_code": "AF-CSOL-FE-S001"
+                },
+                "ok": true
+            }
+        },
+        {
+            "name": "levi_identity_preserved",
+            "ok": true,
+            "detail": {
+                "identity": {
+                    "id": 94,
+                    "employee_code": "EMP-2026-0004",
+                    "display_name": "Levi Ackerman",
+                    "factor_user_id": 240,
+                    "external_user_id": 240,
+                    "brand_id": 1,
+                    "user_type": "employee",
+                    "status": "active"
+                },
+                "field_work_profile": {
+                    "id": 15,
+                    "profile_type": "field_work",
+                    "profile_name": "Cite Visit",
+                    "status": "active",
+                    "effective_from": "2026-07-08"
+                },
+                "field_assignment_count": 6,
+                "org_assignment": {
+                    "assignment_id": 9,
+                    "position_name": "Field Employee",
+                    "position_code": "AF-CSOL-FE",
+                    "org_unit_name": "Customer Solutions",
+                    "seat_code": "AF-CSOL-FE-S001"
+                },
+                "ok": true
+            }
+        },
+        {
+            "name": "levi_field_assignments_retained",
+            "ok": true,
+            "detail": {
+                "identity": {
+                    "id": 94,
+                    "employee_code": "EMP-2026-0004",
+                    "display_name": "Levi Ackerman",
+                    "factor_user_id": 240,
+                    "external_user_id": 240,
+                    "brand_id": 1,
+                    "user_type": "employee",
+                    "status": "active"
+                },
+                "field_work_profile": {
+                    "id": 15,
+                    "profile_type": "field_work",
+                    "profile_name": "Cite Visit",
+                    "status": "active",
+                    "effective_from": "2026-07-08"
+                },
+                "field_assignment_count": 6,
+                "org_assignment": {
+                    "assignment_id": 9,
+                    "position_name": "Field Employee",
+                    "position_code": "AF-CSOL-FE",
+                    "org_unit_name": "Customer Solutions",
+                    "seat_code": "AF-CSOL-FE-S001"
+                },
+                "ok": true
+            }
+        },
+        {
+            "name": "no_af_units_on_brand_2",
+            "ok": true,
+            "detail": null
+        },
+        {
+            "name": "idempotent_rerun",
+            "ok": true,
+            "detail": {
+                "rerun_success": true,
+                "after": {
+                    "active_approved_units_with_employees": 4,
+                    "active_employee_positions_af": 4,
+                    "approved_employee_seats_af": 4,
+                    "filled_seats_af": 4,
+                    "vacant_recruitable_seats": 0,
+                    "approved_employees_without_primary": [],
+                    "duplicate_active_primary_count": 0,
+                    "brand_name": "Arctic Fox IoT Technologies"
+                }
+            }
+        },
+        {
+            "name": "forced_assign_failure_no_damage",
+            "ok": true,
+            "detail": {
+                "fail_message": "Seat must belong to the current brand.",
+                "before": {
+                    "active_approved_units_with_employees": 4,
+                    "active_employee_positions_af": 4,
+                    "approved_employee_seats_af": 4,
+                    "filled_seats_af": 4,
+                    "vacant_recruitable_seats": 0,
+                    "approved_employees_without_primary": [],
+                    "duplicate_active_primary_count": 0,
+                    "brand_name": "Arctic Fox IoT Technologies"
+                },
+                "after": {
+                    "active_approved_units_with_employees": 4,
+                    "active_employee_positions_af": 4,
+                    "approved_employee_seats_af": 4,
+                    "filled_seats_af": 4,
+                    "vacant_recruitable_seats": 0,
+                    "approved_employees_without_primary": [],
+                    "duplicate_active_primary_count": 0,
+                    "brand_name": "Arctic Fox IoT Technologies"
+                }
+            }
+        },
+        {
+            "name": "planned_units_not_in_vacancies",
+            "ok": true,
+            "detail": {
+                "vacancy_count": 0
+            }
+        },
+        {
+            "name": "one_active_seat_per_af_position",
+            "ok": true,
+            "detail": null
+        }
+    ]
+}

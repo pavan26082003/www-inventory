@@ -1,0 +1,17 @@
+PASS V3 schema tables present - users,face_enrollments,face_templates,face_images,face_data,attendance_events,attendance_sessions,attendance_devices,hrms_face_enrollment_audit
+PASS Authorized face device seeded - id=1
+PASS Obsolete attendance mappings cleared before register - count=0
+PASS 1. Employee registration - attendance_user_id=1
+PASS Fresh mapping uses Factor brand/branch + HRMS id - {"brand_id":"BR26W3Z5V8AD","branch_id":"BH26NDX76FG5","hrms_employee_id":"3222","employee_code":"HRMS-3222"}
+PASS 2. Three-sample JPEG enrollment - enrollment_id=1
+PASS 3. Image file creation and database path - BR26W3Z5V8AD/BH26NDX76FG5/3222/enroll/1/s1.jpg
+PASS 4. Employee directory response - attendance_user_id=1
+PASS 5. Face recognition - distance=0.01277
+PASS 6. Check In - Check In saved and Daily Attendance updated.
+PASS 7. Check Out - Check Out saved and Daily Attendance updated.
+PASS 8. Duplicate punch rejection/idempotency - Check In was already saved; Daily Attendance was refreshed.
+PASS 9. Wrong-company access rejection - The recognized attendance identity is no longer eligible in this HRMS branch.
+PASS 10. Daily Attendance synchronization - {"attendance_date":"2026-11-11","check_in_at":"2026-11-11 10:39:43","check_out_at":"2026-11-11 10:39:44","status":"absent","source":"device"}
+PASS Encrypted template sync payload - count=1
+PASS Protected files/attendance/.htaccess present
+Passed: 16  Failed: 0

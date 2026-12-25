@@ -1,0 +1,62 @@
+[
+    {
+        "id": "15",
+        "user_id": "207",
+        "brand_id": "BR26W3Z5V8AD",
+        "branch_id": "BH26E6Y2K6KY",
+        "module_key": "production",
+        "access_status": "active",
+        "access_level": "operator",
+        "email": "production.user@demo.com",
+        "display_name": "Production User",
+        "user_status": "active"
+    },
+    {
+        "id": "16",
+        "user_id": "207",
+        "brand_id": "BR26W3Z5V8AD",
+        "branch_id": "BH26E6Y2K6KY",
+        "module_key": "inventory",
+        "access_status": "active",
+        "access_level": "operator",
+        "email": "production.user@demo.com",
+        "display_name": "Production User",
+        "user_status": "active"
+    },
+    {
+        "id": "54",
+        "user_id": "280",
+        "brand_id": "BR26W3Z5V8AD",
+        "branch_id": "BH26NDX76FG5",
+        "module_key": "hrms",
+        "access_status": "active",
+        "access_level": "viewer",
+        "email": "ibrahimmohd9505@gmail.com",
+        "display_name": "Test EMP",
+        "user_status": "active"
+    },
+    {
+        "id": "11071",
+        "user_id": "74",
+        "brand_id": "BR26W3Z5V8AD",
+        "branch_id": "BH26NDX76FG5",
+        "module_key": "inventory",
+        "access_status": "active",
+        "access_level": "viewer",
+        "email": "factor-user-74@efactor-payroll-demo.local",
+        "display_name": "Neha Reddy",
+        "user_status": "active"
+    },
+    {
+        "id": "11076",
+        "user_id": "2",
+        "brand_id": "BR26W3Z5V8AD",
+        "branch_id": "BH26DLHS95Z5",
+        "module_key": "hrms",
+        "access_status": "active",
+        "access_level": "manager",
+        "email": "balasai006@gmail.com",
+        "display_name": "kumar Kumar",
+        "user_status": "active"
+    }
+]

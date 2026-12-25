@@ -1,0 +1,173 @@
+/* Asset Requests — page-scoped responsive table layout.
+   Presentation only: no workflow, status, permission, or API behavior lives here. */
+
+.ams-asset-requests-table-wrap{
+  overflow:visible;
+  min-width:0;
+}
+
+.ams-asset-requests-table{
+  width:100%;
+  min-width:0;
+  table-layout:fixed;
+}
+
+.ams-asset-requests-table .ams-ar-col-request{width:13%}
+.ams-asset-requests-table .ams-ar-col-requester{width:13%}
+.ams-asset-requests-table .ams-ar-col-asset{width:16%}
+.ams-asset-requests-table .ams-ar-col-routing{width:18%}
+.ams-asset-requests-table .ams-ar-col-priority{width:8%}
+.ams-asset-requests-table .ams-ar-col-approval{width:11%}
+.ams-asset-requests-table .ams-ar-col-fulfillment{width:10%}
+.ams-asset-requests-table .ams-ar-col-action{width:11%}
+
+.ams-asset-requests-table th,
+.ams-asset-requests-table td{
+  min-width:0;
+  vertical-align:middle;
+}
+
+.ams-asset-requests-table .ams-asset-cell{
+  min-width:0;
+  max-width:100%;
+}
+
+.ams-asset-requests-table .ams-asset-cell strong,
+.ams-asset-requests-table .ams-asset-cell small{
+  display:block;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+
+.ams-asset-requests-table .ams-asset-cell strong{
+  line-height:1.35;
+}
+
+.ams-asset-requests-table .ams-asset-cell small{
+  margin-top:3px;
+  line-height:1.35;
+}
+
+.ams-asset-requests-table .ams-ar-routing{
+  min-width:0;
+}
+
+.ams-asset-requests-table .ams-route-chip{
+  display:inline-flex;
+  max-width:100%;
+  min-width:0;
+  min-height:26px;
+  height:auto;
+  align-items:center;
+  white-space:normal;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+  vertical-align:middle;
+}
+
+.ams-asset-requests-table .ams-route-chip > span[data-icon],
+.ams-asset-requests-table .ams-route-chip > svg{
+  flex:0 0 auto;
+}
+
+.ams-asset-requests-table .ams-chip{
+  display:inline-flex;
+  max-width:100%;
+  min-width:0;
+  white-space:normal;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+
+.ams-asset-requests-table .ams-ar-priority{
+  overflow-wrap:anywhere;
+}
+
+.ams-asset-requests-table .ams-ar-action .ams-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
+  min-width:0;
+  width:100%;
+}
+
+.ams-asset-requests-table .ams-ar-action .ams-btn{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  justify-content:center;
+  white-space:nowrap;
+}
+
+/* Keep the desktop table readable before the shared design system switches
+   all data tables to labelled cards at 1024px. */
+@media (min-width:1025px) and (max-width:1280px){
+  .ams-asset-requests-table th,
+  .ams-asset-requests-table td{
+    padding-left:9px;
+    padding-right:9px;
+  }
+
+  .ams-asset-requests-table .ams-route-chip,
+  .ams-asset-requests-table .ams-chip{
+    font-size:11px;
+  }
+
+  .ams-asset-requests-table .ams-ar-action .ams-btn{
+    padding-left:8px;
+    padding-right:8px;
+  }
+}
+
+/* The shared table system becomes a card list at <=1024px. These rules only
+   finish the Asset Requests card presentation; data-label values are rendered
+   by ams-asset-requests.js. */
+@media (max-width:1024px){
+  .ams-asset-requests-table colgroup{
+    display:none;
+  }
+
+  .ams-asset-requests-table .ams-ar-cell{
+    min-width:0;
+  }
+
+  .ams-asset-requests-table .ams-ar-routing .ams-route-chip,
+  .ams-asset-requests-table .ams-ar-approval .ams-chip,
+  .ams-asset-requests-table .ams-ar-fulfillment .ams-chip{
+    width:max-content;
+    max-width:100%;
+  }
+
+  .ams-asset-requests-table .ams-ar-action .ams-actions{
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+  }
+
+  .ams-asset-requests-table .ams-ar-action .ams-btn{
+    width:auto;
+    min-width:92px;
+  }
+
+  .ams-asset-requests-table td.ams-empty{
+    display:flex;
+    width:100%;
+  }
+
+  .ams-asset-requests-table td.ams-empty::before{
+    content:none;
+  }
+}
+
+@media (max-width:560px){
+  .ams-asset-requests-table .ams-ar-action .ams-actions,
+  .ams-asset-requests-table .ams-ar-action .ams-btn{
+    width:100%;
+  }
+
+  .ams-asset-requests-table .ams-ar-action .ams-btn{
+    min-width:0;
+  }
+}

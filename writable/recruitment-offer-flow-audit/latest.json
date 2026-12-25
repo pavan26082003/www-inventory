@@ -1,0 +1,331 @@
+{
+    "generated_at": "2026-10-03T02:06:13+00:00",
+    "run_key": "RECRUIT-OFFER-E2E-20261003-020610-cd51e4fb",
+    "php_version": "8.2.31",
+    "counts": {
+        "PASS": 5,
+        "FAIL": 33,
+        "NOT_RUN": 1
+    },
+    "residual": {
+        "candidates": 0,
+        "templates": 0,
+        "applications": 0,
+        "offers": 0,
+        "outbox": 0
+    },
+    "results": [
+        {
+            "case": "02_MISSING_APPLICATION",
+            "status": "PASS",
+            "message": "Select a candidate application.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Select a candidate application."
+                }
+            }
+        },
+        {
+            "case": "03_APPLICATION_NOT_SELECTED",
+            "status": "PASS",
+            "message": "Complete and verify all required pre-offer documents before preparing the formal Offer.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "04_UNAUTHORIZED_DIRECT_OVERRIDE",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "05_DIRECT_OVERRIDE_REASON_REQUIRED",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "06_INVALID_COMPENSATION",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "07_ZERO_NEGATIVE_COMPENSATION",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "08_INVALID_CURRENCY",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "09_INVALID_JOINING_DATE",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "10_RESPONSE_AFTER_JOINING",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "11_INVALID_PROBATION",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "12_CROSS_BRAND_MANAGER",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "13_INACTIVE_MANAGER",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "14_MISSING_TEMPLATE",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "15_INACTIVE_TEMPLATE",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "16_UNAPPROVED_TEMPLATE",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "17_CROSS_BRAND_TEMPLATE",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "18_MISSING_MERGE_VALUE",
+            "status": "FAIL",
+            "message": "Expected field error was not returned.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "01_NORMAL_SELECTED_DRAFT",
+            "status": "FAIL",
+            "message": "Unexpected App\\Services\\HRMS\\Recruitment\\OfferValidationException: Please correct the highlighted fields.",
+            "evidence": []
+        },
+        {
+            "case": "19_DUPLICATE_ACTIVE_OFFER",
+            "status": "PASS",
+            "message": "Complete and verify all required pre-offer documents before preparing the formal Offer.",
+            "evidence": {
+                "errors": {
+                    "application_id": "Complete and verify all required pre-offer documents before preparing the formal Offer."
+                }
+            }
+        },
+        {
+            "case": "20_SAVE_DRAFT_PERSISTENCE",
+            "status": "FAIL",
+            "message": "Draft persisted once with no communication send.",
+            "evidence": []
+        },
+        {
+            "case": "21_EDIT_DRAFT",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: Offer was not found.",
+            "evidence": []
+        },
+        {
+            "case": "22_SUBMIT_FOR_APPROVAL",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: Offer was not found.",
+            "evidence": []
+        },
+        {
+            "case": "23_UNAUTHORIZED_APPROVAL",
+            "status": "FAIL",
+            "message": "View-only permissions cannot reach the approval mutation and the controller uses the explicit approval intent.",
+            "evidence": []
+        },
+        {
+            "case": "24_APPROVE",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: Offer was not found.",
+            "evidence": []
+        },
+        {
+            "case": "25_MATERIAL_EDIT_INVALIDATES",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: Offer was not found.",
+            "evidence": []
+        },
+        {
+            "case": "26_REAPPROVE",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: Offer was not found.",
+            "evidence": []
+        },
+        {
+            "case": "27_IMMUTABLE_HTML",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: Generated Offer Letters are no longer used. Upload the final HR-prepared Offer Letter PDF instead.",
+            "evidence": []
+        },
+        {
+            "case": "28_REAL_PDF",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: Offer document reference is invalid.",
+            "evidence": []
+        },
+        {
+            "case": "29_SEND_OFFER",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: Offer was not found.",
+            "evidence": []
+        },
+        {
+            "case": "30_AUTOMATIC_OUTBOX",
+            "status": "FAIL",
+            "message": "Exactly one automatic offer_sent outbox row was created.",
+            "evidence": []
+        },
+        {
+            "case": "33_DUPLICATE_SEND_IDEMPOTENCY",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: Offer was not found.",
+            "evidence": []
+        },
+        {
+            "case": "32_RETRY_COMMUNICATION",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: Communication attempt was not found.",
+            "evidence": []
+        },
+        {
+            "case": "34_VALID_PUBLIC_TOKEN",
+            "status": "FAIL",
+            "message": "Secure token exposes the immutable candidate offer only while active.",
+            "evidence": []
+        },
+        {
+            "case": "35_EXPIRED_TOKEN",
+            "status": "FAIL",
+            "message": "Expired response token was rejected.",
+            "evidence": []
+        },
+        {
+            "case": "37_CANDIDATE_ACCEPTS",
+            "status": "FAIL",
+            "message": "Unexpected InvalidArgumentException: This offer link is invalid or expired.",
+            "evidence": []
+        },
+        {
+            "case": "36_REUSED_TOKEN",
+            "status": "PASS",
+            "message": "One-time token rejected the repeated response.",
+            "evidence": []
+        },
+        {
+            "case": "HARNESS_SETUP_OR_FLOW",
+            "status": "FAIL",
+            "message": "App\\Services\\HRMS\\Recruitment\\OfferValidationException: Please correct the highlighted fields.",
+            "evidence": []
+        },
+        {
+            "case": "FIXTURE_CLEANUP",
+            "status": "PASS",
+            "message": "All disposable rows and generated files were removed.",
+            "evidence": {
+                "candidates": 0,
+                "templates": 0,
+                "applications": 0,
+                "offers": 0,
+                "outbox": 0
+            }
+        },
+        {
+            "case": "PHP_7_4_33_RUNTIME",
+            "status": "NOT_RUN",
+            "message": "Exact PHP 7.4.33 is unavailable; current CLI is 8.2.31.",
+            "evidence": []
+        }
+    ]
+}

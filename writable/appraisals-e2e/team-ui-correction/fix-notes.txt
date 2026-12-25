@@ -1,0 +1,24 @@
+Team Appraisals UI correction — team-appraisals.php only
+Date: 2026-07-22
+
+MANAGER REVIEW (Review Queue tab)
+- Added fixed action dock outside scroll: [data-tr-actions-dock] after [data-tr-detail] in tr-detail-card-shell.
+- renderDetail now renders Save/Return/Submit/Goto-missing into dock; shows when canEdit && !waitingSelf.
+- Dock summary: "N required response(s) remaining" or "Ready to submit."; Submit disabled when requiredMissing>0.
+- Go to missing: [data-tr-action=goto-missing] scrolls first .tr-question.required-missing and focuses input.
+- mergeReviewSections: merge by question_id; section_id/name keys; section_order/sort_order; skip empty sections; sort items.
+- renderMergedSections: removed tr-section-progress bars; completion chip in section head (e.g. 0 / 1 complete); skip zero-item sections.
+- renderQuestionComparison: audience-specific labels (employee-only / manager required / shared); stronger question cards.
+- ratingSegments/overallRatingSegments: compact number buttons; Selected line via ratingDisplay; collapsible scale guide.
+- CSS: tr-detail-card-shell flex column; dock flex 0; tr-rating-group flex wrap; tr-question visibility; overflow-wrap.
+
+TEAM RESULTS tab
+- renderKpis: prefers API pending_ack_results when present; fallback published - acknowledged.
+- ar-list / ar-result-card: no stretch (align-content:start; grid-auto-rows:max-content; height:auto; align-self:start).
+- renderDetail reordered: profile/scores, visible comments+recommendations, collapsed breakdown/letters/ack/attendance.
+- answersHtml: open disclosure "Review Responses · N questions"; question_id merge; overflow-wrap on answer columns.
+- Overflow CSS on ar-result-name, ar-letter-item, chips, answer text.
+
+Validation
+- php -l app/Models/HRMS/Appraisals/AppraisalTeamResultModel.php — OK
+- node --check on 2 extracted inline script blocks — OK

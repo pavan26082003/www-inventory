@@ -1,0 +1,110 @@
+{
+    "generated_at": "2026-07-28T06:44:18+00:00",
+    "database": "codex_recruitment_offer_20260728_120229",
+    "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "NOT_RUN": 0
+    },
+    "results": [
+        {
+            "case": "EMPLOYEE_ONLY_CASE_CREATION",
+            "status": "PASS",
+            "message": "Non-employee accounts cannot enter the Exit workflow.",
+            "evidence": []
+        },
+        {
+            "case": "EXIT_CROSS_BRAND_CREATE",
+            "status": "PASS",
+            "message": "A brand-1 employee could not be referenced by brand 2.",
+            "evidence": []
+        },
+        {
+            "case": "EXIT_TIMELINE_OWNER",
+            "status": "PASS",
+            "message": "Canonical Exit writes its retained lifecycle timeline entry.",
+            "evidence": []
+        },
+        {
+            "case": "DUPLICATE_ACTIVE_EXIT",
+            "status": "PASS",
+            "message": "A second active case for the employee was rejected.",
+            "evidence": []
+        },
+        {
+            "case": "PREMATURE_EXIT_COMPLETION",
+            "status": "PASS",
+            "message": "Completion before clearance/settlement was rejected.",
+            "evidence": []
+        },
+        {
+            "case": "DEPARTMENT_TASK_ISOLATION",
+            "status": "PASS",
+            "message": "Department portal returned only its assigned task and no resignation, investigation, rehire, or contact details.",
+            "evidence": {
+                "only_assigned": true,
+                "sensitive_absent": true,
+                "case_count": 1,
+                "checklist_count": 1,
+                "returned_keys": [
+                    "id",
+                    "user_id",
+                    "employee_name",
+                    "employee_code",
+                    "department_id",
+                    "department_name",
+                    "designation_name",
+                    "checklist",
+                    "total_items",
+                    "completed_items",
+                    "progress_percent"
+                ]
+            }
+        },
+        {
+            "case": "EXIT_EMPLOYEE_MASTER_HANDOFF",
+            "status": "PASS",
+            "message": "Exit completed only after all tasks and Employee Master ended active primary assignments.",
+            "evidence": []
+        },
+        {
+            "case": "EXIT_CROSS_BRAND_READ",
+            "status": "PASS",
+            "message": "Brand 2 could not read the brand-1 Exit fixture.",
+            "evidence": []
+        },
+        {
+            "case": "EXIT_FIXTURE_CLEANUP",
+            "status": "PASS",
+            "message": "Exit fixture counts and Employee Master state returned to clone baseline.",
+            "evidence": {
+                "cleanup_error": "",
+                "baseline": {
+                    "hrms_exit_records": 6,
+                    "hrms_exit_checklist_items": 17,
+                    "hrms_audit_logs": 730,
+                    "hrms_talent_activity_timeline": 234
+                },
+                "after": {
+                    "hrms_exit_records": 6,
+                    "hrms_exit_checklist_items": 17,
+                    "hrms_audit_logs": 730,
+                    "hrms_talent_activity_timeline": 234
+                },
+                "employee_restored": true
+            }
+        }
+    ],
+    "baseline": {
+        "hrms_exit_records": 6,
+        "hrms_exit_checklist_items": 17,
+        "hrms_audit_logs": 730,
+        "hrms_talent_activity_timeline": 234
+    },
+    "after_cleanup": {
+        "hrms_exit_records": 6,
+        "hrms_exit_checklist_items": 17,
+        "hrms_audit_logs": 730,
+        "hrms_talent_activity_timeline": 234
+    }
+}

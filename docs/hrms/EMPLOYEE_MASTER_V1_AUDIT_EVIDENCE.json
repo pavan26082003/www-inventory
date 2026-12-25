@@ -1,0 +1,2802 @@
+{
+  "date": "2026-09-10",
+  "read_only_and_memory_tests": {
+    "php": "8.2.31",
+    "mode": "loopback-only; read-only transactions; no HTTP/SMTP",
+    "checks": {
+      "directory_1": {
+        "status": "PASS",
+        "result": {
+          "rows": 30,
+          "total": 30,
+          "summary": {
+            "total": 30,
+            "active": 25,
+            "inactive": 5,
+            "verified": 23,
+            "login_enabled": 21
+          },
+          "model": "HRMSEmployeeDirectoryModel"
+        }
+      },
+      "legacy_search_no_results_1": {
+        "status": "PASS",
+        "result": 0
+      },
+      "setup_1": {
+        "status": "PASS",
+        "result": {
+          "keys": [
+            "branches",
+            "departments",
+            "designations",
+            "positions",
+            "capacity",
+            "recruitment_capacity_rows",
+            "organization_units",
+            "attendance_profiles",
+            "employees",
+            "configuration_warnings",
+            "headcount_available",
+            "organization_available",
+            "attendance_profiles_available",
+            "positions_available",
+            "summary",
+            "employment_types",
+            "employee_statuses",
+            "urls"
+          ],
+          "summary": {
+            "departments": 23,
+            "designations": 34,
+            "positions": 18,
+            "approved_headcount": 16,
+            "filled_headcount": 25,
+            "joining_headcount": 5,
+            "recruiting_headcount": 14,
+            "pending_requests": 0,
+            "available_headcount": 9,
+            "unplanned_roles": 21,
+            "overstaffed_roles": 13
+          },
+          "warnings": []
+        }
+      },
+      "movements_1": {
+        "status": "PASS",
+        "result": {
+          "employees": 30,
+          "history": 0,
+          "capabilities": {
+            "manager_change": true,
+            "position_change": true,
+            "scheduled_movements": false
+          }
+        }
+      },
+      "capacity_1": {
+        "status": "PASS",
+        "result": {
+          "approved_headcount": 16,
+          "planned_headcount": 16,
+          "active_employees": 25,
+          "joining_soon": 5,
+          "remaining_recruiting": 14,
+          "open_jobs": 14,
+          "pending_requests": 0,
+          "unallocated_hiring_need": 9,
+          "remaining_gap": 9,
+          "overstaffed_roles": 13,
+          "unplanned_roles": 21,
+          "planned_roles": 8
+        }
+      },
+      "record_1": {
+        "status": "PASS",
+        "result": {
+          "found": true,
+          "keys": [
+            "id",
+            "brand_id",
+            "branch_id",
+            "department_id",
+            "designation_id",
+            "employee_code",
+            "first_name",
+            "last_name",
+            "display_name",
+            "work_email",
+            "mobile",
+            "user_type",
+            "can_login",
+            "joining_date",
+            "employment_type",
+            "status",
+            "branch_name",
+            "branch_code",
+            "department_name",
+            "department_code",
+            "designation_name",
+            "designation_code",
+            "external_user_id",
+            "factor_user_id",
+            "factor_verified_at",
+            "external_email",
+            "personal_email",
+            "employment_stage",
+            "probation_start_date",
+            "probation_end_date",
+            "confirmation_date",
+            "contract_start_date",
+            "contract_end_date",
+            "exit_date",
+            "last_login_at",
+            "created_at",
+            "updated_at",
+            "role_names",
+            "identity_status"
+          ]
+        }
+      },
+      "record_wrong_brand_1": {
+        "status": "PASS",
+        "result": true
+      },
+      "directory_2": {
+        "status": "PASS",
+        "result": {
+          "rows": 7,
+          "total": 7,
+          "summary": {
+            "total": 7,
+            "active": 7,
+            "inactive": 0,
+            "verified": 5,
+            "login_enabled": 5
+          },
+          "model": "HRMSEmployeeDirectoryModel"
+        }
+      },
+      "legacy_search_no_results_2": {
+        "status": "PASS",
+        "result": 0
+      },
+      "setup_2": {
+        "status": "PASS",
+        "result": {
+          "keys": [
+            "branches",
+            "departments",
+            "designations",
+            "positions",
+            "capacity",
+            "recruitment_capacity_rows",
+            "organization_units",
+            "attendance_profiles",
+            "employees",
+            "configuration_warnings",
+            "headcount_available",
+            "organization_available",
+            "attendance_profiles_available",
+            "positions_available",
+            "summary",
+            "employment_types",
+            "employee_statuses",
+            "urls"
+          ],
+          "summary": {
+            "departments": 6,
+            "designations": 10,
+            "positions": 0,
+            "approved_headcount": 0,
+            "filled_headcount": 7,
+            "joining_headcount": 0,
+            "recruiting_headcount": 2,
+            "pending_requests": 0,
+            "available_headcount": 0,
+            "unplanned_roles": 7,
+            "overstaffed_roles": 6
+          },
+          "warnings": []
+        }
+      },
+      "movements_2": {
+        "status": "PASS",
+        "result": {
+          "employees": 7,
+          "history": 0,
+          "capabilities": {
+            "manager_change": true,
+            "position_change": true,
+            "scheduled_movements": false
+          }
+        }
+      },
+      "capacity_2": {
+        "status": "PASS",
+        "result": {
+          "approved_headcount": 0,
+          "planned_headcount": 0,
+          "active_employees": 7,
+          "joining_soon": 0,
+          "remaining_recruiting": 2,
+          "open_jobs": 2,
+          "pending_requests": 0,
+          "unallocated_hiring_need": 0,
+          "remaining_gap": 0,
+          "overstaffed_roles": 6,
+          "unplanned_roles": 7,
+          "planned_roles": 0
+        }
+      },
+      "record_2": {
+        "status": "PASS",
+        "result": {
+          "found": true,
+          "keys": [
+            "id",
+            "brand_id",
+            "branch_id",
+            "department_id",
+            "designation_id",
+            "employee_code",
+            "first_name",
+            "last_name",
+            "display_name",
+            "work_email",
+            "mobile",
+            "user_type",
+            "can_login",
+            "joining_date",
+            "employment_type",
+            "status",
+            "branch_name",
+            "branch_code",
+            "department_name",
+            "department_code",
+            "designation_name",
+            "designation_code",
+            "external_user_id",
+            "factor_user_id",
+            "factor_verified_at",
+            "external_email",
+            "personal_email",
+            "employment_stage",
+            "probation_start_date",
+            "probation_end_date",
+            "confirmation_date",
+            "contract_start_date",
+            "contract_end_date",
+            "exit_date",
+            "last_login_at",
+            "created_at",
+            "updated_at",
+            "role_names",
+            "identity_status"
+          ]
+        }
+      },
+      "record_wrong_brand_2": {
+        "status": "PASS",
+        "result": true
+      },
+      "capacity_example_10_5_1_2_1": {
+        "status": "PASS",
+        "available": 1
+      },
+      "job_buckets": {
+        "openings": 5,
+        "joined_or_hired_seats": 1,
+        "confirmed_accepted_not_joined_seats": 2,
+        "remaining_recruiting": 2
+      },
+      "request_example_1": {
+        "within_plan": true,
+        "plan_status": "WITHIN_PLAN",
+        "available": 1
+      },
+      "request_example_2": {
+        "within_plan": false,
+        "plan_status": "WORKFORCE_PLAN_EXCEPTION",
+        "available": 1
+      },
+      "invitation_template": {
+        "status": "PASS",
+        "smtp": "NOT RUN"
+      },
+      "record_restricted_render": {
+        "status": "PASS",
+        "result": {
+          "identity_email_exposed": true,
+          "role_exposed": true,
+          "activity_exposed": true,
+          "html_bytes": 81770
+        }
+      },
+      "empty_render_list": {
+        "status": "PASS",
+        "result": {
+          "html_bytes": 44588
+        }
+      },
+      "empty_render_setup": {
+        "status": "PASS",
+        "result": {
+          "html_bytes": 51662
+        }
+      },
+      "empty_render_movements": {
+        "status": "PASS",
+        "result": {
+          "html_bytes": 32828
+        }
+      },
+      "document_text_sensitive_fields": {
+        "retains_full_document_number": true,
+        "retains_full_account_number": true
+      }
+    },
+    "mysql": "8.0.46",
+    "factor_schema": {
+      "factor_db2.user_asset_verification_logs": {
+        "rows": 6,
+        "columns": {
+          "id": "bigint unsigned",
+          "user_id": "int",
+          "entity_type": "enum('profile','document','document_file','bank_account','nominee')",
+          "entity_id": "bigint unsigned",
+          "action": "enum('submitted','review_started','verified','rejected','expired','changed','deleted','restored')",
+          "from_status": "varchar(50)",
+          "to_status": "varchar(50)",
+          "remarks": "varchar(700)",
+          "payload_json": "json",
+          "performed_by_user_id": "int",
+          "performed_by_module": "varchar(50)",
+          "performed_at": "datetime"
+        }
+      },
+      "factor_db2.user_bank_account_purposes": {
+        "rows": 21,
+        "columns": {
+          "id": "bigint unsigned",
+          "user_id": "int",
+          "bank_account_id": "bigint unsigned",
+          "purpose_code": "enum('payroll','reimbursement','refund','vendor_refund','loan','advance','other')",
+          "is_primary": "tinyint(1)",
+          "is_enabled": "tinyint(1)",
+          "effective_from": "date",
+          "effective_to": "date",
+          "created_by_user_id": "int",
+          "updated_by_user_id": "int",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        }
+      },
+      "factor_db2.user_bank_accounts": {
+        "rows": 21,
+        "columns": {
+          "id": "bigint unsigned",
+          "account_uuid": "char(36)",
+          "user_id": "int",
+          "account_holder_name": "varchar(150)",
+          "bank_name": "varchar(150)",
+          "branch_name": "varchar(150)",
+          "ifsc_code": "varchar(20)",
+          "micr_code": "varchar(20)",
+          "swift_code": "varchar(20)",
+          "iban": "varchar(40)",
+          "account_type": "enum('savings','current','salary','nre','nro','other')",
+          "account_number_encrypted": "varbinary(2048)",
+          "account_number_hash": "char(64)",
+          "account_number_last4": "char(4)",
+          "account_number_masked": "varchar(40)",
+          "verification_document_id": "bigint unsigned",
+          "verification_status": "enum('not_submitted','pending','verified','rejected')",
+          "verified_by_user_id": "int",
+          "verified_at": "datetime",
+          "rejection_reason": "varchar(500)",
+          "allow_payroll_credit": "tinyint(1)",
+          "allow_reimbursement_credit": "tinyint(1)",
+          "allow_refund_credit": "tinyint(1)",
+          "bank_text_json": "json",
+          "status": "enum('active','inactive','deleted')",
+          "created_by_user_id": "int",
+          "updated_by_user_id": "int",
+          "created_at": "datetime",
+          "updated_at": "datetime",
+          "deleted": "tinyint(1)"
+        }
+      },
+      "factor_db2.user_document_files": {
+        "rows": 3,
+        "columns": {
+          "id": "bigint unsigned",
+          "document_id": "bigint unsigned",
+          "file_uuid": "char(36)",
+          "file_label": "varchar(80)",
+          "original_name": "varchar(255)",
+          "stored_name": "varchar(255)",
+          "file_path": "varchar(700)",
+          "file_url": "varchar(700)",
+          "mime_type": "varchar(120)",
+          "extension": "varchar(20)",
+          "size_bytes": "bigint unsigned",
+          "file_hash": "char(64)",
+          "storage_driver": "varchar(50)",
+          "version_no": "int unsigned",
+          "is_current": "tinyint(1)",
+          "uploaded_by_user_id": "int",
+          "uploaded_at": "datetime",
+          "status": "enum('active','inactive','archived','deleted')",
+          "deleted": "tinyint(1)"
+        }
+      },
+      "factor_db2.user_document_types": {
+        "rows": 14,
+        "columns": {
+          "id": "bigint unsigned",
+          "document_type_code": "varchar(80)",
+          "document_type_name": "varchar(150)",
+          "document_category": "enum('identity','address','bank','employment','education','legal','profile','nominee','medical','custom')",
+          "description": "varchar(500)",
+          "field_schema_json": "json",
+          "file_schema_json": "json",
+          "is_custom_allowed": "tinyint(1)",
+          "requires_number": "tinyint(1)",
+          "requires_issue_date": "tinyint(1)",
+          "requires_expiry_date": "tinyint(1)",
+          "requires_front_file": "tinyint(1)",
+          "requires_back_file": "tinyint(1)",
+          "requires_single_file": "tinyint(1)",
+          "is_system": "tinyint(1)",
+          "status": "enum('active','inactive')",
+          "sort_order": "int",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        }
+      },
+      "factor_db2.user_documents": {
+        "rows": 2,
+        "columns": {
+          "id": "bigint unsigned",
+          "document_uuid": "char(36)",
+          "user_id": "int",
+          "document_type_id": "bigint unsigned",
+          "document_type_code": "varchar(80)",
+          "document_type_name": "varchar(150)",
+          "custom_document_name": "varchar(160)",
+          "document_category": "enum('identity','address','bank','employment','education','legal','profile','nominee','medical','custom')",
+          "document_number_encrypted": "varbinary(1024)",
+          "document_number_hash": "char(64)",
+          "document_number_last4": "char(4)",
+          "document_text_json": "json",
+          "document_data_json": "json",
+          "issue_date": "date",
+          "expiry_date": "date",
+          "issue_country": "varchar(100)",
+          "issue_state": "varchar(100)",
+          "verification_status": "enum('not_submitted','pending','verified','rejected','expired')",
+          "verified_by_user_id": "int",
+          "verified_at": "datetime",
+          "rejection_reason": "varchar(500)",
+          "source_module": "varchar(50)",
+          "source_reference_type": "varchar(80)",
+          "source_reference_id": "varchar(100)",
+          "is_primary": "tinyint(1)",
+          "status": "enum('active','inactive','archived','deleted')",
+          "created_by_user_id": "int",
+          "updated_by_user_id": "int",
+          "created_at": "datetime",
+          "updated_at": "datetime",
+          "deleted": "tinyint(1)"
+        }
+      }
+    },
+    "schema": {
+      "hrms_users": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "branch_id": "bigint unsigned",
+          "department_id": "bigint unsigned",
+          "designation_id": "bigint unsigned",
+          "external_user_id": "bigint unsigned",
+          "factor_user_id": "bigint unsigned",
+          "external_email": "varchar(150)",
+          "employee_code": "varchar(50)",
+          "biometric_code": "varchar(100)",
+          "first_name": "varchar(100)",
+          "last_name": "varchar(100)",
+          "display_name": "varchar(150)",
+          "work_email": "varchar(150)",
+          "personal_email": "varchar(150)",
+          "mobile": "varchar(30)",
+          "user_type": "enum('brand_admin','employee','contractor','system')",
+          "can_login": "tinyint(1)",
+          "joining_date": "date",
+          "employment_type": "enum('full_time','part_time','contract','intern','consultant')",
+          "employment_stage": "enum('onboarding','intern','trainee','probation','confirmed','contract_active','notice_period','exited')",
+          "probation_start_date": "date",
+          "probation_end_date": "date",
+          "confirmation_date": "date",
+          "contract_start_date": "date",
+          "contract_end_date": "date",
+          "exit_date": "date",
+          "recruited_from_candidate_id": "bigint unsigned",
+          "current_employment_period_id": "bigint unsigned",
+          "main_user_sync_status": "enum('pending','synced','failed','duplicate')",
+          "main_user_sync_error": "text",
+          "main_user_synced_at": "datetime",
+          "factor_verified_at": "datetime",
+          "status": "enum('active','inactive','blocked','resigned','terminated','retired','contract_completed','internship_completed','separated_absconding','mutually_separated','deceased')",
+          "last_login_at": "datetime",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "uq_hrms_users_brand_employee_code": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "employee_code"
+            ]
+          },
+          "uq_hrms_users_brand_external_user": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "external_user_id"
+            ]
+          },
+          "uq_hrms_users_brand_biometric_code": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "biometric_code"
+            ]
+          },
+          "idx_hrms_users_brand_id": {
+            "unique": false,
+            "columns": [
+              "brand_id"
+            ]
+          },
+          "idx_hrms_users_branch_id": {
+            "unique": false,
+            "columns": [
+              "branch_id"
+            ]
+          },
+          "idx_hrms_users_department_id": {
+            "unique": false,
+            "columns": [
+              "department_id"
+            ]
+          },
+          "idx_hrms_users_designation_id": {
+            "unique": false,
+            "columns": [
+              "designation_id"
+            ]
+          },
+          "idx_hrms_users_external_user_id": {
+            "unique": false,
+            "columns": [
+              "external_user_id"
+            ]
+          },
+          "idx_hrms_users_can_login": {
+            "unique": false,
+            "columns": [
+              "can_login"
+            ]
+          },
+          "idx_hrms_users_status": {
+            "unique": false,
+            "columns": [
+              "status"
+            ]
+          },
+          "idx_hrms_users_employment_stage": {
+            "unique": false,
+            "columns": [
+              "employment_stage"
+            ]
+          },
+          "idx_hrms_users_main_user_sync_status": {
+            "unique": false,
+            "columns": [
+              "main_user_sync_status"
+            ]
+          },
+          "idx_hrms_users_recruited_from_candidate_id": {
+            "unique": false,
+            "columns": [
+              "recruited_from_candidate_id"
+            ]
+          },
+          "idx_hrms_users_factor_user": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "factor_user_id"
+            ]
+          },
+          "idx_hrms_users_external_user": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "external_user_id"
+            ]
+          },
+          "idx_hrms_users_factor_user_id": {
+            "unique": false,
+            "columns": [
+              "factor_user_id"
+            ]
+          }
+        }
+      },
+      "hrms_branches": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "branch_name": "varchar(150)",
+          "branch_code": "varchar(50)",
+          "address": "text",
+          "city": "varchar(100)",
+          "state": "varchar(100)",
+          "country": "varchar(100)",
+          "status": "enum('active','inactive')",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "uq_hrms_branches_brand_code": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "branch_code"
+            ]
+          },
+          "idx_hrms_branches_brand_id": {
+            "unique": false,
+            "columns": [
+              "brand_id"
+            ]
+          },
+          "idx_hrms_branches_status": {
+            "unique": false,
+            "columns": [
+              "status"
+            ]
+          }
+        }
+      },
+      "hrms_departments": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "branch_id": "bigint unsigned",
+          "department_name": "varchar(150)",
+          "department_code": "varchar(50)",
+          "manager_user_id": "bigint unsigned",
+          "description": "text",
+          "status": "enum('active','inactive')",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "uq_hrms_departments_brand_code": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "department_code"
+            ]
+          },
+          "idx_hrms_departments_brand_id": {
+            "unique": false,
+            "columns": [
+              "brand_id"
+            ]
+          },
+          "idx_hrms_departments_branch_id": {
+            "unique": false,
+            "columns": [
+              "branch_id"
+            ]
+          },
+          "idx_hrms_departments_manager_user_id": {
+            "unique": false,
+            "columns": [
+              "manager_user_id"
+            ]
+          },
+          "idx_hrms_departments_status": {
+            "unique": false,
+            "columns": [
+              "status"
+            ]
+          }
+        }
+      },
+      "hrms_designations": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "department_id": "bigint unsigned",
+          "designation_name": "varchar(150)",
+          "designation_code": "varchar(50)",
+          "pay_grade": "varchar(50)",
+          "level_name": "varchar(50)",
+          "reports_to_designation_id": "bigint unsigned",
+          "description": "text",
+          "status": "enum('active','inactive')",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "uq_hrms_designations_brand_code": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "designation_code"
+            ]
+          },
+          "idx_hrms_designations_brand_id": {
+            "unique": false,
+            "columns": [
+              "brand_id"
+            ]
+          },
+          "idx_hrms_designations_department_id": {
+            "unique": false,
+            "columns": [
+              "department_id"
+            ]
+          },
+          "idx_hrms_designations_reports_to": {
+            "unique": false,
+            "columns": [
+              "reports_to_designation_id"
+            ]
+          },
+          "idx_hrms_designations_status": {
+            "unique": false,
+            "columns": [
+              "status"
+            ]
+          }
+        }
+      },
+      "hrms_org_units": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "parent_id": "bigint unsigned",
+          "unit_type": "varchar(40)",
+          "code": "varchar(80)",
+          "name": "varchar(180)",
+          "description": "text",
+          "legacy_department_id": "bigint unsigned",
+          "branch_id": "bigint unsigned",
+          "head_employee_id": "bigint unsigned",
+          "status": "enum('active','inactive','planned')",
+          "sort_order": "int",
+          "effective_from": "date",
+          "effective_to": "date",
+          "created_by_user_id": "bigint unsigned",
+          "updated_by_user_id": "bigint unsigned",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "uq_hrms_org_units_brand_code": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "code"
+            ]
+          },
+          "uq_hrms_org_units_brand_legacy_dept": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "legacy_department_id"
+            ]
+          },
+          "idx_hrms_org_units_brand": {
+            "unique": false,
+            "columns": [
+              "brand_id"
+            ]
+          },
+          "idx_hrms_org_units_parent": {
+            "unique": false,
+            "columns": [
+              "parent_id"
+            ]
+          },
+          "idx_hrms_org_units_type": {
+            "unique": false,
+            "columns": [
+              "unit_type"
+            ]
+          },
+          "idx_hrms_org_units_status": {
+            "unique": false,
+            "columns": [
+              "status"
+            ]
+          },
+          "idx_hrms_org_units_branch": {
+            "unique": false,
+            "columns": [
+              "branch_id"
+            ]
+          },
+          "idx_hrms_org_units_head": {
+            "unique": false,
+            "columns": [
+              "head_employee_id"
+            ]
+          },
+          "fk_hrms_org_units_legacy_dept": {
+            "unique": false,
+            "columns": [
+              "legacy_department_id"
+            ]
+          }
+        }
+      },
+      "hrms_positions": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "org_unit_id": "bigint unsigned",
+          "designation_id": "bigint unsigned",
+          "branch_id": "bigint unsigned",
+          "position_code": "varchar(80)",
+          "position_name": "varchar(180)",
+          "description": "text",
+          "reports_to_position_id": "bigint unsigned",
+          "employment_type": "varchar(40)",
+          "level_name": "varchar(80)",
+          "pay_grade": "varchar(40)",
+          "approved_headcount": "int unsigned",
+          "minimum_headcount": "int unsigned",
+          "status": "enum('active','frozen','inactive','abolished')",
+          "effective_from": "date",
+          "effective_to": "date",
+          "created_by_user_id": "bigint unsigned",
+          "updated_by_user_id": "bigint unsigned",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "uq_hrms_positions_brand_code": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "position_code"
+            ]
+          },
+          "idx_hrms_positions_brand": {
+            "unique": false,
+            "columns": [
+              "brand_id"
+            ]
+          },
+          "idx_hrms_positions_org_unit": {
+            "unique": false,
+            "columns": [
+              "org_unit_id"
+            ]
+          },
+          "idx_hrms_positions_designation": {
+            "unique": false,
+            "columns": [
+              "designation_id"
+            ]
+          },
+          "idx_hrms_positions_branch": {
+            "unique": false,
+            "columns": [
+              "branch_id"
+            ]
+          },
+          "idx_hrms_positions_reports_to": {
+            "unique": false,
+            "columns": [
+              "reports_to_position_id"
+            ]
+          },
+          "idx_hrms_positions_status": {
+            "unique": false,
+            "columns": [
+              "status"
+            ]
+          }
+        }
+      },
+      "hrms_position_seats": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "position_id": "bigint unsigned",
+          "seat_code": "varchar(80)",
+          "control_status": "enum('active','frozen','future','abolished')",
+          "effective_from": "date",
+          "effective_to": "date",
+          "created_by_user_id": "bigint unsigned",
+          "updated_by_user_id": "bigint unsigned",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "uq_hrms_position_seats_brand_code": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "seat_code"
+            ]
+          },
+          "idx_hrms_position_seats_brand": {
+            "unique": false,
+            "columns": [
+              "brand_id"
+            ]
+          },
+          "idx_hrms_position_seats_position": {
+            "unique": false,
+            "columns": [
+              "position_id"
+            ]
+          },
+          "idx_hrms_position_seats_status": {
+            "unique": false,
+            "columns": [
+              "control_status"
+            ]
+          }
+        }
+      },
+      "hrms_employee_position_assignments": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "employee_id": "bigint unsigned",
+          "position_id": "bigint unsigned",
+          "seat_id": "bigint unsigned",
+          "assignment_type": "enum('hire','transfer','promotion','position_change','temporary','acting','legacy_migration')",
+          "is_primary": "tinyint(1)",
+          "effective_from": "date",
+          "effective_to": "date",
+          "status": "enum('active','scheduled','ended','cancelled')",
+          "reason": "text",
+          "source_type": "varchar(80)",
+          "source_id": "bigint unsigned",
+          "created_by_user_id": "bigint unsigned",
+          "updated_by_user_id": "bigint unsigned",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "idx_hrms_epa_brand": {
+            "unique": false,
+            "columns": [
+              "brand_id"
+            ]
+          },
+          "idx_hrms_epa_employee": {
+            "unique": false,
+            "columns": [
+              "employee_id"
+            ]
+          },
+          "idx_hrms_epa_position": {
+            "unique": false,
+            "columns": [
+              "position_id"
+            ]
+          },
+          "idx_hrms_epa_seat": {
+            "unique": false,
+            "columns": [
+              "seat_id"
+            ]
+          },
+          "idx_hrms_epa_status": {
+            "unique": false,
+            "columns": [
+              "status"
+            ]
+          },
+          "idx_hrms_epa_primary": {
+            "unique": false,
+            "columns": [
+              "employee_id",
+              "is_primary",
+              "status"
+            ]
+          }
+        }
+      },
+      "hrms_employee_job_assignments": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "user_id": "bigint unsigned",
+          "branch_id": "bigint unsigned",
+          "department_id": "bigint unsigned",
+          "designation_id": "bigint unsigned",
+          "reports_to_user_id": "bigint unsigned",
+          "job_level": "varchar(80)",
+          "pay_grade": "varchar(80)",
+          "effective_from": "date",
+          "effective_to": "date",
+          "change_type": "enum('hire','promotion','transfer','demotion','correction','migration')",
+          "source_module": "varchar(60)",
+          "source_reference_id": "bigint unsigned",
+          "change_note": "varchar(1500)",
+          "status": "enum('active','inactive','archived','cancelled')",
+          "created_by_user_id": "bigint unsigned",
+          "updated_by_user_id": "bigint unsigned",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "uq_hrms_job_assignment_effective": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "user_id",
+              "effective_from"
+            ]
+          },
+          "idx_hrms_job_assignment_current": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "user_id",
+              "status",
+              "effective_to"
+            ]
+          },
+          "idx_hrms_job_assignment_designation": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "designation_id",
+              "effective_from"
+            ]
+          },
+          "idx_hrms_job_assignment_department": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "department_id",
+              "effective_from"
+            ]
+          }
+        }
+      },
+      "hrms_headcount_plans": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "branch_id": "bigint unsigned",
+          "department_id": "bigint unsigned",
+          "designation_id": "bigint unsigned",
+          "employment_type": "enum('full_time','part_time','contract','intern','consultant')",
+          "required_headcount": "int unsigned",
+          "minimum_headcount": "int unsigned",
+          "planned_headcount": "int unsigned",
+          "effective_from": "date",
+          "effective_to": "date",
+          "reason": "text",
+          "notes": "text",
+          "status": "enum('draft','active','inactive','archived')",
+          "created_by_user_id": "bigint unsigned",
+          "updated_by_user_id": "bigint unsigned",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "idx_hcp_brand_status": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "status"
+            ]
+          },
+          "idx_hcp_scope": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "branch_id",
+              "department_id",
+              "designation_id",
+              "employment_type"
+            ]
+          },
+          "idx_hcp_department": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "department_id"
+            ]
+          },
+          "idx_hcp_designation": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "designation_id"
+            ]
+          }
+        }
+      },
+      "hrms_employee_attendance_profiles": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "user_id": "bigint unsigned",
+          "profile_code": "varchar(100)",
+          "profile_name": "varchar(180)",
+          "profile_type": "varchar(80)",
+          "calculation_mode": "varchar(80)",
+          "config_json": "json",
+          "effective_from": "date",
+          "effective_to": "date",
+          "status": "enum('active','inactive','archived')",
+          "notes": "text",
+          "created_by_user_id": "bigint unsigned",
+          "updated_by_user_id": "bigint unsigned",
+          "created_at": "datetime",
+          "updated_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "uq_hrms_emp_att_profiles_brand_user_code": {
+            "unique": true,
+            "columns": [
+              "brand_id",
+              "user_id",
+              "profile_code"
+            ]
+          },
+          "idx_hrms_emp_att_profiles_brand_status": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "status"
+            ]
+          },
+          "idx_hrms_emp_att_profiles_user_status": {
+            "unique": false,
+            "columns": [
+              "user_id",
+              "status"
+            ]
+          },
+          "idx_hrms_emp_att_profiles_type": {
+            "unique": false,
+            "columns": [
+              "brand_id",
+              "profile_type",
+              "calculation_mode"
+            ]
+          },
+          "fk_hrms_emp_att_profiles_created_by": {
+            "unique": false,
+            "columns": [
+              "created_by_user_id"
+            ]
+          },
+          "fk_hrms_emp_att_profiles_updated_by": {
+            "unique": false,
+            "columns": [
+              "updated_by_user_id"
+            ]
+          }
+        }
+      },
+      "hrms_audit_logs": {
+        "columns": {
+          "id": "bigint unsigned",
+          "brand_id": "bigint unsigned",
+          "branch_id": "bigint unsigned",
+          "user_id": "bigint unsigned",
+          "action_key": "varchar(120)",
+          "module_key": "varchar(80)",
+          "record_table": "varchar(120)",
+          "record_id": "bigint unsigned",
+          "old_data": "json",
+          "new_data": "json",
+          "ip_address": "varchar(60)",
+          "user_agent": "text",
+          "created_at": "datetime"
+        },
+        "indexes": {
+          "PRIMARY": {
+            "unique": true,
+            "columns": [
+              "id"
+            ]
+          },
+          "idx_hrms_audit_brand_id": {
+            "unique": false,
+            "columns": [
+              "brand_id"
+            ]
+          },
+          "idx_hrms_audit_branch_id": {
+            "unique": false,
+            "columns": [
+              "branch_id"
+            ]
+          },
+          "idx_hrms_audit_user_id": {
+            "unique": false,
+            "columns": [
+              "user_id"
+            ]
+          },
+          "idx_hrms_audit_module_key": {
+            "unique": false,
+            "columns": [
+              "module_key"
+            ]
+          },
+          "idx_hrms_audit_action_key": {
+            "unique": false,
+            "columns": [
+              "action_key"
+            ]
+          },
+          "idx_hrms_audit_created_at": {
+            "unique": false,
+            "columns": [
+              "created_at"
+            ]
+          }
+        }
+      }
+    },
+    "baseline": {
+      "hrms_users": {
+        "rows": 39,
+        "sha256": "3cf869cd801372d6022a9f677554ee6cb329a2b4b1c7bedcb389194d7f226e55"
+      },
+      "hrms_branches": {
+        "rows": 7,
+        "sha256": "fb58f47f9a18fc6d3d430375bed555d3f389226bf54645d3bd8c4feab847b327"
+      },
+      "hrms_departments": {
+        "rows": 29,
+        "sha256": "5be8090f6ce2022cdf16f16e8a650fc964083845f007fc3ee6e9476e064f6544"
+      },
+      "hrms_designations": {
+        "rows": 44,
+        "sha256": "364403b32d61c3dd0e4ba8ecbbb4fcbd4b459f04d44d86d477df62e17cebf3a4"
+      },
+      "hrms_org_units": {
+        "rows": 21,
+        "sha256": "fffb107a9c46d718f09eaa6b87ddf77190979b7c594f476b3102986135422f20"
+      },
+      "hrms_positions": {
+        "rows": 18,
+        "sha256": "fb5296c82c90890e4e2110538bfbdfb2057ae4d9b31e4907400b20595f2bc9db"
+      },
+      "hrms_position_seats": {
+        "rows": 29,
+        "sha256": "24a28295dabdc3024fd7c07b7d8bf763b375a6a146e9d9631dd070403dd5ee24"
+      },
+      "hrms_employee_position_assignments": {
+        "rows": 18,
+        "sha256": "9c6f588b01e5fedb7f47258f03981603281e08b3627e33e212c569ea8a06d13c"
+      },
+      "hrms_employee_job_assignments": {
+        "rows": 24,
+        "sha256": "327445a6d44cb0600af23dc5f49931feb07edc58a0a33eb77e21f7d214c12e23"
+      },
+      "hrms_headcount_plans": {
+        "rows": 9,
+        "sha256": "ddff76cc2f06ec2be351eb421037842810045b4098e312877e200d9016459965"
+      },
+      "hrms_employee_attendance_profiles": {
+        "rows": 6,
+        "sha256": "535cc28deb70371485171c86611e2019eeb24e62e0e4500bce212784bb259cdb"
+      },
+      "hrms_audit_logs": {
+        "rows": 770,
+        "sha256": "53326846dc5b25019d00663d2cd67c0e0fc3a47ac1916d615d9fe8aaa9c35ba5"
+      }
+    },
+    "invariants": {
+      "duplicate_factor_links": {
+        "status": "PASS",
+        "result": 0
+      },
+      "employees_missing_factor": {
+        "status": "PASS",
+        "result": 8
+      },
+      "duplicate_active_primary": {
+        "status": "PASS",
+        "result": 0
+      },
+      "duplicate_seat_occupant": {
+        "status": "PASS",
+        "result": 0
+      },
+      "org_invalid_parent": {
+        "status": "PASS",
+        "result": 0
+      },
+      "department_branch_mismatch": {
+        "status": "PASS",
+        "result": 0
+      },
+      "designation_department_mismatch": {
+        "status": "PASS",
+        "result": 1
+      },
+      "position_core_designation_conflict": {
+        "status": "PASS",
+        "result": 0
+      },
+      "job_core_assignment_conflict": {
+        "status": "PASS",
+        "result": 17
+      },
+      "org_nodes_with_cycle_in_ancestry": {
+        "result": 0
+      }
+    },
+    "cleanup": {
+      "fixture_rows_created": 0,
+      "fixture_files_created": 0,
+      "emails_sent": 0,
+      "all_target_fingerprints_equal": true
+    },
+    "permission_intents": {
+      "viewer": {
+        "identity.verify": false,
+        "factor_assets.manage": false,
+        "movements.manage": false,
+        "organization.view": true
+      },
+      "creator": {
+        "identity.verify": true,
+        "factor_assets.manage": true,
+        "movements.manage": false,
+        "organization.view": false
+      },
+      "updater": {
+        "identity.verify": true,
+        "factor_assets.manage": true,
+        "movements.manage": true,
+        "organization.view": false
+      },
+      "employee": {
+        "identity.verify": false,
+        "factor_assets.manage": false,
+        "movements.manage": false,
+        "organization.view": false
+      },
+      "payroll": {
+        "identity.verify": false,
+        "factor_assets.manage": false,
+        "movements.manage": false,
+        "organization.view": false
+      }
+    },
+    "identity_usable": {
+      "active": true,
+      "inactive": false,
+      "disabled": false,
+      "deleted": false
+    },
+    "phone_comparison": {
+      "equal": true,
+      "country_prefix": true,
+      "different": false,
+      "different_country_same_suffix": true
+    },
+    "grant_checks": {
+      "expired_removed": true,
+      "valid_retained": true,
+      "brand_actor_key_distinct": true,
+      "other_employee_rejected": true,
+      "other_brand_rejected": true
+    },
+    "gps_validation": {
+      "missing": "GPS coordinates and accuracy are required.",
+      "out_of_range": "The captured GPS coordinates are invalid.",
+      "inaccurate": "Location accuracy is too weak (500 m). Move near a window or enable precise location and retry.",
+      "valid": ""
+    },
+    "movement_memory": {
+      "promotion": {
+        "success": true,
+        "message": "Promotion applied successfully.",
+        "writes": 3,
+        "assignment_service_used": false
+      },
+      "position_designation_change": {
+        "success": true,
+        "message": "Position / Designation Change applied successfully.",
+        "writes": 2,
+        "assignment_service_used": true
+      },
+      "manager_change": {
+        "success": false,
+        "message": "An employee cannot report to themselves.",
+        "writes": 0,
+        "assignment_service_used": false
+      },
+      "transfer": {
+        "success": true,
+        "message": "Transfer applied successfully.",
+        "writes": 3,
+        "assignment_service_used": false
+      },
+      "department_change": {
+        "success": false,
+        "message": "Target department does not belong to the selected branch.",
+        "writes": 0,
+        "assignment_service_used": false
+      },
+      "promotion_audit_failure": {
+        "success": false,
+        "exception_exposed": true,
+        "rollback_called": 1,
+        "position_committed": false
+      },
+      "position_designation_change_audit_failure": {
+        "success": true,
+        "exception_exposed": false,
+        "rollback_called": 0,
+        "position_committed": true
+      },
+      "begin_failure": {
+        "success": true,
+        "writes": 3
+      }
+    },
+    "captured_log_count": 2,
+    "captured_logs": [
+      {
+        "level": "error",
+        "message": "Simple Employee Movement failed: EMV1_SYNTHETIC_DB_EXCEPTION"
+      },
+      {
+        "level": "error",
+        "message": "Position movement secondary history failed: EMV1_SYNTHETIC_DB_EXCEPTION"
+      }
+    ]
+  },
+  "javascript": {
+    "pageScripts": [
+      {
+        "file": "branches.php",
+        "scripts": 1,
+        "status": "PASS"
+      },
+      {
+        "file": "departments.php",
+        "scripts": 1,
+        "status": "PASS"
+      },
+      {
+        "file": "designations.php",
+        "scripts": 1,
+        "status": "PASS"
+      },
+      {
+        "file": "details.php",
+        "scripts": 1,
+        "status": "PASS"
+      },
+      {
+        "file": "headcount-plan.php",
+        "scripts": 1,
+        "status": "PASS"
+      },
+      {
+        "file": "list.php",
+        "scripts": 1,
+        "status": "PASS"
+      },
+      {
+        "file": "movements.php",
+        "scripts": 1,
+        "status": "PASS"
+      },
+      {
+        "file": "organization.php",
+        "scripts": 1,
+        "status": "PASS"
+      },
+      {
+        "file": "positions-workforce.php",
+        "scripts": 1,
+        "status": "PASS"
+      },
+      {
+        "file": "setup.php",
+        "scripts": 1,
+        "status": "PASS"
+      }
+    ],
+    "shellSyntax": "PASS",
+    "filterTests": [
+      {
+        "name": "all",
+        "expected": 2,
+        "actual": 2,
+        "status": "PASS"
+      },
+      {
+        "name": "search",
+        "expected": 1,
+        "actual": 1,
+        "status": "PASS"
+      },
+      {
+        "name": "no_results",
+        "expected": 0,
+        "actual": 0,
+        "status": "PASS"
+      },
+      {
+        "name": "branch",
+        "expected": 1,
+        "actual": 1,
+        "status": "PASS"
+      },
+      {
+        "name": "department",
+        "expected": 1,
+        "actual": 1,
+        "status": "PASS"
+      },
+      {
+        "name": "designation",
+        "expected": 1,
+        "actual": 1,
+        "status": "PASS"
+      },
+      {
+        "name": "employment",
+        "expected": 1,
+        "actual": 1,
+        "status": "PASS"
+      },
+      {
+        "name": "status",
+        "expected": 1,
+        "actual": 1,
+        "status": "PASS"
+      },
+      {
+        "name": "combined",
+        "expected": 0,
+        "actual": 0,
+        "status": "PASS"
+      }
+    ],
+    "limitation": "PHP expressions replaced with null; filters tested with DOM doubles, not a browser"
+  },
+  "php_lint": {
+    "runtime": "8.2.31",
+    "product_files": 281,
+    "failures": 0
+  },
+  "php74_static": {
+    "files": 281,
+    "issues": 0,
+    "exact_runtime": "NOT RUN"
+  },
+  "browser": {
+    "status": "NOT RUN",
+    "reason": "No browser available; discovery returned []"
+  },
+  "source_hashes": {
+    "tracked_files": 281,
+    "changed": [],
+    "removed": [],
+    "manifest": [
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSAnnouncementModel.php",
+        "Hash": "468CB426735BCFE8A0B3225D0E4394CEC76CB71CBBAA4A8EB7F21329DD035319"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSAppraisalsModel.php",
+        "Hash": "B8BDBBA0EB7FC99DCE3B2E3E94A790637DA7958710C4802EE65CDC5A3D3328B1"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSAttendanceModel.php",
+        "Hash": "33D0187D895EAADFC1C8886E5059FA34149AEE34F39B263D75711BD1B1693205"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSBaseModel.php",
+        "Hash": "8045202D529F20FEA0BE8E44508C6DEEDEBABBB4C43455394E9E3C197934420C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSDashboardModel.php",
+        "Hash": "8A74E6E4910D91E8B4B1F878B38A388E0076AC42F585A31A24E4FAF7C1715570"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSEmployeeDirectoryModel.php",
+        "Hash": "8A70CF98F1E15405631CA9BC7FDF5846403A477072301E6CB6E38631DAB7711D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSEmployeeModel.php",
+        "Hash": "9780C933E5B1C9BF9AE0E705BA1BB4D59DF43B145EC4F44A95504E3331A8F3EE"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSEmployeeRecordModel.php",
+        "Hash": "2953557A7256EDC7BA31C7F1DDDD7B88D9FAD7A033A7CB2AE05B4133D6C8B8BD"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSEmployeeSetupModel.php",
+        "Hash": "A1CD7E20A8764E040047251FEF6380687CEF3EAC058ECE8AAA978971ED18C7E8"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSExitChecklistModel.php",
+        "Hash": "F7B5A93C5D50FAE222ACCA7EEE2508EFA3B0DF77D4FF8647164564FC9526F763"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSFieldOperationsModel.php",
+        "Hash": "95AF76BD6E51569F05C916C709C4AF5240AD70219E10F18D47478FBF2A005F76"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSFieldTravelBudgetModel.php",
+        "Hash": "DDD37FC8345B4BEEB63E2A042D3014C8A3BD9EE7F71EEBFEBF12E4116DBF1AC9"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSLogsMonitoringModel.php",
+        "Hash": "38110390216E1FC7AB7F5060458982F6363E3B17F325E30D9F1E18F4B710DC45"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSMessageModel.php",
+        "Hash": "A7887E2E85664712B1BA162FCCC98BAEC8B8E12B5D53C3D4D4D862957EA1D86C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSOnboardingChecklistModel.php",
+        "Hash": "797C11EC8C56888573B10A0131002B3AD05A867348A8D351D87BEA5BA227B9E3"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSOnboardingDocumentsModel.php",
+        "Hash": "F33DDB95040DBC8069A4EF585C61E9D3E63C79D112C75355007969838BBD5857"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSOrganizationModel.php",
+        "Hash": "94F068CD929397C4BD325550757C625ED92EEFF72CB6822B74DD9A66C384F3CC"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSPayrollModel.php",
+        "Hash": "BB0063B9314A3D75D3D4047817DB06C25B4EED8B4E402C981C736B6473246F90"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSPerformanceRulesModel.php",
+        "Hash": "964CB4C1C3212D51251CFF7AD883F5BE3ED6E65B47A236B48BCA8B02AA281F66"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSPortalModel.php",
+        "Hash": "C0C06BAF823F61A1569CF290AEC1A946998B17DB94E33A1A658BADC933EF8581"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSRecruitmentModel.php",
+        "Hash": "05305EE0E71978AD766FCC3F24634A1939FB931C4D770780292CF4C1CB447F23"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSRequestModel.php",
+        "Hash": "B4BCA827BB1AFD988E2D2D8FF62195C1BABA9C0BDE2879F64CA5DBBFAABBC5A9"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSRolesModel.php",
+        "Hash": "23E7FE3C089B79ED4BD77D69B0A854396836D74D44527758AAB7CF4E92418596"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSSelfAttendanceModel.php",
+        "Hash": "CCEFC48F3A27009E81B612147C576B7915FD8AE9BB2551FB6293440D04998596"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSSettingsModel.php",
+        "Hash": "B4A29F6664BF9D29E1539377EC8E17A3262ED4756D30049286AA74B56595280B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSUserProfileModel.php",
+        "Hash": "C50B112524267E63C155E1444D6B7707CB44CA8BE4812B55ED1C0D484A32B8D1"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSWorkHiveModel.php",
+        "Hash": "B97B36D848883578E46E662F7C15EBC08AEBF16885E0374472E96D4679283113"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HRMSWorkPresenceModel.php",
+        "Hash": "8179443D13393616CD7D69DF26B20A20FA5E396CD57D680EBFBE448B4B92D52B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalBaseModel.php",
+        "Hash": "A1842C63AA91303B08E8E5CF6CD53BE822F2A6514A87776ECB85901B52FC3383"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalCalibrationModel.php",
+        "Hash": "DB44BD7492C3E7E78258D8455253C9A38E4730448944DF74AB7BF5F7C48D02D4"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalConfigurationModel.php",
+        "Hash": "576D76553B8F35B1AAFE55315D0FFCC2C2D48DCF55ED27AA0219AD13002DE976"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalCycleModel.php",
+        "Hash": "FB295A5C9A2162A2FE8514E1B86CA07461FCA7194056A53AEB614CAEC30B74B3"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalDashboardModel.php",
+        "Hash": "E217EA3C0DFE9FE5E88DDF01B2E47AAA63CCE19268DDECF44EFD29CD3B398C55"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalEmployeeResultModel.php",
+        "Hash": "16570E4929ABE305A701B44DEE8EDE98C4AF1148B91590FB85DF06A438D54194"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalEvidenceModel.php",
+        "Hash": "FCF323137117644A6093047AE58CD3CDB2242BCE06B050D5CDE485BC53F9390F"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalHistoryModel.php",
+        "Hash": "FD1A49C8762380777501C61DE743B1C6A4E87ADE13A0422AB8DF180C1B3EDB90"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalManagerReviewModel.php",
+        "Hash": "C4E8634A1AA04C3D0B09F6B2940951A3A4C32F65ACDC85E78F7699C7AF096286"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalOutcomeModel.php",
+        "Hash": "41B00CBFEDD3AE3BD2A95234B2296957E3E33347CC822E263781C999CE2B19C2"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalResultModel.php",
+        "Hash": "6A1EE865F0352435CC7F3A1FAD596B486A50E04C6F7C0FB130F811641C2A469C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalReviewModel.php",
+        "Hash": "29B7739299D44A05BFDF809CE7A609CEB74C47B9E0593B499E7DB11B9F0D4BD8"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalTeamResultModel.php",
+        "Hash": "AE5E4443D28080CD9F86D9A545A82C67DEE23ADE8500D32DBE85C8413296E2B0"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalTemplateModel.php",
+        "Hash": "A5C2766FA3D76AC70C7CF04FA7B3EDC82E74D2172384F56B5E88A7332460B53D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Appraisals\\AppraisalWorkflowModel.php",
+        "Hash": "029B59B59ED31E0CF531DA99AFFA07A9957F4935427DA92F48EE36C64EFBB848"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Employees\\EmployeeAssignmentModel.php",
+        "Hash": "797EF6E94379474DC7F399AA5B89B0CF293C6185656B61F50C4217F0D8E817B0"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Employees\\EmployeeBaseModel.php",
+        "Hash": "24B74EB736CD0746A05EF8883AD9A67279C8D1F0BB8FBEB33552CDE5EE0D463D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Employees\\OrganizationModel.php",
+        "Hash": "7B1699E2D9B254433422202BCD3C4A0DE1A90E182D961E099260D378C2D02689"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Employees\\OrgUnitModel.php",
+        "Hash": "86B94CAF8E1900E38112BC273F4E3AD6758FC137D4DB77440F53BC8D54820217"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Employees\\PositionModel.php",
+        "Hash": "F78293EEDBD44AFEB45A3469941CDA9E91475F25CB4399B1C8538BC619EA0F54"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Employees\\PositionSeatModel.php",
+        "Hash": "E258AD527C5EF2874A655F9E0FF65697049D53AFA7EED647ADA9B27BE143421D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Employees\\WorkforceAuthorityModel.php",
+        "Hash": "A99EDBB785F97DAC50BC70F7584F127D4A98EECA56F8FFA31324149D1B95F24C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Employees\\WorkforceExceptionModel.php",
+        "Hash": "61C069DF126C3C996BCB4E23FD6CF7816BCCA3ADCE80363173EB67AD522E6488"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\ExitManagement\\ExitCaseWorkspaceModel.php",
+        "Hash": "364E5417192A1267D2F45479A30E91276EA615B687BA10D71061490A44B44FB7"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\ExitManagement\\ExitManagementModel.php",
+        "Hash": "F837B396EE5554F45A84FF41B78FFAAD0065D4050D271B3372927C96E5F4156A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\HrCases\\HrCaseModel.php",
+        "Hash": "A0F762550D76D714DA4854E275E732F0A303E367E6ABE54699AD923A1ACFEC1B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\ApplicationModel.php",
+        "Hash": "9DFBA315D746612AB3E99F9BED349E68A76E1BB9D46022E87AFD82BD66619476"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\CandidateModel.php",
+        "Hash": "D1CFEC8A87A10DFA6E658D2C64A38E56BF8F26361658894F62940B2B530C2DA7"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\CandidatePoolModel.php",
+        "Hash": "FF1620BA7245B1DD6B9DC490D20ED554F718D2B21BEC5C907A4222C87BDA5BE2"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\HiringRequestModel.php",
+        "Hash": "AADAC640AA62544CF5D9AC62DD8D4F6437F7D04BABFF4822F1D03F90FA6756C6"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\InterviewModel.php",
+        "Hash": "30730D3490BEC7CA8B7FA718786ABF5DE18D63D91CB06FF5CFFA02FF64C5AE00"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\JobOpeningModel.php",
+        "Hash": "D3E3BDD3EF8DF961D6D1761B0B0CFB8ED217792264C2170F7BDC4CD16787DA8C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\OfferModel.php",
+        "Hash": "ED97F43A38373F9B10670D6922E638513A8E92E7F3769038286E97438B1B34FC"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\RecruitmentApplicationFormModel.php",
+        "Hash": "5909807598CC3791BD941A51C6A7EDB2555532BC42EF669D83DBF0202772884A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\RecruitmentBaseModel.php",
+        "Hash": "31352DB68F17A0136068F75FC5959B073C30FE80D581B6A0B179C8AC7483DB45"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\RecruitmentDashboardModel.php",
+        "Hash": "E0B987166EA82025A92B12D79B6ABD67BA80A6F798A2BED49306798173E58275"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\RecruitmentOnboardingModel.php",
+        "Hash": "F17D876D6EDDA653B593E04CABB947058E5BF5F9503FEB4502631B2982392B16"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\RecruitmentPublicModel.php",
+        "Hash": "E02C4CF1F08C86FB0A11FB22954ABD50B3C8FBCB44C1499B1E597FC79F67ADE8"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\RecruitmentReferralModel.php",
+        "Hash": "C568CE6AC144D4C3E4DCD00A7E17079BCD596F7737D5C875977D5BDC6700BE6E"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\RecruitmentSetupModel.php",
+        "Hash": "A4B2BB6A8C110C175D23DCB1A0E5E3EA2B42EDA3EB6BCF351F0CBBB94A1FB773"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\RecruitmentSourcingModel.php",
+        "Hash": "F50F282D07608987370700D8A3CB6B75465B10318582C8E28228D0B8BC2F095F"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\SelectionDecisionModel.php",
+        "Hash": "D16D05F2CCCEED84811D5C2AC932764AC02B8E342DCEB101CDFDF10D1EA61CB3"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Models\\HRMS\\Recruitment\\WorkforcePlanModel.php",
+        "Hash": "5B7A817BC3505E93762C0748A5B951917EE8D8C9831D65DB97FCED1A44070F1F"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\AppraisalActionRequestProcessor.php",
+        "Hash": "67D79C271927DC1CA94DEA56FCA9B744CC552A7DCDD748C282D55D0B41BB9A2B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ErpRequestsHttpClient.php",
+        "Hash": "F6094CC1C43FD0E6798FC7F1A6AA4984B2388EBE4272339B70C149C37988B87B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrmsEmployeeSelfServiceNavService.php",
+        "Hash": "B0B082A012DC89A3A92613ABC21ED34187DEAD0D45402761565A0DB19F618F4B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrmsFinanceHttpClient.php",
+        "Hash": "F0B90DDEB23881164FAC9B0B97C9FF2136AF7848E175C351155BCCE199105B85"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrmsFinancePayrollBridgeService.php",
+        "Hash": "5CCACA7C942D3674CC224E74EB22E456C7456815692DD2242CF12FB6F0DC3251"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HRMSStorageService.php",
+        "Hash": "74BBBAD4A1E7D581792089D6FCF01B26FB3012F44C315B0C6A75DAD4A7EE10BA"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalActionService.php",
+        "Hash": "94141B5074ADAFB47BAEC6869E42A60D1C52A161DF7F8078D9CE82307EC830ED"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalCalibrationService.php",
+        "Hash": "2FCAB65BCB1CBCF73A578D7808010BCBC304902682B33D42BC54ECFDDFFA7DCD"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalCycleService.php",
+        "Hash": "D765FE7AB89FEC6499D01C59DBFE9DDF5005906099E2A256F8D3AFA26B9E39DE"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalDownstreamApplyService.php",
+        "Hash": "3D53833C95BEAECCD385685AE340F420D16B9C8965B19D659419552DC88AE38C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalEmployeeResultService.php",
+        "Hash": "8F1740602E14CE2C8BAAC612B4987C354E2D5C1E0CC1AA98B6161154F5C7B727"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalLetterService.php",
+        "Hash": "C9660F19C6A67A40221E14C3F831DED4E19E8818AD5CDAC6BE20FF1360E52728"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalManagerReviewService.php",
+        "Hash": "17B377DD90D2E50C12A90FE56EEC5132F80CA9C4B42012DDF7834246A0148C83"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalOutcomeService.php",
+        "Hash": "50D802065037364638670D0503BCF6697FE145CAF012BDA851551192EB2F1405"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalResultService.php",
+        "Hash": "63AD4CE8A5C1D9B13CEE334ED20CE9FDBD219AABE937A157F5DF035180C5D147"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalReviewService.php",
+        "Hash": "9C1480721418A54880B6836706123177600ECF67556D9DAA7891E9242A765D2C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Appraisals\\AppraisalWorkflowService.php",
+        "Hash": "1FE444BF15FF092E2F9BC4B3E4EC2577F9CCBFDB97D88EA0DFEFCB134DF76DAB"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Attendance\\AttendanceApiClient.php",
+        "Hash": "4CE52CC4691A158AA8309D66D81A7A6BEB30DB517A16B6452D51D8A5E1A5A922"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Attendance\\AttendanceApiRuntime.php",
+        "Hash": "647C3B0FA9CF09D2115B09DD384E2B1988F5BF94F423F2E8585D232B22E673BF"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\ArcticFoxOrgCutoverService.php",
+        "Hash": "4780D015533041DBBC95F91A915C518DA55E7522719C041739D3BA1287BAEA84"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\EmployeeAssignmentService.php",
+        "Hash": "847E5049685DF85E84EBC964BDD9BB22515533B914F5A7E1011B1D1D1A14ACA3"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\EmployeeFactorAssetAccessService.php",
+        "Hash": "A8272550A8732D51CFD8FE52532EF51448F1E4B08595841756C02CB28FB03395"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\EmployeeIdentityResolver.php",
+        "Hash": "19B7646291EC3589D0C51B28714BE827C3405A1E8D67A13626760EF1137BE0E4"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\EmployeeInvitationMailService.php",
+        "Hash": "90AE323DF2117C5AEB362BE4707AA9A1A71EBBD93F238275C1DA790BDBED13C4"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\EmployeeMasterReadinessService.php",
+        "Hash": "1B484DEA992CEACD10A7A1C4575297A638930F8D68B9AA29F9102B135BED6D0C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\EmployeeMovementService.php",
+        "Hash": "04395575377D2D3D36BD1AB9E1286BFBCE85220BF1C04F1DB87A0E33C0AADFB9"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\EmployeePermissionResolver.php",
+        "Hash": "7EE611FD915AE4AAC7B185764E6A946A0E24EA91D839A3FFC8BEA349D2DCEB1D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\EmployeeProfileService.php",
+        "Hash": "AD77F57C340D5EC7FDDE76F8573D3970BED23B2CCDEF52E2D647AFC65D75113B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\EmployeeScopeResolver.php",
+        "Hash": "32A6D1EA3EFAFBCCBC18C2809FFB1C1F8C460BF37B3BC3D540FB7F60C763776E"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\ExitEmployeeHandoffService.php",
+        "Hash": "068ABD8F1394332BB4D352E8C40F927E80691C278C92D2CC420E50836ED4DF27"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\LegacyDepartmentReplacementService.php",
+        "Hash": "594ECEF60BD950BE5079910114C52E608646A319CA950B964657F234106B710A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\OrganizationService.php",
+        "Hash": "22EED1453FE7ABB2D0987E7F999291877CDD9D740AA42896A54947115B10C6D4"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\PositionService.php",
+        "Hash": "09E07A10F2314949B9E6A0B0650B54BB793C082C0A219F66B6B3A343A176D8E1"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\RecruitmentEmployeeHandoffService.php",
+        "Hash": "7071B764FC95E27999965F8273DFD1A92AFB05985E2E3CFFFB3BE454C6ADDA08"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\SimpleEmployeeMovementService.php",
+        "Hash": "C523C6510144D9966DE15BEFA3D8574B6D11B30A1B7CE882FEBC29AC6C344836"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\WorkforceAuthorityService.php",
+        "Hash": "0FDD014EB8567324FF536EEEBA9FED6CFB0B57A3EF17053A21E92246ABC7D551"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\WorkforceDemandService.php",
+        "Hash": "F1A46FBB065AD51A918DD25CE166C0B3AB3FBE39B0DDA2EF1759ED345E57389F"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\WorkforceReconciliationService.php",
+        "Hash": "A3760A46F727457D2FFFFF8E5D455546657BE1AF427FBC1B4EE2B1A578256F65"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Employees\\WorkforceService.php",
+        "Hash": "BACF186B5287CCC42D12F4B7B4290BCEE29173862168D8A4159568E9C94FF2FC"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitAccessService.php",
+        "Hash": "579B1035B1CFDB556BD378C41276EBF0C13FCADFEBED306AB278B34475CFFE8B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitAuditService.php",
+        "Hash": "CF5B1A5D00BBD44799899E6E25385B108237F0804F2A2253E79859F7C38E505D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitClearanceDomainService.php",
+        "Hash": "731D77937BC87DEFD6CD2D0435EA321480942038DE6937BD9481C9954BC77B75"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitDocumentService.php",
+        "Hash": "E6A3197AF1ED29524ADFA18612E44D9D7008D445971C4B2C550ED6A1C38B4625"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitInterviewService.php",
+        "Hash": "A4FF4097C88EA93DF65A327EC2F80A6E1EDB9A6D7343116BC05DCC26FF36BF5E"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitKnowledgeTransferService.php",
+        "Hash": "9957DFBFE329EEE44E180C0C18AF87FF878E1AC4CC8A0686A3437321E084D053"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitNotificationService.php",
+        "Hash": "B3B6D5F0193314729DE8303BC66F2EEAA1440E6378DA6B56A243205EA98DDE47"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitOffboardingService.php",
+        "Hash": "9F240068E59B0AC9387F1BB809BC0F8F1D927B989DEBDBC461AF13AA04A37831"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitPermissionResolver.php",
+        "Hash": "6975A86F4A5E7FAB78956B5F798122C996268E00F7C2D43FCE0D9858F04CC311"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitPermissionService.php",
+        "Hash": "938C5D6CAC75168DAE8058F6AD0D6FC1DB7E7342D4F9F6ACB1A9D5759DE4397B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitReadinessService.php",
+        "Hash": "E15C12CB64862DA92C7089917EF0571CDD8DE8221EDD71A908EF5FEACF6E5BAA"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitRequestIntakeService.php",
+        "Hash": "C66FE03D143795EB09FCF4F549D5BA1A14992C5EF880470EAE668280697DF7D7"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitSettlementIntegrationService.php",
+        "Hash": "4A121A12BD8223D5169CAB9D81E7223FFE8E01E19E69B8C2D02598800AD583A9"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitSettlementService.php",
+        "Hash": "40DB08853B98E12829123DAA799F24C40D3108BF03A4062C4B440F4C5015317A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitStateMachineService.php",
+        "Hash": "A735BEC7C25F1B48F9F3281C910784396EF09DFF003A58A30728007C5E41FA48"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitStatusCompatibility.php",
+        "Hash": "EC4B56CF25922F0CFA56067DC3FA80AC9C3430B517552E21BA784DAAF9A7DD44"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitTaskService.php",
+        "Hash": "2BD2AB0BFD6CB84E88E3F675C041CB9EE7A73780C1128613B27C96796B6320E5"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\ExitManagement\\ExitWithdrawalService.php",
+        "Hash": "C360AE2859A35021C2A843E65BE9149B52F843A0B530C5C00F4B44E7EC14C298"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseAuditService.php",
+        "Hash": "2F189112C24E6E76B373C18517FF4019441A1DB4E518990538B2A4625CDEEF31"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseDecisionService.php",
+        "Hash": "04B5BFAC113B45FA982EF2BC2C44158AE0D003E6E25AF0627469F98364C51D09"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseEscalationService.php",
+        "Hash": "467AA82BB6542EC36351F29721B4764612FE22DA5B858EA1EA4436D0A3272856"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseEvidenceStorageService.php",
+        "Hash": "05856B0E1147763EB6757A2FD5E5CA83543BE3DB398A9676D642ECF54ED62999"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseInvestigationService.php",
+        "Hash": "6027D21F23ACA9AD83EA817F7ED2367FDF6157581F6A75D34F7D3667183318C0"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseNotificationService.php",
+        "Hash": "0E37AE28CB3EA53977CA5DA4E0D43C6AE275B82A166B8FC6928C8FE8F1847760"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCasePermissionResolver.php",
+        "Hash": "4B344282E495FDC839CCC8624C38B91325B2A8B24FD87933F0FD67860CAB1FA0"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseReadinessService.php",
+        "Hash": "A002EA3435D2AF406F10224B9F7FA0FCCC1B7513BBBB6AB997FCD9A1C34F5FBD"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseReferralService.php",
+        "Hash": "7C3F1286D6FED055F096DBCB57F5A8E958EC1BE4644ACA7CD25CAA4881D1B758"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseRequestIntakeService.php",
+        "Hash": "EBB62E7F31D1A0405568CD38E3CE2C2FD9EA5B19C2A4AA3FDA23027880DAE52D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseStateMachineService.php",
+        "Hash": "87182E05AC977254AF01A46AD119DFFE6B2F61522F71BA49BF3F17B3698CEA94"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\HrCases\\HrCaseVocabularyService.php",
+        "Hash": "AF96A432F7B3F79C6D1ED4238AD1540F77314181CDFB36085271C55570428DF9"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Integrations\\ErpUniversalRequestService.php",
+        "Hash": "63C3E8E920699631D401C156408410A787A1C7F0E34E18E79F6AB0DF4B6514F8"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\CandidateApplicationService.php",
+        "Hash": "E6CA77CE8C3972F77AC8BFAF5F9FCAC3709D230BBE59433006739815D941185C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\CandidateDuplicateService.php",
+        "Hash": "539E9CA0C5D0AC138C0455B44659DD21480CCC6B38891245ABEFB4D574935AC9"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\CandidatePoolService.php",
+        "Hash": "5E50164558D9672D36A25AEC3D4F3F5C2915EE18C508DE541760D0593082255B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\HiringRequestWorkflowService.php",
+        "Hash": "5B10280067B0F7E000A952F979A6B7D0E694538A6A3ADDE51BD0C3BEF7D5A56B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\InterviewWorkflowService.php",
+        "Hash": "FE358960168FDED6B141C61D7CE3B4277307A21C4FE8569384B622B925800992"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\JobOpeningService.php",
+        "Hash": "FC383AC774D4EED1C326AFC99902204F261D0D886D16CA94F0B2BC98947FDC48"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\OfferDocumentService.php",
+        "Hash": "ABFAA71E17AFD01D2929FE09B0DE8C676558A78A58C64982829A336214B1F80E"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\OfferTemplateRenderer.php",
+        "Hash": "29EB1B7F538350E747AB1F30B7045D6D2A5C8683161171236F936BC7431069EA"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\OfferValidationException.php",
+        "Hash": "DE02B9271FEC40F0F94EE710EC141AF7473863E1A75FA3A40FBCAE5524820FC6"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\OfferWorkflowService.php",
+        "Hash": "35572817265462AD750173766C5C5F1622C70760179AB13BFE1AA286A30A108A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\OnboardingAcknowledgementEvidence.php",
+        "Hash": "18891DCE461025864A794D035D97AE5508C10829DA9BEDE968B4CAAFDEC0C9F7"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\OnboardingAcknowledgementTemplateRenderer.php",
+        "Hash": "10F2838955B9C68CB8F153CA4F8A2D9C0E2C7808D38CDF50D3B7860A57491C2F"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\RecruitmentApplicationFormService.php",
+        "Hash": "96884FBD66BE98B1B24BDF386EEA1470C047651F8C667AB0BC9A1C35AEFC1D22"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\RecruitmentCommunicationOutboxService.php",
+        "Hash": "EA8FB7A889B133030E204DC73AAFE097F6ADF7D47B67FFCDB9557508A98B62CB"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\RecruitmentCommunicationService.php",
+        "Hash": "1A1FB4C9B30A255B535C764E7F01B72CE64E2FED1B3F685F68CD6997F2B8C826"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\RecruitmentDocumentStorage.php",
+        "Hash": "8F4030531DE0DEF565E18EC07E567F165888E0C3F483653028200DA0D6EE99A2"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\RecruitmentOnboardingWorkflowService.php",
+        "Hash": "51FA57C40926AE09302A6C96CFE3B097CEA3C0C2419820E4216FB5EC2CC7160C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\RecruitmentPermissionResolver.php",
+        "Hash": "747F801ADC1CD486B2970F3E7B5E8BBEF38DEA37F2D2FAEA88B8FDD21516DE02"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\RecruitmentReadinessService.php",
+        "Hash": "0A58259A1A7FFE0FD2F2CC54DDCD477B1536C58E4574541547DD0AA58164F555"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\RecruitmentReferralService.php",
+        "Hash": "2A950C6149897AC6CC0CD4101C33BE4DC0D05277DF1BDAA43ABA75F633E34BE0"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\RecruitmentScopeResolver.php",
+        "Hash": "9B24BE8230460A94DDC38F91CA400E5F4F566C3A83261F26DD96C5796E89D0CF"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\RecruitmentTemplateFieldRegistry.php",
+        "Hash": "6661E73374A73F70D22C99DFE4FCDCC2C12DB0C26154FAB50A00B09921AAC590"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\SelectionDecisionService.php",
+        "Hash": "8A68ABA0BA2C88019043F9EA4B816ADD961444EE7AFF04A746D979D15D3DA63F"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Recruitment\\WorkforcePlanningService.php",
+        "Hash": "7123C8A74B736EC2C07E7E61F439EFAE4124EB6DD12DCF7480A01A1E0D0B48A6"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Services\\HRMS\\Support\\RichTextSanitizer.php",
+        "Hash": "E62173C9D97F724A11799E38C5564131F823B8F3985104CD0506CA8AA4ACC960"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Controllers\\HRMS\\HRMSBaseController.php",
+        "Hash": "F25294198D4792F15A2DB70332D2058B0DC98FE2821C4C4161D7A76D398AA6EC"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Controllers\\HRMS\\HRMSController.php",
+        "Hash": "2CAFA986D90EFCD17BDBF9AF387FA06CACA0F60DC1F7E9302F4D98CBE8873D15"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\index.php",
+        "Hash": "13B1DA51D85516BFBA23075F241BBD1AEBC8427E3E9D495BAA7276D0C7025997"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\appraisals.php",
+        "Hash": "23C1E67C776DEAE18A0F6BCCA9539B5C6EED3945D4B525FBDE6E838D7BD2A693"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\dashboard.php",
+        "Hash": "8718AACF292D59954ECAC8C273C321CA6C539376F32FF6AEA8D0E9F94233473C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\field-operations.php",
+        "Hash": "C571D37D7A7B198A2B6DE0EBD25E29EE3A65675EC50873841605895F5D52FF65"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\messages.php",
+        "Hash": "7A4B6F32C53C0A815F47AF0980CB87A4573118DE47AA762594699CAFD3FD2446"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\performance-rules.php",
+        "Hash": "D4E440FB394DB2843FF7C2BD5FC56C61E87D3672D774AA6B759D5AEBBF97565C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\requests.php",
+        "Hash": "0C5989AAB61809F3C1C9ABCB6F20FEB7FA6317CF5DA86AA69DA27947FB69796D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\roles-permissions.php",
+        "Hash": "8C5C52D1D68E92642AEBCE3C895F5FCA5DFB8DCB98C3464AC8F171901F719D79"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\settings.php",
+        "Hash": "6AFE9C2720982FD519F7C9EEDB7B1104444359807DD36F226F1A23B8BBA49547"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\work-hive.php",
+        "Hash": "B19D1F006CD9002B2755B7F310A3882CE59864E034C1DD3040B9789415731B36"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\appraisals\\appraisal-dashboard.php",
+        "Hash": "4A591104FE18AFEFF49E47E9A2F46DD1280EC968A1F19094BCAF215AA53CB129"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\appraisals\\appraisal-setup.php",
+        "Hash": "71F2FD9BCB0E471002CC0DBDF235AD25785C700976166DA09F76F749B869E6AE"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\appraisals\\my-appraisal.php",
+        "Hash": "C028174B57B22C807D9791653BF3B6B5024E8696D8BAAE68486BE643106A7C41"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\appraisals\\review-finalize.php",
+        "Hash": "2915510D97FF38DA7A3D1595C88AF41D744EE51CE3BC2EB455540D3F8179ECA8"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\appraisals\\team-appraisals.php",
+        "Hash": "8185D4E9A169F86029F522FF9CAF4954EE36F790CD0ECF849667890BDC5C4698"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\appraisals\\_workspace-shell.php",
+        "Hash": "266B33A898A13F1DEFAD1F4F0473E760BF649AA39B4B978EA08F32C29CA2F60B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\attendance\\corrections.php",
+        "Hash": "EED035C352355826969331D828B30564A8619A2854AB3D8A3D436384874B1B33"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\attendance\\daily.php",
+        "Hash": "76DA4A0D33913A31268AACADD737B27E2EEEF3F37101E5DB3F6AAE45C30647ED"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\attendance\\manual.php",
+        "Hash": "1413EA46A9BBB98E95530D572A07980C64B790350C70BAAFBBA3FCD12065B22A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\attendance\\monthly.php",
+        "Hash": "113E4530FDA3EDC974ECF5ACA451328468B6EB7C2F4B12C88BD59E54F09B7CFC"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\attendance\\settings.php",
+        "Hash": "ED6A6E268F69B6ACCADCEC59D044D0512DB36FFDB8FE53A60BA40D23E8A256E0"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\employees\\branches.php",
+        "Hash": "E7807EB0088F71380D6E755859D9FF92E01B1B8D4F7D08A940213C5DBF48D7D3"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\employees\\departments.php",
+        "Hash": "C91B1A3D7E16841E8236B8314AD239D05A12140F0CFBF2D483DCECD6D8E647FF"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\employees\\designations.php",
+        "Hash": "4C7FF14EB31D6A64B7ED6065B234A844D1163CAC1D7879946531E75C68CE186F"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\employees\\details.php",
+        "Hash": "33C21A2DA59899584D31CA8846D757785999FA5957B5E717422B20C1288D5659"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\employees\\headcount-plan.php",
+        "Hash": "E56B5049798D41FBA6A10094C8290014CA5F6B4E1E40586BDDD546EB26E5F681"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\employees\\list.php",
+        "Hash": "B6757543180402FD14020F00C50C21184D4DF1868D09C37C05F7662FA1F1E387"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\employees\\movements.php",
+        "Hash": "89DD4B18B0C02E384AD457679B42B26A811B498855B44E5915456A2347F02478"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\employees\\organization.php",
+        "Hash": "C2F693BB15FB68BDA2711C467E9D373C61C85642D5395C619CD48607F698A380"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\employees\\positions-workforce.php",
+        "Hash": "9E71098E0D0611000C9ABB2705D2A6964BEE362181A09EBB33654C68D5670D82"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\employees\\setup.php",
+        "Hash": "6032198EE3D7B9B024183FA0005F9AAF80626521FD5A6C33A7666B38CF147F17"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\exit\\dashboard.php",
+        "Hash": "F2EF6EEDC135F746572387D34B546A76E4D1F2FA443FE6D79A8EA0C2CFDF7D92"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\hr_cases\\dashboard.php",
+        "Hash": "55D11A3FA6A228213171394A7062B74F277F34E52E73E2A673E9725DA7F87C08"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\logs\\activity-logs.php",
+        "Hash": "A31AFE59062681868AAD7B570EE6BD46DEA32FF6EABD3F3168F9629F8AD9DCF9"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\logs\\device-logs.php",
+        "Hash": "144C09C69E58400712B3E1971EC76C1F05C54811230678D08A40C33B89867A19"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\logs\\face-logs.php",
+        "Hash": "0D10B6C168BE412178C2F727B65388B9239B0303E481D52DB66804310D6BBDE5"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\logs\\sync-runs.php",
+        "Hash": "AD5FC9CCCD8071FD747E8BEFEBC3C2534635EE984B395596E118A3AAB9DBF75B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\organization\\attendance-rules.php",
+        "Hash": "26AD4A91BD9881910685893F9501D24E1A39E79B86D64940BCA687F4C1CABB77"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\organization\\calendar-off-days.php",
+        "Hash": "F9E97656D15326CDDF6A9C555717BA2CB7C48D63677E5878A4830E20E003A2D1"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\organization\\company-rules.php",
+        "Hash": "174B3F48E7C947F8E42B7903EC8CEE2A329C5622DA7F0013D15B59FC6A191429"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\payroll\\overview.php",
+        "Hash": "48973B3DD92A22C615691DFEEE7DDDEBE9DBE61F1BC469C8E4955A528AFB5A42"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\payroll\\process-payroll.php",
+        "Hash": "7D3E89A49D1F55E4FBE023C0D28F20E50B975FB4694B2ED951F93FD9153DCDFC"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\payroll\\records.php",
+        "Hash": "7AAAF582C877BF19BB163E2258740BE49519FA66472C31B5D554FADE534A4A06"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\payroll\\review.php",
+        "Hash": "1588F259A38823A75CC82615F4F05C4D2283BCDF4E1E0BEB2F92943E853E3917"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\payroll\\salary-structure.php",
+        "Hash": "611BA1A8B9445F2007EC37596DCD11CBD937F24DF1B3F24C3C02202937FFA7BC"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\candidate-pipeline.php",
+        "Hash": "D43268ECA5DE1B8170A76700BBC743DFA2E951E19E73E29AE21B9CE31D52CB51"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\dashboard.php",
+        "Hash": "157D3DD224797126891B9CA7BC81AA61EB81FB556100A454EDBF35C77863EED5"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\employee-careers.php",
+        "Hash": "2176D1972FEA25081697BDDB436E021F3B4EE8223854A0A8567B039948119FBA"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\hiring-jobs.php",
+        "Hash": "929DF11C585D7724D7D4D6AD79ED302FD2A4A5EA811C846D7F33D4378F66F0F7"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\onboarding.php",
+        "Hash": "838FE313AF53EBD795A63435F255C617C8AB0EF0D6499E652B69346748BDBE93"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\selection-offers.php",
+        "Hash": "E5691193DBAC42AB30D5AB17B3C5EED3413122D4DD1E62D076C36C8DADBE304A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\setup.php",
+        "Hash": "7B72B25624AC2E3E103E039375EADE16420C206C6C49ECAD67F9FB5C7BCA1BB1"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\hiring\\hiring-requests.php",
+        "Hash": "9F128BF8ECB0F8102F9B0621DB63842B6B02F065D7E4E64433824720BADBAE17"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\hiring\\job-openings.php",
+        "Hash": "E07CDC8990DE4E953C7EC21E3929877B31BD34C2380783178AFAC23EC33728AD"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\hiring\\sourcing.php",
+        "Hash": "24EF8944B62862000199071812079A207F42DA98E4F510BBACB0A066A5586B99"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\hiring\\workforce-plan.php",
+        "Hash": "FA7FB78678893B2CFB1C3200DCC42BD15C8AC87D6B0BB38F985FF511A701F5BD"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\selection\\decisions.php",
+        "Hash": "2ACC8831065D639F22F6586993759CDA8F8E05CEBFEEABCAC169FA2CAC675A3D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\selection\\interviews.php",
+        "Hash": "EACB9B3F830486B1600726E5984AFF46D7F1E263B2CD972F193AC575D4CE7194"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\pages\\recruitment\\selection\\offers.php",
+        "Hash": "7DDF28E2F4819A4133A52FCB777440468413B9C2D2B9470A6F56CB03ECCCBCB6"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\public\\form-expired.php",
+        "Hash": "55DD4A1C3D2483FC807F046CADFC24C6FF45A237B47424118F31062B219D130A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\public\\recruitment-acknowledgement-response.php",
+        "Hash": "90999D0664461A99BBD3FAB89825442A70E56D509D58AA754DE791E42236E71C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\public\\recruitment-career-job.php",
+        "Hash": "D6AF12FBEC34E7B9C510DD198A5941330009D3E97D344F2BBF2E92FC53F20493"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\public\\recruitment-careers.php",
+        "Hash": "8551C33B3BFF9871788F74C83B3277E99544BF9F948D245E7852D3137F9CE766"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\public\\recruitment-offer-response.php",
+        "Hash": "7799BCB85C76F9A86D020C462DCC7A84ACD474FB936E40F68FC18A1A14E49A9A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\app\\Views\\Hrms\\public\\recruitment-public-form.php",
+        "Hash": "F163FA6ED57EBA5E46366092E3DF63DC560D341BBEF5DE65BF841C98C4EEFD4A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSAnnouncementsApiController.php",
+        "Hash": "37AE0F29EDBA73D3A4D78440194EAEA7893C09B3A2FF72ECA6DB6F91F4763086"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSAttendanceApiController.php",
+        "Hash": "E39910006C86649D9BF63D99E9E4171C1DEB2AA68D483F7E3A64E8DB5D8A3CF4"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSDashboardApiController.php",
+        "Hash": "79E290D2CE7835FA52D9EEA95F668A5BD770470BF446B2DDD6FCCF2489DA5985"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSEmployeesApiController.php",
+        "Hash": "5D28DFD650B45BDB29782C8B1889082A6BC80D4E5882BFC5E42CC436BB56E91E"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSEmployeeSelfServiceApiController.php",
+        "Hash": "8970B489C8D94D3817D80817FF261BD9EC6D718E0478474797EF13E8068B997B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSFieldOperationsApiController.php",
+        "Hash": "290711EC582802791CDCC6AF75371C53FC562D84F0422886DC7C3566C81A80D7"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSLogsMonitoringApiController.php",
+        "Hash": "26EA7F23EA10C152FA934650BA26767AD6FCA765F1CF10667B40618C65014ECC"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSMessagesApiController.php",
+        "Hash": "A744096B5B4F1FD7668F616BDC51A7885C2F9AC12385F386C9DFB7F97DFF574B"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSOrganizationApiController.php",
+        "Hash": "C44E2FF4782287F511D1BEE8AD96B6B8DF83090C49B15DF3A2AA1AA4C98B48F8"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSPayrollApiController.php",
+        "Hash": "9873549BDC69837A812989EC3EA91F27D9A84F5CFB5DE513D0DA8A4A79996B98"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSPerformanceRulesApiController.php",
+        "Hash": "B6D4F03850A71AB97A52433D36E66FAA641D262FC7CB71603D37263652F99C1C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSRequestsApiController.php",
+        "Hash": "96C1A57D2192076C01B8B5538DBAE7C681B9201C7371E6AA6FE61C81BD9F00C3"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSRolesApiController.php",
+        "Hash": "9787A9DD8B5664AA1609A999FD38C763ED39834BF124682A7C4C718D1FA4165E"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSSelfAttendanceApiController.php",
+        "Hash": "DFF612014616E7B1878B8A5B1B31B4AD2DB08F4E6E64FD7F085DB36773D0AD0E"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSSettingsApiController.php",
+        "Hash": "051EA6CA8CC13900028569377CCB8FDF070E7B2C29E65841330C4E275A9FAF3A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSUserProfileApiController.php",
+        "Hash": "3BB11E35744B8FCCD12D82B70E30EBCBBE88F1168CB99012F55DE3520A5235DD"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSWorkHiveApiController.php",
+        "Hash": "8040774B020B2735B9172FD3A897A4BEB16A661A0814A3BB640B8C238AD257C2"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HRMSWorkPresenceApiController.php",
+        "Hash": "35C455D5CFE211362F37E647E7BDDD0B0EF284AB1C8888518F33B886459276D9"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Appraisals\\AppraisalDashboardApiController.php",
+        "Hash": "E22644672952235CA2482B0809085AE1BEFC6964BBDA47764B994E7BCFB112BA"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Appraisals\\AppraisalsBaseApiController.php",
+        "Hash": "46CC8855859674D888A2CA7EB7B0FF425A67CCF6F277C9A9C302EC27794ABE32"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Appraisals\\AppraisalSetupApiController.php",
+        "Hash": "2D30BAC6F147BC87B94119B4630453A3D22654CE4CE29BCB34C4F002F799112D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Appraisals\\MyAppraisalApiController.php",
+        "Hash": "CAFD8EE8A922175FF95899414CC12F3AA6892E91B659200319CDC395268EF856"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Appraisals\\ReviewFinalizeApiController.php",
+        "Hash": "D2F372AB1038F659C3A6F938AB0176C8210B9D894D658108A939671D8CAFA731"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Appraisals\\TeamAppraisalsApiController.php",
+        "Hash": "755BEB494A7AA9CF72F4D6E2D286D20AFD69E3F27403C54F7A499B2B236CD1E7"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Employees\\EmployeeBaseApiController.php",
+        "Hash": "8E024787A7B1C13F09C780B5F423D5AEDAB28A2FF8D9F35BCD317046F6D57AC2"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Employees\\EmployeeDirectoryApiController.php",
+        "Hash": "7230309430175CA88467884F774E17B1E0FDC1ED1326FB65C98B7CBFEFBBB470"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Employees\\EmployeeMovementsApiController.php",
+        "Hash": "ABB6B437B7B56D2C352A858300F208EE4D08A45BF96C5B5CA621D2DC889ACB01"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Employees\\EmployeeSetupApiController.php",
+        "Hash": "90A2FAF1F5E97A4902F3ACCB8B1877D911AB1F8DDBC9AAB87A6B55CEF797FCB3"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Employees\\OrganizationApiController.php",
+        "Hash": "818E7AADBB4A2DA444B3EB610562D8C0CA4117BC4E954BB3EA135EF75687333C"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Employees\\PositionsWorkforceApiController.php",
+        "Hash": "27137AEC2D2B6D3F99D08D85766245BBED4EAFD41558B657EBA6840D28311967"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\ExitManagement\\ExitBaseApiController.php",
+        "Hash": "1E253EB86254721016BD146D4F81CCD33A7E5D064CEDE8958F3809483C95C19A"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\ExitManagement\\ExitManagementApiController.php",
+        "Hash": "5B791CA69F99F50C591B381B0473EA4BC45E0610E71CA99B1A63E100FBB33C44"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HrCases\\HrCasesApiController.php",
+        "Hash": "E6BAF3240DA9B238408C8DA867FB65EAB7C9D20B3FE4B4EB29B25FBEC8FA24E0"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\HrCases\\HrCasesBaseApiController.php",
+        "Hash": "E4C2617B35CDCF7427A5FAB345FB33464651C162CC007A285EBF930111EE86F4"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Recruitment\\CandidatePipelineApiController.php",
+        "Hash": "28C55594B324B01F79C5728EC6087ACDF157E4F1E8465D1A31EFA0EDA30BBF64"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Recruitment\\HiringJobsApiController.php",
+        "Hash": "FBA253BB4716CDC127EA578FB5A80C43E0BA4E148F42B63294B37991E9D7966D"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Recruitment\\RecruitmentBaseApiController.php",
+        "Hash": "E396B916160549A1D6AD2B0A15B8854DDFB8E574E9CCEC8481B5C55653D3EB32"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Recruitment\\RecruitmentDashboardApiController.php",
+        "Hash": "9CD2837EC11B4FF5B685A41F60C46A49F9F780C07B861C2F14BA83B4F2FD76B2"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Recruitment\\RecruitmentOnboardingApiController.php",
+        "Hash": "E49C920648492F6988DCE47976D7FF1E79CFA65EE8EEFBA966AF92B19A5CC7F7"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Recruitment\\RecruitmentPublicApiController.php",
+        "Hash": "1B9008C41F0AB468512AA17E77A60D1E01397D8BF1B43697FCD569B2A8434CD5"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Recruitment\\RecruitmentReferralApiController.php",
+        "Hash": "A95459A34F3224C4EC85DEDB0C606016C1DC30E18DD2065A12FEB5B0C4AD705E"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Recruitment\\RecruitmentSetupApiController.php",
+        "Hash": "A61F2E4DD38DBE889848432DA113742EB82F12FE381788E7D2713CD652B9E0A0"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\API\\V1\\HRMS\\Recruitment\\SelectionOffersApiController.php",
+        "Hash": "889D56971C605216F738C50BDDC182544ED77C2B9C8B015C8009B23DB5FFFFE1"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\HRMS_Assets\\css\\hrms.css",
+        "Hash": "62DF6360E312FD49A8E5ABB04640EB28B12BF7A6131C4C1FAAC62F17E414A846"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\HRMS_Assets\\images\\dude.png",
+        "Hash": "A8952341CF262B76E73371878EE560B93BFFF569448C600673AE8A8F22DF45C3"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\HRMS_Assets\\images\\EFactor-logo.png",
+        "Hash": "815873D66D0473061A30D6397D9EA82331C2A0F5C0E16BEA548360FA686FB258"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\HRMS_Assets\\images\\logo.png",
+        "Hash": "EE891AD6E22A9574A7A85A19D56E3827DFF64B2872ED074082D87F5C5D40A587"
+      },
+      {
+        "Path": "C:\\Program Files\\Ampps\\www\\HRMS_Assets\\js\\hrms.js",
+        "Hash": "3E11CF622C1B0DE72391B3C802E475A0F47AF4741BAA42144B5F4358AB6758F2"
+      }
+    ]
+  }
+}

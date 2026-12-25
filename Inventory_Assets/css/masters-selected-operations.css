@@ -1,0 +1,293 @@
+/* Masters UI selection 2026-11-01 — scoped Design A operations style.\n * Uses the existing Inventory theme tokens; no global shell overrides.\n */
+#inventoryItemMastersWorkspace,
+#simplifiedWarehouseSetup,
+#inventoryBomMastersWorkspace{
+  --ms-r:var(--inv-radius-md,8px);
+  --ms-active:color-mix(in srgb,var(--inv-primary) 30%,var(--inv-text));
+  --ms-on:#fff;
+  display:flex;flex-direction:column;gap:12px;min-width:0;
+  color:var(--inv-text);font-family:var(--inv-font,inherit);
+}
+html[data-theme="dark"] #inventoryItemMastersWorkspace,
+html[data-theme="dark"] #simplifiedWarehouseSetup,
+html[data-theme="dark"] #inventoryBomMastersWorkspace,
+body[data-theme="dark"] #inventoryItemMastersWorkspace,
+body[data-theme="dark"] #simplifiedWarehouseSetup,
+body[data-theme="dark"] #inventoryBomMastersWorkspace{
+  --ms-active:color-mix(in srgb,var(--inv-primary) 58%,#10192a);
+}
+#inventoryItemMastersWorkspace [hidden],
+#simplifiedWarehouseSetup [hidden],
+#inventoryBomMastersWorkspace [hidden]{display:none!important}
+
+/* Header card, matching the Requests operations hero. */
+#inventoryItemMastersWorkspace .sim-head,
+#simplifiedWarehouseSetup .inv-config-hero,
+#inventoryBomMastersWorkspace .ibm-header,
+body.inv-premium-ui #inventoryItemMastersWorkspace .sim-head,
+body.inv-premium-ui #simplifiedWarehouseSetup .inv-config-hero,
+body.inv-premium-ui #inventoryBomMastersWorkspace .ibm-header{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+    min-height:96px;margin:0!important;padding:17px 19px!important;
+    border:1px solid var(--inv-border)!important;border-radius:var(--inv-radius-md,8px)!important;
+    background:var(--inv-surface)!important;box-shadow:none!important;
+}
+#inventoryItemMastersWorkspace .sim-heading,
+#simplifiedWarehouseSetup .inv-config-hero-copy,
+#inventoryBomMastersWorkspace .ibm-header-title{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 320px}
+#inventoryItemMastersWorkspace .sim-heading-copy,
+#inventoryBomMastersWorkspace .ibm-header-title>div,
+#simplifiedWarehouseSetup .inv-config-hero-copy>div{min-width:0}
+#inventoryItemMastersWorkspace .sim-heading-icon,
+#simplifiedWarehouseSetup .inv-config-hero-mark,
+#inventoryBomMastersWorkspace .ibm-header-icon{
+    flex:0 0 45px;width:45px;height:45px;display:grid;place-items:center;border-radius:10px;
+    background:var(--inv-primary-soft);color:var(--inv-primary);
+}
+#inventoryItemMastersWorkspace .sim-heading-icon svg,
+#simplifiedWarehouseSetup .inv-config-hero-mark svg,
+#inventoryBomMastersWorkspace .ibm-header-icon svg{width:22px;height:22px}
+#inventoryItemMastersWorkspace .sim-kicker,
+#simplifiedWarehouseSetup .inv-config-kicker,
+#inventoryBomMastersWorkspace .ibm-kicker{
+    display:block;margin:0;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+    color:var(--inv-muted);text-transform:uppercase;background:transparent;border:0;padding:0;
+}
+#inventoryItemMastersWorkspace .sim-head h1,
+#simplifiedWarehouseSetup .inv-config-hero h1,
+#inventoryBomMastersWorkspace .ibm-header h1{font-size:21px;line-height:1.2;margin:2px 0 0;letter-spacing:-.4px;font-weight:650;color:var(--inv-text)}
+#inventoryItemMastersWorkspace .sim-head p,
+#simplifiedWarehouseSetup .inv-config-hero p,
+#inventoryBomMastersWorkspace .ibm-subtitle{font-size:12.5px;margin:4px 0 0;color:var(--inv-muted);line-height:1.4;max-width:470px}
+#inventoryItemMastersWorkspace .sim-actions,
+#simplifiedWarehouseSetup .inv-config-actions,
+#inventoryBomMastersWorkspace .ibm-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#inventoryItemMastersWorkspace .sim-btn,
+#simplifiedWarehouseSetup .inv-config-btn,
+#inventoryBomMastersWorkspace .ibm-button,
+body.inv-premium-ui #inventoryItemMastersWorkspace .sim-btn,
+body.inv-premium-ui #simplifiedWarehouseSetup .inv-config-btn,
+body.inv-premium-ui #inventoryBomMastersWorkspace .ibm-button{
+    min-height:37px;padding:9px 13px;font-size:12px;font-weight:650;
+    border-radius:8px!important;box-shadow:none!important;
+}
+#inventoryItemMastersWorkspace .sim-btn.primary,
+#simplifiedWarehouseSetup .inv-config-btn.primary,
+#inventoryBomMastersWorkspace .ibm-button.primary,
+body.inv-premium-ui #inventoryItemMastersWorkspace .sim-btn.primary,
+body.inv-premium-ui #simplifiedWarehouseSetup .inv-config-btn.primary,
+body.inv-premium-ui #inventoryBomMastersWorkspace .ibm-button.primary{
+    background:var(--ms-active)!important;border-color:var(--ms-active)!important;color:var(--ms-on)!important;
+}
+#inventoryItemMastersWorkspace .sim-btn.primary svg,
+#simplifiedWarehouseSetup .inv-config-btn.primary svg,
+#inventoryBomMastersWorkspace .ibm-button.primary svg{color:var(--ms-on)!important}
+
+/* Item metrics moved above tabs; original embedded counts remain the data source. */
+#inventoryItemMastersWorkspace .ms-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+#inventoryItemMastersWorkspace .ms-metric{display:flex;align-items:center;gap:11px;min-width:0;min-height:68px;padding:13px 14px;
+    border:1px solid var(--inv-border);border-radius:var(--ms-r);background:var(--inv-surface);box-shadow:none}
+#inventoryItemMastersWorkspace .ms-metric-icon{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--inv-primary-soft);color:var(--inv-primary)}
+#inventoryItemMastersWorkspace .ms-metric-icon svg{width:16px;height:16px}
+#inventoryItemMastersWorkspace .ms-metric-green .ms-metric-icon{background:var(--inv-emerald-soft);color:var(--inv-emerald)}
+#inventoryItemMastersWorkspace .ms-metric-orange .ms-metric-icon{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#inventoryItemMastersWorkspace .ms-metric-purple .ms-metric-icon{background:var(--inv-violet-soft);color:var(--inv-violet)}
+#inventoryItemMastersWorkspace .ms-metric div span{display:block;font-size:11px;color:var(--inv-muted);font-weight:500}
+#inventoryItemMastersWorkspace .ms-metric strong{display:block;margin-top:2px;font-size:21px;line-height:1.1;font-weight:700;letter-spacing:0;color:var(--inv-text);font-variant-numeric:tabular-nums}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .inv-config-summary{display:none!important}
+
+/* Tabs sit in one surface bar. The active tab is the same dark fill as Requests. */
+#inventoryItemMastersWorkspace .sim-tabs,
+#simplifiedWarehouseSetup .sws-tabs,
+#inventoryBomMastersWorkspace .ibm-tabs,
+body.inv-premium-ui #inventoryItemMastersWorkspace .sim-tabs,
+body.inv-premium-ui #simplifiedWarehouseSetup .sws-tabs,
+body.inv-premium-ui #inventoryBomMastersWorkspace .ibm-tabs{
+    display:flex;align-items:center;justify-content:flex-start;gap:6px;min-height:0;margin:0!important;
+    padding:6px!important;border:1px solid var(--inv-border)!important;border-radius:8px!important;
+    box-shadow:none!important;background:var(--inv-surface)!important;overflow-x:auto;scrollbar-width:thin;
+}
+#inventoryItemMastersWorkspace .sim-tab,
+#simplifiedWarehouseSetup .sws-tab,
+#inventoryBomMastersWorkspace .ibm-tab,
+body.inv-premium-ui #inventoryItemMastersWorkspace button.sim-tab,
+body.inv-premium-ui #simplifiedWarehouseSetup button.sws-tab,
+body.inv-premium-ui #inventoryBomMastersWorkspace button.ibm-tab{
+    flex:0 0 auto;min-height:37px;padding:7px 14px;white-space:nowrap;border:0!important;border-radius:8px!important;
+    color:var(--inv-muted);background:transparent;box-shadow:none!important;font-size:12.5px;font-weight:650;
+    display:inline-flex;align-items:center;gap:8px;
+}
+#inventoryItemMastersWorkspace .sim-tab svg,
+#simplifiedWarehouseSetup .sws-tab svg,
+#inventoryBomMastersWorkspace .ibm-tab svg{width:15px;height:15px;color:currentColor}
+#inventoryItemMastersWorkspace .sim-tab:hover,
+#simplifiedWarehouseSetup .sws-tab:hover,
+#inventoryBomMastersWorkspace .ibm-tab:hover{background:var(--inv-surface-soft);color:var(--inv-text)}
+#inventoryItemMastersWorkspace .sim-tab.is-active,
+#simplifiedWarehouseSetup .sws-tab.active,
+#inventoryBomMastersWorkspace .ibm-tab.is-active,
+body.inv-premium-ui #inventoryItemMastersWorkspace button.sim-tab.is-active,
+body.inv-premium-ui #simplifiedWarehouseSetup button.sws-tab.active,
+body.inv-premium-ui #inventoryBomMastersWorkspace button.ibm-tab.is-active{
+    background:var(--ms-active)!important;color:var(--ms-on)!important;border-color:var(--ms-active)!important;
+}
+#inventoryItemMastersWorkspace .sim-tab.is-active svg,
+#simplifiedWarehouseSetup .sws-tab.active svg,
+#inventoryBomMastersWorkspace .ibm-tab.is-active svg{color:var(--ms-on)!important}
+#inventoryItemMastersWorkspace .sim-count,
+#simplifiedWarehouseSetup .sws-tab span{
+    min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--inv-surface-soft);
+    color:var(--inv-text-soft);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+}
+#inventoryItemMastersWorkspace .sim-tab.is-active .sim-count,
+#simplifiedWarehouseSetup .sws-tab.active span{background:rgba(255,255,255,.2);color:var(--ms-on)}
+#inventoryItemMastersWorkspace .sim-tab:focus-visible,
+#simplifiedWarehouseSetup .sws-tab:focus-visible,
+#inventoryBomMastersWorkspace .ibm-tab:focus-visible{outline:2px solid var(--inv-primary);outline-offset:2px}
+
+/* Content workspaces; crisp filters, calmer table rows, no global table overrides. */
+#inventoryItemMastersWorkspace .sim-view,
+#simplifiedWarehouseSetup .inv-config-workbench,
+#inventoryBomMastersWorkspace .ibm-panel{min-width:0}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .inv-config-panel,
+#simplifiedWarehouseSetup .inv-config-panel,
+#inventoryBomMastersWorkspace .sbom-card,
+#inventoryBomMastersWorkspace .ipb-card{
+    border:1px solid var(--inv-border);border-radius:var(--ms-r);background:var(--inv-surface);box-shadow:var(--inv-shadow-sm);overflow:hidden;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .inv-config-panel-head,
+#simplifiedWarehouseSetup .inv-config-panel-head,
+#inventoryBomMastersWorkspace .ipb-card-head{
+    background:var(--inv-surface);padding:14px 16px;border-bottom:1px solid var(--inv-border);
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .inv-config-panel-title h2,
+#simplifiedWarehouseSetup .inv-config-panel-title h2,
+#inventoryBomMastersWorkspace .ipb-card-head h2{font-size:16px;font-weight:700;letter-spacing:-.02em}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-toolbar,
+#simplifiedWarehouseSetup .sws-toolbar,
+#inventoryBomMastersWorkspace .sbom-toolbar,
+#inventoryBomMastersWorkspace .ipb-filters{background:var(--inv-surface);gap:10px;padding:11px 14px}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-table,
+#simplifiedWarehouseSetup .sws-table,
+#inventoryBomMastersWorkspace .sbom-table,
+#inventoryBomMastersWorkspace .ipb-table{width:100%;border-collapse:collapse}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-table th,
+#simplifiedWarehouseSetup .sws-table th,
+#inventoryBomMastersWorkspace .sbom-table th,
+#inventoryBomMastersWorkspace .ipb-table th{
+    background:var(--inv-surface-soft);color:var(--inv-text-soft);font-size:10.5px;
+    font-weight:700;letter-spacing:.025em;padding:12px 13px;
+}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-table td,
+#simplifiedWarehouseSetup .sws-table td,
+#inventoryBomMastersWorkspace .sbom-table td,
+#inventoryBomMastersWorkspace .ipb-table td{padding:12px 13px;border-color:var(--inv-border);font-size:12px}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-table tbody tr:hover,
+#simplifiedWarehouseSetup .sws-table tbody tr:hover,
+#inventoryBomMastersWorkspace .sbom-table tbody tr:hover,
+#inventoryBomMastersWorkspace .ipb-table tbody tr:hover{background:var(--inv-primary-soft)}
+#inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-chip,
+#inventoryBomMastersWorkspace .ipb-pill{border-radius:6px}
+#inventoryItemMastersWorkspace .icat-summary,
+#inventoryItemMastersWorkspace .inv-config-summary,
+#simplifiedWarehouseSetup .inv-config-summary,
+#inventoryBomMastersWorkspace .sbom-stats,
+#inventoryBomMastersWorkspace .ipb-stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 12px;
+}
+#inventoryItemMastersWorkspace .icat-stat,
+#inventoryItemMastersWorkspace .inv-config-stat,
+#simplifiedWarehouseSetup .inv-config-stat,
+#inventoryBomMastersWorkspace .sbom-stats article,
+#inventoryBomMastersWorkspace .ipb-stats article{
+    display:flex;align-items:center;gap:11px;min-height:68px;padding:13px 14px;margin:0;
+    background:var(--inv-surface);border:1px solid var(--inv-border);border-radius:var(--ms-r);box-shadow:none;
+}
+#inventoryItemMastersWorkspace .ms-metric-icon,
+#simplifiedWarehouseSetup .ms-metric-icon,
+#inventoryBomMastersWorkspace .ms-metric-icon{
+    flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;
+    background:var(--inv-primary-soft);color:var(--inv-primary);
+}
+#inventoryItemMastersWorkspace .ms-metric-icon svg,
+#simplifiedWarehouseSetup .ms-metric-icon svg,
+#inventoryBomMastersWorkspace .ms-metric-icon svg{width:16px;height:16px}
+#inventoryItemMastersWorkspace .icat-stat:nth-child(2) .ms-metric-icon,
+#inventoryItemMastersWorkspace .inv-config-stat:nth-child(2) .ms-metric-icon,
+#simplifiedWarehouseSetup .inv-config-stat:nth-child(2) .ms-metric-icon,
+#inventoryBomMastersWorkspace .sbom-stats article:nth-child(2) .ms-metric-icon,
+#inventoryBomMastersWorkspace .ipb-stats article:nth-child(2) .ms-metric-icon{background:var(--inv-emerald-soft);color:var(--inv-emerald)}
+#inventoryItemMastersWorkspace .icat-stat:nth-child(3) .ms-metric-icon,
+#inventoryItemMastersWorkspace .inv-config-stat:nth-child(3) .ms-metric-icon,
+#simplifiedWarehouseSetup .inv-config-stat:nth-child(3) .ms-metric-icon,
+#inventoryBomMastersWorkspace .sbom-stats article:nth-child(3) .ms-metric-icon,
+#inventoryBomMastersWorkspace .ipb-stats article:nth-child(3) .ms-metric-icon{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#inventoryItemMastersWorkspace .icat-stat:nth-child(4) .ms-metric-icon,
+#inventoryItemMastersWorkspace .inv-config-stat:nth-child(4) .ms-metric-icon,
+#simplifiedWarehouseSetup .inv-config-stat:nth-child(4) .ms-metric-icon{background:var(--inv-violet-soft);color:var(--inv-violet)}
+#inventoryItemMastersWorkspace .icat-stat span,
+#inventoryItemMastersWorkspace .inv-config-stat span,
+#simplifiedWarehouseSetup .inv-config-stat span{
+    display:block;margin:0;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--inv-muted);
+}
+#inventoryBomMastersWorkspace .sbom-stats article > div > span,
+#inventoryBomMastersWorkspace .ipb-stats article > div > span{
+    display:block;margin:0;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--inv-muted);
+}
+#inventoryItemMastersWorkspace .icat-stat .ms-metric-icon,
+#inventoryItemMastersWorkspace .inv-config-stat .ms-metric-icon,
+#simplifiedWarehouseSetup .inv-config-stat .ms-metric-icon,
+#inventoryBomMastersWorkspace .sbom-stats .ms-metric-icon,
+#inventoryBomMastersWorkspace .ipb-stats .ms-metric-icon{display:grid;background:var(--inv-primary-soft);color:var(--inv-primary)}
+#inventoryItemMastersWorkspace .icat-stat:nth-child(2) .ms-metric-icon,
+#inventoryItemMastersWorkspace .inv-config-stat:nth-child(2) .ms-metric-icon,
+#simplifiedWarehouseSetup .inv-config-stat:nth-child(2) .ms-metric-icon,
+#inventoryBomMastersWorkspace .sbom-stats article:nth-child(2) .ms-metric-icon,
+#inventoryBomMastersWorkspace .ipb-stats article:nth-child(2) .ms-metric-icon{background:var(--inv-emerald-soft);color:var(--inv-emerald)}
+#inventoryItemMastersWorkspace .icat-stat:nth-child(3) .ms-metric-icon,
+#inventoryItemMastersWorkspace .inv-config-stat:nth-child(3) .ms-metric-icon,
+#simplifiedWarehouseSetup .inv-config-stat:nth-child(3) .ms-metric-icon,
+#inventoryBomMastersWorkspace .sbom-stats article:nth-child(3) .ms-metric-icon,
+#inventoryBomMastersWorkspace .ipb-stats article:nth-child(3) .ms-metric-icon{background:var(--inv-amber-soft);color:var(--inv-amber)}
+#inventoryItemMastersWorkspace .icat-stat:nth-child(4) .ms-metric-icon,
+#inventoryItemMastersWorkspace .inv-config-stat:nth-child(4) .ms-metric-icon,
+#simplifiedWarehouseSetup .inv-config-stat:nth-child(4) .ms-metric-icon{background:var(--inv-violet-soft);color:var(--inv-violet)}
+#inventoryItemMastersWorkspace .icat-stat strong,
+#inventoryItemMastersWorkspace .inv-config-stat strong,
+#simplifiedWarehouseSetup .inv-config-stat strong,
+#inventoryBomMastersWorkspace .sbom-stats strong,
+#inventoryBomMastersWorkspace .ipb-stats strong{
+    display:block;margin-top:2px;font-size:21px;font-weight:700;line-height:1.1;letter-spacing:0;color:var(--inv-text);font-variant-numeric:tabular-nums;
+}
+#inventoryBomMastersWorkspace .sbom-stats,
+#inventoryBomMastersWorkspace .ipb-stats{gap:12px}
+#inventoryBomMastersWorkspace .sbom-stats article,
+#inventoryBomMastersWorkspace .ipb-stats article{padding:16px 17px;border-color:var(--inv-border);border-radius:var(--ms-r)}
+#inventoryBomMastersWorkspace .sbom-stats strong,
+#inventoryBomMastersWorkspace .ipb-stats strong{font-size:24px;font-weight:700}
+
+/* Responsive and overflow containment. Tables can scroll inside their card; page never widens. */
+@media(max-width:1050px){
+  #inventoryItemMastersWorkspace .ms-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #inventoryItemMastersWorkspace .sim-head,
+  #simplifiedWarehouseSetup .inv-config-hero,
+  #inventoryBomMastersWorkspace .ibm-header{align-items:flex-start;flex-wrap:wrap}
+}
+@media(max-width:740px){
+  #inventoryItemMastersWorkspace .sim-actions,
+  #inventoryBomMastersWorkspace .ibm-header-actions{justify-content:flex-start}
+  #simplifiedWarehouseSetup .inv-config-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #inventoryItemMastersWorkspace .sim-subview #inventoryItemsPage .si-toolbar,
+  #simplifiedWarehouseSetup .sws-toolbar{grid-template-columns:1fr}
+}
+@media(max-width:440px){
+  #inventoryItemMastersWorkspace .ms-metrics,
+  #simplifiedWarehouseSetup .inv-config-summary{grid-template-columns:1fr}
+  #inventoryItemMastersWorkspace .sim-heading{align-items:flex-start}
+  #inventoryItemMastersWorkspace .sim-heading-icon{width:38px;height:38px}
+  #inventoryBomMastersWorkspace .ipb-stats{grid-template-columns:1fr 1fr}
+}
+
+/* Keep compact but visible breathing room between sections. */
+#simplifiedWarehouseSetup .sws-tabs{margin-bottom:2px!important}
+#inventoryBomMastersWorkspace .ibm-tabs{margin-bottom:0!important}

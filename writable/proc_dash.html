@@ -1,0 +1,1159 @@
+
+
+<style>
+    .pd-page,
+    .pd-page * {
+        box-sizing: border-box;
+    }
+
+    .pd-page {
+        --pd-card: var(--card, #ffffff);
+        --pd-bg: var(--bg, #f6f8fb);
+        --pd-text: var(--text, #0f172a);
+        --pd-muted: var(--muted, #64748b);
+        --pd-line: var(--line, #e2e8f0);
+        --pd-brand: var(--brand, #25346f);
+        --pd-blue: var(--brand2, #0ea5e9);
+        --pd-green: var(--green, #16a34a);
+        --pd-amber: var(--amber, #d97706);
+        --pd-red: var(--red, #dc2626);
+        --pd-purple: var(--brand, #25346f);
+        --pd-soft: color-mix(in srgb, var(--pd-card) 94%, var(--pd-bg));
+        --pd-softer: color-mix(in srgb, var(--pd-card) 88%, var(--pd-bg));
+        --pd-shadow: var(--shadow, 0 8px 24px rgba(15, 23, 42, .045));
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        display: grid;
+        gap: 12px;
+        color: var(--pd-text);
+        overflow-x: hidden;
+        min-width: 0;
+        padding-bottom: 8px;
+    }
+
+    .pd-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        min-width: 0;
+        padding: 4px 2px 2px;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .pd-title {
+        min-width: 0;
+    }
+
+    .pd-eyebrow {
+        display: none;
+    }
+
+    .pd-title h2 {
+        margin: 0;
+        color: var(--pd-text);
+        font-size: clamp(17px, 1.55vw, 21px);
+        line-height: 1.18;
+        font-weight: 650;
+        letter-spacing: -.02em;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-title p {
+        max-width: 760px;
+        margin: 5px 0 0;
+        color: var(--pd-muted);
+        font-size: 12px;
+        line-height: 1.45;
+        font-weight: 400;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-toolbar {
+        display: flex;
+        align-items: end;
+        justify-content: flex-end;
+        gap: 7px;
+        min-width: 0;
+        flex-wrap: nowrap;
+    }
+
+    .pd-filter {
+        display: grid;
+        gap: 3px;
+        min-width: 122px;
+    }
+
+    .pd-filter span {
+        color: var(--pd-muted);
+        font-size: 9px;
+        line-height: 1.1;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .pd-filter input {
+        width: 100%;
+        min-width: 0;
+        height: 32px;
+        border: 1px solid var(--pd-line);
+        border-radius: 6px;
+        background: var(--pd-card);
+        color: var(--pd-text);
+        padding: 0 9px;
+        font-size: 11px;
+        outline: none;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .pd-filter input:focus {
+        border-color: color-mix(in srgb, var(--pd-brand) 38%, var(--pd-line));
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--pd-brand) 14%, transparent);
+    }
+
+    .pd-summary-strip,
+    .pd-kpis,
+    .pd-analytics,
+    .pd-split,
+    .pd-table-grid {
+        min-width: 0;
+    }
+
+    .pd-summary-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .pd-mini,
+    .pd-kpi,
+    .pd-card {
+        min-width: 0;
+        border: 1px solid var(--pd-line);
+        border-radius: 8px;
+        background: var(--pd-card);
+        box-shadow: var(--pd-shadow);
+    }
+
+    .pd-mini {
+        padding: 10px 11px;
+        display: grid;
+        gap: 4px;
+        border-left: 3px solid color-mix(in srgb, var(--pd-brand) 55%, var(--pd-line));
+    }
+
+    .pd-mini span,
+    .pd-kpi span,
+    .pd-info-label {
+        color: var(--pd-muted);
+        font-size: 9.5px;
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-mini strong {
+        color: var(--pd-text);
+        font-size: 12px;
+        line-height: 1.2;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .pd-kpi {
+        --pd-accent: var(--pd-brand);
+        display: grid;
+        gap: 4px;
+        padding: 10px 11px;
+        text-align: left;
+        cursor: pointer;
+        min-height: 84px;
+        border-color: color-mix(in srgb, var(--pd-accent) 18%, var(--pd-line));
+        background:
+            linear-gradient(180deg, color-mix(in srgb, var(--pd-accent) 7%, var(--pd-card)), var(--pd-card) 58%),
+            var(--pd-card);
+        transition: border-color .15s ease, background .15s ease, transform .15s ease, box-shadow .15s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .pd-kpi::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 3px;
+        height: 100%;
+        background: var(--pd-accent);
+    }
+
+    .pd-kpi.blue { --pd-accent: var(--pd-blue); }
+    .pd-kpi.green { --pd-accent: var(--pd-green); }
+    .pd-kpi.amber { --pd-accent: var(--pd-amber); }
+    .pd-kpi.red { --pd-accent: var(--pd-red); }
+    .pd-kpi.purple { --pd-accent: var(--pd-purple); }
+
+    .pd-kpi:hover {
+        transform: translateY(-1px);
+        border-color: color-mix(in srgb, var(--pd-accent) 42%, var(--pd-line));
+        box-shadow: 0 10px 26px color-mix(in srgb, var(--pd-accent) 10%, transparent);
+    }
+
+    .pd-kpi strong {
+        color: var(--pd-text);
+        font-size: clamp(18px, 2vw, 24px);
+        line-height: 1;
+        font-weight: 650;
+        letter-spacing: -.02em;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-kpi em {
+        color: var(--pd-muted);
+        font-style: normal;
+        font-size: 11px;
+        line-height: 1.25;
+        font-weight: 400;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-analytics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .pd-card {
+        overflow: hidden;
+    }
+
+    .pd-card-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        align-items: center;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--pd-line);
+        background: var(--pd-soft);
+    }
+
+    .pd-card-title {
+        color: var(--pd-text);
+        font-size: 14px;
+        line-height: 1.2;
+        font-weight: 620;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-card-subtitle {
+        margin-top: 3px;
+        color: var(--pd-muted);
+        font-size: 11.5px;
+        line-height: 1.35;
+        font-weight: 400;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-pie-layout {
+        --c1: var(--pd-blue);
+        --c2: var(--pd-green);
+        --c3: var(--pd-amber);
+        display: grid;
+        grid-template-columns: 164px minmax(0, 1fr);
+        gap: 14px;
+        align-items: center;
+        padding: 14px;
+        min-width: 0;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 5%, var(--pd-card)), var(--pd-card) 56%);
+    }
+
+    .pd-pie {
+        --d1: 0deg;
+        --d2: 0deg;
+        width: 164px;
+        height: 164px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: conic-gradient(var(--c1) 0 var(--d1), var(--c2) var(--d1) var(--d2), var(--c3) var(--d2) 360deg);
+        border: 1px solid color-mix(in srgb, var(--c1) 22%, var(--pd-line));
+        box-shadow: 0 14px 32px color-mix(in srgb, var(--c1) 12%, transparent);
+        flex: 0 0 auto;
+    }
+
+    .pd-pie.is-empty {
+        background: var(--pd-soft);
+        box-shadow: none;
+    }
+
+    .pd-pie span {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: var(--pd-card);
+        border: 1px solid var(--pd-line);
+        display: grid;
+        place-items: center;
+        align-content: center;
+        box-shadow: 0 8px 18px color-mix(in srgb, var(--pd-text) 8%, transparent);
+    }
+
+    .pd-pie strong {
+        color: var(--pd-text);
+        font-size: 21px;
+        line-height: 1;
+        font-weight: 650;
+    }
+
+    .pd-pie em {
+        margin-top: 4px;
+        color: var(--pd-muted);
+        font-size: 9.5px;
+        line-height: 1.1;
+        font-style: normal;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+    }
+
+    .pd-legend {
+        display: grid;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .pd-legend-row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 8px;
+        align-items: center;
+        min-width: 0;
+        padding: 8px 9px;
+        border: 1px solid var(--pd-line);
+        border-radius: 7px;
+        background: color-mix(in srgb, var(--pd-card) 92%, var(--pd-bg));
+    }
+
+    .pd-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--c1);
+    }
+
+    .pd-dot.is-2 { background: var(--c2); }
+    .pd-dot.is-3 { background: var(--c3); }
+
+    .pd-legend-row span {
+        color: var(--pd-text);
+        font-size: 12px;
+        line-height: 1.2;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-legend-row strong {
+        color: var(--pd-text);
+        font-size: 12px;
+        line-height: 1.2;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+    .pd-legend-row small {
+        color: var(--pd-muted);
+        font-size: 10.5px;
+        font-weight: 500;
+    }
+
+    .pd-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+        gap: 10px;
+    }
+
+    .pd-body {
+        padding: 12px;
+        min-width: 0;
+    }
+
+    .pd-flow-list,
+    .pd-action-list,
+    .pd-score-list {
+        display: grid;
+        gap: 7px;
+        min-width: 0;
+    }
+
+    .pd-flow-row,
+    .pd-action-row,
+    .pd-score-row {
+        --pd-row-accent: var(--pd-brand);
+        min-width: 0;
+        border: 1px solid color-mix(in srgb, var(--pd-row-accent) 14%, var(--pd-line));
+        border-radius: 7px;
+        background: color-mix(in srgb, var(--pd-row-accent) 4%, var(--pd-card));
+        padding: 9px 10px;
+    }
+
+    .pd-flow-row.blue,
+    .pd-action-row.blue { --pd-row-accent: var(--pd-blue); }
+    .pd-flow-row.green,
+    .pd-action-row.green { --pd-row-accent: var(--pd-green); }
+    .pd-flow-row.amber,
+    .pd-action-row.amber { --pd-row-accent: var(--pd-amber); }
+    .pd-flow-row.red,
+    .pd-action-row.red { --pd-row-accent: var(--pd-red); }
+    .pd-flow-row.purple,
+    .pd-action-row.purple { --pd-row-accent: var(--pd-purple); }
+
+    .pd-flow-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 9px;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .pd-flow-row span,
+    .pd-action-row span,
+    .pd-score-row span {
+        color: var(--pd-text);
+        font-size: 12px;
+        line-height: 1.2;
+        font-weight: 560;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-flow-row strong,
+    .pd-action-row strong,
+    .pd-score-row strong {
+        color: var(--pd-text);
+        font-size: 12px;
+        line-height: 1.2;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+    .pd-progress {
+        grid-column: 1 / -1;
+        display: block;
+        width: 100%;
+        height: 5px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--pd-row-accent, var(--pd-brand)) 12%, var(--pd-softer));
+    }
+
+    .pd-progress b {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--pd-row-accent, var(--pd-brand));
+    }
+
+    .pd-action-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        align-items: center;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .pd-score-row {
+        display: grid;
+        gap: 7px;
+    }
+
+    .pd-score-row > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .pd-insights {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .pd-info-card {
+        border: 1px solid var(--pd-line);
+        border-radius: 8px;
+        background: var(--pd-card);
+        box-shadow: var(--pd-shadow);
+        padding: 12px;
+        min-width: 0;
+        display: grid;
+        gap: 8px;
+        border-top: 3px solid color-mix(in srgb, var(--pd-brand) 70%, var(--pd-line));
+    }
+
+    .pd-info-card strong {
+        color: var(--pd-text);
+        font-size: 13px;
+        line-height: 1.25;
+        font-weight: 620;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-info-card p {
+        margin: 0;
+        color: var(--pd-muted);
+        font-size: 11.5px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-table-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .pd-table-wrap {
+        width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    .pd-table-wrap::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .pd-table-wrap::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, var(--pd-text) 24%, transparent);
+        border-radius: 999px;
+    }
+
+    .pd-table {
+        width: 100%;
+        min-width: 0;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .pd-table th,
+    .pd-table td {
+        border-bottom: 1px solid var(--pd-line);
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+        color: var(--pd-text);
+        font-size: 11.5px;
+        line-height: 1.35;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-table th {
+        background: var(--pd-soft);
+        color: var(--pd-muted);
+        font-size: 9.5px;
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .pd-table tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .pd-table td strong {
+        display: block;
+        color: var(--pd-text);
+        font-size: 11.8px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-table td small {
+        display: block;
+        margin-top: 2px;
+        color: var(--pd-muted);
+        font-size: 10.5px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-status {
+        display: inline-flex;
+        max-width: 100%;
+        min-height: 22px;
+        align-items: center;
+        border: 1px solid var(--pd-line);
+        border-radius: 999px;
+        background: var(--pd-soft);
+        color: var(--pd-text);
+        padding: 4px 7px;
+        font-size: 10.5px;
+        line-height: 1.1;
+        font-weight: 520;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .pd-status.green {
+        color: var(--pd-green);
+        border-color: color-mix(in srgb, var(--pd-green) 26%, var(--pd-line));
+        background: color-mix(in srgb, var(--pd-green) 8%, var(--pd-card));
+    }
+
+    .pd-status.amber,
+    .pd-status.yellow,
+    .pd-status.orange {
+        color: var(--pd-amber);
+        border-color: color-mix(in srgb, var(--pd-amber) 26%, var(--pd-line));
+        background: color-mix(in srgb, var(--pd-amber) 8%, var(--pd-card));
+    }
+
+    .pd-status.red {
+        color: var(--pd-red);
+        border-color: color-mix(in srgb, var(--pd-red) 24%, var(--pd-line));
+        background: color-mix(in srgb, var(--pd-red) 7%, var(--pd-card));
+    }
+
+    .pd-status.blue {
+        color: var(--pd-blue);
+        border-color: color-mix(in srgb, var(--pd-blue) 24%, var(--pd-line));
+        background: color-mix(in srgb, var(--pd-blue) 7%, var(--pd-card));
+    }
+
+    .pd-empty {
+        border: 1px dashed var(--pd-line);
+        border-radius: 8px;
+        background: var(--pd-soft);
+        padding: 16px 12px;
+        text-align: center;
+        color: var(--pd-muted);
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .pd-empty strong {
+        display: block;
+        color: var(--pd-text);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .pd-refresh-icon {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border: 2px solid currentColor;
+        border-left-color: transparent;
+        border-radius: 50%;
+        margin-right: 5px;
+        vertical-align: -1px;
+    }
+
+    .pd-page.is-refreshing .pd-refresh-icon {
+        animation: pdSpin .75s linear infinite;
+    }
+
+    @keyframes pdSpin {
+        to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 1180px) {
+        .pd-kpis {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .pd-pie-layout {
+            grid-template-columns: 144px minmax(0, 1fr);
+        }
+
+        .pd-pie {
+            width: 144px;
+            height: 144px;
+        }
+    }
+
+    @media (max-width: 980px) {
+        .pd-head,
+        .pd-analytics,
+        .pd-split,
+        .pd-insights,
+        .pd-table-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .pd-toolbar {
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .pd-kpis {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 640px) {
+        .pd-page {
+            gap: 10px;
+        }
+
+        .pd-title p {
+            display: none;
+        }
+
+        .pd-summary-strip {
+            grid-template-columns: 1fr;
+        }
+
+        .pd-toolbar {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            width: 100%;
+        }
+
+        .pd-filter {
+            min-width: 0;
+        }
+
+        .pd-toolbar .proc-secondary-btn,
+        .pd-toolbar .proc-primary-btn {
+            width: 100%;
+            min-height: 31px;
+            padding: 6px 8px;
+            font-size: 11px;
+        }
+
+        .pd-kpis {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px;
+        }
+
+        .pd-kpi {
+            min-height: 78px;
+            padding: 9px 10px;
+        }
+
+        .pd-kpi strong {
+            font-size: 18px;
+        }
+
+        .pd-pie-layout {
+            grid-template-columns: 1fr;
+            justify-items: center;
+            padding: 12px;
+        }
+
+        .pd-legend {
+            width: 100%;
+        }
+
+        .pd-card-head {
+            grid-template-columns: 1fr;
+            padding: 10px;
+        }
+
+        .pd-body {
+            padding: 10px;
+        }
+
+        .pd-table th,
+        .pd-table td {
+            padding: 7px 8px;
+            font-size: 10.8px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .pd-kpis {
+            grid-template-columns: 1fr;
+        }
+
+        .pd-toolbar {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div id="procDashboardRoot" class="pd-page" data-proc-dashboard-loaded="1">
+    <section class="pd-head">
+        <div class="pd-title">
+            <span class="pd-eyebrow">Procurement Analytics</span>
+            <h2>Procurement Dashboard</h2>
+            <p>1 item needs attention: Finance approvals pending.</p>
+        </div>
+        <div class="pd-toolbar">
+            <label class="pd-filter">
+                <span>From</span>
+                <input type="date" id="procDashDateFrom" value="">
+            </label>
+            <label class="pd-filter">
+                <span>To</span>
+                <input type="date" id="procDashDateTo" value="">
+            </label>
+            <button class="proc-secondary-btn" type="button" id="procDashApplyFilter">Apply</button>
+            <button class="proc-primary-btn" type="button" id="procDashRefresh" title="Refresh dashboard"><span class="pd-refresh-icon" aria-hidden="true"></span>Refresh</button>
+        </div>
+    </section>
+
+    <section class="pd-summary-strip" aria-label="Dashboard summary">
+        <div class="pd-mini"><span>Last Updated</span><strong id="procDashGeneratedAt">2026-06-23 23:48:18</strong></div>
+        <div class="pd-mini"><span>Active Vendors</span><strong>1</strong></div>
+        <div class="pd-mini"><span>PO Conversion</span><strong>100.0%</strong></div>
+    </section>
+
+    <section class="pd-kpis" aria-label="Procurement KPIs">
+                    <button class="pd-kpi amber" type="button" data-proc-go-page="incoming-requests">
+                <span>Incoming</span>
+                <strong>0</strong>
+                <em>Inventory requests</em>
+            </button>
+                    <button class="pd-kpi blue" type="button" data-proc-go-page="sourcing">
+                <span>Open Sourcing</span>
+                <strong>0</strong>
+                <em>0 overdue</em>
+            </button>
+                    <button class="pd-kpi blue" type="button" data-proc-go-page="rfq">
+                <span>RFQs</span>
+                <strong>1</strong>
+                <em>0 waiting quotes</em>
+            </button>
+                    <button class="pd-kpi purple" type="button" data-proc-go-page="quotations">
+                <span>Quotations</span>
+                <strong>1</strong>
+                <em>₹55,000.00</em>
+            </button>
+                    <button class="pd-kpi amber" type="button" data-proc-go-page="finance-handoff">
+                <span>Finance Pending</span>
+                <strong>1</strong>
+                <em>₹55,000.00</em>
+            </button>
+                    <button class="pd-kpi green" type="button" data-proc-go-page="purchase-orders">
+                <span>POs</span>
+                <strong>1</strong>
+                <em>₹55,000.00</em>
+            </button>
+                    <button class="pd-kpi green" type="button" data-proc-go-page="purchase-orders">
+                <span>Email Issues</span>
+                <strong>0</strong>
+                <em>0 failed</em>
+            </button>
+                    <button class="pd-kpi amber" type="button" data-proc-go-page="purchase-returns">
+                <span>Returns</span>
+                <strong>2</strong>
+                <em>1 incoming PRNs</em>
+            </button>
+            </section>
+
+    <section class="pd-analytics" aria-label="Procurement pie charts">
+        <article class="pd-card">
+            <header class="pd-card-head">
+                <div>
+                    <div class="pd-card-title">Finance Handoff Status</div>
+                    <div class="pd-card-subtitle">Pending, approved, and rejected finance decisions.</div>
+                </div>
+                <button class="proc-secondary-btn" type="button" data-proc-go-page="finance-handoff">Finance</button>
+            </header>
+            <div class="pd-pie-layout" style="--c1:var(--pd-amber);--c2:var(--pd-green);--c3:var(--pd-red);">
+                <div class="pd-pie " style="--d1:360.00deg;--d2:360.00deg;">
+                    <span><strong>1</strong><em>Total</em></span>
+                </div>
+                <div class="pd-legend">
+                                            <div class="pd-legend-row">
+                            <i class="pd-dot is-1"></i>
+                            <span>Pending <small>100.0%</small></span>
+                            <strong>1</strong>
+                        </div>
+                                            <div class="pd-legend-row">
+                            <i class="pd-dot is-2"></i>
+                            <span>Approved <small>0.0%</small></span>
+                            <strong>0</strong>
+                        </div>
+                                            <div class="pd-legend-row">
+                            <i class="pd-dot is-3"></i>
+                            <span>Rejected <small>0.0%</small></span>
+                            <strong>0</strong>
+                        </div>
+                                    </div>
+            </div>
+        </article>
+
+        <article class="pd-card">
+            <header class="pd-card-head">
+                <div>
+                    <div class="pd-card-title">Vendor Email Status</div>
+                    <div class="pd-card-subtitle">Sent, pending, and failed PO email outcomes.</div>
+                </div>
+                <button class="proc-secondary-btn" type="button" data-proc-go-page="purchase-orders">POs</button>
+            </header>
+            <div class="pd-pie-layout" style="--c1:var(--pd-green);--c2:var(--pd-amber);--c3:var(--pd-red);">
+                <div class="pd-pie " style="--d1:360.00deg;--d2:360.00deg;">
+                    <span><strong>1</strong><em>Total</em></span>
+                </div>
+                <div class="pd-legend">
+                                            <div class="pd-legend-row">
+                            <i class="pd-dot is-1"></i>
+                            <span>Sent <small>100.0%</small></span>
+                            <strong>1</strong>
+                        </div>
+                                            <div class="pd-legend-row">
+                            <i class="pd-dot is-2"></i>
+                            <span>Pending <small>0.0%</small></span>
+                            <strong>0</strong>
+                        </div>
+                                            <div class="pd-legend-row">
+                            <i class="pd-dot is-3"></i>
+                            <span>Failed <small>0.0%</small></span>
+                            <strong>0</strong>
+                        </div>
+                                    </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="pd-split">
+        <article class="pd-card">
+            <header class="pd-card-head">
+                <div>
+                    <div class="pd-card-title">Procurement Pipeline</div>
+                    <div class="pd-card-subtitle">Current flow distribution by stage.</div>
+                </div>
+                <button class="proc-secondary-btn" type="button" data-proc-go-page="sourcing">Workspace</button>
+            </header>
+            <div class="pd-body">
+                                    <div class="pd-flow-list">
+                                                                                <button type="button" class="pd-flow-row amber" data-proc-go-page="incoming-requests">
+                                <span>Incoming Requests</span>
+                                <strong>0 · 0.0%</strong>
+                                <i class="pd-progress"><b style="width:0.0%"></b></i>
+                            </button>
+                                                                                <button type="button" class="pd-flow-row blue" data-proc-go-page="sourcing">
+                                <span>Open Sourcing</span>
+                                <strong>0 · 0.0%</strong>
+                                <i class="pd-progress"><b style="width:0.0%"></b></i>
+                            </button>
+                                                                                <button type="button" class="pd-flow-row blue" data-proc-go-page="rfq">
+                                <span>RFQs Sent</span>
+                                <strong>1 · 16.7%</strong>
+                                <i class="pd-progress"><b style="width:16.7%"></b></i>
+                            </button>
+                                                                                <button type="button" class="pd-flow-row purple" data-proc-go-page="quotations">
+                                <span>Quotations</span>
+                                <strong>1 · 16.7%</strong>
+                                <i class="pd-progress"><b style="width:16.7%"></b></i>
+                            </button>
+                                                                                <button type="button" class="pd-flow-row amber" data-proc-go-page="finance-handoff">
+                                <span>Finance Handoffs</span>
+                                <strong>1 · 16.7%</strong>
+                                <i class="pd-progress"><b style="width:16.7%"></b></i>
+                            </button>
+                                                                                <button type="button" class="pd-flow-row green" data-proc-go-page="purchase-orders">
+                                <span>Purchase Orders</span>
+                                <strong>1 · 16.7%</strong>
+                                <i class="pd-progress"><b style="width:16.7%"></b></i>
+                            </button>
+                                                                                <button type="button" class="pd-flow-row red" data-proc-go-page="purchase-returns">
+                                <span>Returns</span>
+                                <strong>2 · 33.3%</strong>
+                                <i class="pd-progress"><b style="width:33.3%"></b></i>
+                            </button>
+                                            </div>
+                            </div>
+        </article>
+
+        <article class="pd-card">
+            <header class="pd-card-head">
+                <div>
+                    <div class="pd-card-title">Action Required</div>
+                    <div class="pd-card-subtitle">Items blocking the next step.</div>
+                </div>
+            </header>
+            <div class="pd-body">
+                                    <div class="pd-action-list">
+                                                    <button type="button" class="pd-action-row amber" data-proc-go-page="finance-handoff">
+                                <span>Finance approvals pending</span>
+                                <strong>1</strong>
+                            </button>
+                                                    <button type="button" class="pd-action-row amber" data-proc-go-page="purchase-returns">
+                                <span>Inventory PRNs to review</span>
+                                <strong>1</strong>
+                            </button>
+                                            </div>
+                            </div>
+        </article>
+    </section>
+
+    <section class="pd-insights">
+        <article class="pd-info-card">
+            <span class="pd-info-label">Vendor Performance</span>
+            <strong>1 vendors · 0.0/5 avg rating</strong>
+            <p>0 compliant · 0 high risk · response rate 100.0%</p>
+        </article>
+        <article class="pd-info-card">
+            <span class="pd-info-label">Best Quotation</span>
+                            <strong>ShivaTech · ₹55,000.00</strong>
+                <p>VQ-20260623-050051-200 · Score 67.0 · 5 delivery days</p>
+                    </article>
+    </section>
+
+    <section class="pd-card">
+        <header class="pd-card-head">
+            <div>
+                <div class="pd-card-title">Performance Scorecard</div>
+                <div class="pd-card-subtitle">Operational rates from RFQ response to vendor compliance.</div>
+            </div>
+        </header>
+        <div class="pd-body pd-score-list">
+                            <div class="pd-score-row">
+                    <div><span>RFQ Response</span><strong>100.0%</strong></div>
+                    <i class="pd-progress"><b style="width:100.0%"></b></i>
+                </div>
+                            <div class="pd-score-row">
+                    <div><span>Quote Selection</span><strong>100.0%</strong></div>
+                    <i class="pd-progress"><b style="width:100.0%"></b></i>
+                </div>
+                            <div class="pd-score-row">
+                    <div><span>Finance Approval</span><strong>0.0%</strong></div>
+                    <i class="pd-progress"><b style="width:0.0%"></b></i>
+                </div>
+                            <div class="pd-score-row">
+                    <div><span>PO Completion</span><strong>100.0%</strong></div>
+                    <i class="pd-progress"><b style="width:100.0%"></b></i>
+                </div>
+                            <div class="pd-score-row">
+                    <div><span>Vendor Compliance</span><strong>0.0%</strong></div>
+                    <i class="pd-progress"><b style="width:0.0%"></b></i>
+                </div>
+                    </div>
+    </section>
+
+    <section class="pd-table-grid">
+        <article class="pd-card">
+            <header class="pd-card-head"><div><div class="pd-card-title">Latest Purchase Orders</div><div class="pd-card-subtitle">Recently generated POs.</div></div><button class="proc-secondary-btn" type="button" data-proc-go-page="purchase-orders">View All</button></header>
+                            <div class="pd-table-wrap"><table class="pd-table"><thead><tr><th>PO</th><th>Vendor</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+                                            <tr>
+                            <td><strong>PO-20260623-052019-983</strong><small>REQ-INV-PR-20260623150436</small></td>
+                            <td>ShivaTech</td>
+                            <td>₹55,000.00</td>
+                            <td><span class="pd-status green">Sent</span></td>
+                        </tr>
+                                    </tbody></table></div>
+                    </article>
+
+        <article class="pd-card">
+            <header class="pd-card-head"><div><div class="pd-card-title">Latest Quotations</div><div class="pd-card-subtitle">Recent vendor quote submissions.</div></div><button class="proc-secondary-btn" type="button" data-proc-go-page="quotations">View All</button></header>
+                            <div class="pd-table-wrap"><table class="pd-table"><thead><tr><th>Quote</th><th>Vendor</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+                                            <tr>
+                            <td><strong>VQ-20260623-050051-200</strong><small>REQ-INV-PR-20260623150436</small></td>
+                            <td>ShivaTech</td>
+                            <td>₹55,000.00</td>
+                            <td><span class="pd-status green">Selected</span></td>
+                        </tr>
+                                    </tbody></table></div>
+                    </article>
+
+        <article class="pd-card">
+            <header class="pd-card-head"><div><div class="pd-card-title">Pending Finance Handoffs</div><div class="pd-card-subtitle">Quotations waiting on finance.</div></div><button class="proc-secondary-btn" type="button" data-proc-go-page="finance-handoff">Finance</button></header>
+                            <div class="pd-table-wrap"><table class="pd-table"><thead><tr><th>Request</th><th>Vendor</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+                                            <tr>
+                            <td><strong>REQ-INV-PR-20260623150436</strong><small>REQ-INV-PR-20260623150436</small></td>
+                            <td>ShivaTech</td>
+                            <td>₹55,000.00</td>
+                            <td><span class="pd-status amber">Pending</span></td>
+                        </tr>
+                                    </tbody></table></div>
+                    </article>
+
+        <article class="pd-card">
+            <header class="pd-card-head"><div><div class="pd-card-title">Inventory Sync Pending</div><div class="pd-card-subtitle">POs waiting for inventory update.</div></div><button class="proc-secondary-btn" type="button" data-proc-go-page="purchase-orders">POs</button></header>
+                            <div class="pd-body"><div class="pd-empty"><strong>All POs synced</strong><span>Purchase orders pending inventory sync appear here.</span></div></div>
+                    </article>
+    </section>
+
+    <section class="pd-card">
+        <header class="pd-card-head">
+            <div>
+                <div class="pd-card-title">Recent Workflow Audit</div>
+                <div class="pd-card-subtitle">Latest procurement activity log events.</div>
+            </div>
+        </header>
+        <div class="pd-body">
+                            <div class="pd-empty"><strong>No activity yet</strong><span>Workflow events appear here automatically.</span></div>
+                    </div>
+    </section>
+</div>
+
+<script>
+(function () {
+    function syncDashUrl() {
+        var from = document.getElementById('procDashDateFrom');
+        var to = document.getElementById('procDashDateTo');
+        var params;
+
+        try {
+            params = new URLSearchParams(window.location.search || '');
+        } catch (e) {
+            return;
+        }
+
+        if (from && from.value) {
+            params.set('date_from', from.value);
+        } else {
+            params.delete('date_from');
+        }
+
+        if (to && to.value) {
+            params.set('date_to', to.value);
+        } else {
+            params.delete('date_to');
+        }
+
+        var qs = params.toString();
+        window.history.replaceState({}, '', window.location.pathname + (qs ? ('?' + qs) : ''));
+    }
+
+    function setDashRefreshing(on) {
+        var root = document.getElementById('procDashboardRoot');
+        var btn = document.getElementById('procDashRefresh');
+        if (root) root.classList.toggle('is-refreshing', !!on);
+        if (btn) btn.disabled = !!on;
+    }
+
+    function refreshDashboard() {
+        syncDashUrl();
+        setDashRefreshing(true);
+
+        if (typeof window.procRefreshCurrentPage === 'function') {
+            window.procRefreshCurrentPage()
+                .catch(function () {})
+                .finally(function () {
+                    setDashRefreshing(false);
+                });
+            return;
+        }
+
+        setDashRefreshing(false);
+    }
+
+    var applyBtn = document.getElementById('procDashApplyFilter');
+    var refreshBtn = document.getElementById('procDashRefresh');
+    if (applyBtn) applyBtn.addEventListener('click', refreshDashboard);
+    if (refreshBtn) refreshBtn.addEventListener('click', refreshDashboard);
+
+    window.procInitDashboard = refreshDashboard;
+})();
+</script>

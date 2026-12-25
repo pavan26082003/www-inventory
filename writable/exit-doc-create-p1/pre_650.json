@@ -1,0 +1,25 @@
+{
+    "case": {
+        "id": "650",
+        "brand_id": "1",
+        "status": "offboarding_active",
+        "version_no": "7",
+        "updated_at": "2026-08-11 01:34:31"
+    },
+    "docs": 0,
+    "timeline": 28,
+    "checklist": 8,
+    "ready": false,
+    "gates": {
+        "decision_approved": "PASS",
+        "effective_date": "PASS",
+        "mandatory_tasks": "PASS",
+        "knowledge_transfer": "FAIL",
+        "settlement": "PASS",
+        "assets": "PASS",
+        "attendance_leave": "PASS",
+        "documents": "FAIL",
+        "acknowledgements": "PASS",
+        "employee_handoff": "PASS"
+    }
+}

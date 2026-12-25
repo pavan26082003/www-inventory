@@ -1,0 +1,12 @@
+<?php
+require_once __DIR__ . '/config/auth.php';
+startAttendanceSession();
+if (empty($_SESSION['admin_id']) || ($_SESSION['admin_role'] ?? '') !== 'owner') { header('Location: index.php'); exit; }
+?>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dashboard — Attendance System</title><link rel="stylesheet" href="assets/css/style.css"></head>
+<body><div class="app-shell"><header class="topbar"><div><div class="eyebrow">ADMIN</div><h1>Attendance Dashboard</h1></div><div class="topbar-actions"><a class="btn btn-light" href="index.php">Kiosk</a><button id="logoutBtn" class="btn btn-danger">Logout</button></div></header>
+<main class="dashboard-grid"><section class="stat-card"><span>Total employees</span><strong id="totalEmployees">—</strong></section><section class="stat-card"><span>Face registered</span><strong id="faceRegistered">—</strong></section><section class="stat-card"><span>Today events</span><strong id="todayEvents">—</strong></section><section class="stat-card"><span>Recognition logs</span><strong id="recognitionLogs">—</strong></section>
+<section class="card full"><div class="card-head"><div><h2>Attendance Events</h2><p class="muted">Use the same filter names that will become the external API contract.</p></div></div><div class="filter-bar"><input id="filterEmployee" placeholder="Employee ID"><input id="filterBrand" placeholder="Brand ID"><input id="filterBranch" placeholder="Branch ID"><input id="filterType" placeholder="check_in / check_out"><input id="filterLocation" placeholder="Location"><button id="applyFilter" class="btn btn-primary">Apply</button></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Brand</th><th>Branch</th><th>Date/Time</th><th>Event</th><th>Confidence</th><th>Lat</th><th>Lng</th><th>Location</th></tr></thead><tbody id="dashboardBody"><tr><td colspan="9" class="empty-cell">Loading...</td></tr></tbody></table></div></section>
+<section class="card full"><div class="card-head"><div><h2>Recognition Logs</h2><p class="muted">Face comparison history.</p></div></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Time</th><th>Similarity</th><th>Match</th><th>Mode</th></tr></thead><tbody id="recognitionBody"><tr><td colspan="5" class="empty-cell">Loading...</td></tr></tbody></table></div></section>
+</main></div><script src="assets/js/dashboard.js"></script></body></html>

@@ -1,0 +1,29 @@
+{
+    "prefix": "HRCASE-REAL-UAT-20260808-",
+    "counts": {
+        "PASS": 1,
+        "FAIL": 1,
+        "scenario": []
+    },
+    "type_coverage": [],
+    "outcome_coverage": [],
+    "defects": [],
+    "cleanup": {
+        "cases": 0,
+        "exits": 0,
+        "requests": 0,
+        "users": 0
+    },
+    "results": [
+        {
+            "name": "FATAL",
+            "ok": false,
+            "detail": "Unable to create fixture user: Data truncated for column 'user_type' at row 1 @ C:\\Program Files\\Ampps\\www\\tests\\hr_cases\\run_hr_cases_real_scenario_uat.php:122"
+        },
+        {
+            "name": "CLEANUP_ZERO",
+            "ok": true,
+            "detail": "cases=0 exits=0 req=0 users=0"
+        }
+    ]
+}

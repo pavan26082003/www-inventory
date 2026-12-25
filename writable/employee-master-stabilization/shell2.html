@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>HRMS Admin</title>
+
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!--
+        THEME FLASH PREVENTION
+        Runs synchronously before anything renders so the page never
+        flashes the wrong colour scheme. Sets data-theme on <html>
+        only — the JS shell sets it on <body> after DOMContentLoaded.
+        The <body> tag below does NOT hard-code data-theme from PHP
+        so it never conflicts with the user's saved preference.
+    -->
+  <script>
+    (function() {
+      try {
+        var m = localStorage.getItem('hrms_theme_mode');
+        m = (m === 'dark') ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', m);
+        document.documentElement.setAttribute('data-ems-theme', m);
+        document.documentElement.classList.toggle('dark', m === 'dark');
+        document.documentElement.classList.toggle('ems-theme-dark', m === 'dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    #hrmsThemeToggle {
+      height: 46px;
+      padding: 0 14px 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid rgba(15, 35, 29, .12);
+      border-radius: 999px;
+      background: #ffffff;
+      color: #071812;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, box-shadow .2s, transform .18s;
+    }
+
+    #hrmsThemeToggle:hover {
+      background: #edf7f1;
+      border-color: rgba(15, 35, 29, .20);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px rgba(15, 35, 29, .10);
+    }
+
+    #hrmsThemeToggle [data-theme-icon] {
+      width: 28px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      background: #dff4eb;
+      color: #00966c;
+      flex-shrink: 0;
+      transition: transform .35s;
+    }
+
+    #hrmsThemeToggle [data-theme-icon] svg,
+    #hrmsThemeToggle [data-theme-icon] i svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2.4;
+      display: block;
+    }
+
+    #hrmsThemeToggle.ems-icon-spin [data-theme-icon] {
+      transform: rotate(360deg);
+    }
+
+    body[data-theme="dark"] #hrmsThemeToggle {
+      background: #0d1a16;
+      border-color: rgba(237, 253, 245, .12);
+      color: #ffffff;
+    }
+
+    body[data-theme="dark"] #hrmsThemeToggle:hover {
+      background: #16352b;
+      border-color: rgba(237, 253, 245, .20);
+    }
+
+    body[data-theme="dark"] #hrmsThemeToggle [data-theme-icon] {
+      background: rgba(0, 200, 150, .15);
+      color: #00c896;
+    }
+
+
+    /* HRMS Premium Account Dropdown + Employee Quick Card */
+    .hrms-account-menu,
+    .hrms-employee-popover {
+      position: fixed;
+      z-index: 2400;
+      width: min(360px, calc(100vw - 24px));
+      border: 1px solid var(--ems-border-card);
+      border-radius: 20px;
+      background: var(--ems-surface);
+      box-shadow: var(--ems-shadow-card-hover);
+      color: var(--ems-text);
+      overflow: hidden;
+      transform-origin: top right;
+    }
+
+    .hrms-account-menu[hidden],
+    .hrms-employee-popover[hidden] {
+      display: none !important;
+    }
+
+    .hrms-account-menu.is-open,
+    .hrms-employee-popover.is-open {
+      animation: hrmsPopoverIn 0.16s ease both;
+    }
+
+    @keyframes hrmsPopoverIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.985);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .hm-account-panel,
+    .hm-quick-card {
+      padding: 14px;
+    }
+
+    .hm-account-head,
+    .hm-quick-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 12% 15%, color-mix(in srgb, var(--ems-primary) 16%, transparent), transparent 42%),
+        linear-gradient(135deg, color-mix(in srgb, var(--ems-primary) 10%, var(--ems-surface)), var(--ems-surface-soft));
+      border: 1px solid var(--ems-border-light);
+    }
+
+    .hm-account-avatar,
+    .hm-quick-avatar {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--ems-surface);
+      background: var(--ems-primary-gradient);
+      font-size: 18px;
+      font-weight: 600;
+      box-shadow: 0 14px 28px color-mix(in srgb, var(--ems-primary) 20%, transparent);
+    }
+
+    .hm-quick-avatar {
+      width: 72px;
+      height: 88px;
+      flex-basis: 72px;
+      border-radius: 18px;
+      font-size: 21px;
+    }
+
+    .hm-account-avatar img,
+    .hm-quick-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hm-account-id,
+    .hm-quick-id {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hm-account-id strong,
+    .hm-quick-id strong {
+      display: block;
+      color: var(--ems-text-deep);
+      font-size: 15px;
+      line-height: 1.15;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hm-quick-id strong {
+      font-size: 17px;
+    }
+
+    .hm-account-id span,
+    .hm-quick-id span {
+      display: block;
+      margin-top: 5px;
+      color: var(--ems-muted);
+      font-size: 12px;
+      font-weight: 550;
+      line-height: 1.35;
+    }
+
+    .hm-menu-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--ems-border-light);
+    }
+
+    .hm-menu-item,
+    .hm-quick-action {
+      width: 100%;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--ems-text-soft);
+      text-align: left;
+      font-size: 13px;
+      font-weight: 560;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+
+    .hm-menu-item:hover,
+    .hm-quick-action:hover {
+      background: var(--ems-control-hover-bg);
+      color: var(--ems-primary);
+      transform: translateX(2px);
+    }
+
+    .hm-menu-item svg,
+    .hm-quick-action svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      stroke-width: 2.1;
+      color: var(--ems-primary);
+    }
+
+    .hm-menu-grid,
+    .hm-quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hm-quick-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hm-quick-action {
+      min-height: 58px;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--ems-surface-soft);
+      border: 1px solid var(--ems-border-light);
+    }
+
+    .hm-quick-action span {
+      display: block;
+      line-height: 1.2;
+    }
+
+    .hm-quick-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .hm-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ems-primary) 9%, var(--ems-surface));
+      border: 1px solid var(--ems-border-light);
+      color: var(--ems-text-soft);
+      font-size: 11.5px;
+      font-weight: 550;
+      max-width: 100%;
+    }
+
+    .hm-chip.is-green {
+      background: color-mix(in srgb, var(--ems-green) 12%, var(--ems-surface));
+      color: var(--ems-green);
+    }
+
+    .hm-chip.is-blue {
+      background: color-mix(in srgb, var(--ems-blue) 12%, var(--ems-surface));
+      color: var(--ems-blue);
+    }
+
+    .hm-chip.is-orange {
+      background: color-mix(in srgb, var(--ems-orange) 14%, var(--ems-surface));
+      color: var(--ems-orange);
+    }
+
+    .hm-chip.is-purple {
+      background: color-mix(in srgb, var(--ems-purple) 14%, var(--ems-surface));
+      color: var(--ems-purple);
+    }
+
+    .hm-quick-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--ems-control-bg);
+      border: 1px solid var(--ems-border-light);
+      color: var(--ems-muted);
+      font-size: 12px;
+      font-weight: 550;
+      line-height: 1.45;
+    }
+
+    .hrms-popover-state {
+      padding: 18px;
+      color: var(--ems-muted);
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    .hrms-popover-state[data-state="error"] {
+      color: var(--ems-red);
+    }
+
+    @media (max-width: 640px) {
+
+      .hrms-account-menu,
+      .hrms-employee-popover {
+        left: 12px !important;
+        right: 12px !important;
+        bottom: 12px !important;
+        top: auto !important;
+        width: auto !important;
+        transform-origin: bottom center;
+        border-radius: 22px;
+      }
+
+      .hm-menu-grid,
+      .hm-quick-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Premium navbar theme switch - icon only */
+    .hrms-theme-switch {
+      width: 88px !important;
+      min-width: 88px !important;
+      height: 50px !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 999px !important;
+      border: 1px solid var(--ems-border-control) !important;
+      background: var(--ems-surface) !important;
+      color: var(--ems-text-deep) !important;
+      box-shadow: var(--ems-shadow-card);
+      overflow: hidden;
+      transition: background .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+    }
+
+    .hrms-theme-switch:hover {
+      background: var(--ems-control-hover-bg) !important;
+      border-color: var(--ems-border-control-hover) !important;
+      transform: translateY(-1px);
+      box-shadow: var(--ems-shadow-card-hover);
+    }
+
+    .hrms-theme-track {
+      position: relative;
+      width: 74px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ems-primary) 9%, var(--ems-surface));
+      flex: 0 0 auto;
+      transition: background .28s ease, box-shadow .28s ease;
+    }
+
+    .hrms-theme-option {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      color: color-mix(in srgb, var(--ems-text-muted) 68%, transparent);
+      z-index: 1;
+      transition: color .26s ease, transform .26s ease, opacity .26s ease;
+    }
+
+    .hrms-theme-option svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.35;
+    }
+
+    .hrms-theme-thumb {
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      width: 28px !important;
+      height: 28px !important;
+      display: grid !important;
+      place-items: center;
+      border-radius: 999px !important;
+      background: var(--ems-primary-gradient) !important;
+      color: #fff !important;
+      box-shadow: 0 10px 18px color-mix(in srgb, var(--ems-primary) 28%, transparent);
+      transition: transform .34s cubic-bezier(.2, .85, .25, 1), background .26s ease, color .26s ease, box-shadow .26s ease;
+      z-index: 2;
+    }
+
+    .hrms-theme-thumb svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2.5;
+    }
+
+    .hrms-theme-copy {
+      display: none !important;
+    }
+
+    body[data-theme="dark"] .hrms-theme-switch {
+      background: var(--ems-surface) !important;
+    }
+
+    body[data-theme="dark"] .hrms-theme-switch .hrms-theme-track {
+      background: #101817;
+    }
+
+    body[data-theme="dark"] .hrms-theme-switch .hrms-theme-thumb {
+      transform: translateX(32px);
+      background: #1555ff !important;
+      box-shadow: 0 12px 22px rgba(21, 85, 255, .32);
+    }
+
+    body[data-theme="dark"] .hrms-theme-switch .hrms-theme-sun {
+      color: rgba(255, 255, 255, .36);
+    }
+
+    body[data-theme="dark"] .hrms-theme-switch .hrms-theme-moon {
+      color: rgba(255, 255, 255, .82);
+    }
+
+    .hrms-global-search {
+      position: relative;
+    }
+
+    .hrms-global-search input,
+    .language-pill:focus,
+    .notification:focus,
+    .admin-chip:focus {
+      outline: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .hrms-global-search:focus-within,
+    .language-pill[aria-expanded="true"],
+    .notification[aria-expanded="true"] {
+      background: var(--ems-surface) !important;
+      border-color: var(--ems-border-focus) !important;
+      box-shadow: var(--ems-shadow-focus) !important;
+    }
+
+    .hrms-language-menu,
+    .hrms-notification-menu,
+    .hrms-global-search-results {
+      position: fixed;
+      z-index: 2450;
+      width: min(390px, calc(100vw - 24px));
+      border: 1px solid var(--ems-border-card);
+      border-radius: 20px;
+      background: var(--ems-surface);
+      box-shadow: var(--ems-shadow-card-hover);
+      color: var(--ems-text);
+      overflow: hidden;
+      transform-origin: top center;
+    }
+
+    .hrms-language-menu[hidden],
+    .hrms-notification-menu[hidden],
+    .hrms-global-search-results[hidden] {
+      display: none !important;
+    }
+
+    .hrms-language-menu.is-open,
+    .hrms-notification-menu.is-open,
+    .hrms-global-search-results.is-open {
+      animation: hrmsPopoverIn .16s ease both;
+    }
+
+    .hrms-language-panel,
+    .hrms-notification-panel,
+    .hrms-search-panel {
+      padding: 12px;
+    }
+
+    .hrms-language-title,
+    .hrms-notification-title,
+    .hrms-search-title {
+      padding: 8px 10px 10px;
+      color: var(--ems-text-deep);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hrms-language-option,
+    .hrms-notification-item,
+    .hrms-search-result {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--ems-text-soft);
+      text-align: left;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+
+    .hrms-language-option:hover,
+    .hrms-notification-item:hover,
+    .hrms-search-result:hover {
+      background: var(--ems-control-hover-bg);
+      border-color: var(--ems-border-light);
+      transform: translateX(2px);
+    }
+
+    .hrms-language-option.is-active {
+      background: var(--ems-primary-soft);
+      color: var(--ems-primary);
+      border-color: color-mix(in srgb, var(--ems-primary) 22%, var(--ems-border-light));
+    }
+
+    .hrms-language-code,
+    .hrms-notification-icon,
+    .hrms-search-avatar {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--ems-primary-soft);
+      color: var(--ems-primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hrms-notification-icon.is-orange {
+      background: color-mix(in srgb, var(--ems-orange) 12%, var(--ems-surface));
+      color: var(--ems-orange);
+    }
+
+    .hrms-notification-icon.is-blue {
+      background: color-mix(in srgb, var(--ems-blue) 12%, var(--ems-surface));
+      color: var(--ems-blue);
+    }
+
+    .hrms-notification-icon.is-purple {
+      background: color-mix(in srgb, var(--ems-purple) 12%, var(--ems-surface));
+      color: var(--ems-purple);
+    }
+
+    .hrms-language-copy,
+    .hrms-notification-copy,
+    .hrms-search-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hrms-language-copy strong,
+    .hrms-notification-copy strong,
+    .hrms-search-copy strong {
+      display: block;
+      color: var(--ems-text-deep);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hrms-language-copy span,
+    .hrms-notification-copy span,
+    .hrms-search-copy span {
+      display: block;
+      margin-top: 3px;
+      color: var(--ems-muted);
+      font-size: 12px;
+      font-weight: 550;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hrms-notification-sections {
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .hrms-notification-sections::-webkit-scrollbar,
+    .hrms-search-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .hrms-notification-sections::-webkit-scrollbar-thumb,
+    .hrms-search-list::-webkit-scrollbar-thumb {
+      background: var(--ems-border-control-hover);
+      border-radius: 999px;
+    }
+
+    .hrms-notification-section {
+      padding: 4px 0 8px;
+    }
+
+    .hrms-notification-section+.hrms-notification-section {
+      border-top: 1px solid var(--ems-border-light);
+    }
+
+    .hrms-notification-section h4 {
+      margin: 0;
+      padding: 8px 10px;
+      color: var(--ems-muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .055em;
+    }
+
+    .hrms-notification-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--ems-primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .notification [data-hrms-notification-dot]:not([hidden]) {
+      display: block;
+      top: 8px;
+      right: 9px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid var(--ems-surface);
+    }
+
+    .hrms-search-panel {
+      padding: 10px;
+    }
+
+    .hrms-search-list {
+      max-height: 390px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .hrms-search-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+
+    .hrms-search-empty,
+    .hrms-notification-empty {
+      padding: 16px 12px;
+      color: var(--ems-muted);
+      font-size: 13px;
+      font-weight: 550;
+      text-align: center;
+    }
+  </style>
+
+  <!-- Main shell stylesheet (replace hrms.css with the new file) -->
+  <link rel="stylesheet" href="http://localhost/HRMS_Assets/css/hrms.css?v=1784871181">
+  <style>
+    /* Avatar image / initial helper — keep here, it's tiny & page-specific */
+    .admin-avatar {
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .admin-avatar img,
+    .admin-avatar-initial {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      border-radius: inherit;
+    }
+
+    .admin-avatar img {
+      object-fit: cover;
+    }
+
+    .hrms-user-profile-link {
+      cursor: pointer;
+      color: inherit;
+      font-weight: 900;
+      text-decoration: none;
+      border-bottom: 1px dashed transparent;
+      transition: color .18s ease, border-color .18s ease, transform .18s ease;
+    }
+
+    .hrms-user-profile-link:hover {
+      color: var(--ems-primary, #0f766e);
+      border-bottom-color: currentColor;
+    }
+
+    /* added this for user profile popup //start */
+    .hrms-profile-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: none;
+      padding: 22px;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(12px);
+    }
+
+    .hrms-profile-modal.is-open {
+      display: block;
+    }
+
+    .hrms-profile-backdrop {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hrms-profile-dialog {
+      position: relative;
+      z-index: 2;
+      width: min(1240px, 100%);
+      height: calc(100vh - 44px);
+      margin: 0 auto;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border-radius: 28px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 32px 100px rgba(15, 23, 42, 0.30);
+    }
+
+    .hrms-profile-head {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      background: linear-gradient(135deg, rgba(248, 250, 252, 0.96), rgba(255, 255, 255, 0.96));
+    }
+
+    .hrms-profile-person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hrms-profile-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #d9f99d, #2dd4bf);
+      color: #064e3b;
+      font-weight: 900;
+    }
+
+    .hrms-profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hrms-profile-title h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .hrms-profile-title p {
+      margin: 4px 0 0;
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hrms-profile-close {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.06);
+      color: #0f172a;
+    }
+
+    .hrms-profile-close:hover {
+      background: rgba(15, 23, 42, 0.12);
+    }
+
+    .hrms-profile-state {
+      margin: 22px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.05);
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .hrms-profile-state[data-state="error"] {
+      background: rgba(239, 68, 68, 0.10);
+      color: #991b1b;
+    }
+
+    .hrms-profile-body {
+      flex: 1;
+      overflow: auto;
+      padding: 22px;
+      background:
+        radial-gradient(circle at top left, rgba(16, 185, 129, 0.08), transparent 34%),
+        linear-gradient(180deg, #f8fafc, #ffffff);
+    }
+
+    .hrms-profile-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hrms-profile-hero-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 22px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(209, 250, 229, 0.96), rgba(255, 255, 255, 0.94));
+      border: 1px solid rgba(16, 185, 129, 0.16);
+    }
+
+    .hrms-profile-hero-main {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hrms-profile-big-avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 30px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #dcfce7, #14b8a6);
+      color: #064e3b;
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .hrms-profile-big-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hrms-profile-kicker {
+      margin: 0 0 6px;
+      color: #059669;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .hrms-profile-hero-card h2 {
+      margin: 0;
+      font-size: clamp(26px, 3vw, 38px);
+      color: #0f172a;
+    }
+
+    .hrms-profile-hero-sub {
+      margin: 8px 0 0;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hrms-profile-tags {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hrms-profile-tags span {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      color: #334155;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .hrms-profile-tags .is-success {
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+    }
+
+    .hrms-profile-dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(240px, .85fr) minmax(340px, 1.4fr) minmax(260px, .95fr);
+      gap: 18px;
+    }
+
+    .hrms-profile-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    .hrms-profile-card-wide {
+      grid-column: span 2;
+    }
+
+    .hrms-profile-card h3 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .hrms-profile-card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hrms-profile-card-head h3 {
+      margin: 0;
+    }
+
+    .hrms-profile-card-head span {
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .hrms-profile-row,
+    .hrms-profile-list-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 0;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    .hrms-profile-row:first-of-type {
+      border-top: 0;
+    }
+
+    .hrms-profile-row span,
+    .hrms-profile-list-item span {
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .hrms-profile-row strong,
+    .hrms-profile-list-item strong {
+      color: #0f172a;
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .hrms-profile-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(92px, 1fr));
+      gap: 12px;
+    }
+
+    .hrms-profile-stat {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .hrms-profile-stat strong {
+      display: block;
+      font-size: 22px;
+      color: #0f172a;
+    }
+
+    .hrms-profile-stat span {
+      display: block;
+      margin-top: 4px;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .hrms-profile-chart-title {
+      margin-top: 20px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hrms-profile-chart-title strong {
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    .hrms-profile-chart-title span {
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .hrms-profile-mini-chart {
+      height: 150px;
+      display: flex;
+      align-items: end;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 10px;
+    }
+
+    .hrms-profile-chart-bar {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .hrms-profile-chart-bar em {
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 900;
+      color: #0f766e;
+    }
+
+    .hrms-profile-chart-bar span {
+      display: block;
+      min-height: 8px;
+      border-radius: 12px 12px 4px 4px;
+      background: linear-gradient(180deg, #34d399, #0f766e);
+    }
+
+    .hrms-profile-chart-bar small {
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .hrms-profile-activity-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .hrms-profile-activity-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.035);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .hrms-profile-activity-item strong {
+      display: block;
+      font-size: 13px;
+      color: #0f172a;
+    }
+
+    .hrms-profile-activity-item span {
+      display: block;
+      margin-top: 3px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    .hrms-profile-activity-item time {
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 900;
+      color: #64748b;
+    }
+
+    @media (max-width: 1100px) {
+      .hrms-profile-dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hrms-profile-card-wide {
+        grid-column: span 2;
+      }
+
+      .hrms-profile-stat-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hrms-profile-modal {
+        padding: 0;
+      }
+
+      .hrms-profile-dialog {
+        height: 100vh;
+        border-radius: 0;
+      }
+
+      .hrms-profile-hero-card,
+      .hrms-profile-hero-main {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hrms-profile-dashboard-grid,
+      .hrms-profile-activity-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hrms-profile-card-wide {
+        grid-column: auto;
+      }
+
+      .hrms-profile-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+.hrms-datetime-pill {
+  min-width: 132px;
+  height: 54px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--ems-border-control);
+  border-radius: 18px;
+  background: var(--ems-surface);
+  color: var(--ems-text-deep);
+  box-shadow: var(--ems-shadow-card);
+  transition: background .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+
+.hrms-datetime-pill:hover {
+  background: var(--ems-control-hover-bg);
+  border-color: var(--ems-border-control-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--ems-shadow-card-hover);
+}
+
+.hrms-datetime-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ems-text-deep);
+  color: var(--ems-surface);
+}
+
+.hrms-datetime-icon img {
+  width: 19px;
+  height: 19px;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.hrms-datetime-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.08;
+}
+
+.hrms-datetime-copy strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ems-text-deep);
+  letter-spacing: -0.02em;
+}
+
+.hrms-datetime-copy small {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--ems-text-muted);
+  letter-spacing: -0.01em;
+}
+
+body[data-theme="dark"] .hrms-datetime-icon {
+  background: #ffffff;
+  color: #071812;
+}
+
+body[data-theme="dark"] .hrms-datetime-icon img {
+  filter: brightness(0);
+}
+
+    /* end */
+  </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<!--
+    IMPORTANT: data-theme is intentionally omitted here.
+    The inline <script> above already set it on <html>.
+    The JS shell (hrms.js → initThemeToggle) will set it on <body>
+    after DOMContentLoaded using the same localStorage value.
+    Hard-coding it from PHP would override the user's saved preference
+    with whatever the server thinks (always 'light'), causing a mismatch.
+-->
+
+<body
+  data-user-id="177"
+  data-hrms-user-id="1"
+  data-brand-id="1"
+  data-role-key="admin"
+  data-auth-query="user_id=177&amp;appuser=Praful+Shah"
+  data-base-url="http://localhost">
+
+  <div class="app-shell">
+
+    <!-- ══════════════════════════════════════════════════
+             SIDEBAR
+        ══════════════════════════════════════════════════ -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+
+      <div class="brand-box" style="position:relative">
+        <div class="brand-logo">
+          <img
+            src="http://localhost/files/users/brand-1/hrms/settings/company-logo/logo-20260711063200-868ae54c031a0410.png?v=1784871181"
+            alt="Artic Fox Logo">
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Artic Fox</div>
+          <div class="brand-subtitle">EFACTOR</div>
+        </div>
+        <div class="dude_logo" style="display:flex;position:absolute;top:4px;right: 4px;align-items:center;justify-content:flex-end;gap:4px;width:66px;height:24px;padding-left:0;z-index:5;overflow:visible;">
+          <img src="http://localhost/HRMS_Assets/images/dude.png?v=1784871181" alt="Dude logo" style="width:22px;height:22px;object-fit:contain;flex:0 0 auto;">
+          <span style="font-size:12px;color:#071812;font-family:'Lucida Sans',sans-serif;font-weight:800;line-height:1;white-space:nowrap;">Dude</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+
+        <!-- added this for role and permission //start -->
+                  <a href="#dashboard" class="nav-item" data-route="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+        
+                  <a href="#my-profile" class="nav-item" data-route="my-profile" data-hrms-profile-nav>
+            <i data-lucide="user-round"></i>
+            <span>My Profile</span>
+          </a>
+        
+                  <div class="nav-group">
+            <button type="button" class="nav-item nav-parent" data-group="employees" aria-expanded="false">
+              <i data-lucide="users"></i>
+              <span>Employees</span>
+              <i data-lucide="chevron-down" class="chevron"></i>
+            </button>
+            <div class="nav-sub" id="group-employees">
+              <a href="#employee-list" data-route="employee-list">Employee Directory</a>              <a href="#employee-organization" data-route="employee-organization">Organization</a>              <a href="#employee-positions-workforce" data-route="employee-positions-workforce">Positions &amp; Workforce</a>              <a href="#employee-movements" data-route="employee-movements">Employee Movements</a>              <a href="#employee-setup" data-route="employee-setup">Employee Setup</a>              <a href="#departments" data-route="departments">Departments</a>              <a href="#designations" data-route="designations">Designations</a>              <a href="#branches" data-route="branches">Branches</a>            </div>
+          </div>
+        
+                  <div class="nav-group">
+            <button type="button" class="nav-item nav-parent" data-group="attendance" aria-expanded="false">
+              <i data-lucide="calendar-check"></i>
+              <span>Attendance</span>
+              <i data-lucide="chevron-down" class="chevron"></i>
+            </button>
+            <div class="nav-sub" id="group-attendance">
+              <a href="#daily-attendance" data-route="daily-attendance">Daily Attendance</a>              <a href="#monthly-attendance" data-route="monthly-attendance">Monthly Attendance</a>              <a href="#manual-attendance" data-route="manual-attendance">Manual Attendance</a>            </div>
+          </div>
+        
+
+
+
+
+                  <a href="#field-operations" class="nav-item" data-route="field-operations">
+            <i data-lucide="map-pinned"></i>
+            <span>Field Operations</span>
+          </a>
+        
+                  <div class="nav-group">
+            <button type="button" class="nav-item nav-parent" data-group="logs" aria-expanded="false">
+              <i data-lucide="scroll-text"></i>
+              <span>Logs & Monitoring</span>
+              <i data-lucide="chevron-down" class="chevron"></i>
+            </button>
+            <div class="nav-sub" id="group-logs">
+              <a href="#device-logs" data-route="device-logs">Device Logs & Health</a>              <a href="#sync-runs" data-route="sync-runs">Sync Runs</a>              <a href="#face-logs" data-route="face-logs">Face Logs</a>              <a href="#activity-logs" data-route="activity-logs">Admin Activity Logs</a>            </div>
+          </div>
+        
+                  <div class="nav-group">
+            <button type="button" class="nav-item nav-parent" data-group="organization" aria-expanded="false">
+              <i data-lucide="building-2"></i>
+              <span>Organization</span>
+              <i data-lucide="chevron-down" class="chevron"></i>
+            </button>
+            <div class="nav-sub" id="group-organization">
+              <a href="#company-rules" data-route="company-rules">Company Rules</a>
+              <a href="#attendance-rules" data-route="attendance-rules">Attendance Rules</a>
+              <a href="#calendar-off-days" data-route="calendar-off-days">Calendar & Off Days</a>
+            </div>
+          </div>
+        
+                  <div class="nav-group">
+            <button type="button" class="nav-item nav-parent" data-group="payroll" aria-expanded="false">
+              <i data-lucide="wallet-cards"></i>
+              <span>Payroll</span>
+              <i data-lucide="chevron-down" class="chevron"></i>
+            </button>
+            <div class="nav-sub" id="group-payroll">
+              <a href="#payroll-overview" data-route="payroll-overview">Payroll Overview</a>              <a href="#salary-structure" data-route="salary-structure">Salary Structure</a>              <a href="#process-payroll" data-route="process-payroll">Process Payroll</a>              <a href="#payroll-review" data-route="payroll-review">Payroll Review</a>
+              <a href="#payroll-records" data-route="payroll-records">Payroll Records</a>            </div>
+          </div>
+        
+                  <a href="#employee-careers" class="nav-item" data-route="employee-careers">
+            <i data-lucide="heart-handshake"></i>
+            <span>Careers</span>
+          </a>
+        
+                  <div class="nav-group">
+            <button type="button" class="nav-item nav-parent" data-group="recruitment" aria-expanded="false">
+              <i data-lucide="briefcase-business"></i>
+              <span>Recruitment</span>
+              <i data-lucide="chevron-down" class="chevron"></i>
+            </button>
+            <div class="nav-sub" id="group-recruitment">
+              <a href="#recruitment-dashboard" data-route="recruitment-dashboard">Recruitment Dashboard</a>              <a href="#recruitment-hiring-jobs" data-route="recruitment-hiring-jobs">Hiring &amp; Jobs</a>              <a href="#recruitment-candidate-pipeline" data-route="recruitment-candidate-pipeline">Candidate Pipeline</a>              <a href="#recruitment-selection-offers" data-route="recruitment-selection-offers">Selection &amp; Offers</a>              <a href="#recruitment-setup" data-route="recruitment-setup">Recruitment Setup</a>            </div>
+          </div>
+        
+        
+                  <a href="#requests" class="nav-item" data-route="requests">
+            <i data-lucide="send"></i>
+            <span>Requests</span>
+          </a>
+        
+                  <div class="nav-group">
+            <button type="button" class="nav-item nav-parent" data-group="appraisals" aria-expanded="false">
+              <i data-lucide="trophy"></i>
+              <span>Appraisals</span>
+              <i data-lucide="chevron-down" class="chevron"></i>
+            </button>
+            <div class="nav-sub" id="group-appraisals">
+              <a href="#appraisal-dashboard" data-route="appraisal-dashboard">Appraisal Dashboard</a>              <a href="#my-appraisal" data-route="my-appraisal">My Appraisal</a>              <a href="#team-appraisals" data-route="team-appraisals">Team Appraisals</a>              <a href="#appraisal-setup" data-route="appraisal-setup">Appraisal Setup</a>              <a href="#review-finalize" data-route="review-finalize">Review &amp; Finalize</a>            </div>
+          </div>
+        
+                  <a href="#messages" class="nav-item" data-route="messages">
+            <i data-lucide="message-square-text"></i>
+            <span>Messages</span>
+          </a>
+        
+                  <a href="#settings" class="nav-item" data-route="settings">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+          </a>
+        
+                  <a href="#roles-permissions" class="nav-item" data-route="roles-permissions">
+            <i data-lucide="shield-check"></i>
+            <span>Roles & Permissions</span>
+          </a>
+                <!-- end -->
+
+      </nav>
+
+      <div class="sidebar-powered" style="display:flex;gap:20px;align-items:center;justify-content:center">
+        <span class="powered-label">Powered by</span>
+        <div class="powered-brand">
+          <img src="http://localhost/HRMS_Assets/images/Efactor-logo.png?v=1784871181" alt="Efactor Logo">
+        </div>
+      </div>
+
+    </aside>
+
+    <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+    <!-- ══════════════════════════════════════════════════
+             MAIN AREA
+        ══════════════════════════════════════════════════ -->
+    <section class="main-area">
+
+      <header class="main-navbar">
+
+        <div class="nav-left">
+          <button type="button" class="icon-button menu-button" id="menuToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+
+        <div class="nav-center">
+          <label class="search-box hrms-global-search" aria-label="Search employees" data-hrms-global-search>
+            <i data-lucide="search"></i>
+            <input type="search" placeholder="Search employee by name, ID, code, email..." autocomplete="off" data-hrms-global-search-input />
+          </label>
+        </div>
+
+        <div class="nav-right">
+
+          <!--
+                        THEME TOGGLE
+                        id="hrmsThemeToggle"  — targeted by CSS and JS.
+                        data-theme-icon       — JS swaps the Lucide icon here.
+                        data-theme-label      — JS updates the text here.
+                        No extra wrapper divs or class names needed.
+                    -->
+          <button
+            id="hrmsThemeToggle"
+            type="button"
+            class="hrms-theme-switch"
+            aria-pressed="false"
+            aria-label="Switch to dark mode">
+            <span class="hrms-theme-track" aria-hidden="true">
+              <span class="hrms-theme-option hrms-theme-sun"><i data-lucide="sun"></i></span>
+              <span class="hrms-theme-option hrms-theme-moon"><i data-lucide="moon"></i></span>
+              <span class="hrms-theme-thumb" data-theme-icon><i data-lucide="sun"></i></span>
+            </span>
+
+          </button>
+
+         <button
+  type="button"
+  class="hrms-datetime-pill"
+  aria-label="Current date and time">
+  <span class="hrms-datetime-icon">
+    <img
+      src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWNsb2NrLWZhZGluZy1pY29uIGx1Y2lkZS1jbG9jay1mYWRpbmciPjxwYXRoIGQ9Ik0xMiAyYTEwIDEwIDAgMCAxIDcuMzggMTYuNzUiLz48cGF0aCBkPSJNMTIgNnY2bDQgMiIvPjxwYXRoIGQ9Ik0yLjUgOC44NzVhMTAgMTAgMCAwIDAtLjUgMyIvPjxwYXRoIGQ9Ik0yLjgzIDE2YTEwIDEwIDAgMCAwIDIuNDMgMy40Ii8+PHBhdGggZD0iTTQuNjM2IDUuMjM1YTEwIDEwIDAgMCAxIC44OTEtLjg1NyIvPjxwYXRoIGQ9Ik04LjY0NCAyMS40MmExMCAxMCAwIDAgMCA3LjYzMS0uMzgiLz48L3N2Zz4="
+      alt=""
+      aria-hidden="true">
+  </span>
+  <span class="hrms-datetime-copy">
+    <strong id="hrmsNowTime">3:17 PM</strong>
+    <small id="hrmsNowDate">Jun 4, 2026</small>
+  </span>
+</button>
+
+          <button type="button" class="icon-button notification" aria-label="Notifications" aria-haspopup="menu" aria-expanded="false" data-hrms-notification-trigger>
+            <i data-lucide="bell"></i>
+            <span data-hrms-notification-dot hidden></span>
+          </button>
+
+          <button
+            type="button"
+            class="admin-chip"
+            aria-label="Open account menu"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            data-topbar-user-chip
+            data-hrms-account-trigger
+            data-hrms-account-user-id="1"
+            data-hrms-account-user-name="Praful Shah">
+            <span class="admin-avatar" id="topbarUserAvatar" data-initial="P">
+                              <img
+                  src="http://localhost/uploads/hrms/brands/1/settings/admin-profile/profile-20260618013458-5ddb831e97401ce3.jpg?v=1784871181"
+                  alt="Praful Shah profile photo">
+                          </span>
+            <span class="admin-copy">
+              <strong id="topbarUserName">Praful Shah</strong>
+              <small id="topbarUserRole">Admin</small>
+            </span>
+            <i data-lucide="chevron-down" class="chevron-icon"></i>
+          </button>
+
+        </div>
+      </header>
+
+      <div class="container">
+        <main class="content" id="appContent">
+
+        </main>
+      </div>
+
+    </section>
+  </div>
+  <!-- HRMS account dropdown + employee quick profile popover -->
+  <div class="hrms-account-menu" data-hrms-account-menu hidden aria-hidden="true"></div>
+  <div class="hrms-employee-popover" data-hrms-employee-popover hidden aria-hidden="true">
+    <div class="hrms-popover-state" data-hrms-employee-card-state hidden></div>
+    <div class="hrms-popover-body" data-hrms-employee-card-body></div>
+  </div>
+  <div class="hrms-language-menu" data-hrms-language-menu hidden aria-hidden="true"></div>
+  <div class="hrms-notification-menu" data-hrms-notification-menu hidden aria-hidden="true"></div>
+  <div class="hrms-global-search-results" data-hrms-global-search-results hidden aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════
+         GLOBAL JS CONTEXT
+    ══════════════════════════════════════════════════ -->
+  <script>
+    window.HRMS_ADMIN = {
+      baseUrl: "http://localhost",
+      authQuery: "user_id=177&amp;appuser=Praful+Shah",
+      context: {
+        externalUserId: 177,
+        hrmsUserId: 1,
+        brandId: 1,
+        appuser: "Praful Shah",
+        appuserPhoto: "http://localhost/uploads/hrms/brands/1/settings/admin-profile/profile-20260618013458-5ddb831e97401ce3.jpg",
+        roleKey: "admin",
+        roleName: "Admin"
+      },
+      endpoints: {
+        page: "http://localhost/index.php/hrms/admin/page",
+        context: "http://localhost/index.php/hrms/admin/context",
+        summary: "http://localhost/index.php/hrms/admin/summary",
+
+        // added this for user profile popup //start
+        userProfile: "http://localhost/index.php/hrms/admin/users/profile",
+        // end
+        userSearch: "http://localhost/index.php/hrms/messages/users/search",
+        messagesInit: "http://localhost/index.php/hrms/messages/init",
+        announcementsList: "http://localhost/index.php/hrms/announcements/list",
+        announcementCounts: "http://localhost/index.php/hrms/announcements/counts",
+        requestsData: "http://localhost/index.php/hrms/admin/requests/data"
+      }
+    };
+  </script>
+
+  <!-- Topbar user chip updater (called from page partials) -->
+  <script>
+    (function() {
+      "use strict";
+
+      function escapeHtml(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function initialFromName(name) {
+        var c = String(name || "").trim();
+        return c ? c.charAt(0).toUpperCase() : "A";
+      }
+
+      function cacheBust(url) {
+        if (!url) return "";
+        return url + (url.indexOf("?") === -1 ? "?v=" : "&v=") + Date.now();
+      }
+
+      function setTopbarAvatar(photoUrl, displayName) {
+        var avatar = document.getElementById("topbarUserAvatar");
+        if (!avatar) return;
+        var initial = initialFromName(displayName || avatar.dataset.initial || "A");
+        avatar.dataset.initial = initial;
+        avatar.innerHTML = photoUrl ?
+          '<img src="' + escapeHtml(cacheBust(photoUrl)) + '" alt="' + escapeHtml(displayName || "User") + ' profile photo">' :
+          '<span class="admin-avatar-initial">' + escapeHtml(initial) + '</span>';
+      }
+
+      function updateTopbarUser(profile) {
+        profile = profile || {};
+        var name = profile.display_name || profile.name || profile.appuser || "";
+        var role = profile.role_name || profile.roleName || "";
+        var photo = profile.profile_photo_url || profile.profile_photo_path || profile.photo_url || profile.avatar_url || "";
+
+        var nameEl = document.getElementById("topbarUserName");
+        var roleEl = document.getElementById("topbarUserRole");
+        if (name && nameEl) nameEl.textContent = name;
+        if (role && roleEl) roleEl.textContent = role;
+
+        setTopbarAvatar(photo, name || (nameEl ? nameEl.textContent : "User"));
+
+        window.HRMS_ADMIN = window.HRMS_ADMIN || {};
+        window.HRMS_ADMIN.context = window.HRMS_ADMIN.context || {};
+        if (name) window.HRMS_ADMIN.context.appuser = name;
+        if (role) window.HRMS_ADMIN.context.roleName = role;
+        if (photo) window.HRMS_ADMIN.context.appuserPhoto = photo;
+      }
+
+      window.HRMS_ADMIN = window.HRMS_ADMIN || {};
+      window.HRMS_ADMIN.updateTopbarUser = updateTopbarUser;
+
+      document.addEventListener("hrms:admin-profile-updated", function(e) {
+        updateTopbarUser(e.detail || {});
+      });
+    })();
+  </script>
+
+  <!-- Lucide init on load (hrms.js also calls refreshIcons, this is a safety net) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+
+  <!-- Main shell JS -->
+  <script src="http://localhost/HRMS_Assets/js/hrms.js?v=1784871181"></script>
+
+</body>
+
+</html>
+

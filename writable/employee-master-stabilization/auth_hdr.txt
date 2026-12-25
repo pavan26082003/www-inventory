@@ -1,0 +1,13 @@
+HTTP/1.1 303 See Other
+Date: Fri, 24 Jul 2026 05:32:37 GMT
+Server: Apache/2.4.67 (Win64) OpenSSL/3.6.2 PHP/8.2.31
+X-Powered-By: PHP/8.2.31
+Set-Cookie: ci_session=ock6h1uveuc23hjc0ht28qju7atpn6ra; expires=Fri, 24 Jul 2026 07:32:37 GMT; Max-Age=7200; path=/; HttpOnly; SameSite=Lax
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Cache-control: no-store, max-age=0, no-cache
+Location: http://localhost/index.php/dashboard/view
+Content-Length: 0
+Content-Type: text/html; charset=UTF-8
+

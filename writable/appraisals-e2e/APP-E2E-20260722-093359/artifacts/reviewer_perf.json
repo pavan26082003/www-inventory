@@ -1,0 +1,14 @@
+{
+    "perf_user_count": 50,
+    "note": "Created 50 can_login=0 perf users; draft perf cycle NOT published.",
+    "perf_cycle_id": 12,
+    "getCycleDetail_ms": 19.5,
+    "reviewer_preview_rows": 50,
+    "reviewer_perf": {
+        "eligible_total": 50,
+        "preview_rows": 50,
+        "unique_reviewer_ids": 1,
+        "preview_ms": 13.2,
+        "loader": "batch_in"
+    }
+}

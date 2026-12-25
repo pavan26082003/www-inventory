@@ -1,0 +1,33 @@
+Attendance V3.1 tests — 2026-11-11 local Ampps
+PHP CLI: C:\Program Files\Ampps\php82\php.exe
+
+tests/hrms/attendance_v31_directory_device_verify.php
+Passed: 22  Failed: 0
+- Bulk directory includes 3222 (Attendance user 1) and 3302 (Attendance user 2, face enrolled, 3 samples). Brand BR26W3Z5V8AD branch BH26NDX76FG5. total=53.
+- Search "kiran babu" hits 3302.
+- face_enrolled=1 includes 3302.
+- Wrong brand and wrong branch return total 0 for 3302.
+- Pagination limit=1 returns 1 row.
+- Unenrolled filter page total=51 (employees are not dropped for missing enrollment).
+- Device provision, valid auth, invalid key, replay nonce, enrolled-template recognition distance=0 for 3302, revoke.
+- Unauthenticated HTTP 401 for admin employees, single directory, and the four device routes.
+- No punch API call in this script.
+
+tests/hrms/attendance_v31_http_probe.php
+Passed: 11  Failed: 0
+- GET /api/v1/hrms/attendance/device/employees with wrong brand/branch query still HTTP 200 for device brand/branch, total=49, includes 3222 and 3302.
+- Search kiran + face_enrolled=1 HTTP 200, no descriptor_encrypted in body.
+- Invalid key HTTP 401.
+- GET punches 2026-11-11 employee 3302 device hrms-face-attendance HTTP 200 total=2.
+- Reused nonce HTTP 401 "Replay detected: this request nonce was already used."
+- POST verify with decrypted enrollment template HTTP 200 hrms_employee_id=3302 distance=0 liveness_claimed=false. This is not a live camera capture.
+- POST punch with client hrms_employee_id HTTP 422.
+- Revoked device HTTP 401.
+- GET face-image without session HTTP 401.
+- Direct /files/attendance/Face_Recognition/.../s3.jpg HTTP 403.
+- attendance_events stayed 4. hrms daily row for user 3302 on 2026-11-11 stayed 1.
+
+Not executed:
+- Authenticated browser session against GET /hrms/admin/attendance/employees.
+- Live camera verify.
+- Device check-in/check-out write (intentionally skipped so November 11 records were not duplicated).

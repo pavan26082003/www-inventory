@@ -1,0 +1,15 @@
+{
+    "request_id": 215,
+    "pid": 5196,
+    "ok": true,
+    "error": null,
+    "reserved_now_qty": 30,
+    "started_at": "2026-07-30T03:33:35-05:00",
+    "reservation_id": 56,
+    "raw": {
+        "target_qty": 70,
+        "reserved_now_qty": 30,
+        "reservation_id": 56
+    },
+    "finished_at": "2026-07-30T03:33:36-05:00"
+}

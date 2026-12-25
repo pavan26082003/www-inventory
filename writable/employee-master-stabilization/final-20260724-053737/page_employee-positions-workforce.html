@@ -1,0 +1,107 @@
+<div class="hrms-page employees-workforce-page" data-wf-url="http://localhost/index.php/hrms/admin/employees/positions-workforce-data">
+  <div class="page-header-row">
+    <div>
+      <h2 class="page-title">Positions &amp; Workforce</h2>
+      <p class="page-subtitle">Current / legacy workforce source (hrms_headcount_plans + designations). Not the permanent Employee Positions owner.</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-secondary" href="#recruitment-hiring-jobs" data-route="recruitment-hiring-jobs">
+        Open Recruitment Workforce Plan (independent module)      </a>
+    </div>
+  </div>
+
+  <div class="notice-banner" role="note">
+    Temporary Employee Master view. Recruitment Workforce Plan is an independent module and is not the permanent capacity owner.
+  </div>
+
+  <div class="split-panels">
+    <section>
+      <h3>Designations</h3>
+              <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Code</th></tr></thead>
+            <tbody>
+                              <tr>
+                  <td>Admin Executive</td>
+                  <td>ADM-EXEC</td>
+                </tr>
+                              <tr>
+                  <td>Engineer</td>
+                  <td>ENG-EXE</td>
+                </tr>
+                              <tr>
+                  <td>HR Executive</td>
+                  <td>HR-EXE</td>
+                </tr>
+                              <tr>
+                  <td>HR Executive</td>
+                  <td>HR-EXEC</td>
+                </tr>
+                              <tr>
+                  <td>HR Manager</td>
+                  <td>HR-MGR</td>
+                </tr>
+                              <tr>
+                  <td>Production Manager</td>
+                  <td>PROD-MGR</td>
+                </tr>
+                              <tr>
+                  <td>TM Demo HR Executive</td>
+                  <td>TMDEMO-HRE</td>
+                </tr>
+                              <tr>
+                  <td>TM Demo Machine Operator</td>
+                  <td>TMDEMO-MOP</td>
+                </tr>
+                              <tr>
+                  <td>TM Demo Production Supervisor</td>
+                  <td>TMDEMO-PSUP</td>
+                </tr>
+                              <tr>
+                  <td>Warehouse Supervisor</td>
+                  <td>WH-SUP</td>
+                </tr>
+                          </tbody>
+          </table>
+        </div>
+          </section>
+    <section>
+      <h3>Headcount plans (legacy source)</h3>
+              <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Department</th><th>Designation</th><th>Planned</th><th>Status</th></tr></thead>
+            <tbody>
+                              <tr>
+                  <td>1</td>
+                  <td>HR</td>
+                  <td>HR Executive</td>
+                  <td>5</td>
+                  <td>active</td>
+                </tr>
+                          </tbody>
+          </table>
+        </div>
+          </section>
+  </div>
+  <div class="status-line" id="wfStatus" aria-live="polite"></div>
+</div>
+<style>
+.employees-workforce-page .page-header-row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.employees-workforce-page .notice-banner{padding:.75rem 1rem;margin-bottom:1rem;border-radius:8px;border:1px solid var(--ems-border, rgba(0,0,0,.12))}
+.employees-workforce-page .split-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.employees-workforce-page .table-wrap{overflow-x:auto}
+.employees-workforce-page .empty-state{padding:1rem;opacity:.8}
+</style>
+<script>
+(function () {
+  var root = document.querySelector('.employees-workforce-page');
+  if (!root) return;
+  var url = root.getAttribute('data-wf-url');
+  var status = document.getElementById('wfStatus');
+  if (!url || typeof fetch !== 'function') return;
+  fetch(url, { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+    .then(function (r) { return r.json(); })
+    .then(function () { if (status) status.textContent = 'Workforce data available from API.'; })
+    .catch(function () { if (status) status.textContent = 'Workforce data refresh failed.'; });
+})();
+</script>

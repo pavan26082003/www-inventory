@@ -1,0 +1,9 @@
+<?php
+/**
+ * Optional PRN test email for procurement vendor mails.
+ * Copy to procurement_test_email.php and set your inbox.
+ * When set: PRN emails go TO this address and CC the real vendor.
+ */
+return array(
+    'prn_test_email' => '',
+);

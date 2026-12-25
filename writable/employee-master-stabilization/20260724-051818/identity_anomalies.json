@@ -1,0 +1,160 @@
+[
+    {
+        "employee_id": 9,
+        "classification": "CONFLICT",
+        "hrms": {
+            "id": 9,
+            "brand_id": 1,
+            "external_user_id": 9106,
+            "factor_user_id": 9106,
+            "first_name": "Shiva Sai",
+            "last_name": "Thota",
+            "display_name": "Shiva Sai Thota",
+            "external_email": "hrms-demo-user-9@efactor-payroll-demo.local",
+            "work_email": "sss@gmail.com",
+            "mobile": "wwwww",
+            "status": "active"
+        },
+        "erp": {
+            "id": 9106,
+            "external_user_id": 9106,
+            "first_name": "Shiva",
+            "last_name": "Sai Thota",
+            "display_name": "Shiva Sai Thota",
+            "email": "hrms-demo-user-9@efactor-payroll-demo.local",
+            "phone": null,
+            "status": "active"
+        },
+        "factor": {
+            "id": 9106,
+            "first_name": "Shiva",
+            "last_name": "Sai Thota",
+            "email": "hrms-demo-user-9@efactor-payroll-demo.local",
+            "phone": null,
+            "status": "active"
+        },
+        "probable_cause": "HRMS mirror name\/email differs from ERP canonical identity",
+        "recommended_safe_resolution": "ERP canonical for shared identity; one-way mirror refresh after review; do not auto-overwrite.",
+        "confidence": "high"
+    },
+    {
+        "employee_id": 41,
+        "classification": "CONFLICT",
+        "hrms": {
+            "id": 41,
+            "brand_id": 1,
+            "external_user_id": 2,
+            "factor_user_id": 2,
+            "first_name": "Balaji",
+            "last_name": "Kumar",
+            "display_name": "Balaji Kumar",
+            "external_email": "balasai006@gmail.com",
+            "work_email": "balasai006@gmail.com",
+            "mobile": "9000000001",
+            "status": "active"
+        },
+        "erp": {
+            "id": 2,
+            "external_user_id": 2,
+            "first_name": "kumar",
+            "last_name": "Kumar",
+            "display_name": "kumar Kumar",
+            "email": "balasai006@gmail.com",
+            "phone": "8919313309",
+            "status": "active"
+        },
+        "factor": {
+            "id": 2,
+            "first_name": "kumar",
+            "last_name": "",
+            "email": "balasai006@gmail.com",
+            "phone": "8919313309",
+            "status": "active"
+        },
+        "probable_cause": "HRMS mirror name\/email differs from ERP canonical identity",
+        "recommended_safe_resolution": "ERP canonical for shared identity; one-way mirror refresh after review; do not auto-overwrite.",
+        "confidence": "high"
+    },
+    {
+        "employee_id": 94,
+        "classification": "CONFLICT",
+        "hrms": {
+            "id": 94,
+            "brand_id": 1,
+            "external_user_id": 240,
+            "factor_user_id": 240,
+            "first_name": "Levi",
+            "last_name": "Ackerman",
+            "display_name": "Levi Ackerman",
+            "external_email": "kittu777.radha@gmail.com",
+            "work_email": "kittu777.radha@gmail.com",
+            "mobile": "9963696704",
+            "status": "active"
+        },
+        "erp": {
+            "id": 240,
+            "external_user_id": 240,
+            "first_name": "",
+            "last_name": "",
+            "display_name": "Levi",
+            "email": "kittu777.radha@gmail.com",
+            "phone": "9963696704",
+            "status": "active"
+        },
+        "factor": {
+            "id": 240,
+            "first_name": "",
+            "last_name": "",
+            "email": "kittu777.radha@gmail.com",
+            "phone": "9963696704",
+            "status": "active"
+        },
+        "probable_cause": "HRMS mirror name\/email differs from ERP canonical identity",
+        "recommended_safe_resolution": "ERP canonical for shared identity; one-way mirror refresh after review; do not auto-overwrite.",
+        "confidence": "high"
+    },
+    {
+        "employee_id": 52,
+        "classification": "ORPHAN_ERP_LINK",
+        "hrms": {
+            "id": 52,
+            "brand_id": 1,
+            "external_user_id": 9101,
+            "factor_user_id": 9101,
+            "first_name": "Karthik",
+            "last_name": "Rao",
+            "display_name": "Karthik Rao",
+            "external_email": "karthik.rao@talentdemo.test",
+            "work_email": "karthik.rao@talentdemo.test",
+            "mobile": "9000001002",
+            "status": "resigned"
+        },
+        "erp": null,
+        "factor": null,
+        "probable_cause": "hrms_users.external_user_id points to missing erp_users.id",
+        "recommended_safe_resolution": "Privileged identity.relink after Factor verify \/ ERP sync; do not delete HRMS row.",
+        "confidence": "high"
+    },
+    {
+        "employee_id": 56,
+        "classification": "ORPHAN_ERP_LINK",
+        "hrms": {
+            "id": 56,
+            "brand_id": 1,
+            "external_user_id": 900099,
+            "factor_user_id": 900099,
+            "first_name": "Ravi",
+            "last_name": "Kiran",
+            "display_name": "Ravi Kiran",
+            "external_email": "ravi.old@talentdemo.test",
+            "work_email": "ravi.old@talentdemo.test",
+            "mobile": "9000000203",
+            "status": "resigned"
+        },
+        "erp": null,
+        "factor": null,
+        "probable_cause": "hrms_users.external_user_id points to missing erp_users.id",
+        "recommended_safe_resolution": "Privileged identity.relink after Factor verify \/ ERP sync; do not delete HRMS row.",
+        "confidence": "high"
+    }
+]

@@ -1,0 +1,39 @@
+{
+    "run": "REC-COMP-20261003015958-437be3",
+    "brands": [
+        19,
+        20
+    ],
+    "results": {
+        "Cross-brand position rejected": "PASS",
+        "Direct job without hiring approval rejected": "PASS",
+        "Incomplete hiring request cannot submit": "PASS",
+        "Frozen seats do not create hiring capacity": "PASS",
+        "Return requires a reason": "PASS",
+        "Hiring draft return edit submit approve": "PASS",
+        "Approved hiring consumes available capacity": "PASS",
+        "Job cannot increase approved openings": "PASS",
+        "Preparing a job does not publish it": "PASS",
+        "Duplicate request conversion denied": "PASS",
+        "Incomplete job cannot publish": "PASS",
+        "Internal-only job excluded from public channel": "PASS",
+        "Prepared role can be published and reopened": "PASS",
+        "Candidate identity separated from application": "PASS",
+        "Employee Master work_email lookup": "PASS",
+        "Cross-brand application hidden": "PASS",
+        "Duplicate application rejected": "PASS",
+        "Invalid email rejected": "PASS",
+        "No manual offer bypass": "PASS",
+        "Cross-brand panel rejected": "PASS",
+        "Pending scorecards block decision": "PASS",
+        "Unassigned interviewer denied": "PASS",
+        "Required kit criteria enforced": "PASS",
+        "Submitted scorecard immutable": "PASS",
+        "Selection unlocks offer": "PASS",
+        "Material terms reset approval": "PASS",
+        "Typed ID cannot mark identity verified": "PASS",
+        "Handoff requires accepted offer and identity": "PASS",
+        "Disabled referral program enforced": "PASS",
+        "cleanup": "PASS"
+    }
+}

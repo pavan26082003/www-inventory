@@ -1,0 +1,3410 @@
+{
+    "generated_at": "2026-07-24T11:17:43+00:00",
+    "mode": "READ_ONLY_SELECT",
+    "tables": {
+        "hrms_users": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "branch_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "department_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "designation_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "external_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "factor_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "external_email",
+                    "Type": "varchar(150)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "employee_code",
+                    "Type": "varchar(50)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "biometric_code",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "first_name",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "last_name",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "display_name",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "work_email",
+                    "Type": "varchar(150)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "personal_email",
+                    "Type": "varchar(150)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "mobile",
+                    "Type": "varchar(30)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "user_type",
+                    "Type": "enum('brand_admin','employee','contractor','system')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "employee",
+                    "Extra": ""
+                },
+                {
+                    "Field": "can_login",
+                    "Type": "tinyint(1)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "joining_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "employment_type",
+                    "Type": "enum('full_time','part_time','contract','intern','consultant')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "full_time",
+                    "Extra": ""
+                },
+                {
+                    "Field": "employment_stage",
+                    "Type": "enum('onboarding','intern','trainee','probation','confirmed','contract_active','notice_period','exited')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "probation",
+                    "Extra": ""
+                },
+                {
+                    "Field": "probation_start_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "probation_end_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "confirmation_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "contract_start_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "contract_end_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "exit_date",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "recruited_from_candidate_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "current_employment_period_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "main_user_sync_status",
+                    "Type": "enum('pending','synced','failed','duplicate')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "pending",
+                    "Extra": ""
+                },
+                {
+                    "Field": "main_user_sync_error",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "main_user_synced_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "factor_verified_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('active','inactive','blocked','resigned')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "last_login_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_users_branch",
+                    "COLUMN_NAME": "branch_id",
+                    "REFERENCED_TABLE_NAME": "hrms_branches",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_users_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_users_department",
+                    "COLUMN_NAME": "department_id",
+                    "REFERENCED_TABLE_NAME": "hrms_departments",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_users_designation",
+                    "COLUMN_NAME": "designation_id",
+                    "REFERENCED_TABLE_NAME": "hrms_designations",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 29
+        },
+        "hrms_brands": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_name",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "legal_name",
+                    "Type": "varchar(180)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "brand_code",
+                    "Type": "varchar(50)",
+                    "Null": "NO",
+                    "Key": "UNI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "email",
+                    "Type": "varchar(150)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "phone",
+                    "Type": "varchar(30)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('active','inactive')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [],
+            "count": 2
+        },
+        "hrms_branches": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "branch_name",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "branch_code",
+                    "Type": "varchar(50)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "address",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "city",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "state",
+                    "Type": "varchar(100)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "country",
+                    "Type": "varchar(100)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "India",
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('active','inactive')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_branches_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 7
+        },
+        "hrms_departments": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "branch_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "department_name",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "department_code",
+                    "Type": "varchar(50)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "manager_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('active','inactive')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_departments_branch",
+                    "COLUMN_NAME": "branch_id",
+                    "REFERENCED_TABLE_NAME": "hrms_branches",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_departments_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_departments_manager_user",
+                    "COLUMN_NAME": "manager_user_id",
+                    "REFERENCED_TABLE_NAME": "hrms_users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 17
+        },
+        "hrms_designations": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "department_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "designation_name",
+                    "Type": "varchar(150)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "designation_code",
+                    "Type": "varchar(50)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "pay_grade",
+                    "Type": "varchar(50)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "level_name",
+                    "Type": "varchar(50)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "reports_to_designation_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('active','inactive')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_designations_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_designations_department",
+                    "COLUMN_NAME": "department_id",
+                    "REFERENCED_TABLE_NAME": "hrms_departments",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_designations_reports_to",
+                    "COLUMN_NAME": "reports_to_designation_id",
+                    "REFERENCED_TABLE_NAME": "hrms_designations",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 22
+        },
+        "hrms_org_units": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "parent_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "unit_type",
+                    "Type": "varchar(40)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "department",
+                    "Extra": ""
+                },
+                {
+                    "Field": "code",
+                    "Type": "varchar(80)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "name",
+                    "Type": "varchar(180)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "legacy_department_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "branch_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "head_employee_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('active','inactive')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "sort_order",
+                    "Type": "int",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "effective_from",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "effective_to",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_org_units_branch",
+                    "COLUMN_NAME": "branch_id",
+                    "REFERENCED_TABLE_NAME": "hrms_branches",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_org_units_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_org_units_head",
+                    "COLUMN_NAME": "head_employee_id",
+                    "REFERENCED_TABLE_NAME": "hrms_users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_org_units_legacy_dept",
+                    "COLUMN_NAME": "legacy_department_id",
+                    "REFERENCED_TABLE_NAME": "hrms_departments",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_org_units_parent",
+                    "COLUMN_NAME": "parent_id",
+                    "REFERENCED_TABLE_NAME": "hrms_org_units",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 17
+        },
+        "hrms_positions": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "org_unit_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "designation_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "branch_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "position_code",
+                    "Type": "varchar(80)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "position_name",
+                    "Type": "varchar(180)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "description",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "reports_to_position_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "employment_type",
+                    "Type": "varchar(40)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "level_name",
+                    "Type": "varchar(80)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "pay_grade",
+                    "Type": "varchar(40)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "approved_headcount",
+                    "Type": "int unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "minimum_headcount",
+                    "Type": "int unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('active','frozen','inactive','abolished')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "effective_from",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "effective_to",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_positions_branch",
+                    "COLUMN_NAME": "branch_id",
+                    "REFERENCED_TABLE_NAME": "hrms_branches",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_positions_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_positions_designation",
+                    "COLUMN_NAME": "designation_id",
+                    "REFERENCED_TABLE_NAME": "hrms_designations",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_positions_org_unit",
+                    "COLUMN_NAME": "org_unit_id",
+                    "REFERENCED_TABLE_NAME": "hrms_org_units",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_positions_reports_to",
+                    "COLUMN_NAME": "reports_to_position_id",
+                    "REFERENCED_TABLE_NAME": "hrms_positions",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 1
+        },
+        "hrms_position_seats": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "position_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "seat_code",
+                    "Type": "varchar(80)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "control_status",
+                    "Type": "enum('active','frozen','future','abolished')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "effective_from",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "effective_to",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_position_seats_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_position_seats_position",
+                    "COLUMN_NAME": "position_id",
+                    "REFERENCED_TABLE_NAME": "hrms_positions",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 16
+        },
+        "hrms_employee_position_assignments": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "employee_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "position_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "seat_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "assignment_type",
+                    "Type": "enum('hire','transfer','promotion','position_change','temporary','acting','legacy_migration')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "hire",
+                    "Extra": ""
+                },
+                {
+                    "Field": "is_primary",
+                    "Type": "tinyint(1)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "1",
+                    "Extra": ""
+                },
+                {
+                    "Field": "effective_from",
+                    "Type": "date",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "effective_to",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('active','scheduled','ended','cancelled')",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "reason",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "source_type",
+                    "Type": "varchar(80)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "source_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_epa_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_epa_employee",
+                    "COLUMN_NAME": "employee_id",
+                    "REFERENCED_TABLE_NAME": "hrms_users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_epa_position",
+                    "COLUMN_NAME": "position_id",
+                    "REFERENCED_TABLE_NAME": "hrms_positions",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_epa_seat",
+                    "COLUMN_NAME": "seat_id",
+                    "REFERENCED_TABLE_NAME": "hrms_position_seats",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 0
+        },
+        "hrms_position_bootstrap_reviews": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "classification",
+                    "Type": "varchar(40)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "source_type",
+                    "Type": "varchar(80)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "source_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "employee_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "position_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "seat_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "assignment_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "message",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "payload_json",
+                    "Type": "json",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                }
+            ],
+            "fks": [],
+            "count": 19
+        },
+        "hrms_headcount_plans": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "branch_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "department_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "designation_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "employment_type",
+                    "Type": "enum('full_time','part_time','contract','intern','consultant')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "full_time",
+                    "Extra": ""
+                },
+                {
+                    "Field": "required_headcount",
+                    "Type": "int unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "minimum_headcount",
+                    "Type": "int unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "planned_headcount",
+                    "Type": "int unsigned",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "0",
+                    "Extra": ""
+                },
+                {
+                    "Field": "effective_from",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "effective_to",
+                    "Type": "date",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "reason",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "notes",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('draft','active','inactive','archived')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [],
+            "count": 1
+        },
+        "hrms_workforce_authority": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "authority_source",
+                    "Type": "enum('legacy_headcount','positions')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "legacy_headcount",
+                    "Extra": ""
+                },
+                {
+                    "Field": "activated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "activated_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "activation_reason",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "rolled_back_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "rolled_back_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "rollback_reason",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "updated_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_workforce_authority_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 1
+        },
+        "hrms_workforce_exceptions": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "employee_id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "exception_type",
+                    "Type": "varchar(60)",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "unmapped_employee",
+                    "Extra": ""
+                },
+                {
+                    "Field": "reason",
+                    "Type": "text",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "status",
+                    "Type": "enum('active','revoked')",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "active",
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "revoked_by_user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "revoked_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                },
+                {
+                    "Field": "updated_at",
+                    "Type": "datetime",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": "on update CURRENT_TIMESTAMP"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_wf_exc_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_wf_exc_employee",
+                    "COLUMN_NAME": "employee_id",
+                    "REFERENCED_TABLE_NAME": "hrms_users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 0
+        },
+        "hrms_audit_logs": {
+            "exists": true,
+            "columns": [
+                {
+                    "Field": "id",
+                    "Type": "bigint unsigned",
+                    "Null": "NO",
+                    "Key": "PRI",
+                    "Default": null,
+                    "Extra": "auto_increment"
+                },
+                {
+                    "Field": "brand_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "branch_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "user_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "action_key",
+                    "Type": "varchar(120)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "module_key",
+                    "Type": "varchar(80)",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "record_table",
+                    "Type": "varchar(120)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "record_id",
+                    "Type": "bigint unsigned",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "old_data",
+                    "Type": "json",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "new_data",
+                    "Type": "json",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "ip_address",
+                    "Type": "varchar(60)",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "user_agent",
+                    "Type": "text",
+                    "Null": "YES",
+                    "Key": "",
+                    "Default": null,
+                    "Extra": ""
+                },
+                {
+                    "Field": "created_at",
+                    "Type": "datetime",
+                    "Null": "NO",
+                    "Key": "MUL",
+                    "Default": "CURRENT_TIMESTAMP",
+                    "Extra": "DEFAULT_GENERATED"
+                }
+            ],
+            "fks": [
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_audit_branch",
+                    "COLUMN_NAME": "branch_id",
+                    "REFERENCED_TABLE_NAME": "hrms_branches",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_audit_brand",
+                    "COLUMN_NAME": "brand_id",
+                    "REFERENCED_TABLE_NAME": "hrms_brands",
+                    "REFERENCED_COLUMN_NAME": "id"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_hrms_audit_user",
+                    "COLUMN_NAME": "user_id",
+                    "REFERENCED_TABLE_NAME": "hrms_users",
+                    "REFERENCED_COLUMN_NAME": "id"
+                }
+            ],
+            "count": 644
+        },
+        "hrms_employee_movements": {
+            "exists": false,
+            "columns": [],
+            "fks": [],
+            "count": 0
+        }
+    },
+    "related_tables": [
+        {
+            "TABLE_NAME": "hrms_departments"
+        },
+        {
+            "TABLE_NAME": "hrms_designations"
+        },
+        {
+            "TABLE_NAME": "hrms_employee_attendance_profiles"
+        },
+        {
+            "TABLE_NAME": "hrms_employee_employment_periods"
+        },
+        {
+            "TABLE_NAME": "hrms_employee_job_assignments"
+        },
+        {
+            "TABLE_NAME": "hrms_employee_position_assignments"
+        },
+        {
+            "TABLE_NAME": "hrms_employee_salary_components"
+        },
+        {
+            "TABLE_NAME": "hrms_employee_salary_structures"
+        },
+        {
+            "TABLE_NAME": "hrms_external_employee_mappings"
+        },
+        {
+            "TABLE_NAME": "hrms_headcount_plans"
+        },
+        {
+            "TABLE_NAME": "hrms_hiring_requests"
+        },
+        {
+            "TABLE_NAME": "hrms_org_calendar_events"
+        },
+        {
+            "TABLE_NAME": "hrms_org_rule_audit_logs"
+        },
+        {
+            "TABLE_NAME": "hrms_org_rule_sets"
+        },
+        {
+            "TABLE_NAME": "hrms_org_rules"
+        },
+        {
+            "TABLE_NAME": "hrms_org_units"
+        },
+        {
+            "TABLE_NAME": "hrms_position_bootstrap_reviews"
+        },
+        {
+            "TABLE_NAME": "hrms_position_seats"
+        },
+        {
+            "TABLE_NAME": "hrms_positions"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_applications"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_candidates"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_communication_templates"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_handoffs"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_interview_kits"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_interview_panelists"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_interview_scorecards"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_interviews"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_jobs"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_offers"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_referral_links"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_referrals"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_selection_decisions"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_settings"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_sla_rules"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_sources"
+        },
+        {
+            "TABLE_NAME": "hrms_recruitment_workflow_templates"
+        },
+        {
+            "TABLE_NAME": "hrms_workforce_authority"
+        },
+        {
+            "TABLE_NAME": "hrms_workforce_exceptions"
+        }
+    ],
+    "brands": [
+        {
+            "id": "1",
+            "brand_name": "Artic Fox",
+            "status": "active"
+        },
+        {
+            "id": "2",
+            "brand_name": "Metronix",
+            "status": "active"
+        }
+    ],
+    "brand_1": {
+        "users_employee": {
+            "_error": "Unknown column 'manager_user_id' in 'field list'",
+            "_sql": "SELECT id, brand_id, employee_code, display_name, status, employment_stage, branch_id, department_id, designation_id, manager_user_id, external_user_id, factor_user_id, work_email, created_at FROM hrms_users WHERE brand_id=1 AND user_type='employee' ORDER BY id"
+        },
+        "branches": [
+            {
+                "id": "1",
+                "brand_id": "1",
+                "branch_name": "Main Factory",
+                "branch_code": "MAIN",
+                "status": "active"
+            },
+            {
+                "id": "2",
+                "brand_id": "1",
+                "branch_name": "Warehouse Branch",
+                "branch_code": "WH-01",
+                "status": "active"
+            },
+            {
+                "id": "3",
+                "brand_id": "1",
+                "branch_name": "Corporate Office",
+                "branch_code": "CORP",
+                "status": "active"
+            },
+            {
+                "id": "4",
+                "brand_id": "1",
+                "branch_name": "TM Demo Head Office",
+                "branch_code": "TMDEMO-HO",
+                "status": "active"
+            }
+        ],
+        "departments": [
+            {
+                "id": "1",
+                "brand_id": "1",
+                "branch_id": "1",
+                "department_name": "Production",
+                "department_code": "PROD",
+                "manager_user_id": "3",
+                "status": "active"
+            },
+            {
+                "id": "2",
+                "brand_id": "1",
+                "branch_id": "1",
+                "department_name": "HR",
+                "department_code": "HR",
+                "manager_user_id": "2",
+                "status": "active"
+            },
+            {
+                "id": "3",
+                "brand_id": "1",
+                "branch_id": "3",
+                "department_name": "Accounts",
+                "department_code": "ACC",
+                "manager_user_id": "5",
+                "status": "active"
+            },
+            {
+                "id": "4",
+                "brand_id": "1",
+                "branch_id": "2",
+                "department_name": "Warehouse",
+                "department_code": "WH",
+                "manager_user_id": null,
+                "status": "active"
+            },
+            {
+                "id": "5",
+                "brand_id": "1",
+                "branch_id": "1",
+                "department_name": "Administration",
+                "department_code": "ADMIN",
+                "manager_user_id": "1",
+                "status": "active"
+            },
+            {
+                "id": "6",
+                "brand_id": "1",
+                "branch_id": "1",
+                "department_name": "cleanning",
+                "department_code": "66",
+                "manager_user_id": "41",
+                "status": "active"
+            },
+            {
+                "id": "7",
+                "brand_id": "1",
+                "branch_id": "4",
+                "department_name": "TM Demo Production",
+                "department_code": "TMDEMO-PROD",
+                "manager_user_id": null,
+                "status": "active"
+            },
+            {
+                "id": "8",
+                "brand_id": "1",
+                "branch_id": "4",
+                "department_name": "TM Demo HR",
+                "department_code": "TMDEMO-HR",
+                "manager_user_id": null,
+                "status": "active"
+            },
+            {
+                "id": "9",
+                "brand_id": "1",
+                "branch_id": "1",
+                "department_name": "Engineering",
+                "department_code": "ENG",
+                "manager_user_id": null,
+                "status": "active"
+            },
+            {
+                "id": "38",
+                "brand_id": "1",
+                "branch_id": null,
+                "department_name": "E2E Appraisals — APP-E2E-20260722-093359",
+                "department_code": "DEPT-APP-E2E-20260722-093359",
+                "manager_user_id": "3",
+                "status": "active"
+            },
+            {
+                "id": "39",
+                "brand_id": "1",
+                "branch_id": null,
+                "department_name": "E2E Perf — APP-E2E-20260722-093359",
+                "department_code": "DEPT-PERF-APP-E2E-20260722-093359",
+                "manager_user_id": "3",
+                "status": "active"
+            }
+        ],
+        "designations": [
+            {
+                "id": "1",
+                "brand_id": "1",
+                "department_id": "1",
+                "designation_name": "Production Manager",
+                "designation_code": "PROD-MGR",
+                "status": "active"
+            },
+            {
+                "id": "2",
+                "brand_id": "1",
+                "department_id": "1",
+                "designation_name": "Machine Operator",
+                "designation_code": "MCH-OP",
+                "status": "inactive"
+            },
+            {
+                "id": "3",
+                "brand_id": "1",
+                "department_id": "2",
+                "designation_name": "HR Manager",
+                "designation_code": "HR-MGR",
+                "status": "active"
+            },
+            {
+                "id": "4",
+                "brand_id": "1",
+                "department_id": "2",
+                "designation_name": "HR Executive",
+                "designation_code": "HR-EXEC",
+                "status": "active"
+            },
+            {
+                "id": "5",
+                "brand_id": "1",
+                "department_id": "3",
+                "designation_name": "Payroll Executive",
+                "designation_code": "PAY-EXEC",
+                "status": "inactive"
+            },
+            {
+                "id": "6",
+                "brand_id": "1",
+                "department_id": "4",
+                "designation_name": "Warehouse Supervisor",
+                "designation_code": "WH-SUP",
+                "status": "active"
+            },
+            {
+                "id": "7",
+                "brand_id": "1",
+                "department_id": "5",
+                "designation_name": "Admin Executive",
+                "designation_code": "ADM-EXEC",
+                "status": "active"
+            },
+            {
+                "id": "8",
+                "brand_id": "1",
+                "department_id": "7",
+                "designation_name": "TM Demo Machine Operator",
+                "designation_code": "TMDEMO-MOP",
+                "status": "active"
+            },
+            {
+                "id": "9",
+                "brand_id": "1",
+                "department_id": "7",
+                "designation_name": "TM Demo Production Supervisor",
+                "designation_code": "TMDEMO-PSUP",
+                "status": "active"
+            },
+            {
+                "id": "10",
+                "brand_id": "1",
+                "department_id": "8",
+                "designation_name": "TM Demo HR Executive",
+                "designation_code": "TMDEMO-HRE",
+                "status": "active"
+            },
+            {
+                "id": "11",
+                "brand_id": "1",
+                "department_id": "9",
+                "designation_name": "Engineer",
+                "designation_code": "ENG-EXE",
+                "status": "active"
+            },
+            {
+                "id": "12",
+                "brand_id": "1",
+                "department_id": "2",
+                "designation_name": "HR Executive",
+                "designation_code": "HR-EXE",
+                "status": "active"
+            }
+        ],
+        "org_units": [
+            {
+                "id": "5",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "ACC",
+                "name": "Accounts",
+                "description": "Handles salary, payroll reports and finance coordination.",
+                "legacy_department_id": "3",
+                "branch_id": "3",
+                "head_employee_id": "5",
+                "status": "active",
+                "sort_order": "3",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            },
+            {
+                "id": "6",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "ADMIN",
+                "name": "Administration",
+                "description": "Handles admin, office coordination and policy control.",
+                "legacy_department_id": "5",
+                "branch_id": "1",
+                "head_employee_id": "1",
+                "status": "active",
+                "sort_order": "5",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            },
+            {
+                "id": "7",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "66",
+                "name": "cleanning",
+                "description": null,
+                "legacy_department_id": "6",
+                "branch_id": "1",
+                "head_employee_id": "41",
+                "status": "active",
+                "sort_order": "6",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            },
+            {
+                "id": "8",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "DEPT-APP-E2E-20260722-093359",
+                "name": "E2E Appraisals — APP-E2E-20260722-093359",
+                "description": null,
+                "legacy_department_id": "38",
+                "branch_id": null,
+                "head_employee_id": "3",
+                "status": "active",
+                "sort_order": "38",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            },
+            {
+                "id": "9",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "DEPT-PERF-APP-E2E-20260722-093359",
+                "name": "E2E Perf — APP-E2E-20260722-093359",
+                "description": null,
+                "legacy_department_id": "39",
+                "branch_id": null,
+                "head_employee_id": "3",
+                "status": "active",
+                "sort_order": "39",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            },
+            {
+                "id": "10",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "ENG",
+                "name": "Engineering",
+                "description": "Imported demo department from face attendance API.",
+                "legacy_department_id": "9",
+                "branch_id": "1",
+                "head_employee_id": null,
+                "status": "active",
+                "sort_order": "9",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            },
+            {
+                "id": "11",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "HR",
+                "name": "HR",
+                "description": "Handles employees, attendance corrections and HR operations.",
+                "legacy_department_id": "2",
+                "branch_id": "1",
+                "head_employee_id": "2",
+                "status": "active",
+                "sort_order": "2",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            },
+            {
+                "id": "12",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "PROD",
+                "name": "Production",
+                "description": "Handles daily manufacturing and batch production.",
+                "legacy_department_id": "1",
+                "branch_id": "1",
+                "head_employee_id": "3",
+                "status": "active",
+                "sort_order": "1",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            },
+            {
+                "id": "13",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "TMDEMO-HR",
+                "name": "TM Demo HR",
+                "description": "Demo HR department for Talent Management workflow.",
+                "legacy_department_id": "8",
+                "branch_id": "4",
+                "head_employee_id": null,
+                "status": "active",
+                "sort_order": "8",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            },
+            {
+                "id": "14",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "TMDEMO-PROD",
+                "name": "TM Demo Production",
+                "description": "Demo department for Talent Management workflow.",
+                "legacy_department_id": "7",
+                "branch_id": "4",
+                "head_employee_id": null,
+                "status": "active",
+                "sort_order": "7",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            },
+            {
+                "id": "15",
+                "brand_id": "1",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "WH",
+                "name": "Warehouse",
+                "description": "Handles stock, packing and dispatch support.",
+                "legacy_department_id": "4",
+                "branch_id": "2",
+                "head_employee_id": null,
+                "status": "active",
+                "sort_order": "4",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 05:52:12",
+                "updated_at": null
+            }
+        ],
+        "positions": [
+            {
+                "id": "5",
+                "brand_id": "1",
+                "org_unit_id": "11",
+                "designation_id": "12",
+                "branch_id": "1",
+                "position_code": "HR-HR-EXE",
+                "position_name": "HR Executive — HR",
+                "description": "Bootstrap from headcount_plan #1",
+                "reports_to_position_id": null,
+                "employment_type": "full_time",
+                "level_name": "Executive",
+                "pay_grade": "G3",
+                "approved_headcount": "5",
+                "minimum_headcount": "3",
+                "status": "active",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 06:10:23",
+                "updated_at": "2026-07-24 06:33:33"
+            }
+        ],
+        "seats": [
+            {
+                "id": "7",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S001",
+                "control_status": "active",
+                "created_at": "2026-07-24 06:10:23"
+            },
+            {
+                "id": "8",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S003",
+                "control_status": "active",
+                "created_at": "2026-07-24 06:10:23"
+            },
+            {
+                "id": "9",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S005",
+                "control_status": "active",
+                "created_at": "2026-07-24 06:10:23"
+            },
+            {
+                "id": "10",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S007",
+                "control_status": "active",
+                "created_at": "2026-07-24 06:10:23"
+            },
+            {
+                "id": "11",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S009",
+                "control_status": "active",
+                "created_at": "2026-07-24 06:10:23"
+            },
+            {
+                "id": "113",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S006",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            },
+            {
+                "id": "114",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S008",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            },
+            {
+                "id": "115",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S010",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            },
+            {
+                "id": "116",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S012",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            },
+            {
+                "id": "117",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S014",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            },
+            {
+                "id": "118",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S016",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            },
+            {
+                "id": "119",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S018",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            },
+            {
+                "id": "120",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S020",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            },
+            {
+                "id": "121",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S022",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            },
+            {
+                "id": "122",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S024",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            },
+            {
+                "id": "123",
+                "brand_id": "1",
+                "position_id": "5",
+                "seat_code": "HR-HR-EXE-S026",
+                "control_status": "abolished",
+                "created_at": "2026-07-24 06:33:33"
+            }
+        ],
+        "assignments": [],
+        "reviews": [
+            {
+                "id": "84",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "3",
+                "employee_id": "3",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "85",
+                "brand_id": "1",
+                "classification": "OVER_CAPACITY",
+                "source_type": "employee",
+                "source_id": "4",
+                "employee_id": "4",
+                "position_id": "7",
+                "seat_id": null,
+                "message": "No vacant seat for matched position.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "86",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "5",
+                "employee_id": "5",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "87",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "7",
+                "employee_id": "7",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "88",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "8",
+                "employee_id": "8",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "89",
+                "brand_id": "1",
+                "classification": "SKIPPED",
+                "source_type": "employee",
+                "source_id": "9",
+                "employee_id": "9",
+                "position_id": null,
+                "seat_id": null,
+                "message": "Missing department\/designation on employee.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "90",
+                "brand_id": "1",
+                "classification": "OVER_CAPACITY",
+                "source_type": "employee",
+                "source_id": "41",
+                "employee_id": "41",
+                "position_id": "7",
+                "seat_id": null,
+                "message": "No vacant seat for matched position.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "91",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "51",
+                "employee_id": "51",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "92",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "53",
+                "employee_id": "53",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "93",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "54",
+                "employee_id": "54",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "94",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "55",
+                "employee_id": "55",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "95",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "90",
+                "employee_id": "90",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "96",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "91",
+                "employee_id": "91",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "97",
+                "brand_id": "1",
+                "classification": "OVER_CAPACITY",
+                "source_type": "employee",
+                "source_id": "92",
+                "employee_id": "92",
+                "position_id": "7",
+                "seat_id": null,
+                "message": "No vacant seat for matched position.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "98",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "93",
+                "employee_id": "93",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "99",
+                "brand_id": "1",
+                "classification": "NO_POSITION_MATCH",
+                "source_type": "employee",
+                "source_id": "94",
+                "employee_id": "94",
+                "position_id": null,
+                "seat_id": null,
+                "message": "No position for department+designation.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "100",
+                "brand_id": "1",
+                "classification": "SKIPPED",
+                "source_type": "employee",
+                "source_id": "319",
+                "employee_id": "319",
+                "position_id": "7",
+                "seat_id": "111",
+                "message": "Already has active primary assignment.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "101",
+                "brand_id": "1",
+                "classification": "SKIPPED",
+                "source_type": "employee",
+                "source_id": "320",
+                "employee_id": "320",
+                "position_id": "7",
+                "seat_id": "112",
+                "message": "Already has active primary assignment.",
+                "created_at": "2026-07-24 06:33:34"
+            },
+            {
+                "id": "102",
+                "brand_id": "1",
+                "classification": "OVER_CAPACITY",
+                "source_type": "employee",
+                "source_id": "321",
+                "employee_id": "321",
+                "position_id": "7",
+                "seat_id": null,
+                "message": "No vacant seat for matched position.",
+                "created_at": "2026-07-24 06:33:34"
+            }
+        ],
+        "plans": [
+            {
+                "id": "1",
+                "brand_id": "1",
+                "branch_id": "1",
+                "department_id": "2",
+                "designation_id": "12",
+                "employment_type": "full_time",
+                "required_headcount": "5",
+                "minimum_headcount": "3",
+                "planned_headcount": "5",
+                "effective_from": "2026-07-10",
+                "effective_to": null,
+                "reason": null,
+                "notes": null,
+                "status": "active",
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-10 04:24:33",
+                "updated_at": "2026-07-10 04:24:33"
+            }
+        ],
+        "authority": [
+            {
+                "brand_id": "1",
+                "authority_source": "legacy_headcount",
+                "activated_at": "2026-07-24 06:33:34",
+                "activated_by_user_id": "1",
+                "activation_reason": "WRV1 harness temporary activate",
+                "rolled_back_at": "2026-07-24 06:33:34",
+                "rolled_back_by_user_id": "1",
+                "rollback_reason": "WRV1 harness rollback",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 06:29:36",
+                "updated_at": "2026-07-24 06:33:34"
+            }
+        ],
+        "exceptions": []
+    },
+    "brand_2": {
+        "users_employee": {
+            "_error": "Unknown column 'manager_user_id' in 'field list'",
+            "_sql": "SELECT id, brand_id, employee_code, display_name, status, employment_stage, branch_id, department_id, designation_id, manager_user_id, external_user_id, factor_user_id, work_email, created_at FROM hrms_users WHERE brand_id=2 AND user_type='employee' ORDER BY id"
+        },
+        "branches": [
+            {
+                "id": "6",
+                "brand_id": "2",
+                "branch_name": "Metronix Head Office",
+                "branch_code": "MET-HO",
+                "status": "active"
+            },
+            {
+                "id": "7",
+                "brand_id": "2",
+                "branch_name": "Metronix Factory",
+                "branch_code": "MET-FAC",
+                "status": "active"
+            },
+            {
+                "id": "8",
+                "brand_id": "2",
+                "branch_name": "Metronix Warehouse",
+                "branch_code": "MET-WH",
+                "status": "active"
+            }
+        ],
+        "departments": [
+            {
+                "id": "12",
+                "brand_id": "2",
+                "branch_id": "6",
+                "department_name": "Administration",
+                "department_code": "ADMIN",
+                "manager_user_id": "59",
+                "status": "active"
+            },
+            {
+                "id": "13",
+                "brand_id": "2",
+                "branch_id": "6",
+                "department_name": "HR",
+                "department_code": "HR",
+                "manager_user_id": "65",
+                "status": "active"
+            },
+            {
+                "id": "14",
+                "brand_id": "2",
+                "branch_id": "7",
+                "department_name": "Production",
+                "department_code": "PROD",
+                "manager_user_id": "68",
+                "status": "active"
+            },
+            {
+                "id": "15",
+                "brand_id": "2",
+                "branch_id": "6",
+                "department_name": "Accounts",
+                "department_code": "ACC",
+                "manager_user_id": "66",
+                "status": "active"
+            },
+            {
+                "id": "16",
+                "brand_id": "2",
+                "branch_id": "8",
+                "department_name": "Warehouse",
+                "department_code": "WH",
+                "manager_user_id": "69",
+                "status": "active"
+            },
+            {
+                "id": "17",
+                "brand_id": "2",
+                "branch_id": "6",
+                "department_name": "IT Support",
+                "department_code": "IT",
+                "manager_user_id": "67",
+                "status": "active"
+            }
+        ],
+        "designations": [
+            {
+                "id": "13",
+                "brand_id": "2",
+                "department_id": "12",
+                "designation_name": "Owner \/ Admin",
+                "designation_code": "OWNER",
+                "status": "active"
+            },
+            {
+                "id": "14",
+                "brand_id": "2",
+                "department_id": "13",
+                "designation_name": "HR Manager",
+                "designation_code": "HR-MGR",
+                "status": "active"
+            },
+            {
+                "id": "15",
+                "brand_id": "2",
+                "department_id": "14",
+                "designation_name": "Production Manager",
+                "designation_code": "PROD-MGR",
+                "status": "active"
+            },
+            {
+                "id": "16",
+                "brand_id": "2",
+                "department_id": "14",
+                "designation_name": "Machine Operator",
+                "designation_code": "MCH-OP",
+                "status": "active"
+            },
+            {
+                "id": "17",
+                "brand_id": "2",
+                "department_id": "15",
+                "designation_name": "Accounts Executive",
+                "designation_code": "ACC-EXE",
+                "status": "active"
+            },
+            {
+                "id": "18",
+                "brand_id": "2",
+                "department_id": "16",
+                "designation_name": "Warehouse Supervisor",
+                "designation_code": "WH-SUP",
+                "status": "active"
+            },
+            {
+                "id": "19",
+                "brand_id": "2",
+                "department_id": "17",
+                "designation_name": "IT \/ Developer Support",
+                "designation_code": "IT-SUP",
+                "status": "active"
+            },
+            {
+                "id": "20",
+                "brand_id": "2",
+                "department_id": "14",
+                "designation_name": "Production Supervisor",
+                "designation_code": "PROD-SUP",
+                "status": "active"
+            },
+            {
+                "id": "21",
+                "brand_id": "2",
+                "department_id": "16",
+                "designation_name": "Inventory Coordinator",
+                "designation_code": "INV-COORD",
+                "status": "active"
+            },
+            {
+                "id": "22",
+                "brand_id": "2",
+                "department_id": "16",
+                "designation_name": "Warehouse Assistant",
+                "designation_code": "WH-ASST",
+                "status": "active"
+            }
+        ],
+        "org_units": [
+            {
+                "id": "17",
+                "brand_id": "2",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "ACC",
+                "name": "Accounts",
+                "description": "Accounts and payroll support.",
+                "legacy_department_id": "15",
+                "branch_id": "6",
+                "head_employee_id": "66",
+                "status": "active",
+                "sort_order": "15",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 06:10:22",
+                "updated_at": null
+            },
+            {
+                "id": "18",
+                "brand_id": "2",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "ADMIN",
+                "name": "Administration",
+                "description": "Company ownership and administration.",
+                "legacy_department_id": "12",
+                "branch_id": "6",
+                "head_employee_id": "59",
+                "status": "active",
+                "sort_order": "12",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 06:10:22",
+                "updated_at": null
+            },
+            {
+                "id": "19",
+                "brand_id": "2",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "HR",
+                "name": "HR",
+                "description": "Employee lifecycle, attendance and HR operations.",
+                "legacy_department_id": "13",
+                "branch_id": "6",
+                "head_employee_id": "65",
+                "status": "active",
+                "sort_order": "13",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 06:10:22",
+                "updated_at": null
+            },
+            {
+                "id": "20",
+                "brand_id": "2",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "IT",
+                "name": "IT Support",
+                "description": "System support and internal tools.",
+                "legacy_department_id": "17",
+                "branch_id": "6",
+                "head_employee_id": "67",
+                "status": "active",
+                "sort_order": "17",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 06:10:22",
+                "updated_at": null
+            },
+            {
+                "id": "21",
+                "brand_id": "2",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "PROD",
+                "name": "Production",
+                "description": "Electronics manufacturing and production operations.",
+                "legacy_department_id": "14",
+                "branch_id": "7",
+                "head_employee_id": "68",
+                "status": "active",
+                "sort_order": "14",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 06:10:22",
+                "updated_at": null
+            },
+            {
+                "id": "22",
+                "brand_id": "2",
+                "parent_id": null,
+                "unit_type": "department",
+                "code": "WH",
+                "name": "Warehouse",
+                "description": "Warehouse and dispatch operations.",
+                "legacy_department_id": "16",
+                "branch_id": "8",
+                "head_employee_id": "69",
+                "status": "active",
+                "sort_order": "16",
+                "effective_from": null,
+                "effective_to": null,
+                "created_by_user_id": "1",
+                "updated_by_user_id": "1",
+                "created_at": "2026-07-24 06:10:22",
+                "updated_at": null
+            }
+        ],
+        "positions": [],
+        "seats": [],
+        "assignments": [],
+        "reviews": [],
+        "plans": [],
+        "authority": [],
+        "exceptions": []
+    },
+    "seat_codes_brand1": [
+        {
+            "id": "7",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S001",
+            "control_status": "active"
+        },
+        {
+            "id": "8",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S003",
+            "control_status": "active"
+        },
+        {
+            "id": "9",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S005",
+            "control_status": "active"
+        },
+        {
+            "id": "10",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S007",
+            "control_status": "active"
+        },
+        {
+            "id": "11",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S009",
+            "control_status": "active"
+        },
+        {
+            "id": "113",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S006",
+            "control_status": "abolished"
+        },
+        {
+            "id": "114",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S008",
+            "control_status": "abolished"
+        },
+        {
+            "id": "115",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S010",
+            "control_status": "abolished"
+        },
+        {
+            "id": "116",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S012",
+            "control_status": "abolished"
+        },
+        {
+            "id": "117",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S014",
+            "control_status": "abolished"
+        },
+        {
+            "id": "118",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S016",
+            "control_status": "abolished"
+        },
+        {
+            "id": "119",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S018",
+            "control_status": "abolished"
+        },
+        {
+            "id": "120",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S020",
+            "control_status": "abolished"
+        },
+        {
+            "id": "121",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S022",
+            "control_status": "abolished"
+        },
+        {
+            "id": "122",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S024",
+            "control_status": "abolished"
+        },
+        {
+            "id": "123",
+            "position_id": "5",
+            "seat_code": "HR-HR-EXE-S026",
+            "control_status": "abolished"
+        }
+    ]
+}

@@ -1,0 +1,213 @@
+{
+    "run": {
+        "tag": "PI-UAT-04E15AAF",
+        "inventory_database": "inventory_procurement_putaway_test_20260731_161553",
+        "procurement_database": "procurement_inventory_putaway_test_20260731_161553",
+        "po_id": 33,
+        "po_no": "PI-UAT-04E15AAF-PO",
+        "inbound_id": 91,
+        "task_id": 1
+    },
+    "summary": {
+        "passed": 16,
+        "failed": 0,
+        "known_gaps": 1,
+        "total": 17
+    },
+    "results": [
+        {
+            "case": "Disposable database isolation",
+            "status": "PASS",
+            "detail": "Both model connections point to the disposable clones.",
+            "evidence": {
+                "inventory": "inventory_procurement_putaway_test_20260731_161553",
+                "procurement": "procurement_inventory_putaway_test_20260731_161553"
+            }
+        },
+        {
+            "case": "Existing Procurement snapshot mapping audit",
+            "status": "KNOWN_GAP",
+            "detail": "No existing PO line resolves to Item Master; the live-data workflow is currently blocked at mapping.",
+            "evidence": {
+                "mapped_existing_po_lines": 0
+            }
+        },
+        {
+            "case": "Item Master eligibility",
+            "status": "PASS",
+            "detail": "Three active, stockable, untracked Item Masters selected.",
+            "evidence": {
+                "item_codes": [
+                    "PKG-BAG-ESD-001",
+                    "PKG-CTN-CORR-001",
+                    "CMP-PSU-12V2A-001"
+                ]
+            }
+        },
+        {
+            "case": "Warehouse assignment prerequisite",
+            "status": "PASS",
+            "detail": "An active branch-1 warehouse is available.",
+            "evidence": {
+                "id": "5",
+                "warehouse_code": "MAIN-WH",
+                "warehouse_name": "Main Warehouse"
+            }
+        },
+        {
+            "case": "Item-specific storage profiles",
+            "status": "PASS",
+            "detail": "Bag -> bin, carton -> pallet position, power supply -> floor position.",
+            "evidence": {
+                "bin_locations": [
+                    29,
+                    30
+                ],
+                "pallet_location": 31,
+                "floor_location": 32
+            }
+        },
+        {
+            "case": "Wrong storage type is rejected",
+            "status": "PASS",
+            "detail": "Storage destination type is not allowed by the item storage profile.",
+            "evidence": []
+        },
+        {
+            "case": "Procurement PO fixture",
+            "status": "PASS",
+            "detail": "A three-line PO was created only in the Procurement clone.",
+            "evidence": {
+                "po_id": 33,
+                "po_no": "PI-UAT-04E15AAF-PO",
+                "line_count": 3
+            }
+        },
+        {
+            "case": "PO import and Item Master mapping",
+            "status": "PASS",
+            "detail": "All three Procurement lines became authoritative expected lines and mapped to Item Master.",
+            "evidence": {
+                "inbound_id": 91,
+                "delivery_no": "INB-20260731-055256-BA4C",
+                "expected_lines": 3,
+                "mapped_lines": 3
+            }
+        },
+        {
+            "case": "Gate-in control",
+            "status": "PASS",
+            "detail": "Gate pass created and inbound moved to arrived.",
+            "evidence": {
+                "gate_pass_id": 34,
+                "gate_pass_no": "GP-IN-20260731-055256-F2F2"
+            }
+        },
+        {
+            "case": "Authoritative receipt wave",
+            "status": "PASS",
+            "detail": "48 units across three expected lines were accepted.",
+            "evidence": {
+                "receipt_event_id": 1,
+                "wave_no": 1,
+                "received_total": 48
+            }
+        },
+        {
+            "case": "Receipt idempotency",
+            "status": "PASS",
+            "detail": "A repeated receipt key did not duplicate stock-receipt lines.",
+            "evidence": []
+        },
+        {
+            "case": "Putaway task generation",
+            "status": "PASS",
+            "detail": "One putaway task contains all three accepted Item Master lines.",
+            "evidence": {
+                "task_id": 1,
+                "task_no": "PUT-20260731-055256-7640"
+            }
+        },
+        {
+            "case": "Profile-driven putaway assignment",
+            "status": "PASS",
+            "detail": "Four allocations created: bag split over two bins, carton to pallet, power supply to floor.",
+            "evidence": {
+                "allocation_ids": [
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            }
+        },
+        {
+            "case": "Putaway posting idempotency",
+            "status": "PASS",
+            "detail": "Repeated confirmation reused the existing official stock voucher.",
+            "evidence": {
+                "voucher_id": 878
+            }
+        },
+        {
+            "case": "Voucher, ledger, and balance reconciliation",
+            "status": "PASS",
+            "detail": "48 units reconcile through allocations, four vouchers, ledger entries, and final-location balances.",
+            "evidence": {
+                "reconcile_problems": 0,
+                "posted_quantity": 48,
+                "voucher_count": 4,
+                "ledger_quantity_in": 48,
+                "balance_quantity_on_hand": 48
+            }
+        },
+        {
+            "case": "Workflow completion state",
+            "status": "PASS",
+            "detail": "Inbound is received, putaway is completed, and one three-line receipt event is preserved.",
+            "evidence": {
+                "inbound_status": "received",
+                "putaway_status": "completed",
+                "task_status": "completed",
+                "receipt_events": "1",
+                "receipt_event_lines": "3"
+            }
+        },
+        {
+            "case": "Procurement-to-Inventory source traceability",
+            "status": "PASS",
+            "detail": "Every expected line retains its Procurement PO-line ID, Item Master ID, code, and ordered quantity.",
+            "evidence": []
+        }
+    ],
+    "stored_items": [
+        {
+            "item_code": "CMP-PSU-12V2A-001",
+            "item_name": "12 V 2 A Power Supply",
+            "location_code": "PI-UAT-04E15AAF-FLOOR-01",
+            "location_type": "floor_position",
+            "quantity_on_hand": "6.0000"
+        },
+        {
+            "item_code": "PKG-BAG-ESD-001",
+            "item_name": "Anti-Static Bag",
+            "location_code": "PI-UAT-04E15AAF-BIN-01",
+            "location_type": "bin",
+            "quantity_on_hand": "18.0000"
+        },
+        {
+            "item_code": "PKG-BAG-ESD-001",
+            "item_name": "Anti-Static Bag",
+            "location_code": "PI-UAT-04E15AAF-BIN-02",
+            "location_type": "bin",
+            "quantity_on_hand": "12.0000"
+        },
+        {
+            "item_code": "PKG-CTN-CORR-001",
+            "item_name": "Corrugated Shipping Carton",
+            "location_code": "PI-UAT-04E15AAF-PALLET-01",
+            "location_type": "pallet_position",
+            "quantity_on_hand": "12.0000"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "run_id": "INV-E2E-20260730-fwlhd4sv",
+    "log": [
+        "restored reserved on balance 28",
+        "compensated stock_out qty=100 voucher=102",
+        "deleted inventory_outbound_packages n=1 ids=1",
+        "deleted inventory_outbound_events n=8 ids=1,2,3,4,5,6,7,8",
+        "deleted inventory_outbound_reservation_allocations n=1 ids=1",
+        "deleted inventory_outbound_dispatch_lines n=1 ids=1",
+        "deleted inventory_outbound_dispatches n=1 ids=2",
+        "deleted inventory_reservation_items n=1 ids=4",
+        "deleted inventory_reservations n=1 ids=9",
+        "deleted inventory_request_supply_plan_lines n=1 ids=4",
+        "deleted inventory_request_supply_plans n=1 ids=4",
+        "deleted erp_request_module_links n=3 ids=99,100,101",
+        "deleted erp_request_comments n=1 ids=25",
+        "deleted erp_request_events n=5 ids=290,291,292,293,294",
+        "deleted erp_request_items n=1 ids=142",
+        "deleted erp_requests n=1 ids=167",
+        "deleted inventory_stock_ledger n=2 ids=112,115",
+        "deleted inventory_stock_voucher_items n=2 ids=106,109",
+        "deleted inventory_stock_vouchers n=2 ids=99,102",
+        "deleted balances n=1"
+    ]
+}

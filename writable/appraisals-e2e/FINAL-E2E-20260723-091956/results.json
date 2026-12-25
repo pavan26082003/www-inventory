@@ -1,0 +1,419 @@
+{
+    "run_id": "FINAL-E2E-20260723-091956",
+    "started_at": "2026-07-23T09:19:56+05:30",
+    "steps": [
+        {
+            "name": "baseline.attendance_coverage",
+            "status": "pass",
+            "at": "2026-07-23T09:19:56+05:30",
+            "message": "all selected employees have June attendance"
+        },
+        {
+            "name": "baseline.salary_structures",
+            "status": "pass",
+            "at": "2026-07-23T09:19:56+05:30",
+            "message": "salary structures present"
+        },
+        {
+            "name": "setup.rating_scale",
+            "status": "pass",
+            "at": "2026-07-23T09:19:56+05:30",
+            "message": "scale_id=11"
+        },
+        {
+            "name": "setup.weight_profile",
+            "status": "pass",
+            "at": "2026-07-23T09:19:56+05:30",
+            "message": "weight_profile_id=11"
+        },
+        {
+            "name": "setup.template",
+            "status": "pass",
+            "at": "2026-07-23T09:19:57+05:30",
+            "message": "template_id=17 questions=16"
+        },
+        {
+            "name": "setup.template_reload_persist",
+            "status": "pass",
+            "at": "2026-07-23T09:19:57+05:30",
+            "message": "persisted questions=16"
+        },
+        {
+            "name": "cycle.create_and_launch",
+            "status": "pass",
+            "at": "2026-07-23T09:19:57+05:30",
+            "message": "cycle_id=20 selected_assignments=4 eligible=7 idempotent_ok"
+        },
+        {
+            "name": "workflow.self_manager_dept_hr_mgmt",
+            "status": "pass",
+            "at": "2026-07-23T09:20:01+05:30",
+            "message": "processed 4 employees through publish/ack"
+        },
+        {
+            "name": "outcomes.prepare_and_apply",
+            "status": "pass",
+            "at": "2026-07-23T09:20:02+05:30",
+            "message": "outcome packages prepared/applied where applicable"
+        },
+        {
+            "name": "security.cross_employee_ack_blocked",
+            "status": "pass",
+            "at": "2026-07-23T09:20:02+05:30",
+            "message": "blocked: Final result was not found or is not visible to you."
+        },
+        {
+            "name": "requests.legacy_path_check",
+            "status": "pass",
+            "at": "2026-07-23T09:20:02+05:30",
+            "message": "outcome_packages=3 legacy_action_requests_for_cycle=0"
+        }
+    ],
+    "summary": {
+        "pass": 11,
+        "fail": 0
+    },
+    "defects": [],
+    "ids": {
+        "rating_scale_id": 11,
+        "weight_profile_id": 11,
+        "template_id": 17,
+        "cycle_id": 20,
+        "cycle_code": "CYC-E2E-APPRAISAL-2026-091957",
+        "assignments": {
+            "4": {
+                "id": "167",
+                "employee_user_id": "4",
+                "reviewer_user_id": "41",
+                "status": "not_started"
+            },
+            "5": {
+                "id": "165",
+                "employee_user_id": "5",
+                "reviewer_user_id": "41",
+                "status": "not_started"
+            },
+            "7": {
+                "id": "163",
+                "employee_user_id": "7",
+                "reviewer_user_id": "41",
+                "status": "not_started"
+            },
+            "8": {
+                "id": "161",
+                "employee_user_id": "8",
+                "reviewer_user_id": "41",
+                "status": "not_started"
+            }
+        },
+        "eligible_ids": [
+            8,
+            41,
+            7,
+            51,
+            5,
+            1,
+            4
+        ],
+        "workflow_matrix": [
+            {
+                "employee_user_id": 4,
+                "assignment_id": 167,
+                "scenario": "increment_and_promotion",
+                "self": "submitted",
+                "manager": "submitted",
+                "department": "approved",
+                "calibration": "finalized",
+                "calibration_id": 22,
+                "management": "approved",
+                "outcome_sync": {
+                    "synced": true,
+                    "package_id": 1,
+                    "items": 2,
+                    "approved_types": [
+                        "salary_increment",
+                        "promotion"
+                    ]
+                },
+                "result_id": 10,
+                "final_score": "80.24",
+                "final_grade": "A",
+                "result_status": "finalized",
+                "visible_before_publish": false,
+                "published_locked_acked": true
+            },
+            {
+                "employee_user_id": 5,
+                "assignment_id": 165,
+                "scenario": "training",
+                "self": "submitted",
+                "manager": "submitted",
+                "department": "approved",
+                "calibration": "finalized",
+                "calibration_id": 23,
+                "management": "approved",
+                "outcome_sync": {
+                    "synced": true,
+                    "package_id": 2,
+                    "items": 1,
+                    "approved_types": [
+                        "training"
+                    ]
+                },
+                "result_id": 11,
+                "final_score": "81.16",
+                "final_grade": "A",
+                "result_status": "finalized",
+                "visible_before_publish": false,
+                "published_locked_acked": true
+            },
+            {
+                "employee_user_id": 7,
+                "assignment_id": 163,
+                "scenario": "no_change",
+                "self": "submitted",
+                "manager": "submitted",
+                "department": "approved",
+                "calibration": "finalized",
+                "calibration_id": 24,
+                "management": "approved",
+                "outcome_sync": {
+                    "synced": true,
+                    "package_id": 0,
+                    "items": 0,
+                    "message": "No approved executable outcomes."
+                },
+                "result_id": 12,
+                "final_score": "80.71",
+                "final_grade": "A",
+                "result_status": "finalized",
+                "visible_before_publish": false,
+                "published_locked_acked": true
+            },
+            {
+                "employee_user_id": 8,
+                "assignment_id": 161,
+                "scenario": "increment_only",
+                "self": "submitted",
+                "manager": "submitted",
+                "department": "approved",
+                "calibration": "finalized",
+                "calibration_id": 25,
+                "management": "approved",
+                "outcome_sync": {
+                    "synced": true,
+                    "package_id": 3,
+                    "items": 1,
+                    "approved_types": [
+                        "salary_increment"
+                    ]
+                },
+                "result_id": 13,
+                "final_score": "80.61",
+                "final_grade": "A",
+                "result_status": "finalized",
+                "visible_before_publish": false,
+                "published_locked_acked": true
+            }
+        ],
+        "outcomes": [
+            {
+                "employee_user_id": 4,
+                "scenario": "increment_and_promotion",
+                "package_id": 1,
+                "items_before": [
+                    {
+                        "id": "1",
+                        "brand_id": "1",
+                        "package_id": "1",
+                        "recommendation_id": "30",
+                        "action_type": "salary_increment",
+                        "target_module": "payroll",
+                        "decision_status": "approved",
+                        "execution_status": "pending",
+                        "effective_date": null,
+                        "recommended_payload_json": "{\"source\": \"hr_calibration\", \"final_grade\": \"A\", \"final_score\": 80.24, \"training_area\": \"\", \"weighted_score\": 80.24, \"hr_final_rating\": 8, \"calibration_note\": \"HR calibration finalize for increment_and_promotion\", \"new_designation_id\": 1, \"recommendation_note\": \"\", \"transfer_department\": \"\", \"score_override_applied\": 0, \"salary_increment_amount\": \"\", \"training_recommendation\": \"none\", \"transfer_recommendation\": \"none\", \"salary_increment_percent\": \"10\", \"confirmation_recommendation\": \"none\", \"recommendation_effective_date\": \"\", \"salary_increment_recommendation\": \"recommended\"}",
+                        "approved_payload_json": "{\"source\": \"hr_calibration\", \"final_grade\": \"A\", \"final_score\": 80.24, \"training_area\": \"\", \"weighted_score\": 80.24, \"hr_final_rating\": 8, \"calibration_note\": \"HR calibration finalize for increment_and_promotion\", \"new_designation_id\": 1, \"recommendation_note\": \"\", \"transfer_department\": \"\", \"score_override_applied\": 0, \"salary_increment_amount\": \"\", \"training_recommendation\": \"none\", \"transfer_recommendation\": \"none\", \"salary_increment_percent\": \"10\", \"confirmation_recommendation\": \"none\", \"recommendation_effective_date\": \"\", \"salary_increment_recommendation\": \"recommended\"}",
+                        "execution_payload_json": null,
+                        "before_snapshot_json": null,
+                        "after_snapshot_json": null,
+                        "override_required": "0",
+                        "override_reason": null,
+                        "prepared_by_user_id": null,
+                        "prepared_at": null,
+                        "applied_by_user_id": null,
+                        "applied_at": null,
+                        "failure_code": null,
+                        "failure_message": null,
+                        "status": "active",
+                        "created_by_user_id": "1",
+                        "updated_by_user_id": "1",
+                        "created_at": "2026-07-23 09:19:58",
+                        "updated_at": "2026-07-23 09:20:01"
+                    },
+                    {
+                        "id": "2",
+                        "brand_id": "1",
+                        "package_id": "1",
+                        "recommendation_id": "29",
+                        "action_type": "promotion",
+                        "target_module": "employee_master",
+                        "decision_status": "approved",
+                        "execution_status": "pending",
+                        "effective_date": null,
+                        "recommended_payload_json": "{\"source\": \"hr_calibration\", \"final_grade\": \"A\", \"final_score\": 80.24, \"training_area\": \"\", \"weighted_score\": 80.24, \"hr_final_rating\": 8, \"calibration_note\": \"HR calibration finalize for increment_and_promotion\", \"new_designation_id\": 1, \"recommendation_note\": \"\", \"transfer_department\": \"\", \"score_override_applied\": 0, \"salary_increment_amount\": \"\", \"training_recommendation\": \"none\", \"transfer_recommendation\": \"none\", \"salary_increment_percent\": \"10\", \"confirmation_recommendation\": \"none\", \"recommendation_effective_date\": \"\", \"salary_increment_recommendation\": \"recommended\"}",
+                        "approved_payload_json": "{\"source\": \"hr_calibration\", \"final_grade\": \"A\", \"final_score\": 80.24, \"training_area\": \"\", \"weighted_score\": 80.24, \"hr_final_rating\": 8, \"calibration_note\": \"HR calibration finalize for increment_and_promotion\", \"new_designation_id\": 1, \"recommendation_note\": \"\", \"transfer_department\": \"\", \"score_override_applied\": 0, \"salary_increment_amount\": \"\", \"training_recommendation\": \"none\", \"transfer_recommendation\": \"none\", \"salary_increment_percent\": \"10\", \"confirmation_recommendation\": \"none\", \"recommendation_effective_date\": \"\", \"salary_increment_recommendation\": \"recommended\"}",
+                        "execution_payload_json": null,
+                        "before_snapshot_json": null,
+                        "after_snapshot_json": null,
+                        "override_required": "0",
+                        "override_reason": null,
+                        "prepared_by_user_id": null,
+                        "prepared_at": null,
+                        "applied_by_user_id": null,
+                        "applied_at": null,
+                        "failure_code": null,
+                        "failure_message": null,
+                        "status": "active",
+                        "created_by_user_id": "1",
+                        "updated_by_user_id": "1",
+                        "created_at": "2026-07-23 09:19:58",
+                        "updated_at": "2026-07-23 09:20:01"
+                    }
+                ],
+                "sync": {
+                    "synced": true,
+                    "package_id": 1,
+                    "items": 2,
+                    "approved_types": [
+                        "salary_increment",
+                        "promotion"
+                    ]
+                },
+                "salary": {
+                    "old": 40800,
+                    "expected": 44880,
+                    "new": 44880,
+                    "ok": true
+                },
+                "promotion": {
+                    "old": 2,
+                    "expected": 1,
+                    "new": 1,
+                    "ok": true,
+                    "job_history_rows": 2
+                }
+            },
+            {
+                "employee_user_id": 5,
+                "scenario": "training",
+                "package_id": 2,
+                "items_before": [
+                    {
+                        "id": "3",
+                        "brand_id": "1",
+                        "package_id": "2",
+                        "recommendation_id": "32",
+                        "action_type": "training",
+                        "target_module": "hrms",
+                        "decision_status": "approved",
+                        "execution_status": "pending",
+                        "effective_date": null,
+                        "recommended_payload_json": "{\"source\": \"hr_calibration\", \"final_grade\": \"A\", \"final_score\": 81.16, \"training_area\": \"\", \"weighted_score\": 81.16, \"hr_final_rating\": 8, \"calibration_note\": \"HR calibration finalize for training\", \"new_designation_id\": null, \"recommendation_note\": \"\", \"transfer_department\": \"\", \"score_override_applied\": 0, \"salary_increment_amount\": \"\", \"training_recommendation\": \"recommended\", \"transfer_recommendation\": \"none\", \"salary_increment_percent\": \"\", \"confirmation_recommendation\": \"none\", \"recommendation_effective_date\": \"\", \"salary_increment_recommendation\": \"none\"}",
+                        "approved_payload_json": "{\"source\": \"hr_calibration\", \"final_grade\": \"A\", \"final_score\": 81.16, \"training_area\": \"\", \"weighted_score\": 81.16, \"hr_final_rating\": 8, \"calibration_note\": \"HR calibration finalize for training\", \"new_designation_id\": null, \"recommendation_note\": \"\", \"transfer_department\": \"\", \"score_override_applied\": 0, \"salary_increment_amount\": \"\", \"training_recommendation\": \"recommended\", \"transfer_recommendation\": \"none\", \"salary_increment_percent\": \"\", \"confirmation_recommendation\": \"none\", \"recommendation_effective_date\": \"\", \"salary_increment_recommendation\": \"none\"}",
+                        "execution_payload_json": null,
+                        "before_snapshot_json": null,
+                        "after_snapshot_json": null,
+                        "override_required": "0",
+                        "override_reason": null,
+                        "prepared_by_user_id": null,
+                        "prepared_at": null,
+                        "applied_by_user_id": null,
+                        "applied_at": null,
+                        "failure_code": null,
+                        "failure_message": null,
+                        "status": "active",
+                        "created_by_user_id": "1",
+                        "updated_by_user_id": "1",
+                        "created_at": "2026-07-23 09:19:59",
+                        "updated_at": "2026-07-23 09:20:01"
+                    }
+                ],
+                "sync": {
+                    "synced": true,
+                    "package_id": 2,
+                    "items": 1,
+                    "approved_types": [
+                        "training"
+                    ]
+                },
+                "training": "recorded"
+            },
+            {
+                "employee_user_id": 7,
+                "scenario": "no_change",
+                "package_id": 0,
+                "items_before": [],
+                "sync": {
+                    "synced": true,
+                    "package_id": 0,
+                    "items": 0,
+                    "message": "No approved executable outcomes."
+                },
+                "no_change": "no_outcome_items"
+            },
+            {
+                "employee_user_id": 8,
+                "scenario": "increment_only",
+                "package_id": 3,
+                "items_before": [
+                    {
+                        "id": "4",
+                        "brand_id": "1",
+                        "package_id": "3",
+                        "recommendation_id": "36",
+                        "action_type": "salary_increment",
+                        "target_module": "payroll",
+                        "decision_status": "approved",
+                        "execution_status": "pending",
+                        "effective_date": null,
+                        "recommended_payload_json": "{\"source\": \"hr_calibration\", \"final_grade\": \"A\", \"final_score\": 80.61, \"training_area\": \"\", \"weighted_score\": 80.61, \"hr_final_rating\": 8, \"calibration_note\": \"HR calibration finalize for increment_only\", \"new_designation_id\": null, \"recommendation_note\": \"\", \"transfer_department\": \"\", \"score_override_applied\": 0, \"salary_increment_amount\": \"\", \"training_recommendation\": \"none\", \"transfer_recommendation\": \"none\", \"salary_increment_percent\": \"8\", \"confirmation_recommendation\": \"none\", \"recommendation_effective_date\": \"\", \"salary_increment_recommendation\": \"recommended\"}",
+                        "approved_payload_json": "{\"source\": \"hr_calibration\", \"final_grade\": \"A\", \"final_score\": 80.61, \"training_area\": \"\", \"weighted_score\": 80.61, \"hr_final_rating\": 8, \"calibration_note\": \"HR calibration finalize for increment_only\", \"new_designation_id\": null, \"recommendation_note\": \"\", \"transfer_department\": \"\", \"score_override_applied\": 0, \"salary_increment_amount\": \"\", \"training_recommendation\": \"none\", \"transfer_recommendation\": \"none\", \"salary_increment_percent\": \"8\", \"confirmation_recommendation\": \"none\", \"recommendation_effective_date\": \"\", \"salary_increment_recommendation\": \"recommended\"}",
+                        "execution_payload_json": null,
+                        "before_snapshot_json": null,
+                        "after_snapshot_json": null,
+                        "override_required": "0",
+                        "override_reason": null,
+                        "prepared_by_user_id": null,
+                        "prepared_at": null,
+                        "applied_by_user_id": null,
+                        "applied_at": null,
+                        "failure_code": null,
+                        "failure_message": null,
+                        "status": "active",
+                        "created_by_user_id": "1",
+                        "updated_by_user_id": "1",
+                        "created_at": "2026-07-23 09:20:01",
+                        "updated_at": "2026-07-23 09:20:01"
+                    }
+                ],
+                "sync": {
+                    "synced": true,
+                    "package_id": 3,
+                    "items": 1,
+                    "approved_types": [
+                        "salary_increment"
+                    ]
+                },
+                "salary": {
+                    "old": 32000,
+                    "expected": 34560,
+                    "new": 34560,
+                    "ok": true
+                }
+            }
+        ]
+    },
+    "finished_at": "2026-07-23T09:20:02+05:30",
+    "overall": "PASS"
+}

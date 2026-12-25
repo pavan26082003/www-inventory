@@ -1,0 +1,53 @@
+{
+    "prefix": "em-audit-20260725-124551-08408a53",
+    "created_at": "2026-07-25T12:45:52+00:00",
+    "root": "C:\\Program Files\\Ampps\\www",
+    "out_dir": "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-124551-52284ee6",
+    "state_path": "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-124551-52284ee6/fixture-state.json",
+    "personas": {
+        "admin": {
+            "factor_user_id": 9115,
+            "email": "em-audit-20260725-124551-08408a53-admin@example.test",
+            "phone": "9314056590",
+            "password": "EmAudit!19a9188d6100",
+            "label": "admin",
+            "hrms_user_id": 326
+        },
+        "manager": {
+            "factor_user_id": 9116,
+            "email": "em-audit-20260725-124551-08408a53-manager@example.test",
+            "phone": "9907072369",
+            "password": "EmAudit!19a9188d6100",
+            "label": "manager",
+            "hrms_user_id": 327
+        },
+        "employee": {
+            "factor_user_id": 9117,
+            "email": "em-audit-20260725-124551-08408a53-employee@example.test",
+            "phone": "9047964897",
+            "password": "EmAudit!19a9188d6100",
+            "label": "employee",
+            "hrms_user_id": 328
+        },
+        "brand2-decoy": {
+            "factor_user_id": 9118,
+            "email": "em-audit-20260725-124551-08408a53-brand2-decoy@example.test",
+            "phone": "9994515698",
+            "password": "EmAudit!19a9188d6100",
+            "label": "brand2-decoy",
+            "hrms_user_id": 329
+        },
+        "draft": {
+            "factor_user_id": 9119,
+            "email": "em-audit-20260725-124551-08408a53-draft@example.test",
+            "phone": "9270524955",
+            "password": "EmAudit!19a9188d6100",
+            "label": "draft"
+        }
+    },
+    "cookie_files": [
+        "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-124551-52284ee6\\admin.cookies.txt",
+        "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-124551-52284ee6\\manager.cookies.txt",
+        "C:\\Program Files\\Ampps\\www/writable/employee-master-audit/20260725-124551-52284ee6\\employee.cookies.txt"
+    ]
+}

@@ -1,0 +1,445 @@
+{
+    "passed": 38,
+    "failed": 0,
+    "skipped": 35,
+    "cases": [
+        {
+            "id": "PHP-LINT-1",
+            "title": "PHP lint InventoryOutboundOperationsModel.php",
+            "status": "PASS",
+            "detail": "No syntax errors detected in C:\\Program Files\\Ampps\\www\/app\/Models\/Inventory\/InventoryOutboundOperationsModel.php"
+        },
+        {
+            "id": "PHP-LINT-2",
+            "title": "PHP lint InventoryOutboundExecutionTrait.php",
+            "status": "PASS",
+            "detail": "No syntax errors detected in C:\\Program Files\\Ampps\\www\/app\/Models\/Inventory\/InventoryOutboundExecutionTrait.php"
+        },
+        {
+            "id": "PHP-LINT-3",
+            "title": "PHP lint InventoryOutboundPlanningModel.php",
+            "status": "PASS",
+            "detail": "No syntax errors detected in C:\\Program Files\\Ampps\\www\/app\/Models\/Inventory\/InventoryOutboundPlanningModel.php"
+        },
+        {
+            "id": "PHP-LINT-4",
+            "title": "PHP lint InventoryLogisticsModel.php",
+            "status": "PASS",
+            "detail": "No syntax errors detected in C:\\Program Files\\Ampps\\www\/app\/Models\/Inventory\/InventoryLogisticsModel.php"
+        },
+        {
+            "id": "PHP-LINT-5",
+            "title": "PHP lint InventoryTrackingModel.php",
+            "status": "PASS",
+            "detail": "No syntax errors detected in C:\\Program Files\\Ampps\\www\/app\/Models\/Inventory\/InventoryTrackingModel.php"
+        },
+        {
+            "id": "PHP-LINT-6",
+            "title": "PHP lint InventoryInboundReceivingModel.php",
+            "status": "PASS",
+            "detail": "No syntax errors detected in C:\\Program Files\\Ampps\\www\/app\/Models\/Inventory\/InventoryInboundReceivingModel.php"
+        },
+        {
+            "id": "PHP-LINT-7",
+            "title": "PHP lint InventoryStockControlModel.php",
+            "status": "PASS",
+            "detail": "No syntax errors detected in C:\\Program Files\\Ampps\\www\/app\/Models\/Inventory\/InventoryStockControlModel.php"
+        },
+        {
+            "id": "PHP-LINT-8",
+            "title": "PHP lint InventoryLogisticsApiController.php",
+            "status": "PASS",
+            "detail": "No syntax errors detected in C:\\Program Files\\Ampps\\www\/API\/V1\/Inventory\/InventoryLogisticsApiController.php"
+        },
+        {
+            "id": "PHP-LINT-9",
+            "title": "PHP lint Inventory_Routes.php",
+            "status": "PASS",
+            "detail": "No syntax errors detected in C:\\Program Files\\Ampps\\www\/app\/Config\/Inventory_Routes.php"
+        },
+        {
+            "id": "PHP74-SCAN",
+            "title": "No PHP 8-only syntax in Inventory models",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "INB-01",
+            "title": "Serial pending putaway state",
+            "status": "PASS",
+            "detail": "InventoryInboundReceivingModel.php"
+        },
+        {
+            "id": "INB-02",
+            "title": "Serial pending quarantine state",
+            "status": "PASS",
+            "detail": "InventoryInboundReceivingModel.php"
+        },
+        {
+            "id": "INB-03",
+            "title": "Mixed serial disposition validation",
+            "status": "PASS",
+            "detail": "InventoryInboundReceivingModel.php"
+        },
+        {
+            "id": "INB-04",
+            "title": "Exception posting durable status",
+            "status": "PASS",
+            "detail": "InventoryLogisticsModel.php"
+        },
+        {
+            "id": "INB-05",
+            "title": "Manual serial create blocked for in_stock",
+            "status": "PASS",
+            "detail": "InventoryTrackingModel.php"
+        },
+        {
+            "id": "OUT-01",
+            "title": "Execution allocations table registration",
+            "status": "PASS",
+            "detail": "InventoryOutboundOperationsModel.php"
+        },
+        {
+            "id": "OUT-02",
+            "title": "Atomic release creates execution allocations",
+            "status": "PASS",
+            "detail": "InventoryOutboundPlanningModel.php"
+        },
+        {
+            "id": "OUT-03",
+            "title": "FEFO eligible stock fetch",
+            "status": "PASS",
+            "detail": "InventoryOutboundPlanningModel.php"
+        },
+        {
+            "id": "OUT-04",
+            "title": "Execution pick\/pack progress",
+            "status": "PASS",
+            "detail": "InventoryOutboundExecutionTrait.php"
+        },
+        {
+            "id": "OUT-05",
+            "title": "Deterministic stock-out key",
+            "status": "PASS",
+            "detail": "InventoryOutboundExecutionTrait.php"
+        },
+        {
+            "id": "OUT-06",
+            "title": "Serial issued on stock-out",
+            "status": "PASS",
+            "detail": "InventoryOutboundExecutionTrait.php"
+        },
+        {
+            "id": "OUT-07",
+            "title": "Transport assignment method",
+            "status": "PASS",
+            "detail": "InventoryOutboundExecutionTrait.php"
+        },
+        {
+            "id": "OUT-08",
+            "title": "Transport route",
+            "status": "PASS",
+            "detail": "Inventory_Routes.php"
+        },
+        {
+            "id": "OUT-09",
+            "title": "Gate-out FOR UPDATE lock",
+            "status": "PASS",
+            "detail": "InventoryOutboundOperationsModel.php"
+        },
+        {
+            "id": "OUT-10",
+            "title": "POD idempotent already_exists",
+            "status": "PASS",
+            "detail": "InventoryOutboundOperationsModel.php"
+        },
+        {
+            "id": "RET-01",
+            "title": "Return allocations table registration",
+            "status": "PASS",
+            "detail": "InventoryOutboundOperationsModel.php"
+        },
+        {
+            "id": "RET-02",
+            "title": "Return posting keys",
+            "status": "PASS",
+            "detail": "InventoryOutboundOperationsModel.php"
+        },
+        {
+            "id": "UI-01",
+            "title": "Dispatch transport drawer wiring",
+            "status": "PASS",
+            "detail": "outbound-dispatch-detail.php"
+        },
+        {
+            "id": "UI-02",
+            "title": "Execution allocation pick form",
+            "status": "PASS",
+            "detail": "outbound-dispatch-detail.php"
+        },
+        {
+            "id": "UI-03",
+            "title": "Inbound per-serial disposition UI",
+            "status": "PASS",
+            "detail": "inbound-delivery-detail.php"
+        },
+        {
+            "id": "DB-T1",
+            "title": "Table exists: inventory_outbound_execution_allocations",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "DB-T2",
+            "title": "Table exists: inventory_outbound_return_allocations",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "DB-C1",
+            "title": "Column inventory_outbound_dispatches.transport_mode",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "DB-C2",
+            "title": "Column inventory_outbound_dispatches.transport_remarks",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "DB-C3",
+            "title": "Column inventory_inbound_deliveries.exception_posting_status",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "DB-MIG-TABLE",
+            "title": "inventory_schema_migrations exists",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "DB-MIG-1",
+            "title": "Migration recorded: 20260806_inventory_core_workflow_execution_returns_v1",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "DB-MIG-2",
+            "title": "Migration recorded: 20260806_inventory_core_workflow_alters_v1",
+            "status": "PASS",
+            "detail": ""
+        },
+        {
+            "id": "RT-01",
+            "title": "Runtime workflow scenario 1",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-02",
+            "title": "Runtime workflow scenario 2",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-03",
+            "title": "Runtime workflow scenario 3",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-04",
+            "title": "Runtime workflow scenario 4",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-05",
+            "title": "Runtime workflow scenario 5",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-06",
+            "title": "Runtime workflow scenario 6",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-07",
+            "title": "Runtime workflow scenario 7",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-08",
+            "title": "Runtime workflow scenario 8",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-09",
+            "title": "Runtime workflow scenario 9",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-10",
+            "title": "Runtime workflow scenario 10",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-11",
+            "title": "Runtime workflow scenario 11",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-12",
+            "title": "Runtime workflow scenario 12",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-13",
+            "title": "Runtime workflow scenario 13",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-14",
+            "title": "Runtime workflow scenario 14",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-15",
+            "title": "Runtime workflow scenario 15",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-16",
+            "title": "Runtime workflow scenario 16",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-17",
+            "title": "Runtime workflow scenario 17",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-18",
+            "title": "Runtime workflow scenario 18",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-19",
+            "title": "Runtime workflow scenario 19",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-20",
+            "title": "Runtime workflow scenario 20",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-21",
+            "title": "Runtime workflow scenario 21",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-22",
+            "title": "Runtime workflow scenario 22",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-23",
+            "title": "Runtime workflow scenario 23",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-24",
+            "title": "Runtime workflow scenario 24",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-25",
+            "title": "Runtime workflow scenario 25",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-26",
+            "title": "Runtime workflow scenario 26",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-27",
+            "title": "Runtime workflow scenario 27",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-28",
+            "title": "Runtime workflow scenario 28",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-29",
+            "title": "Runtime workflow scenario 29",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-30",
+            "title": "Runtime workflow scenario 30",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-31",
+            "title": "Runtime workflow scenario 31",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-32",
+            "title": "Runtime workflow scenario 32",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-33",
+            "title": "Runtime workflow scenario 33",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-34",
+            "title": "Runtime workflow scenario 34",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        },
+        {
+            "id": "RT-35",
+            "title": "Runtime workflow scenario 35",
+            "status": "SKIP",
+            "detail": "Not executed in this pass \u2014 no isolated fixture brand; avoid live transactional pollution"
+        }
+    ]
+}

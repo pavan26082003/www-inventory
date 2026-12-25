@@ -1,0 +1,25 @@
+Final stabilization workflow 2026-10-28T03:52:15-05:00
+pass=22 fail=0 blocked=0
+
+PASS	1 Owner opens HRMS (ERP/Factor context)	{"access":true,"level":"owner","brand":"BR26W3Z5V8AD","hrms_user_id":"1"}
+PASS	2 Admin/Owner HRMS open authorized	hrms_id=1
+PASS	2b Company-wide Owner grant fixture inserted	grant_id=39
+PASS	2c hrmsGrantCoversBranch accepts company-wide Owner for other branch	branch=BH26DLHS95Z5
+PASS	2d hasCompanyWideHrmsOwnerAdminGrant true
+PASS	2e NULL-branch viewer does NOT get writer coverage
+PASS	2f Branch-restricted write denied for non-admin grant	manager
+PASS	2g Non-admin cannot cover other branch as writer
+PASS	3a Owner/Admin may assign authorized branch	BH26NDX76FG5
+PASS	3 Admin creates disposable employee under brand/branch	emp_id=3369 code=TMP-STAB-20261028035215 factor=731
+PASS	4 Factor identity linked on employee	{"brand_id":"BR26W3Z5V8AD","branch_id":"BH26NDX76FG5","factor_user_id":"731","factor_verified_at":"2026-10-28 14:22:15"}
+PASS	5 Enable Access for new employee	{"login_enabled":true,"message":"","state":"verified"}
+PASS	6 Employee opens HRMS after enable	OK level=viewer
+PASS	7 Manager can open authorized employee record	manager=1 employee=3 is_rm=1 can_view=1
+PASS	8 PMS lists manager reporting employees	manager=1 team_count=9
+PASS	9a Owner may administer roles on authorized branch	BH26NDX76FG5
+PASS	9b Owner company-wide/own-branch coverage for secondary branch	other=BH26DLHS95Z5 write=1
+PASS	10a Unauthorized Factor user denied HRMS	An active ERP HRMS module grant and company membership are required.
+PASS	10b Disabled employee cannot keep HRMS access	can_login=0 ctx=closed
+PASS	10c Cross-brand context fails closed
+PASS	Cleanup disposable employee removed	emp_id=3369
+PASS	Cleanup company-wide fixture grant removed	grant_id=39

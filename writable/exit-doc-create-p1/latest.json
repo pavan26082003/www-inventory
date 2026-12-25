@@ -1,0 +1,197 @@
+{
+    "prefix": "EXIT-DOC-CREATE-UAT-20260811-050550-",
+    "counts": {
+        "PASS": 21,
+        "FAIL": 0,
+        "NOT_RUN": 0
+    },
+    "results": [
+        {
+            "case": "ADD_DRAFT_FROM_ZERO",
+            "status": "PASS",
+            "message": "document_id=211",
+            "evidence": [
+                {
+                    "document": {
+                        "id": 211,
+                        "brand_id": 1,
+                        "exit_record_id": 995,
+                        "document_type": "relieving_letter",
+                        "dms_document_id": null,
+                        "status": "draft",
+                        "employee_visible": 1,
+                        "version_no": 1,
+                        "generated_by_user_id": 2124,
+                        "generated_at": "2026-08-13 05:05:50",
+                        "created_at": "2026-08-13 05:05:50",
+                        "updated_at": "2026-08-13 05:05:50",
+                        "title": "EXIT-DOC-CREATE-UAT-20260811-050550- draft",
+                        "notes": "",
+                        "local_reference": "",
+                        "requires_acknowledgement": 1,
+                        "dms_configured": false
+                    },
+                    "document_id": 211,
+                    "documents": [
+                        {
+                            "id": 211,
+                            "brand_id": 1,
+                            "exit_record_id": 995,
+                            "document_type": "relieving_letter",
+                            "dms_document_id": null,
+                            "status": "draft",
+                            "employee_visible": 1,
+                            "version_no": 1,
+                            "generated_by_user_id": 2124,
+                            "generated_at": "2026-08-13 05:05:50",
+                            "created_at": "2026-08-13 05:05:50",
+                            "updated_at": "2026-08-13 05:05:50",
+                            "title": "EXIT-DOC-CREATE-UAT-20260811-050550- draft",
+                            "notes": "",
+                            "local_reference": "",
+                            "requires_acknowledgement": 1,
+                            "dms_configured": false
+                        }
+                    ],
+                    "created": true,
+                    "operation": "create_draft"
+                }
+            ]
+        },
+        {
+            "case": "RETURNED_DOCUMENT_ID",
+            "status": "PASS",
+            "message": "document_id=211",
+            "evidence": []
+        },
+        {
+            "case": "DRAFT_VISIBLE_IN_LIST",
+            "status": "PASS",
+            "message": "list_count=1",
+            "evidence": []
+        },
+        {
+            "case": "BLANK_LOCAL_REFERENCE_DRAFT",
+            "status": "PASS",
+            "message": "blank local_reference accepted on create",
+            "evidence": []
+        },
+        {
+            "case": "DRAFT_TO_RELEASE",
+            "status": "PASS",
+            "message": "status=released",
+            "evidence": []
+        },
+        {
+            "case": "DUPLICATE_RELEASE_SAFE",
+            "status": "PASS",
+            "message": "idempotent release",
+            "evidence": []
+        },
+        {
+            "case": "RECORD_RELEASE_FROM_ZERO",
+            "status": "PASS",
+            "message": "id=214 status=released",
+            "evidence": []
+        },
+        {
+            "case": "BLANK_LOCAL_REFERENCE_RELEASE",
+            "status": "PASS",
+            "message": "blank local_reference accepted on record&release",
+            "evidence": []
+        },
+        {
+            "case": "EMPLOYEE_VISIBLE_PERSISTS",
+            "status": "PASS",
+            "message": "employee_visible + requires_acknowledgement",
+            "evidence": []
+        },
+        {
+            "case": "ACK_FLAG_PERSISTS",
+            "status": "PASS",
+            "message": "requires_acknowledgement persisted in meta overlay",
+            "evidence": []
+        },
+        {
+            "case": "RELEASED_MAKES_DOC_READY",
+            "status": "PASS",
+            "message": "Documents gate ready after local release",
+            "evidence": []
+        },
+        {
+            "case": "NOT_REQUIRED_REASON_REQUIRED",
+            "status": "PASS",
+            "message": "empty reason rejected",
+            "evidence": []
+        },
+        {
+            "case": "MARK_NOT_REQUIRED_FROM_ZERO",
+            "status": "PASS",
+            "message": "not_required created",
+            "evidence": []
+        },
+        {
+            "case": "NOT_REQUIRED_MAKES_DOC_READY",
+            "status": "PASS",
+            "message": "Documents gate ready after not_required",
+            "evidence": []
+        },
+        {
+            "case": "NO_DMS_STANDALONE_PATH",
+            "status": "PASS",
+            "message": "create\/release\/not_required work without DMS adapter",
+            "evidence": []
+        },
+        {
+            "case": "NONEXISTENT_RELEASE_REJECTED",
+            "status": "PASS",
+            "message": "nonexistent document_id rejected",
+            "evidence": []
+        },
+        {
+            "case": "WRONG_CASE_RELEASE_REJECTED",
+            "status": "PASS",
+            "message": "document from other case rejected",
+            "evidence": []
+        },
+        {
+            "case": "CROSS_BRAND_REJECTED",
+            "status": "PASS",
+            "message": "cross-brand action rejected",
+            "evidence": []
+        },
+        {
+            "case": "UNAUTHORIZED_ACTOR_API_GUARD",
+            "status": "PASS",
+            "message": "API saveExitDocument requires exit.settlement.manage|exit.cases.approve|exit.manage (controller guard)",
+            "evidence": []
+        },
+        {
+            "case": "REAL_CASE_UNCHANGED",
+            "status": "PASS",
+            "message": "EXIT-2026-000650 unchanged docs=1",
+            "evidence": []
+        },
+        {
+            "case": "SYNTHETIC_CLEANUP",
+            "status": "PASS",
+            "message": "synthetic exits\/users removed",
+            "evidence": []
+        }
+    ],
+    "real_before": {
+        "id": "650",
+        "brand_id": "1",
+        "status": "offboarding_active",
+        "version_no": "7",
+        "updated_at": "2026-08-11 01:34:31"
+    },
+    "real_after": {
+        "id": "650",
+        "brand_id": "1",
+        "status": "offboarding_active",
+        "version_no": "7",
+        "updated_at": "2026-08-11 01:34:31"
+    },
+    "finished_at": "2026-08-13T05:05:51+00:00"
+}
